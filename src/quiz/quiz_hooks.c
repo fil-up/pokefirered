@@ -320,7 +320,9 @@ static void QuizHooks_ForceOpponentTarget(u16 move, u8 attacker)
         || moveTarget == MOVE_TARGET_USER_OR_SELECTED
         || moveTarget == MOVE_TARGET_OPPONENTS_FIELD
         || moveTarget == MOVE_TARGET_FOES_AND_ALLY
-        || moveTarget == MOVE_TARGET_BOTH)
+        || moveTarget == MOVE_TARGET_BOTH
+        || moveTarget == MOVE_TARGET_DEPENDS
+        || moveTarget == MOVE_TARGET_RANDOM)
     {
         gBattlerTarget = GetDefaultMoveTarget(attacker);
     }
