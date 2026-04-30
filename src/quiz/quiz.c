@@ -78,6 +78,8 @@ struct QuizState
     const struct QuizBank *currentBank;  // Store bank reference for capture progression
     const struct QuizQuestion *gymPool[QUIZ_POOL_MAX_QUESTIONS]; // Aggregate pool for multi-question trainer battles
     u16 currentSpecies;
+    u16 currentMapId;         // Map where encounter started (for topic-based selection)
+    u8 currentSection;        // Section for this encounter (1-8)
     u8 currentQuestionIndex;  // Index within the bank for mastery tracking
     bool8 waitingForExplanationAck;  // TRUE while explanation is displayed, waiting for A
     u8 textScrollPage;        // Current page of question text (0-indexed)
@@ -779,11 +781,13 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
         return;
     }
     
-    bank = Quiz_GetBank(species);
-    if (bank == NULL || bank->count == 0)
-        return;
-
     // Wild battle logic below
+    
+    // Store current map and section for topic-based question selection
+    sQuizState.currentMapId = (mapGroup << 8) | mapNum;
+    sQuizState.currentSection = Quiz_GetCurrentSection();
+    
+    bank = Quiz_GetBank(species);
     
     // Check current state
     state = Quiz_GetSpeciesState(species);
@@ -792,34 +796,52 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     if (state == QUIZ_STATE_CLEARED)
         return;
     
-    // If CAPTURE_PENDING, start capture quiz (all questions in sequence)
+    // If CAPTURE_PENDING, start capture quiz (all questions from species bank)
     if (state == QUIZ_STATE_CAPTURE_PENDING)
     {
+        if (bank == NULL || bank->count == 0)
+            return;
         Quiz_InitCaptureQuiz(species, bank);
         return;
     }
     
-    // Select unmastered question for learning mode
-    questionIndex = Quiz_SelectUnmasteredQuestion(species, bank);
+    // Learning mode: select question from current map's topic pool
+    // This enables section-based learning progression
+    sQuizState.currentQuestion = Quiz_GetRandomQuestionForMap(sQuizState.currentMapId);
     
-    if (questionIndex == 0xFF)
+    // Fallback to species bank if no topic pool available for this map
+    if (sQuizState.currentQuestion == NULL)
     {
-        // All questions mastered! Transition to CAPTURE_PENDING
-        Quiz_SetSpeciesState(species, QUIZ_STATE_CAPTURE_PENDING);
-        return;
+        if (bank == NULL || bank->count == 0)
+            return;
+        
+        // Select unmastered question from species bank
+        questionIndex = Quiz_SelectUnmasteredQuestion(species, bank);
+        
+        if (questionIndex == 0xFF)
+        {
+            // All questions mastered! Transition to CAPTURE_PENDING
+            Quiz_SetSpeciesState(species, QUIZ_STATE_CAPTURE_PENDING);
+            return;
+        }
+        
+        sQuizState.currentBank = bank;
+        sQuizState.currentQuestion = bank->questions[questionIndex];
+        sQuizState.currentQuestionIndex = questionIndex;
+    }
+    else
+    {
+        // Topic pool question - no specific index tracking
+        // Store bank reference for mastery checks if available
+        sQuizState.currentBank = bank;
+        sQuizState.currentQuestionIndex = 0xFF;  // Not from species bank
     }
     
     // Set state to MASTERING if not already
     if (state == QUIZ_STATE_NONE)
         Quiz_SetSpeciesState(species, QUIZ_STATE_MASTERING);
     
-    sQuizState.currentBank = bank;
-    sQuizState.currentQuestion = bank->questions[questionIndex];
-    sQuizState.currentQuestionIndex = questionIndex;
     sQuizState.active = TRUE;
-
-    (void)mapGroup;
-    (void)mapNum;
 }
 
 bool8 Quiz_IsActive(void)
@@ -845,6 +867,8 @@ void Quiz_ResetBattleState(void)
     sQuizState.trainerTier = QUIZ_TRAINER_TIER_REGULAR;
     sQuizState.turnResult = QUIZ_TURN_NONE;
     sQuizState.currentQuestion = NULL;
+    sQuizState.currentMapId = 0;
+    sQuizState.currentSection = 0;
     sQuizState.waitingForExplanationAck = FALSE;
     sPendingExplanation = NULL;
     sShowingFaintExplanation = FALSE;
@@ -1105,23 +1129,28 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else
         {
-            // Learning mode: update mastery as before
-            u8 mask;
-            const struct QuizBank *bank;
-            
+            // Learning mode: update mastery based on question source
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
             
-            // Update mastery - set bit for this question
-            mask = Quiz_GetMasteryMask(sQuizState.currentSpecies);
-            mask |= (1 << sQuizState.currentQuestionIndex);
-            Quiz_SetMasteryMask(sQuizState.currentSpecies, mask);
-            
-            // Check if all questions now mastered
-            bank = Quiz_GetBank(sQuizState.currentSpecies);
-            if (Quiz_CountUnmasteredQuestions(sQuizState.currentSpecies, bank) == 0)
+            // Only update species mastery if question came from species bank
+            // (currentQuestionIndex != 0xFF means it's from species bank)
+            if (sQuizState.currentQuestionIndex != 0xFF && sQuizState.currentBank != NULL)
             {
-                Quiz_SetSpeciesState(sQuizState.currentSpecies, QUIZ_STATE_CAPTURE_PENDING);
+                u8 mask;
+                
+                // Update mastery - set bit for this question
+                mask = Quiz_GetMasteryMask(sQuizState.currentSpecies);
+                mask |= (1 << sQuizState.currentQuestionIndex);
+                Quiz_SetMasteryMask(sQuizState.currentSpecies, mask);
+                
+                // Check if all questions now mastered (for capture readiness)
+                if (Quiz_CountUnmasteredQuestions(sQuizState.currentSpecies, sQuizState.currentBank) == 0)
+                {
+                    Quiz_SetSpeciesState(sQuizState.currentSpecies, QUIZ_STATE_CAPTURE_PENDING);
+                }
             }
+            // For topic pool questions, just show correct - mastery tracked separately
+            // Capture readiness is checked when species bank questions are exhausted
             
             // Store explanation for display when command menu appears
             if (sQuizState.currentQuestion->explanation != NULL 
