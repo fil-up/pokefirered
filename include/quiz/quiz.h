@@ -63,6 +63,9 @@ void Quiz_GetProgress(u8 *current, u8 *total);
 void Quiz_GetMasteryProgress(u8 *mastered, u8 *total);
 u8 Quiz_GetEncounterType(void);
 
+// Mastery counting (uses current section internally)
+u8 Quiz_CountMasteredQuestionsForSpecies(u16 species);
+
 // Capture functions
 void Quiz_AddCapturedPokemon(void);
 

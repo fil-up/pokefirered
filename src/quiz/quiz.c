@@ -1382,6 +1382,27 @@ void Quiz_SetSpeciesState(u16 species, u8 state)
 }
 
 // ============================================
+// Mastery Counting Functions (Section-Aware)
+// ============================================
+
+// Count how many questions are mastered for this species in current section
+u8 Quiz_CountMasteredQuestionsForSpecies(u16 species)
+{
+    u8 mask = Quiz_GetMasteryMask(species);  // Uses current section internally
+    u8 count = 0;
+    u8 i;
+    
+    // Count set bits in the mastery mask
+    for (i = 0; i < 8; i++)
+    {
+        if (mask & (1 << i))
+            count++;
+    }
+    
+    return count;
+}
+
+// ============================================
 // Encounter Filter Functions
 // ============================================
 
