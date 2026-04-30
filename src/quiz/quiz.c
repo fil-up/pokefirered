@@ -10,7 +10,9 @@
 #include "random.h"
 #include "string_util.h"
 #include "strings.h"
+#include "text_window.h"
 #include "quiz/quiz.h"
+#include "quiz/trainer_scaling.h"
 #include "quiz/questions_gen.h"
 #include "quiz/route_completion.h"
 #include "constants/maps.h"
@@ -18,6 +20,10 @@
 #include "constants/pokemon.h"
 #include "constants/trainers.h"
 #include "constants/battle_string_ids.h"
+
+// Quiz window frame tiles - loaded to BG1 for border drawing
+#define QUIZ_FRAME_BASE_TILE 0x090
+#define QUIZ_FRAME_PALETTE   7
 
 // External references for trainer battles
 extern u16 gTrainerBattleOpponent_A;
@@ -29,26 +35,46 @@ extern struct Pokemon gEnemyParty[PARTY_SIZE];
 
 #define QUIZ_ANSWER_COUNT 4
 
-// Maximum questions we can store in the gym pool
-#define GYM_POOL_MAX_QUESTIONS 64
+// Maximum questions we can store in the trainer pool
+#define QUIZ_POOL_MAX_QUESTIONS QUIZ_TOTAL_QUESTIONS
+
+enum QuizTrainerPoolType
+{
+    QUIZ_POOL_NONE,
+    QUIZ_POOL_AREA,
+    QUIZ_POOL_ALL,
+};
+
+enum QuizTrainerQuestionSource
+{
+    QUIZ_TRAINER_QUESTION_SOURCE_NONE,
+    QUIZ_TRAINER_QUESTION_SOURCE_POOL,
+    QUIZ_TRAINER_QUESTION_SOURCE_SPECIES,
+};
+
+
 
 struct QuizState
 {
     bool8 active;
     bool8 captureMode;        // TRUE during capture quiz
     bool8 battleInitialized;  // TRUE if quiz was already initialized this battle
-    bool8 isGymLeader;        // TRUE if fighting a gym leader
+    bool8 isGymLeader;        // TRUE if trainer multi-question mode is active
+    bool8 isTrainerBattle;    // TRUE if trainer or special encounter rules apply
     u8 captureProgress;       // 0-based index of current question in capture sequence
     u8 captureTotal;          // Total questions for capture quiz
     u8 lastHoverIndex;
-    u8 gymQuestionsRequired;  // 2 for normal Pokemon, 3 for final Pokemon
+    u8 gymQuestionsRequired;  // Required questions in trainer multi-question mode
     u8 gymQuestionsAnswered;  // How many correct this turn
-    u8 gymPoolCount;          // Number of questions in the gym pool
+    u8 gymPoolCount;          // Number of questions in the trainer pool
     u8 currentEnemyPartyIndex; // Current enemy Pokemon index in party
+    u8 trainerQuestionSource; // enum QuizTrainerQuestionSource
+    u8 trainerPoolType;       // enum QuizTrainerPoolType
+    u8 trainerTier;           // enum QuizTrainerTier
     enum QuizTurnResult turnResult;
     const struct QuizQuestion *currentQuestion;
     const struct QuizBank *currentBank;  // Store bank reference for capture progression
-    const struct QuizQuestion *gymPool[GYM_POOL_MAX_QUESTIONS]; // Aggregate pool for gym battles
+    const struct QuizQuestion *gymPool[QUIZ_POOL_MAX_QUESTIONS]; // Aggregate pool for multi-question trainer battles
     u16 currentSpecies;
     u8 currentQuestionIndex;  // Index within the bank for mastery tracking
     bool8 waitingForExplanationAck;  // TRUE while explanation is displayed, waiting for A
@@ -66,8 +92,37 @@ static const u8 sQuizNoQuestionText[] = _("No questions available.");
 static u8 sQuizTextBuffer[256];  // Increased for longer answer text
 
 // ============================================
-// Gym Leader Area Pool
+// Trainer Question Pools
 // ============================================
+
+static const struct QuizBank *const sAllQuizBanks[] =
+{
+    &gQuizBank_SPECIES_BULBASAUR,
+    &gQuizBank_SPECIES_CATERPIE,
+    &gQuizBank_SPECIES_CHARMANDER,
+    &gQuizBank_SPECIES_KAKUNA,
+    &gQuizBank_SPECIES_METAPOD,
+    &gQuizBank_SPECIES_NIDORAN_F,
+    &gQuizBank_SPECIES_NIDORAN_M,
+    &gQuizBank_SPECIES_PIDGEY,
+    &gQuizBank_SPECIES_PIKACHU,
+    &gQuizBank_SPECIES_RATTATA,
+    &gQuizBank_SPECIES_SQUIRTLE,
+    &gQuizBank_SPECIES_WEEDLE,
+};
+
+static u8 Quiz_AddBankToPool(const struct QuizBank *bank, u8 count)
+{
+    u8 i;
+    
+    if (bank == NULL)
+        return count;
+    
+    for (i = 0; i < bank->count && count < QUIZ_POOL_MAX_QUESTIONS; i++)
+        sQuizState.gymPool[count++] = bank->questions[i];
+    
+    return count;
+}
 
 // Build aggregate question pool from all species banks through Pewter
 // Returns number of questions added to the pool
@@ -75,78 +130,78 @@ static u8 Quiz_BuildAreaPool(void)
 {
     const struct QuizBank *bank;
     u8 count = 0;
-    u8 i;
     
     // Route 1 species
     bank = Quiz_GetBank(SPECIES_RATTATA);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     bank = Quiz_GetBank(SPECIES_PIDGEY);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     // Viridian Forest species
     bank = Quiz_GetBank(SPECIES_CATERPIE);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     bank = Quiz_GetBank(SPECIES_WEEDLE);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     bank = Quiz_GetBank(SPECIES_METAPOD);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     bank = Quiz_GetBank(SPECIES_KAKUNA);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     bank = Quiz_GetBank(SPECIES_PIKACHU);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     // Route 2 species
     bank = Quiz_GetBank(SPECIES_NIDORAN_F);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     bank = Quiz_GetBank(SPECIES_NIDORAN_M);
-    if (bank != NULL)
-    {
-        for (i = 0; i < bank->count && count < GYM_POOL_MAX_QUESTIONS; i++)
-            sQuizState.gymPool[count++] = bank->questions[i];
-    }
+    count = Quiz_AddBankToPool(bank, count);
     
     return count;
 }
 
-// Select a random question from the gym pool
+// Build aggregate question pool from all available question banks
+// Returns number of questions added to the pool
+static u8 Quiz_BuildFullPool(void)
+{
+    u8 count = 0;
+    u8 i;
+    
+    for (i = 0; i < ARRAY_COUNT(sAllQuizBanks); i++)
+        count = Quiz_AddBankToPool(sAllQuizBanks[i], count);
+    
+    return count;
+}
+
+static u8 Quiz_GetTrainerPoolType(u8 trainerClass)
+{
+    if (trainerClass == TRAINER_CLASS_LEADER)
+        return QUIZ_POOL_AREA;
+    
+    // Rival battles and Team Rocket leaders use the full question pool.
+    return QUIZ_POOL_ALL;
+}
+
+static u8 Quiz_GetTrainerQuestionSource(enum QuizTrainerTier trainerTier)
+{
+    switch (trainerTier)
+    {
+    case QUIZ_TRAINER_TIER_GYM_LEADER:
+    case QUIZ_TRAINER_TIER_RIVAL_BOSS:
+        return QUIZ_TRAINER_QUESTION_SOURCE_POOL;
+    case QUIZ_TRAINER_TIER_GYM_TRAINER:
+    case QUIZ_TRAINER_TIER_SPECIAL:
+    case QUIZ_TRAINER_TIER_REGULAR:
+    default:
+        return QUIZ_TRAINER_QUESTION_SOURCE_SPECIES;
+    }
+}
+
+// Select a random question from the trainer pool
 static const struct QuizQuestion *Quiz_SelectGymPoolQuestion(void)
 {
     u8 index;
@@ -156,6 +211,75 @@ static const struct QuizQuestion *Quiz_SelectGymPoolQuestion(void)
     
     index = Random() % sQuizState.gymPoolCount;
     return sQuizState.gymPool[index];
+}
+
+static const struct QuizQuestion *Quiz_SelectTrainerQuestion(void)
+{
+    if (sQuizState.trainerQuestionSource == QUIZ_TRAINER_QUESTION_SOURCE_POOL)
+        return Quiz_SelectGymPoolQuestion();
+
+    if (sQuizState.trainerQuestionSource == QUIZ_TRAINER_QUESTION_SOURCE_SPECIES)
+    {
+        if (sQuizState.currentBank == NULL || sQuizState.currentBank->count == 0)
+            return NULL;
+        return sQuizState.currentBank->questions[Random() % sQuizState.currentBank->count];
+    }
+
+    return NULL;
+}
+
+static u8 Quiz_CountEnemyPartySize(void)
+{
+    u8 i;
+    u8 count = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES, NULL) != SPECIES_NONE)
+            count++;
+    }
+
+    return count;
+}
+
+static u8 Quiz_GetTrainerQuestionsRequired(u16 species, enum QuizTrainerTier trainerTier, bool8 isLastPokemon)
+{
+    u8 requiredQuestions;
+    u8 evolutionStage;
+    u8 lineLength;
+
+    if (Quiz_IsLegendarySpecies(species))
+        return 10;
+
+    switch (trainerTier)
+    {
+    case QUIZ_TRAINER_TIER_GYM_TRAINER:
+        requiredQuestions = 2;
+        break;
+    case QUIZ_TRAINER_TIER_GYM_LEADER:
+    case QUIZ_TRAINER_TIER_RIVAL_BOSS:
+    case QUIZ_TRAINER_TIER_SPECIAL:
+        requiredQuestions = 5;
+        break;
+    case QUIZ_TRAINER_TIER_REGULAR:
+    default:
+        requiredQuestions = 1;
+        break;
+    }
+
+    evolutionStage = Quiz_GetEvolutionStage(species);
+    requiredQuestions += evolutionStage;
+
+    lineLength = Quiz_GetEvolutionLineLength(species);
+    if (lineLength == 1)
+        requiredQuestions += 2;
+    else if (lineLength == 2)
+        requiredQuestions += 1;
+
+    if (isLastPokemon && trainerTier != QUIZ_TRAINER_TIER_REGULAR)
+        requiredQuestions += 2;
+
+    return requiredQuestions;
 }
 
 // ============================================
@@ -275,14 +399,14 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     u8 state;
     u8 questionIndex;
     bool8 isTrainerBattle;
+    bool8 isSpecialTrainer;
     bool8 speciesChanged;
 
-    // Skip quiz for the first rival battle (Oak's Lab tutorial)
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-        return;
+    // Allow quiz for the first rival battle (Oak's Lab) for testing
 
     // Check if this is a trainer battle (no capture mode for trainers)
-    isTrainerBattle = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) != 0;
+    isSpecialTrainer = Quiz_IsSpecialTrainerEncounter(gBattleTypeFlags);
+    isTrainerBattle = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) != 0 || isSpecialTrainer;
     
     // Detect if the opponent species changed (trainer sent out new Pokemon)
     speciesChanged = (sQuizState.currentSpecies != species) && (species != SPECIES_NONE);
@@ -308,68 +432,81 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     sQuizState.currentSpecies = species;
     sQuizState.currentQuestionIndex = 0;
     sQuizState.battleInitialized = TRUE;  // Mark as initialized
+    sQuizState.isGymLeader = FALSE;
+    sQuizState.isTrainerBattle = isTrainerBattle;
+    sQuizState.trainerTier = QUIZ_TRAINER_TIER_REGULAR;
+    sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_NONE;
 
-    // For trainer battles: check if gym leader for multi-question mode
+    // For trainer battles: apply scalable question rules
     if (isTrainerBattle)
     {
-        u8 trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
-        u8 trainerPartySize = gTrainers[gTrainerBattleOpponent_A].partySize;
-        
-        // Check if this is a gym leader battle
-        if (trainerClass == TRAINER_CLASS_LEADER)
+        u8 trainerClass = 0;
+        u8 trainerPartySize = 0;
+        u8 opponentBattler;
+        bool8 isLastPokemon = FALSE;
+        enum QuizTrainerTier trainerTier;
+
+        if (species == SPECIES_NONE)
+            return;
+
+        if (!isSpecialTrainer)
         {
-            // Gym leader mode - use area pool instead of species-specific bank
+            trainerClass = gTrainers[gTrainerBattleOpponent_A].trainerClass;
+            trainerPartySize = gTrainers[gTrainerBattleOpponent_A].partySize;
+        }
+        else
+        {
+            trainerPartySize = Quiz_CountEnemyPartySize();
+        }
+
+        trainerTier = Quiz_GetTrainerTier(gTrainerBattleOpponent_A, trainerClass, gBattleTypeFlags);
+        sQuizState.trainerTier = trainerTier;
+        sQuizState.trainerQuestionSource = Quiz_GetTrainerQuestionSource(trainerTier);
+
+        opponentBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        sQuizState.currentEnemyPartyIndex = gBattlerPartyIndexes[opponentBattler];
+        if (trainerPartySize > 0 && sQuizState.currentEnemyPartyIndex >= trainerPartySize - 1)
+            isLastPokemon = TRUE;
+
+        sQuizState.gymQuestionsRequired = Quiz_GetTrainerQuestionsRequired(species, trainerTier, isLastPokemon);
+        sQuizState.gymQuestionsAnswered = 0;
+
+        if (sQuizState.gymQuestionsRequired > 1)
+        {
             sQuizState.isGymLeader = TRUE;
-            
-            // Build the area pool if not already built (first Pokemon of battle)
-            if (sQuizState.gymPoolCount == 0)
+
+            if (sQuizState.trainerQuestionSource == QUIZ_TRAINER_QUESTION_SOURCE_POOL)
             {
-                sQuizState.gymPoolCount = Quiz_BuildAreaPool();
+                u8 poolType = Quiz_GetTrainerPoolType(trainerClass);
+
+                if (sQuizState.gymPoolCount == 0 || sQuizState.trainerPoolType != poolType)
+                    sQuizState.gymPoolCount = (poolType == QUIZ_POOL_AREA) ? Quiz_BuildAreaPool() : Quiz_BuildFullPool();
+                sQuizState.trainerPoolType = poolType;
+                sQuizState.currentBank = NULL;
             }
-            
-            // Track which enemy Pokemon this is
-            // Count how many enemy Pokemon have fainted to determine current index
-            {
-                u8 i;
-                u8 enemyIndex = 0;
-                for (i = 0; i < PARTY_SIZE; i++)
-                {
-                    u16 monSpecies = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES, NULL);
-                    if (monSpecies == species)
-                    {
-                        enemyIndex = i;
-                        break;
-                    }
-                }
-                sQuizState.currentEnemyPartyIndex = enemyIndex;
-            }
-            
-            // Determine questions required: 3 for final Pokemon, 2 otherwise
-            if (sQuizState.currentEnemyPartyIndex >= trainerPartySize - 1)
-                sQuizState.gymQuestionsRequired = 3;
             else
-                sQuizState.gymQuestionsRequired = 2;
-            
-            sQuizState.gymQuestionsAnswered = 0;
-            
-            // Select first question from gym pool
-            sQuizState.currentQuestion = Quiz_SelectGymPoolQuestion();
-            if (sQuizState.currentQuestion != NULL)
             {
-                sQuizState.active = TRUE;
+                bank = Quiz_GetBank(species);
+                if (bank == NULL || bank->count == 0)
+                    return;
+                sQuizState.currentBank = bank;
+                sQuizState.trainerPoolType = QUIZ_POOL_NONE;
             }
-            
+
+            sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
+            if (sQuizState.currentQuestion != NULL)
+                sQuizState.active = TRUE;
+
             (void)mapGroup;
             (void)mapNum;
             return;
         }
-        
-        // Regular trainer battle - use species bank
+
+        // Single-question trainer battle - use species bank
         bank = Quiz_GetBank(species);
         if (bank == NULL || bank->count == 0)
             return;
-        
-        // Pick a random question from the bank
+
         questionIndex = Random() % bank->count;
         sQuizState.currentBank = bank;
         sQuizState.currentQuestion = bank->questions[questionIndex];
@@ -435,10 +572,14 @@ void Quiz_ResetBattleState(void)
     sQuizState.active = FALSE;
     sQuizState.captureMode = FALSE;
     sQuizState.isGymLeader = FALSE;
+    sQuizState.isTrainerBattle = FALSE;
     sQuizState.gymQuestionsRequired = 0;
     sQuizState.gymQuestionsAnswered = 0;
     sQuizState.gymPoolCount = 0;
     sQuizState.currentEnemyPartyIndex = 0;
+    sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_NONE;
+    sQuizState.trainerPoolType = QUIZ_POOL_NONE;
+    sQuizState.trainerTier = QUIZ_TRAINER_TIER_REGULAR;
     sQuizState.turnResult = QUIZ_TURN_NONE;
     sQuizState.currentQuestion = NULL;
     sQuizState.waitingForExplanationAck = FALSE;
@@ -475,7 +616,7 @@ void Quiz_GetProgress(u8 *current, u8 *total)
     
     if (sQuizState.isGymLeader)
     {
-        // Gym mode: multi-question per turn
+        // Trainer multi-question mode
         if (current != NULL)
             *current = sQuizState.gymQuestionsAnswered;
         if (total != NULL)
@@ -507,15 +648,15 @@ u8 Quiz_GetEncounterType(void)
     if (!sQuizState.active)
         return 0; // QUIZ_ENCOUNTER_NONE
     
-    if (sQuizState.isGymLeader)
-        return 3; // QUIZ_ENCOUNTER_GYM
-    
     if (sQuizState.captureMode)
         return 2; // QUIZ_ENCOUNTER_CAPTURE
     
-    // Check if this is a trainer battle (non-wild, non-gym)
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    if (sQuizState.isTrainerBattle)
+    {
+        if (sQuizState.trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER)
+            return 3; // QUIZ_ENCOUNTER_GYM
         return 4; // QUIZ_ENCOUNTER_TRAINER
+    }
     
     return 1; // QUIZ_ENCOUNTER_WILD (learning mode)
 }
@@ -570,11 +711,28 @@ void Quiz_OnCommandMenuShown(void)
     sQuizState.lastHoverIndex = 0xFF;
     sQuizState.turnResult = QUIZ_TURN_NONE;
     
+    // Ensure BG1 has highest priority so quiz window appears in front of
+    // healthbox sprites. Some battle operations (level-up box, animations)
+    // change BG1's priority, and it may not be reset before we show the quiz.
+    // Healthbox sprites use OBJ priority 1, so BG1 needs priority 0 to win.
+    SetBgAttribute(1, BG_ATTR_PRIORITY, 0);
+    ShowBg(1);
+    
+    // Enable semi-transparent quiz window. BG1 (quiz) blends with BG2/BG3 (battle scene).
+    // BLDALPHA_BLEND(14, 2) = ~87% quiz opacity, subtle background showing through.
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND 
+                                | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(14, 2));
+    
     // Clear BG1's tilemap to prevent terrain entry tiles from conflicting
     // with quiz tiles. The quiz graphics at baseBlock 0x100 may overwrite
     // terrain tile graphics; clearing the tilemap ensures only quiz tiles
     // are referenced. BG2/BG3 still show the battle scene.
     FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 32, 32);
+    
+    // Load frame graphics to BG1 and draw border around quiz window
+    LoadUserWindowGfx(B_WIN_QUIZ, QUIZ_FRAME_BASE_TILE, BG_PLTT_ID(QUIZ_FRAME_PALETTE));
+    DrawTextBorderOuter(B_WIN_QUIZ, QUIZ_FRAME_BASE_TILE, QUIZ_FRAME_PALETTE);
     CopyBgTilemapBufferToVram(1);
     
     BattlePutTextOnWindow(sQuizState.currentQuestion->prompt, B_WIN_QUIZ);
@@ -606,13 +764,18 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         return;
     if (moveId == MOVE_NONE)
         return;
+    
+    // Disable quiz window transparency before battle turn executes.
+    // This prevents blending from affecting move animations or other battle visuals.
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
 
     if (moveSlot == sQuizState.currentQuestion->correctIndex)
     {
         // Correct answer
         if (sQuizState.isGymLeader)
         {
-            // Gym leader mode: track correct answers
+            // Trainer multi-question mode: track correct answers
             sQuizState.gymQuestionsAnswered++;
             
             if (sQuizState.gymQuestionsAnswered >= sQuizState.gymQuestionsRequired)
@@ -639,6 +802,19 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             {
                 // More questions remain - continue capture quiz
                 sQuizState.turnResult = QUIZ_TURN_CORRECT;
+            }
+        }
+        else if (sQuizState.isTrainerBattle)
+        {
+            // Trainer battle: correct answer, no mastery changes
+            sQuizState.turnResult = QUIZ_TURN_CORRECT;
+            
+            // Show explanation in quiz window
+            if (sQuizState.currentQuestion->explanation != NULL
+                && sQuizState.currentQuestion->explanation[0] != EOS)
+            {
+                BattlePutTextOnWindow(sQuizState.currentQuestion->explanation, B_WIN_QUIZ);
+                sQuizState.waitingForExplanationAck = TRUE;  // Wait for A press
             }
         }
         else
@@ -675,7 +851,8 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         // Wrong answer
         if (sQuizState.isGymLeader)
         {
-            // Gym leader mode: wrong answer - attack fails
+            // Trainer multi-question mode: wrong answer - attack fails and streak resets
+            sQuizState.gymQuestionsAnswered = 0;
             sQuizState.turnResult = QUIZ_TURN_GYM_WRONG;
         }
         else if (sQuizState.captureMode)
@@ -811,11 +988,12 @@ u16 Quiz_GetEncounterLabelStringId(void)
 }
 
 // ============================================
-// Gym Leader Multi-Question Functions
+// Trainer Multi-Question Functions
 // ============================================
 
 bool8 Quiz_IsGymLeaderMode(void)
 {
+    // Trainer multi-question mode
     return sQuizState.isGymLeader;
 }
 
@@ -831,8 +1009,8 @@ u8 Quiz_GetGymQuestionsAnswered(void)
 
 void Quiz_AdvanceToNextGymQuestion(void)
 {
-    // Select a new random question from the gym pool
-    sQuizState.currentQuestion = Quiz_SelectGymPoolQuestion();
+    // Select a new random question from the configured trainer source
+    sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
     sQuizState.lastHoverIndex = 0xFF;  // Reset hover state
     sQuizState.turnResult = QUIZ_TURN_NONE;  // Reset turn result for next question
 }
