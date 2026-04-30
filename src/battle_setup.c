@@ -26,6 +26,7 @@
 #include "battle.h"
 #include "battle_transition.h"
 #include "battle_controllers.h"
+#include "quiz/quiz_hooks.h"
 #include "constants/battle_setup.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
@@ -251,6 +252,9 @@ static void DoStandardWildBattle(void)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = 0;
+    QuizHooks_OnWildBattleStart(GetMonData(&gEnemyParty[0], MON_DATA_SPECIES),
+                                gSaveBlock1Ptr->location.mapGroup,
+                                gSaveBlock1Ptr->location.mapNum);
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -285,6 +289,15 @@ static void DoGhostBattle(void)
     StopPlayerAvatar();
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_GHOST;
+    {
+        u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
+        if (species != SPECIES_NONE)
+        {
+            QuizHooks_OnWildBattleStart(species,
+                                        gSaveBlock1Ptr->location.mapGroup,
+                                        gSaveBlock1Ptr->location.mapNum);
+        }
+    }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gText_Ghost);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
@@ -329,6 +342,15 @@ void StartMarowakBattle(void)
     else
     {
         gBattleTypeFlags = BATTLE_TYPE_GHOST;
+    }
+    {
+        u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
+        if (species != SPECIES_NONE)
+        {
+            QuizHooks_OnWildBattleStart(species,
+                                        gSaveBlock1Ptr->location.mapGroup,
+                                        gSaveBlock1Ptr->location.mapNum);
+        }
     }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, gText_Ghost);
@@ -896,8 +918,7 @@ void ClearTrainerFlag(u16 trainerId)
 void StartTrainerBattle(void)
 {
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
-    if (GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL && GetRivalBattleFlags() & RIVAL_BATTLE_TUTORIAL)
-        gBattleTypeFlags |= BATTLE_TYPE_FIRST_BATTLE;
+    // Treat the early rival battle like a regular battle (no tutorial mode).
     gMain.savedCallback = CB2_EndTrainerBattle;
     DoTrainerBattle();
     ScriptContext_Stop();
