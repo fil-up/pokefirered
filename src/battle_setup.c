@@ -274,12 +274,18 @@ void StartRoamerBattle(void)
 
 static void DoSafariBattle(void)
 {
+    // Safari Zone now uses regular wild battle mechanics with capture quizzes
     LockPlayerFieldControls();
     FreezeObjectEvents();
     StopPlayerAvatar();
-    gMain.savedCallback = CB2_EndSafariBattle;
-    gBattleTypeFlags = BATTLE_TYPE_SAFARI;
+    gMain.savedCallback = CB2_EndWildBattle;
+    gBattleTypeFlags = 0;
+    QuizHooks_OnWildBattleStart(GetMonData(&gEnemyParty[0], MON_DATA_SPECIES),
+                                gSaveBlock1Ptr->location.mapGroup,
+                                gSaveBlock1Ptr->location.mapNum);
     CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
 
 static void DoGhostBattle(void)

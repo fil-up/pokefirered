@@ -41,14 +41,8 @@ void ExitSafariMode(void)
 
 bool8 SafariZoneTakeStep(void)
 {
-    if (GetSafariZoneFlag() == FALSE)
-        return FALSE;
-    gSafariZoneStepCounter--;
-    if (gSafariZoneStepCounter == 0)
-    {
-        ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
-        return TRUE;
-    }
+    // Step counter disabled - player can stay in Safari Zone as long as they want
+    // Wild encounters now use regular battle mechanics with capture quizzes
     return FALSE;
 }
 

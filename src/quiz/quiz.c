@@ -89,6 +89,7 @@ struct QuizState
     u8 explanationScrollPage; // Current page of explanation text (0-indexed)
     u8 explanationTotalPages; // Total pages of explanation text
     u8 displayMode;           // 0 = command menu (question), 1 = move selection (answers), 2 = explanation
+    u8 shuffleMap[4];         // Maps display position to actual choice index for answer randomization
 };
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
@@ -110,6 +111,41 @@ static void Quiz_DisplayAnswerPage(void);
 static void Quiz_DisplayQuestionPage(void);
 static void Quiz_DisplayExplanationPage(void);
 static void Quiz_EnableTransparency(void);
+
+// Phase 15: Global mastery function forward declarations
+u8 Quiz_GetMasteryCount(u16 species);
+void Quiz_SetMasteryCount(u16 species, u8 count);
+u8 Quiz_GetSpeciesState(u16 species);
+void Quiz_SetSpeciesState(u16 species, u8 state);
+void Quiz_SetSpeciesCleared(u16 species, bool8 cleared);
+
+// Shuffle answer positions using Fisher-Yates algorithm
+// This randomizes the order answers appear so players can't memorize positions
+static void Quiz_ShuffleAnswers(void)
+{
+    u8 i, j, temp;
+    
+    // Initialize shuffle map to identity (0, 1, 2, 3)
+    for (i = 0; i < QUIZ_ANSWER_COUNT; i++)
+        sQuizState.shuffleMap[i] = i;
+    
+    // Fisher-Yates shuffle
+    for (i = QUIZ_ANSWER_COUNT - 1; i > 0; i--)
+    {
+        j = Random() % (i + 1);
+        temp = sQuizState.shuffleMap[i];
+        sQuizState.shuffleMap[i] = sQuizState.shuffleMap[j];
+        sQuizState.shuffleMap[j] = temp;
+    }
+}
+
+// Phase 15: Section tracking stub (global species tracking ignores sections)
+// This will be removed when section_config.c is fully deprecated
+static u8 Quiz_GetCurrentSection(void)
+{
+    // Return 1 as default - sections are ignored in global tracking
+    return 1;
+}
 
 // ============================================
 // Trainer Question Pools
@@ -144,54 +180,22 @@ static u8 Quiz_AddBankToPool(const struct QuizBank *bank, u8 count)
     return count;
 }
 
-// Add questions from a topic pool to the gymPool
-static u8 Quiz_AddTopicPoolToPool(const struct QuizTopicPool *pool, u8 count)
-{
-    u16 i;
-    
-    if (pool == NULL)
-        return count;
-    
-    for (i = 0; i < pool->count && count < QUIZ_POOL_MAX_QUESTIONS; i++)
-        sQuizState.gymPool[count++] = pool->questions[i];
-    
-    return count;
-}
+// POKE-PALACE: Topic pool functions removed in Phase 15.
+// Questions now come from species banks via Quiz_GetBank().
+// These stubs exist for any remaining callers.
 
-// Build question pool from gym's mastery topic pools
-// Returns number of questions added to the pool
 static u8 Quiz_BuildGymPool(u8 gymId)
 {
-    const struct QuizGymConfig *gymConfig;
-    u8 count = 0;
-    u8 i;
-    
-    gymConfig = Quiz_GetGymConfig(gymId);
-    if (gymConfig == NULL || gymConfig->poolCount == 0)
-        return 0;
-    
-    for (i = 0; i < gymConfig->poolCount && count < QUIZ_POOL_MAX_QUESTIONS; i++)
-        count = Quiz_AddTopicPoolToPool(gymConfig->masteryPools[i], count);
-    
-    return count;
+    // Gym questions now use Quiz_BuildAreaPool() as fallback
+    (void)gymId;
+    return 0;
 }
 
-// Build question pool from current map's topic pools
-// Returns number of questions added to the pool
 static u8 Quiz_BuildMapPool(u16 mapId)
 {
-    const struct QuizMapConfig *mapConfig;
-    u8 count = 0;
-    u8 i;
-    
-    mapConfig = Quiz_GetMapConfig(mapId);
-    if (mapConfig == NULL || mapConfig->topicCount == 0)
-        return 0;
-    
-    for (i = 0; i < mapConfig->topicCount && count < QUIZ_POOL_MAX_QUESTIONS; i++)
-        count = Quiz_AddTopicPoolToPool(mapConfig->topicPools[i], count);
-    
-    return count;
+    // Map questions now use species banks
+    (void)mapId;
+    return 0;
 }
 
 // Build aggregate question pool from all species banks (legacy fallback)
@@ -385,58 +389,45 @@ static u8 Quiz_GetTrainerQuestionsRequired(u16 species, enum QuizTrainerTier tra
 }
 
 // ============================================
-// Mastery Helpers
+// Seen Progress Helpers
 // ============================================
 
-// Count how many questions are NOT yet mastered for this species
+// Count how many questions are NOT yet seen for this species
+// Returns 0 when all questions have been seen (ready for capture)
 static u8 Quiz_CountUnmasteredQuestions(u16 species, const struct QuizBank *bank)
 {
-    u8 mask, count, i;
+    u8 seenCount;
     
     if (bank == NULL || bank->count == 0)
         return 0;
     
-    mask = Quiz_GetMasteryMask(species);
-    count = 0;
+    // Get seen count from save data
+    seenCount = Quiz_GetMasteryMask(species);
     
-    for (i = 0; i < bank->count && i < 8; i++)
-    {
-        if (!(mask & (1 << i)))
-            count++;
-    }
+    // All questions seen means ready for capture
+    if (seenCount >= bank->count)
+        return 0;
     
-    return count;
+    return bank->count - seenCount;  // How many more questions to see
 }
 
-// Select a random unmastered question, returns index or 0xFF if none
-static u8 Quiz_SelectUnmasteredQuestion(u16 species, const struct QuizBank *bank)
+// DEPRECATED (Phase 15): Mastery-based selection replaced with random selection
+// Kept for reference - may be removed in future
+// Select a random question from bank, returns index or 0xFF if none available
+UNUSED static u8 Quiz_SelectUnmasteredQuestion(u16 species, const struct QuizBank *bank)
 {
-    u8 mask, unmasteredCount, targetIndex, i, found;
+    u8 correctCount;
     
     if (bank == NULL || bank->count == 0)
         return 0xFF;
     
-    mask = Quiz_GetMasteryMask(species);
-    unmasteredCount = Quiz_CountUnmasteredQuestions(species, bank);
+    // Check if already fully mastered (5+ correct answers)
+    correctCount = Quiz_GetMasteryMask(species);
+    if (correctCount >= 5)
+        return 0xFF;  // All mastered - ready for capture
     
-    if (unmasteredCount == 0)
-        return 0xFF;  // All mastered
-    
-    // Pick random unmastered question
-    targetIndex = Random() % unmasteredCount;
-    found = 0;
-    
-    for (i = 0; i < bank->count && i < 8; i++)
-    {
-        if (!(mask & (1 << i)))
-        {
-            if (found == targetIndex)
-                return i;
-            found++;
-        }
-    }
-    
-    return 0xFF;  // Shouldn't reach here
+    // Return random question from bank (questions can repeat)
+    return Random() % bank->count;
 }
 
 // ============================================
@@ -455,6 +446,7 @@ static void Quiz_InitCaptureQuiz(u16 species, const struct QuizBank *bank)
     sQuizState.active = TRUE;
     sQuizState.lastHoverIndex = 0xFF;
     sQuizState.turnResult = QUIZ_TURN_NONE;
+    Quiz_ShuffleAnswers();  // Randomize answer positions
 }
 
 // Advance to next capture question. Returns TRUE if all questions complete.
@@ -469,6 +461,7 @@ static bool8 Quiz_AdvanceCaptureQuestion(void)
     sQuizState.currentQuestionIndex = sQuizState.captureProgress;
     sQuizState.currentQuestion = sQuizState.currentBank->questions[sQuizState.captureProgress];
     sQuizState.lastHoverIndex = 0xFF;  // Reset hover state for new question
+    Quiz_ShuffleAnswers();  // Randomize answer positions for new question
     
     return FALSE;  // More questions remain
 }
@@ -658,9 +651,13 @@ void Quiz_SetMoveSelectionMode(void)
 static void Quiz_BuildFullAnswerPrompt(u8 moveSlot, u16 moveId)
 {
     u8 *cursor;
+    u8 actualChoiceIndex;
 
     if (sQuizState.currentQuestion == NULL)
         return;
+
+    // Use shuffle map to get the actual choice index for this display position
+    actualChoiceIndex = sQuizState.shuffleMap[moveSlot];
 
     // Build full answer prompt: "Use [MOVE] to pick Answer [A]?\n[choice text]"
     cursor = StringCopy(sQuizFullAnswerText, sQuizPromptPrefix);
@@ -671,7 +668,7 @@ static void Quiz_BuildFullAnswerPrompt(u8 moveSlot, u16 moveId)
     cursor = StringAppend(cursor, sQuizPromptSuffix);
     cursor[0] = CHAR_NEWLINE;
     cursor[1] = EOS;
-    StringAppend(cursor, sQuizState.currentQuestion->choices[moveSlot]);
+    StringAppend(cursor, sQuizState.currentQuestion->choices[actualChoiceIndex]);
     
     // Calculate total pages for this answer
     sQuizState.answerTotalPages = (Quiz_CountTextLines(sQuizFullAnswerText) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
@@ -850,29 +847,20 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
             sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
             if (sQuizState.currentQuestion != NULL)
+            {
+                Quiz_ShuffleAnswers();  // Randomize answer positions
                 sQuizState.active = TRUE;
+            }
 
             return;
         }
 
-        // Single-question trainer battle - use map's topic pool, fallback to species bank
+        // Single-question trainer battle - use species bank (Phase 15)
         {
-            u16 currentMapId = (mapGroup << 8) | mapNum;
-            
-            sQuizState.currentMapId = currentMapId;
+            sQuizState.currentMapId = (mapGroup << 8) | mapNum;
             sQuizState.currentSection = Quiz_GetCurrentSection();
             
-            // Try map topic pool first for single-question trainers
-            sQuizState.currentQuestion = Quiz_GetRandomQuestionForMap(currentMapId);
-            
-            if (sQuizState.currentQuestion != NULL)
-            {
-                sQuizState.currentQuestionIndex = 0xFF;  // From topic pool
-                sQuizState.active = TRUE;
-                return;
-            }
-            
-            // Fallback to species bank
+            // Phase 15: Use species bank directly
             bank = Quiz_GetBank(species);
             if (bank != NULL && bank->count > 0)
             {
@@ -881,17 +869,21 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
                 sQuizState.currentQuestion = bank->questions[questionIndex];
                 sQuizState.currentQuestionIndex = questionIndex;
                 sQuizState.active = TRUE;
+                Quiz_ShuffleAnswers();  // Randomize answer positions
                 return;
             }
             
-            // Final fallback to full pool
+            // Fallback to full pool if species has no bank
             if (sQuizState.gymPoolCount == 0)
                 sQuizState.gymPoolCount = Quiz_BuildFullPool();
             sQuizState.trainerPoolType = QUIZ_POOL_ALL;
             sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_POOL;
             sQuizState.currentQuestion = Quiz_SelectGymPoolQuestion();
             if (sQuizState.currentQuestion != NULL)
+            {
+                Quiz_ShuffleAnswers();  // Randomize answer positions
                 sQuizState.active = TRUE;
+            }
             return;
         }
     }
@@ -920,37 +912,25 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
         return;
     }
     
-    // Learning mode: select question from current map's topic pool
-    // This enables section-based learning progression
-    sQuizState.currentQuestion = Quiz_GetRandomQuestionForMap(sQuizState.currentMapId);
+    // Phase 15: Use species bank directly for per-species questions
+    // No topic pool selection - questions come from the species' question bank
+    if (bank == NULL || bank->count == 0)
+    {
+        // No questions for this species - skip quiz
+        return;
+    }
     
-    // Fallback to species bank if no topic pool available for this map
-    if (sQuizState.currentQuestion == NULL)
+    // Select question sequentially based on seen count
+    // This ensures no repeats until all questions are seen, exhausting
+    // the pool before the capture quiz becomes available
     {
-        if (bank == NULL || bank->count == 0)
-            return;
-        
-        // Select unmastered question from species bank
-        questionIndex = Quiz_SelectUnmasteredQuestion(species, bank);
-        
-        if (questionIndex == 0xFF)
-        {
-            // All questions mastered! Transition to CAPTURE_PENDING
-            Quiz_SetSpeciesState(species, QUIZ_STATE_CAPTURE_PENDING);
-            return;
-        }
-        
-        sQuizState.currentBank = bank;
-        sQuizState.currentQuestion = bank->questions[questionIndex];
-        sQuizState.currentQuestionIndex = questionIndex;
+        u8 seenCount = Quiz_GetMasteryCount(species);
+        questionIndex = seenCount % bank->count;
     }
-    else
-    {
-        // Topic pool question - no specific index tracking
-        // Store bank reference for mastery checks if available
-        sQuizState.currentBank = bank;
-        sQuizState.currentQuestionIndex = 0xFF;  // Not from species bank
-    }
+    sQuizState.currentBank = bank;
+    sQuizState.currentQuestion = bank->questions[questionIndex];
+    sQuizState.currentQuestionIndex = questionIndex;
+    Quiz_ShuffleAnswers();  // Randomize answer positions
     
     // Set state to MASTERING if not already
     if (state == QUIZ_STATE_NONE)
@@ -1057,9 +1037,11 @@ u8 Quiz_GetEncounterType(void)
     
     if (sQuizState.isTrainerBattle)
     {
-        if (sQuizState.trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER)
-            return 3; // QUIZ_ENCOUNTER_GYM
-        return 4; // QUIZ_ENCOUNTER_TRAINER
+        // Multi-question trainers (isGymLeader=TRUE) show turn progress
+        // This includes gym trainers, gym leaders, rivals, bosses, etc.
+        if (sQuizState.isGymLeader)
+            return 3; // QUIZ_ENCOUNTER_GYM (multi-question mode)
+        return 4; // QUIZ_ENCOUNTER_TRAINER (single question)
     }
     
     return 1; // QUIZ_ENCOUNTER_WILD (learning mode)
@@ -1067,38 +1049,39 @@ u8 Quiz_GetEncounterType(void)
 
 void Quiz_GetMasteryProgress(u8 *mastered, u8 *total)
 {
-    // Returns mastery progress for the current species in wild encounters
-    // mastered = number of questions answered correctly (mastered)
-    // total = total questions available for this species
+    // Returns seen progress for the current species
+    // mastered = number of questions seen (0 to bank->count)
+    // total = total questions in species bank (capture threshold)
     
-    u8 masteredCount = 0;
-    u8 totalCount = 0;
-    u8 mask;
-    u8 i;
+    u8 seenCount = 0;
+    u8 bankCount = 5;  // Default fallback
+    const struct QuizBank *bank;
     
-    if (!sQuizState.active || sQuizState.currentBank == NULL)
+    if (!sQuizState.active)
     {
         if (mastered != NULL)
             *mastered = 0;
         if (total != NULL)
-            *total = 0;
+            *total = bankCount;
         return;
     }
     
-    totalCount = sQuizState.currentBank->count;
+    // Get bank count for this species
+    bank = Quiz_GetBank(sQuizState.currentSpecies);
+    if (bank != NULL)
+        bankCount = bank->count;
     
-    // Count mastered questions from the bitmask
-    mask = Quiz_GetMasteryMask(sQuizState.currentSpecies);
-    for (i = 0; i < totalCount && i < 8; i++)
-    {
-        if (mask & (1 << i))
-            masteredCount++;
-    }
+    // Get seen count for this species
+    seenCount = Quiz_GetMasteryCount(sQuizState.currentSpecies);
+    
+    // Cap at bank count for display purposes
+    if (seenCount > bankCount)
+        seenCount = bankCount;
     
     if (mastered != NULL)
-        *mastered = masteredCount;
+        *mastered = seenCount;
     if (total != NULL)
-        *total = totalCount;
+        *total = bankCount;
 }
 
 void Quiz_OnCommandMenuShown(void)
@@ -1156,6 +1139,8 @@ void Quiz_OnMoveCursorChanged(u8 moveSlot, u16 moveId)
 
 void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
 {
+    u8 actualChoiceIndex;
+    
     if (!sQuizState.active)
         return;
     if (sQuizState.currentQuestion == NULL)
@@ -1165,7 +1150,10 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
     if (moveId == MOVE_NONE)
         return;
 
-    if (moveSlot == sQuizState.currentQuestion->correctIndex)
+    // Use shuffle map to get the actual choice index that was selected
+    actualChoiceIndex = sQuizState.shuffleMap[moveSlot];
+
+    if (actualChoiceIndex == sQuizState.currentQuestion->correctIndex)
     {
         // Correct answer
         if (sQuizState.isGymLeader)
@@ -1212,6 +1200,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                 // Select a new question for the next round
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
                 sQuizState.lastHoverIndex = 0xFF;
+                Quiz_ShuffleAnswers();  // Randomize answer positions for new question
             }
         }
         else if (sQuizState.captureMode)
@@ -1244,28 +1233,8 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else
         {
-            // Learning mode: update mastery based on question source
+            // Learning mode: correct answer
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
-            
-            // Only update species mastery if question came from species bank
-            // (currentQuestionIndex != 0xFF means it's from species bank)
-            if (sQuizState.currentQuestionIndex != 0xFF && sQuizState.currentBank != NULL)
-            {
-                u8 mask;
-                
-                // Update mastery - set bit for this question
-                mask = Quiz_GetMasteryMask(sQuizState.currentSpecies);
-                mask |= (1 << sQuizState.currentQuestionIndex);
-                Quiz_SetMasteryMask(sQuizState.currentSpecies, mask);
-                
-                // Check if all questions now mastered (for capture readiness)
-                if (Quiz_CountUnmasteredQuestions(sQuizState.currentSpecies, sQuizState.currentBank) == 0)
-                {
-                    Quiz_SetSpeciesState(sQuizState.currentSpecies, QUIZ_STATE_CAPTURE_PENDING);
-                }
-            }
-            // For topic pool questions, just show correct - mastery tracked separately
-            // Capture readiness is checked when species bank questions are exhausted
             
             // Store explanation for display when command menu appears
             if (sQuizState.currentQuestion->explanation != NULL 
@@ -1273,6 +1242,17 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             {
                 sPendingExplanation = sQuizState.currentQuestion->explanation;
                 sQuizState.waitingForExplanationAck = TRUE;
+            }
+            
+            // Update seen count (incremented for both correct and wrong in learning mode)
+            // This is done after the correct answer block so explanation is stored first
+            {
+                u8 seenCount = Quiz_GetMasteryCount(sQuizState.currentSpecies);
+                if (seenCount < 255)
+                {
+                    seenCount++;
+                    Quiz_SetMasteryCount(sQuizState.currentSpecies, seenCount);
+                }
             }
         }
     }
@@ -1294,6 +1274,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                 // Select a new question for the next turn so player doesn't see the same one
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
                 sQuizState.lastHoverIndex = 0xFF;
+                Quiz_ShuffleAnswers();  // Randomize answer positions for new question
             }
         }
         else if (sQuizState.captureMode)
@@ -1304,8 +1285,18 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else
         {
-            // Learning mode: wrong answer
+            // Learning mode: wrong answer - still increment seen count
+            // This ensures the player sees all questions before capture quiz
             sQuizState.turnResult = QUIZ_TURN_WRONG;
+            
+            {
+                u8 seenCount = Quiz_GetMasteryCount(sQuizState.currentSpecies);
+                if (seenCount < 255)
+                {
+                    seenCount++;
+                    Quiz_SetMasteryCount(sQuizState.currentSpecies, seenCount);
+                }
+            }
         }
     }
 }
@@ -1342,151 +1333,137 @@ void Quiz_AddCapturedPokemon(void)
 // Save Data Functions (V2 - Section-aware)
 // ============================================
 
-void Quiz_InitSaveDataV2(void)
+// V3 init helper (declared forward for migration)
+static void Quiz_InitSaveDataV3(void);
+
+static void Quiz_InitSaveDataV3(void)
 {
-    u8 i, j;
+    u16 i;
     
-    gSaveBlock1Ptr->quizDataV2.version = 2;
-    gSaveBlock1Ptr->quizDataV2.currentSection = 1;
+    gSaveBlock1Ptr->quizDataV2.version = 3;
+    gSaveBlock1Ptr->quizDataV2.padding = 0;
     
-    // Clear all section data
-    for (i = 0; i < QUIZ_NUM_SECTIONS; i++)
-    {
-        for (j = 0; j < QUIZ_CLEARED_BYTES_PER_SECTION; j++)
-            gSaveBlock1Ptr->quizDataV2.sectionCleared[i][j] = 0;
-        for (j = 0; j < QUIZ_MASTERY_SLOTS_PER_SECTION; j++)
-            gSaveBlock1Ptr->quizDataV2.masteryMask[i][j] = 0;
-    }
+    // Clear all species cleared bits
+    for (i = 0; i < QUIZ_CLEARED_BYTES; i++)
+        gSaveBlock1Ptr->quizDataV2.speciesCleared[i] = 0;
+    
+    // Clear all mastery counts
+    for (i = 0; i < QUIZ_MAX_SPECIES; i++)
+        gSaveBlock1Ptr->quizDataV2.masteryCount[i] = 0;
 }
 
 void Quiz_MigrateSaveData(void)
 {
     u8 version = gSaveBlock1Ptr->quizDataV2.version;
     
-    if (version == 0 || version == 1)
+    // Migrate from V1/V2 to V3 (global species tracking)
+    if (version < 3)
     {
-        // Initialize V2 structure
-        Quiz_InitSaveDataV2();
+        // Initialize V3 structure
+        Quiz_InitSaveDataV3();
         
         // Note: We lose old mastery data during migration since
-        // V1 used species-indexed slots and V2 uses section+species.
-        // This is acceptable - player starts fresh on section system.
-        
-        gSaveBlock1Ptr->quizDataV2.version = 2;
+        // V1/V2 used section-based tracking. V3 is global.
+        // This is acceptable - player starts fresh on per-species system.
     }
 }
 
-bool8 Quiz_IsSpeciesClearedInSection(u16 species, u8 section)
+// ============================================
+// Global Species Tracking (Phase 15 - V3)
+// ============================================
+
+bool8 Quiz_IsSpeciesCleared_Internal(u16 species)
 {
     u8 byteIndex, bitIndex;
     
-    if (section == 0 || section > QUIZ_NUM_SECTIONS)
-        return FALSE;
-    if (species == 0 || species >= 160)  // Only track first 160 species
+    if (species == 0 || species >= QUIZ_CLEARED_BYTES * 8)  // Only track first 160 species
         return FALSE;
     
     byteIndex = species / 8;
     bitIndex = species % 8;
     
-    return (gSaveBlock1Ptr->quizDataV2.sectionCleared[section - 1][byteIndex] >> bitIndex) & 1;
+    return (gSaveBlock1Ptr->quizDataV2.speciesCleared[byteIndex] >> bitIndex) & 1;
 }
 
-void Quiz_SetSpeciesClearedInSection(u16 species, u8 section, bool8 cleared)
+void Quiz_SetSpeciesCleared(u16 species, bool8 cleared)
 {
     u8 byteIndex, bitIndex;
     
-    if (section == 0 || section > QUIZ_NUM_SECTIONS)
-        return;
-    if (species == 0 || species >= 160)
+    if (species == 0 || species >= QUIZ_CLEARED_BYTES * 8)
         return;
     
     byteIndex = species / 8;
     bitIndex = species % 8;
     
     if (cleared)
-        gSaveBlock1Ptr->quizDataV2.sectionCleared[section - 1][byteIndex] |= (1 << bitIndex);
+        gSaveBlock1Ptr->quizDataV2.speciesCleared[byteIndex] |= (1 << bitIndex);
     else
-        gSaveBlock1Ptr->quizDataV2.sectionCleared[section - 1][byteIndex] &= ~(1 << bitIndex);
+        gSaveBlock1Ptr->quizDataV2.speciesCleared[byteIndex] &= ~(1 << bitIndex);
 }
 
-u8 Quiz_GetMasteryMaskInSection(u16 species, u8 section)
+u8 Quiz_GetMasteryCount(u16 species)
 {
-    u8 slot;
-    
-    if (section == 0 || section > QUIZ_NUM_SECTIONS)
+    if (species == 0 || species >= QUIZ_MAX_SPECIES)
         return 0;
     
-    slot = species % QUIZ_MASTERY_SLOTS_PER_SECTION;
-    return gSaveBlock1Ptr->quizDataV2.masteryMask[section - 1][slot];
+    return gSaveBlock1Ptr->quizDataV2.masteryCount[species];
 }
 
-void Quiz_SetMasteryMaskInSection(u16 species, u8 section, u8 mask)
+void Quiz_SetMasteryCount(u16 species, u8 count)
 {
-    u8 slot;
-    
-    if (section == 0 || section > QUIZ_NUM_SECTIONS)
+    if (species == 0 || species >= QUIZ_MAX_SPECIES)
         return;
     
-    slot = species % QUIZ_MASTERY_SLOTS_PER_SECTION;
-    gSaveBlock1Ptr->quizDataV2.masteryMask[section - 1][slot] = mask;
-}
-
-u8 Quiz_GetSpeciesStateInSection(u16 species, u8 section)
-{
-    // In V2, state is derived from cleared status
-    // CLEARED if bit set, otherwise NONE (mastering handled separately)
-    if (Quiz_IsSpeciesClearedInSection(species, section))
-        return QUIZ_STATE_CLEARED;
-    return QUIZ_STATE_NONE;
-}
-
-void Quiz_SetSpeciesStateInSection(u16 species, u8 section, u8 state)
-{
-    // In V2, only track CLEARED state via bit
-    // Other states are runtime-only
-    if (state == QUIZ_STATE_CLEARED)
-        Quiz_SetSpeciesClearedInSection(species, section, TRUE);
-}
-
-// ============================================
-// Save Data Functions (use current section)
-// ============================================
-
-// Map species ID to save slot (0-30) - V1 compatibility
-static u8 Quiz_GetSaveIndex(u16 species)
-{
-    // Simple mapping using modulo
-    // Limited to 31 slots due to SaveBlock1 padding constraints
-    return species % QUIZ_SAVE_MAX_SPECIES;
-}
-
-void Quiz_InitSaveData(void)
-{
-    Quiz_InitSaveDataV2();
-}
-
-u8 Quiz_GetMasteryMask(u16 species)
-{
-    u8 section = Quiz_GetCurrentSection();
-    return Quiz_GetMasteryMaskInSection(species, section);
-}
-
-void Quiz_SetMasteryMask(u16 species, u8 mask)
-{
-    u8 section = Quiz_GetCurrentSection();
-    Quiz_SetMasteryMaskInSection(species, section, mask);
+    gSaveBlock1Ptr->quizDataV2.masteryCount[species] = count;
 }
 
 u8 Quiz_GetSpeciesState(u16 species)
 {
-    u8 section = Quiz_GetCurrentSection();
-    return Quiz_GetSpeciesStateInSection(species, section);
+    u8 seenCount;
+    const struct QuizBank *bank;
+    
+    // State is derived from cleared status and seen count
+    if (Quiz_IsSpeciesCleared_Internal(species))
+        return QUIZ_STATE_CLEARED;
+    
+    // Check if all questions seen - ready for capture
+    seenCount = Quiz_GetMasteryCount(species);
+    bank = Quiz_GetBank(species);
+    
+    if (bank != NULL && seenCount >= bank->count)
+        return QUIZ_STATE_CAPTURE_PENDING;
+    
+    // Still learning (or not started)
+    if (seenCount > 0)
+        return QUIZ_STATE_MASTERING;
+    
+    return QUIZ_STATE_NONE;
+}
+
+
+// ============================================
+// Save Data Functions (Global - Phase 15)
+// ============================================
+
+void Quiz_InitSaveData(void)
+{
+    Quiz_InitSaveDataV3();
+}
+
+// Note: Quiz_GetMasteryMask and Quiz_SetMasteryMask are aliased to
+// Quiz_GetMasteryCount and Quiz_SetMasteryCount via macros in quiz.h
+
+static void Quiz_SetSpeciesState_Internal(u16 species, u8 state)
+{
+    // Only track CLEARED state via bit
+    // Other states are derived from mastery count
+    if (state == QUIZ_STATE_CLEARED)
+        Quiz_SetSpeciesCleared(species, TRUE);
 }
 
 void Quiz_SetSpeciesState(u16 species, u8 state)
 {
-    u8 section = Quiz_GetCurrentSection();
-    Quiz_SetSpeciesStateInSection(species, section, state);
+    Quiz_SetSpeciesState_Internal(species, state);
     
     // Invalidate completion cache when species becomes cleared
     if (state == QUIZ_STATE_CLEARED)
@@ -1497,22 +1474,20 @@ void Quiz_SetSpeciesState(u16 species, u8 state)
 }
 
 // ============================================
-// Mastery Counting Functions (Section-Aware)
+// Seen Counting Functions (Global)
 // ============================================
 
-// Count how many questions are mastered for this species in current section
+// Count how many questions have been seen for this species
 u8 Quiz_CountMasteredQuestionsForSpecies(u16 species)
 {
-    u8 mask = Quiz_GetMasteryMask(species);  // Uses current section internally
-    u8 count = 0;
-    u8 i;
+    // The mastery count now tracks seen questions (0-255)
+    u8 count = Quiz_GetMasteryCount(species);
+    const struct QuizBank *bank = Quiz_GetBank(species);
+    u8 bankCount = (bank != NULL) ? bank->count : 5;
     
-    // Count set bits in the mastery mask
-    for (i = 0; i < 8; i++)
-    {
-        if (mask & (1 << i))
-            count++;
-    }
+    // Cap at bank count for capture threshold
+    if (count > bankCount)
+        count = bankCount;
     
     return count;
 }
@@ -1523,8 +1498,7 @@ u8 Quiz_CountMasteredQuestionsForSpecies(u16 species)
 
 bool8 Quiz_IsSpeciesCleared(u16 species)
 {
-    u8 section = Quiz_GetCurrentSection();
-    return Quiz_IsSpeciesClearedInSection(species, section);
+    return Quiz_IsSpeciesCleared_Internal(species);
 }
 
 // ============================================
@@ -1572,6 +1546,7 @@ void Quiz_AdvanceToNextGymQuestion(void)
     sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
     sQuizState.lastHoverIndex = 0xFF;  // Reset hover state
     sQuizState.turnResult = QUIZ_TURN_NONE;  // Reset turn result for next question
+    Quiz_ShuffleAnswers();  // Randomize answer positions for new question
 }
 
 // ============================================

@@ -29,6 +29,20 @@
 #include "berry_powder.h"
 #include "pokemon_jump.h"
 #include "event_scripts.h"
+#include "pokemon.h"
+#include "characters.h"
+#include "constants/species.h"
+#include "constants/items.h"
+#include "constants/flags.h"
+
+// DEBUG_QUICK_START: Set to 1 to skip intro sequence for faster testing
+// When enabled:
+// - Player starts with a level 5 Charmander
+// - Player gets 10 Poke Balls
+// - Player warps to Route 1 near Viridian City
+// - Sets flags to bypass Oak stopping player
+// Set to 0 for release builds!
+#define DEBUG_QUICK_START 1
 
 // this file's functions
 static void ResetMiniGamesResults(void);
@@ -65,7 +79,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
-    gSaveBlock2Ptr->optionsButtonMode = OPTIONS_BUTTON_MODE_HELP;
+    gSaveBlock2Ptr->optionsButtonMode = OPTIONS_BUTTON_MODE_L_EQUALS_A;
 }
 
 static void ClearPokedexFlags(void)
@@ -84,6 +98,43 @@ static void WarpToPlayersRoom(void)
     SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), -1, 6, 6);
     WarpIntoMap();
 }
+
+#if DEBUG_QUICK_START
+static void WarpToSafariZoneEntrance(void)
+{
+    // Warp to Fuchsia City, right outside Safari Zone entrance
+    SetWarpDestination(MAP_GROUP(MAP_FUCHSIA_CITY), MAP_NUM(MAP_FUCHSIA_CITY), -1, 24, 6);
+    WarpIntoMap();
+}
+
+static void DebugQuickStart_SetupPlayer(void)
+{
+    struct Pokemon charmander;
+
+    // Set player name to "RED"
+    gSaveBlock2Ptr->playerName[0] = CHAR_R;
+    gSaveBlock2Ptr->playerName[1] = CHAR_E;
+    gSaveBlock2Ptr->playerName[2] = CHAR_D;
+    gSaveBlock2Ptr->playerName[3] = EOS;
+
+    // Create a level 5 Charmander
+    CreateMon(&charmander, SPECIES_CHARMANDER, 5, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    GiveMonToPlayer(&charmander);
+
+    // Give 10 Poke Balls for testing captures
+    AddBagItem(ITEM_POKE_BALL, 10);
+
+    // Set flags indicating player has a Pokemon and Pokedex
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    FlagSet(FLAG_SYS_POKEDEX_GET);
+
+    // Set fast text speed
+    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
+
+    // Warp to Fuchsia City, outside Safari Zone entrance
+    WarpToSafariZoneEntrance();
+}
+#endif
 
 void Sav2_ClearSetDefault(void)
 {
@@ -145,7 +196,11 @@ void NewGameInitData(void)
     ResetMiniGamesResults();
     ClearMysteryGift();
     SetAllRenewableItemFlags();
+#if DEBUG_QUICK_START
+    DebugQuickStart_SetupPlayer();
+#else
     WarpToPlayersRoom();
+#endif
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
     ResetTrainerTowerResults();
