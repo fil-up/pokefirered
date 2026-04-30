@@ -144,7 +144,57 @@ static u8 Quiz_AddBankToPool(const struct QuizBank *bank, u8 count)
     return count;
 }
 
-// Build aggregate question pool from all species banks through Pewter
+// Add questions from a topic pool to the gymPool
+static u8 Quiz_AddTopicPoolToPool(const struct QuizTopicPool *pool, u8 count)
+{
+    u16 i;
+    
+    if (pool == NULL)
+        return count;
+    
+    for (i = 0; i < pool->count && count < QUIZ_POOL_MAX_QUESTIONS; i++)
+        sQuizState.gymPool[count++] = pool->questions[i];
+    
+    return count;
+}
+
+// Build question pool from gym's mastery topic pools
+// Returns number of questions added to the pool
+static u8 Quiz_BuildGymPool(u8 gymId)
+{
+    const struct QuizGymConfig *gymConfig;
+    u8 count = 0;
+    u8 i;
+    
+    gymConfig = Quiz_GetGymConfig(gymId);
+    if (gymConfig == NULL || gymConfig->poolCount == 0)
+        return 0;
+    
+    for (i = 0; i < gymConfig->poolCount && count < QUIZ_POOL_MAX_QUESTIONS; i++)
+        count = Quiz_AddTopicPoolToPool(gymConfig->masteryPools[i], count);
+    
+    return count;
+}
+
+// Build question pool from current map's topic pools
+// Returns number of questions added to the pool
+static u8 Quiz_BuildMapPool(u16 mapId)
+{
+    const struct QuizMapConfig *mapConfig;
+    u8 count = 0;
+    u8 i;
+    
+    mapConfig = Quiz_GetMapConfig(mapId);
+    if (mapConfig == NULL || mapConfig->topicCount == 0)
+        return 0;
+    
+    for (i = 0; i < mapConfig->topicCount && count < QUIZ_POOL_MAX_QUESTIONS; i++)
+        count = Quiz_AddTopicPoolToPool(mapConfig->topicPools[i], count);
+    
+    return count;
+}
+
+// Build aggregate question pool from all species banks (legacy fallback)
 // Returns number of questions added to the pool
 static u8 Quiz_BuildAreaPool(void)
 {
@@ -195,6 +245,23 @@ static u8 Quiz_BuildFullPool(void)
         count = Quiz_AddBankToPool(sAllQuizBanks[i], count);
     
     return count;
+}
+
+// Get gym ID (1-8) from gym map ID, returns 0 if not a gym
+static u8 Quiz_GetGymIdFromMap(u16 mapId)
+{
+    switch (mapId)
+    {
+    case MAP_PEWTER_CITY_GYM:     return 1;
+    case MAP_CERULEAN_CITY_GYM:   return 2;
+    case MAP_VERMILION_CITY_GYM:  return 3;
+    case MAP_CELADON_CITY_GYM:    return 4;
+    case MAP_FUCHSIA_CITY_GYM:    return 5;
+    case MAP_SAFFRON_CITY_GYM:    return 6;
+    case MAP_CINNABAR_ISLAND_GYM: return 7;
+    case MAP_VIRIDIAN_CITY_GYM:   return 8;
+    default:                      return 0;
+    }
 }
 
 static u8 Quiz_GetTrainerPoolType(u8 trainerClass)
@@ -715,15 +782,37 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
         if (sQuizState.gymQuestionsRequired > 1)
         {
+            u16 currentMapId = (mapGroup << 8) | mapNum;
+            u8 gymId;
+            
             sQuizState.isGymLeader = TRUE;
+            sQuizState.currentMapId = currentMapId;
+            sQuizState.currentSection = Quiz_GetCurrentSection();
 
             if (sQuizState.trainerQuestionSource == QUIZ_TRAINER_QUESTION_SOURCE_POOL)
             {
-                u8 poolType = Quiz_GetTrainerPoolType(trainerClass);
-
-                if (sQuizState.gymPoolCount == 0 || sQuizState.trainerPoolType != poolType)
-                    sQuizState.gymPoolCount = (poolType == QUIZ_POOL_AREA) ? Quiz_BuildAreaPool() : Quiz_BuildFullPool();
-                sQuizState.trainerPoolType = poolType;
+                // For gym leaders, use gym-specific topic pools from Quiz_GetGymConfig
+                // For other trainers, use map topic pools
+                gymId = Quiz_GetGymIdFromMap(currentMapId);
+                
+                if (gymId > 0 && trainerClass == TRAINER_CLASS_LEADER)
+                {
+                    // Gym leader: use gym mastery pools
+                    if (sQuizState.gymPoolCount == 0 || sQuizState.trainerPoolType != QUIZ_POOL_AREA)
+                        sQuizState.gymPoolCount = Quiz_BuildGymPool(gymId);
+                    sQuizState.trainerPoolType = QUIZ_POOL_AREA;
+                }
+                else
+                {
+                    // Other pool-based trainers: use map topic pools or full pool
+                    if (sQuizState.gymPoolCount == 0)
+                    {
+                        sQuizState.gymPoolCount = Quiz_BuildMapPool(currentMapId);
+                        if (sQuizState.gymPoolCount == 0)
+                            sQuizState.gymPoolCount = Quiz_BuildFullPool();
+                    }
+                    sQuizState.trainerPoolType = QUIZ_POOL_ALL;
+                }
                 sQuizState.currentBank = NULL;
             }
             else
@@ -733,9 +822,23 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
                 {
                     // Fallback to pool if species has no bank (e.g., Geodude in gym)
                     sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_POOL;
-                    if (sQuizState.gymPoolCount == 0)
-                        sQuizState.gymPoolCount = Quiz_BuildFullPool();
-                    sQuizState.trainerPoolType = QUIZ_POOL_ALL;
+                    gymId = Quiz_GetGymIdFromMap(currentMapId);
+                    if (gymId > 0 && trainerClass == TRAINER_CLASS_LEADER)
+                    {
+                        if (sQuizState.gymPoolCount == 0)
+                            sQuizState.gymPoolCount = Quiz_BuildGymPool(gymId);
+                        sQuizState.trainerPoolType = QUIZ_POOL_AREA;
+                    }
+                    else
+                    {
+                        if (sQuizState.gymPoolCount == 0)
+                        {
+                            sQuizState.gymPoolCount = Quiz_BuildMapPool(currentMapId);
+                            if (sQuizState.gymPoolCount == 0)
+                                sQuizState.gymPoolCount = Quiz_BuildFullPool();
+                        }
+                        sQuizState.trainerPoolType = QUIZ_POOL_ALL;
+                    }
                     sQuizState.currentBank = NULL;
                 }
                 else
@@ -749,16 +852,39 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
             if (sQuizState.currentQuestion != NULL)
                 sQuizState.active = TRUE;
 
-            (void)mapGroup;
-            (void)mapNum;
             return;
         }
 
-        // Single-question trainer battle - use species bank, fallback to pool
-        bank = Quiz_GetBank(species);
-        if (bank == NULL || bank->count == 0)
+        // Single-question trainer battle - use map's topic pool, fallback to species bank
         {
-            // Fallback to pool if species has no bank
+            u16 currentMapId = (mapGroup << 8) | mapNum;
+            
+            sQuizState.currentMapId = currentMapId;
+            sQuizState.currentSection = Quiz_GetCurrentSection();
+            
+            // Try map topic pool first for single-question trainers
+            sQuizState.currentQuestion = Quiz_GetRandomQuestionForMap(currentMapId);
+            
+            if (sQuizState.currentQuestion != NULL)
+            {
+                sQuizState.currentQuestionIndex = 0xFF;  // From topic pool
+                sQuizState.active = TRUE;
+                return;
+            }
+            
+            // Fallback to species bank
+            bank = Quiz_GetBank(species);
+            if (bank != NULL && bank->count > 0)
+            {
+                questionIndex = Random() % bank->count;
+                sQuizState.currentBank = bank;
+                sQuizState.currentQuestion = bank->questions[questionIndex];
+                sQuizState.currentQuestionIndex = questionIndex;
+                sQuizState.active = TRUE;
+                return;
+            }
+            
+            // Final fallback to full pool
             if (sQuizState.gymPoolCount == 0)
                 sQuizState.gymPoolCount = Quiz_BuildFullPool();
             sQuizState.trainerPoolType = QUIZ_POOL_ALL;
@@ -766,19 +892,8 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
             sQuizState.currentQuestion = Quiz_SelectGymPoolQuestion();
             if (sQuizState.currentQuestion != NULL)
                 sQuizState.active = TRUE;
-            (void)mapGroup;
-            (void)mapNum;
             return;
         }
-
-        questionIndex = Random() % bank->count;
-        sQuizState.currentBank = bank;
-        sQuizState.currentQuestion = bank->questions[questionIndex];
-        sQuizState.currentQuestionIndex = questionIndex;
-        sQuizState.active = TRUE;
-        (void)mapGroup;
-        (void)mapNum;
-        return;
     }
     
     // Wild battle logic below
