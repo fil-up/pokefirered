@@ -1,0 +1,111 @@
+{
+  "_comment": "Section definitions for quiz system - maps gym progression to sections",
+  "sections": {
+    "1": {
+      "name": "Pre-Brock",
+      "gym_gate": "BROCK",
+      "gym_number": 1,
+      "maps": [
+        "PALLET_TOWN",
+        "ROUTE1",
+        "ROUTE2",
+        "VIRIDIAN_CITY",
+        "VIRIDIAN_FOREST",
+        "PEWTER_CITY"
+      ]
+    },
+    "2": {
+      "name": "Pre-Misty",
+      "gym_gate": "MISTY",
+      "gym_number": 2,
+      "maps": [
+        "ROUTE3",
+        "MT_MOON_1F",
+        "MT_MOON_B1F",
+        "MT_MOON_B2F",
+        "ROUTE4",
+        "CERULEAN_CITY",
+        "ROUTE24",
+        "ROUTE25"
+      ]
+    },
+    "3": {
+      "name": "Pre-Surge",
+      "gym_gate": "LT_SURGE",
+      "gym_number": 3,
+      "maps": [
+        "ROUTE5",
+        "ROUTE6",
+        "VERMILION_CITY",
+        "SSANNE_*",
+        "ROUTE11",
+        "DIGLETTS_CAVE_B1F"
+      ]
+    },
+    "4": {
+      "name": "Pre-Erika",
+      "gym_gate": "ERIKA",
+      "gym_number": 4,
+      "maps": [
+        "ROUTE7",
+        "ROUTE8",
+        "ROUTE9",
+        "ROUTE10",
+        "ROCK_TUNNEL_1F",
+        "ROCK_TUNNEL_B1F",
+        "LAVENDER_TOWN",
+        "POKEMON_TOWER_*",
+        "CELADON_CITY",
+        "PEWTER_CITY_MUSEUM_*"
+      ]
+    },
+    "5": {
+      "name": "Pre-Koga",
+      "gym_gate": "KOGA",
+      "gym_number": 5,
+      "maps": [
+        "ROUTE12",
+        "ROUTE13",
+        "ROUTE14",
+        "ROUTE15",
+        "FUCHSIA_CITY",
+        "SAFARI_ZONE_*"
+      ]
+    },
+    "6": {
+      "name": "Pre-Sabrina",
+      "gym_gate": "SABRINA",
+      "gym_number": 6,
+      "maps": [
+        "SAFFRON_CITY",
+        "SILPH_CO_*"
+      ]
+    },
+    "7": {
+      "name": "Pre-Blaine",
+      "gym_gate": "BLAINE",
+      "gym_number": 7,
+      "maps": [
+        "ROUTE19",
+        "ROUTE20",
+        "ROUTE21_NORTH",
+        "ROUTE21_SOUTH",
+        "SEAFOAM_ISLANDS_*",
+        "CINNABAR_ISLAND",
+        "POKEMON_MANSION_*"
+      ]
+    },
+    "8": {
+      "name": "Pre-Champion",
+      "gym_gate": "GIOVANNI",
+      "gym_number": 8,
+      "maps": [
+        "ROUTE22",
+        "ROUTE23",
+        "VICTORY_ROAD_*",
+        "INDIGO_PLATEAU_*",
+        "VIRIDIAN_CITY_GYM"
+      ]
+    }
+  }
+}

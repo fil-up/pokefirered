@@ -36,6 +36,7 @@
 #include "constants/abilities.h"
 #include "constants/pokemon.h"
 #include "constants/maps.h"
+#include "quiz/quiz_hooks.h"
 
 extern const u8 *const gBattleScriptsForMoveEffects[];
 
@@ -1004,6 +1005,13 @@ static void Cmd_accuracycheck(void)
 {
     u16 move = T2_READ_16(gBattlescriptCurrInstr + 5);
 
+    // Quiz mode: always hit
+    if (QuizHooks_ShouldAlwaysHit())
+    {
+        gBattlescriptCurrInstr += 7;
+        return;
+    }
+
     if ((gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE
         && !BtlCtrl_OakOldMan_TestState2Flag(1)
         && gBattleMoves[move].power != 0
@@ -1126,6 +1134,13 @@ static void Cmd_ppreduce(void)
     if (gBattleControllerExecFlags)
         return;
 
+    // Quiz mode: infinite PP (skip PP deduction)
+    if (QuizHooks_ShouldInfinitePp())
+    {
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
     if (!gSpecialStatuses[gBattlerAttacker].ppNotAffectedByPressure)
     {
         switch (gBattleMoves[gCurrentMove].target)
@@ -1219,6 +1234,9 @@ static void Cmd_damagecalc(void)
     if (gProtectStructs[gBattlerAttacker].helpingHand)
         gBattleMoveDamage = gBattleMoveDamage * 15 / 10;
 
+    // Quiz mode damage override
+    QuizHooks_ApplyDamageOverride(&gBattleMoveDamage, gBattlerAttacker, gBattlerTarget);
+
     gBattlescriptCurrInstr++;
 }
 
@@ -1277,6 +1295,13 @@ static void Cmd_typecalc(void)
     u8 moveType;
 
     if (gCurrentMove == MOVE_STRUGGLE)
+    {
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
+    // Skip STAB and type effectiveness for quiz battles (damage should be exact)
+    if (QuizHooks_ShouldSkipRandomDamage())
     {
         gBattlescriptCurrInstr++;
         return;
@@ -1578,7 +1603,9 @@ static void Cmd_adjustnormaldamage(void)
 {
     u8 holdEffect, param;
 
-    ApplyRandomDmgMultiplier();
+    // Skip random damage variance for quiz battles (damage should be exact)
+    if (!QuizHooks_ShouldSkipRandomDamage())
+        ApplyRandomDmgMultiplier();
 
     if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
     {
@@ -1621,7 +1648,9 @@ static void Cmd_adjustnormaldamage2(void)
 {
     u8 holdEffect, param;
 
-    ApplyRandomDmgMultiplier();
+    // Skip random damage variance for quiz battles (damage should be exact)
+    if (!QuizHooks_ShouldSkipRandomDamage())
+        ApplyRandomDmgMultiplier();
 
     if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
     {
@@ -2021,6 +2050,7 @@ static void Cmd_printstring(void)
     if (gBattleControllerExecFlags == 0)
     {
         u16 var = T2_READ_16(gBattlescriptCurrInstr + 1);
+        
         PrepareStringBattle(var, gBattlerAttacker);
         gBattlescriptCurrInstr += 3;
         gBattleCommunication[MSG_DISPLAY] = 1;
@@ -9572,7 +9602,11 @@ static void Cmd_handleballthrow(void)
         {
             BtlController_EmitBallThrowAnim(BUFFER_A, BALL_3_SHAKES_SUCCESS);
             MarkBattlerForControllerExec(gActiveBattler);
-            gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
+            // Quiz captures skip nickname prompt to avoid crash
+            if (QuizHooks_IsQuizBattle())
+                gBattlescriptCurrInstr = BattleScript_QuizCaptureSuccess;
+            else
+                gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
             SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
 
             if (CalculatePlayerPartyCount() == PARTY_SIZE)
@@ -9597,7 +9631,11 @@ static void Cmd_handleballthrow(void)
 
             if (shakes == BALL_3_SHAKES_SUCCESS) // mon caught, copy of the code above
             {
-                gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
+                // Quiz captures skip nickname prompt to avoid crash
+                if (QuizHooks_IsQuizBattle())
+                    gBattlescriptCurrInstr = BattleScript_QuizCaptureSuccess;
+                else
+                    gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
                 SetMonData(&gEnemyParty[gBattlerPartyIndexes[gBattlerTarget]], MON_DATA_POKEBALL, &gLastUsedItem);
 
                 if (CalculatePlayerPartyCount() == PARTY_SIZE)

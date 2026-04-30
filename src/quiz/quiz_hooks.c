@@ -1,19 +1,22 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_anim.h"
 #include "pokemon.h"
 #include "characters.h"
 #include "quiz/quiz.h"
 #include "quiz/quiz_hooks.h"
+#include "quiz/move_rules.h"
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
 
 static EWRAM_DATA bool8 sShowExplanation = FALSE;
 
-// Forward declaration
+// Forward declarations
 static void QuizHooks_FillEnemyMoves(void);
-static bool8 QuizHooks_IsQuizBattle(void);
 static void QuizHooks_ForceOpponentTarget(u16 move, u8 attacker);
 static void QuizHooks_ClampMultiHitCounter(void);
+static void QuizHooks_ValidateActiveBattlerMoves(void);
+static u16 FindUnusedFillerMove(struct Pokemon *mon, u32 skipSlot);
 
 // Filler moves to ensure all Pokemon have 4 moves for quiz answers
 // These are simple, low-power, no-priority, no-secondary-effect moves
@@ -26,8 +29,19 @@ static const u16 sFillerMoves[] = {
 
 void QuizHooks_OnBattleInit(void)
 {
-    // Reset quiz state at the start of each new battle
-    Quiz_ResetBattleState();
+    // For trainer battles, QuizHooks_OnWildBattleStart is never called,
+    // so we need to initialize the quiz here.
+    // For wild battles, QuizHooks_OnWildBattleStart was already called
+    // and Quiz_IsActive() will be TRUE (if quiz initialized successfully).
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !Quiz_IsActive())
+    {
+        u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
+        if (species != SPECIES_NONE)
+        {
+            Quiz_ResetBattleState();
+            Quiz_InitWildEncounter(species, 0, 0);
+        }
+    }
     
     // Ensure all player Pokemon have 4 moves for quiz answers
     QuizHooks_FillPartyMoves();
@@ -36,120 +50,172 @@ void QuizHooks_OnBattleInit(void)
     QuizHooks_FillEnemyMoves();
 }
 
+// Helper to find a filler move not already in the moveset
+static u16 FindUnusedFillerMove(struct Pokemon *mon, u32 skipSlot)
+{
+    u32 fillerIdx, k;
+    
+    for (fillerIdx = 0; fillerIdx < ARRAY_COUNT(sFillerMoves); fillerIdx++)
+    {
+        u16 fillerMove = sFillerMoves[fillerIdx];
+        bool8 alreadyUsed = FALSE;
+        
+        for (k = 0; k < MAX_MON_MOVES; k++)
+        {
+            if (k == skipSlot)
+                continue;
+            if (GetMonData(mon, MON_DATA_MOVE1 + k, NULL) == fillerMove)
+            {
+                alreadyUsed = TRUE;
+                break;
+            }
+        }
+        
+        if (!alreadyUsed)
+            return fillerMove;
+    }
+    
+    // Fallback to first filler if all are somehow used
+    return sFillerMoves[0];
+}
+
 void QuizHooks_FillPartyMoves(void)
 {
-    u32 i, j, fillerIdx;
+    u32 i, j;
     u16 move;
     u8 pp;
 
     if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
         return;
     
-    // Fill empty move slots for all player party Pokemon
+    // Validate and fix move slots for all player party Pokemon
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
             continue;
         
-        fillerIdx = 0;
         for (j = 0; j < MAX_MON_MOVES; j++)
         {
             move = GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j, NULL);
-            // Only fill empty slots; keep existing moves as-is.
-            if (move != MOVE_NONE)
-                continue;
-
-            // Find a filler move not already known
-            while (fillerIdx < ARRAY_COUNT(sFillerMoves))
+            
+            // Replace any move that is not a valid damage-only move
+            if (!Quiz_IsDamageOnlyMove(move))
             {
-                u16 fillerMove = sFillerMoves[fillerIdx];
-                bool8 alreadyKnown = FALSE;
-                u32 k;
-                
-                for (k = 0; k < j; k++)
-                {
-                    if (GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + k, NULL) == fillerMove)
-                    {
-                        alreadyKnown = TRUE;
-                        break;
-                    }
-                }
-                
-                if (!alreadyKnown)
-                {
-                    SetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j, &fillerMove);
-                    pp = gBattleMoves[fillerMove].pp;
-                    SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, &pp);
-                    break;
-                }
-                fillerIdx++;
+                u16 fillerMove = FindUnusedFillerMove(&gPlayerParty[i], j);
+                SetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j, &fillerMove);
+                pp = gBattleMoves[fillerMove].pp;
+                SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, &pp);
             }
-            fillerIdx++;
         }
     }
 }
 
 static void QuizHooks_FillEnemyMoves(void)
 {
-    u32 i, j, fillerIdx;
+    u32 i, j;
     u16 move;
     u8 pp;
 
     if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
         return;
     
-    // Fill empty move slots for all enemy party Pokemon
+    // Validate and fix move slots for all enemy party Pokemon
     for (i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
             continue;
         
-        fillerIdx = 0;
         for (j = 0; j < MAX_MON_MOVES; j++)
         {
             move = GetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j, NULL);
-            // Only fill empty slots; keep existing moves as-is.
-            if (move != MOVE_NONE)
-                continue;
-
-            // Find a filler move not already known
-            while (fillerIdx < ARRAY_COUNT(sFillerMoves))
+            
+            // Replace any move that is not a valid damage-only move
+            if (!Quiz_IsDamageOnlyMove(move))
             {
-                u16 fillerMove = sFillerMoves[fillerIdx];
-                bool8 alreadyKnown = FALSE;
-                u32 k;
-                
-                for (k = 0; k < j; k++)
-                {
-                    if (GetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + k, NULL) == fillerMove)
-                    {
-                        alreadyKnown = TRUE;
-                        break;
-                    }
-                }
-                
-                if (!alreadyKnown)
-                {
-                    SetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j, &fillerMove);
-                    pp = gBattleMoves[fillerMove].pp;
-                    SetMonData(&gEnemyParty[i], MON_DATA_PP1 + j, &pp);
-                    break;
-                }
-                fillerIdx++;
+                u16 fillerMove = FindUnusedFillerMove(&gEnemyParty[i], j);
+                SetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j, &fillerMove);
+                pp = gBattleMoves[fillerMove].pp;
+                SetMonData(&gEnemyParty[i], MON_DATA_PP1 + j, &pp);
             }
-            fillerIdx++;
         }
     }
 }
 
 void QuizHooks_OnWildBattleStart(u16 species, u8 mapGroup, u8 mapNum)
 {
+    // Reset quiz state at the start of each new battle.
+    // This must happen BEFORE Quiz_InitWildEncounter so that
+    // battleInitialized is FALSE when we try to initialize.
+    Quiz_ResetBattleState();
     Quiz_InitWildEncounter(species, mapGroup, mapNum);
+}
+
+// Re-validate the active player battler's moves before the command menu is displayed.
+// This catches any edge cases where moves might have changed mid-battle.
+static void QuizHooks_ValidateActiveBattlerMoves(void)
+{
+    u32 j;
+    u16 move;
+    u8 pp;
+    u8 battlerPartyIdx;
+    
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+        return;
+    
+    // Get the party index of the active player battler
+    battlerPartyIdx = gBattlerPartyIndexes[B_POSITION_PLAYER_LEFT];
+    if (battlerPartyIdx >= PARTY_SIZE)
+        return;
+    
+    for (j = 0; j < MAX_MON_MOVES; j++)
+    {
+        move = GetMonData(&gPlayerParty[battlerPartyIdx], MON_DATA_MOVE1 + j, NULL);
+        
+        if (!Quiz_IsDamageOnlyMove(move))
+        {
+            u16 fillerMove = FindUnusedFillerMove(&gPlayerParty[battlerPartyIdx], j);
+            SetMonData(&gPlayerParty[battlerPartyIdx], MON_DATA_MOVE1 + j, &fillerMove);
+            pp = gBattleMoves[fillerMove].pp;
+            SetMonData(&gPlayerParty[battlerPartyIdx], MON_DATA_PP1 + j, &pp);
+            
+            // Also update the battle mon's moves so the menu reflects the change
+            gBattleMons[B_POSITION_PLAYER_LEFT].moves[j] = fillerMove;
+            gBattleMons[B_POSITION_PLAYER_LEFT].pp[j] = pp;
+        }
+    }
 }
 
 void QuizHooks_OnCommandMenuShown(void)
 {
+    // Re-validate moves before showing the command menu
+    QuizHooks_ValidateActiveBattlerMoves();
+    
+    // Check if the opponent Pokemon changed (e.g., trainer sent out a new one)
+    // and re-initialize quiz state if needed
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    {
+        u8 opponentBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        u16 species = gBattleMons[opponentBattler].species;
+        
+        if (species != SPECIES_NONE)
+        {
+            // Quiz_InitWildEncounter checks speciesChanged internally
+            // and will re-initialize if a new Pokemon is active
+            Quiz_InitWildEncounter(species, 0, 0);
+        }
+    }
+    
     Quiz_OnCommandMenuShown();
+}
+
+void QuizHooks_OnMoveSelectionShown(u8 moveSlot, u16 moveId)
+{
+    // Called when move selection first appears
+    // Set mode so R-button scrolls display to the correct window
+    Quiz_SetMoveSelectionMode();
+    
+    // Show initial answer prompt
+    Quiz_OnMoveCursorChanged(moveSlot, moveId);
 }
 
 void QuizHooks_OnMoveCursorChanged(u8 moveSlot, u16 moveId)
@@ -170,7 +236,8 @@ bool8 QuizHooks_ShouldForcePlayerFirst(void)
 bool8 QuizHooks_ApplyDamageOverride(s32 *damage, u8 attacker, u8 target)
 {
     enum QuizTurnResult result;
-    u8 playerBattler;
+    bool8 isPlayerAttacking;
+    bool8 isEnemyAttacking;
 
     if (!QuizHooks_IsQuizBattle())
         return FALSE;
@@ -181,10 +248,14 @@ bool8 QuizHooks_ApplyDamageOverride(s32 *damage, u8 attacker, u8 target)
     gMoveResultFlags &= ~(MOVE_RESULT_SUPER_EFFECTIVE | MOVE_RESULT_NOT_VERY_EFFECTIVE
         | MOVE_RESULT_DOESNT_AFFECT_FOE);
 
-    if ((GET_BATTLER_POSITION(attacker) & BIT_SIDE) == B_SIDE_PLAYER)
+    result = Quiz_GetTurnResult();
+    
+    // Determine who is attacking based on battler positions
+    isPlayerAttacking = (GetBattlerSide(attacker) == B_SIDE_PLAYER);
+    isEnemyAttacking = (GetBattlerSide(attacker) == B_SIDE_OPPONENT);
+
+    if (isPlayerAttacking)
     {
-        result = Quiz_GetTurnResult();
-        
         switch (result)
         {
         case QUIZ_TURN_CAPTURE_SUCCESS:
@@ -232,17 +303,34 @@ bool8 QuizHooks_ApplyDamageOverride(s32 *damage, u8 attacker, u8 target)
             return TRUE;
             
         default:
-            return FALSE;
+            // Unhandled player case - use no damage as safe default
+            *damage = 0;
+            return TRUE;
         }
     }
+    
+    if (isEnemyAttacking)
+    {
+        // Enemy attack - only deal damage if player answered wrong
+        if (result == QUIZ_TURN_WRONG || result == QUIZ_TURN_GYM_WRONG || result == QUIZ_TURN_CAPTURE_FAIL)
+        {
+            // Wrong answer - half player max HP (per BATTLE_SPEC.md)
+            // Formula: ceil(playerMaxHP / 2) = (maxHP + 1) / 2
+            // This guarantees 2 wrong answers = faint
+            *damage = (gBattleMons[target].maxHP + 1) / 2;
+            if (*damage < 1)
+                *damage = 1;
+        }
+        else
+        {
+            // Correct answer or ongoing quiz - no enemy damage
+            *damage = 0;
+        }
+        return TRUE;
+    }
 
-    // Enemy attack - half player HP
-    playerBattler = B_POSITION_PLAYER_LEFT;
-    *damage = (gBattleMons[playerBattler].hp + 1) / 2;
-    if (*damage < 1)
-        *damage = 1;
-    (void)target;
-    return TRUE;
+    // Fallback - should not reach here in singles battles
+    return FALSE;
 }
 
 u8 QuizHooks_GetMoveEffectOverride(u16 move, u8 effect)
@@ -302,7 +390,14 @@ bool8 QuizHooks_ShouldIgnoreTypeImmunity(void)
     return QuizHooks_IsQuizBattle();
 }
 
-static bool8 QuizHooks_IsQuizBattle(void)
+bool8 QuizHooks_ShouldSkipRandomDamage(void)
+{
+    // Skip random damage variance (85-100% multiplier) for quiz battles
+    // Quiz damage should always be exact (half max HP for wrong answers)
+    return QuizHooks_IsQuizBattle();
+}
+
+bool8 QuizHooks_IsQuizBattle(void)
 {
     // Quiz rules apply only when the quiz is active and never in Safari battles.
     return Quiz_IsActive() && !(gBattleTypeFlags & BATTLE_TYPE_SAFARI);
@@ -417,6 +512,21 @@ bool8 QuizHooks_IsWaitingForExplanation(void)
 void QuizHooks_AcknowledgeExplanation(void)
 {
     Quiz_AcknowledgeExplanation();
+}
+
+void QuizHooks_ShowExplanationOnFaint(void)
+{
+    Quiz_ShowPendingExplanation();
+}
+
+void QuizHooks_ShowPendingExplanation(void)
+{
+    Quiz_ShowPendingExplanation();
+}
+
+bool8 QuizHooks_OnScrollPressed(void)
+{
+    return Quiz_ScrollNextPage();
 }
 
 void QuizHooks_GetProgress(u8 *current, u8 *total)

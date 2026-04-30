@@ -1,0 +1,1925 @@
+{
+  "_comment": "Maps species to question IDs. 890 questions across 148 species",
+  "_format": "Questions assigned by encounter order matching topic order",
+  "_updated": "Auto-generated - topics aligned with game progression",
+  "SPECIES_PIDGEY": {
+    "maps": [
+      "MAP_ROUTE1"
+    ],
+    "questions": [
+      "CH05-COE-021",
+      "CH05-Calc-010",
+      "CH05-Net-029",
+      "CH05-PreCert-028",
+      "CH05-Stop-020",
+      "CH05-Tele-019",
+      "CH07-Critique-003"
+    ]
+  },
+  "SPECIES_RATTATA": {
+    "maps": [
+      "MAP_ROUTE1"
+    ],
+    "questions": [
+      "CH07-Critique-016",
+      "CH07-Critique-026",
+      "CH07-Math-002",
+      "CH07-Math-004",
+      "CH07-Math-008",
+      "CH07-Math-013",
+      "CH07-Math-018"
+    ]
+  },
+  "SPECIES_GOLDEEN": {
+    "maps": [
+      "MAP_CERULEAN_CITY"
+    ],
+    "questions": [
+      "CH07-Math-022",
+      "CH07-Math-028",
+      "CH07-Product-001",
+      "CH07-Strategy-006",
+      "CH07-Strategy-010",
+      "CH07-Strategy-012"
+    ]
+  },
+  "SPECIES_GYARADOS": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "CH07-Strategy-020",
+      "CH07-Theory-005",
+      "CH07-Theory-007",
+      "CH07-Theory-009",
+      "CH07-Theory-011",
+      "CH07-Theory-014"
+    ]
+  },
+  "SPECIES_MAGIKARP": {
+    "maps": [
+      "MAP_CERULEAN_CITY"
+    ],
+    "questions": [
+      "CH07-Theory-015",
+      "CH07-Theory-017",
+      "CH07-Theory-019",
+      "CH07-Theory-021",
+      "CH07-Theory-023",
+      "CH07-Theory-024"
+    ]
+  },
+  "SPECIES_MANKEY": {
+    "maps": [
+      "MAP_ROUTE4"
+    ],
+    "questions": [
+      "CH07-Theory-025",
+      "CH07-Theory-027",
+      "CH07-Theory-029",
+      "CH07-Theory-030",
+      "CH11-Math-002",
+      "LO1d-ProdDev-001"
+    ]
+  },
+  "SPECIES_POLIWAG": {
+    "maps": [
+      "MAP_FUCHSIA_CITY"
+    ],
+    "questions": [
+      "LO1d-ProdDev-002",
+      "LO1d-ProdDev-005",
+      "LO1d-ProdDev-006",
+      "LO1d-ProdDev-007",
+      "LO1d-ProdDev-008",
+      "LO1d-ProdDev-009"
+    ]
+  },
+  "SPECIES_POLIWHIRL": {
+    "maps": [
+      "MAP_THREE_ISLAND_BERRY_FOREST"
+    ],
+    "questions": [
+      "LO1d-ProdDev-010",
+      "LO1d-ProdDev-011",
+      "LO1d-ProdDev-013",
+      "LO1d-ProdDev-014",
+      "LO1d-ProdDev-015",
+      "LO1d-ProdDev-016"
+    ]
+  },
+  "SPECIES_PSYDUCK": {
+    "maps": [
+      "MAP_FUCHSIA_CITY"
+    ],
+    "questions": [
+      "LO1d-ProdDev-017",
+      "LO1d-ProdDev-018",
+      "LO1d-ProdDev-019",
+      "LO1d-ProdDev-020",
+      "LO1d-ProdDev-021",
+      "LO1d-ProdDev-022"
+    ]
+  },
+  "SPECIES_SLOWPOKE": {
+    "maps": [
+      "MAP_FUCHSIA_CITY"
+    ],
+    "questions": [
+      "LO1d-ProdDev-023",
+      "LO1d-ProdDev-024",
+      "LO1d-ProdDev-025",
+      "LO1d-ProdDev-026",
+      "LO1d-ProdDev-027",
+      "LO1d-ProdDev-028"
+    ]
+  },
+  "SPECIES_SPEAROW": {
+    "maps": [
+      "MAP_ROUTE3"
+    ],
+    "questions": [
+      "LO1d-ProdDev-029",
+      "LO1d-ProdDev-030",
+      "NCH03-ProdDev-001",
+      "NCH03-ProdDev-002",
+      "NCH03-ProdDev-003",
+      "NCH03-ProdDev-017"
+    ]
+  },
+  "SPECIES_CATERPIE": {
+    "maps": [
+      "MAP_ROUTE2"
+    ],
+    "questions": [
+      "NCH03-ProdDev-025",
+      "NCH05-MedBen-004",
+      "NCH05-MedBen-005",
+      "NCH05-MedBen-006",
+      "NCH05-MedBen-014",
+      "NCH05-MedBen-018"
+    ]
+  },
+  "SPECIES_WEEDLE": {
+    "maps": [
+      "MAP_ROUTE2"
+    ],
+    "questions": [
+      "NCH05-MedBen-023",
+      "NCH05-MedBen-026",
+      "NCH07-Pharm-010",
+      "NCH07-Pharm-015",
+      "NCH07-Pharm-022",
+      "NCH07-Pharm-027"
+    ]
+  },
+  "SPECIES_KAKUNA": {
+    "maps": [
+      "MAP_VIRIDIAN_FOREST"
+    ],
+    "questions": [
+      "NCH07-Pharm-030",
+      "CH05-ACA-001",
+      "CH05-ACA-003",
+      "CH05-ACA-009",
+      "CH05-ACA-015",
+      "CH05-ACA-030"
+    ]
+  },
+  "SPECIES_METAPOD": {
+    "maps": [
+      "MAP_VIRIDIAN_FOREST"
+    ],
+    "questions": [
+      "CH05-Cont-026",
+      "CH05-Ment-018",
+      "CH05-Prev-025",
+      "LO1d-ProdDev-003",
+      "NCH05-MedBen-012",
+      "LO1d-ProdDev-004"
+    ]
+  },
+  "SPECIES_PIKACHU": {
+    "maps": [
+      "MAP_VIRIDIAN_FOREST"
+    ],
+    "questions": [
+      "NCH06-Dental-007",
+      "NCH06-Dental-008",
+      "NCH06-Dental-009",
+      "NCH06-Dental-019",
+      "NCH06-Dental-021",
+      "NCH06-Dental-028"
+    ]
+  },
+  "SPECIES_JIGGLYPUFF": {
+    "maps": [
+      "MAP_ROUTE3"
+    ],
+    "questions": [
+      "CH11-Critique-008",
+      "CH11-Product-001",
+      "CH11-Product-005",
+      "CH11-Product-009",
+      "CH11-Product-012",
+      "CH11-Product-013"
+    ]
+  },
+  "SPECIES_SANDSHREW": {
+    "maps": [
+      "MAP_ROUTE3"
+    ],
+    "questions": [
+      "CH11-Product-015",
+      "CH11-Product-016",
+      "CH11-Product-017",
+      "CH11-Product-018",
+      "CH11-Product-019",
+      "CH11-Product-020"
+    ]
+  },
+  "SPECIES_BULBASAUR": {
+    "maps": [
+      "MAP_PEWTER_CITY"
+    ],
+    "questions": [
+      "CH11-Product-021",
+      "CH11-Product-024",
+      "CH11-Product-025",
+      "CH11-Product-026",
+      "CH11-Product-027",
+      "CH11-Product-028"
+    ]
+  },
+  "SPECIES_CLEFAIRY": {
+    "maps": [
+      "MAP_MT_MOON_1F"
+    ],
+    "questions": [
+      "CH11-Product-030",
+      "CH11-Reg-014",
+      "CH11-Reg-022",
+      "CH11-Strategy-003",
+      "CH11-Tax-006",
+      "CH11-Tax-007"
+    ]
+  },
+  "SPECIES_GEODUDE": {
+    "maps": [
+      "MAP_MT_MOON_1F"
+    ],
+    "questions": [
+      "CH11-Tax-010",
+      "CH11-Tax-011",
+      "CH11-Tax-023",
+      "CH11-Tax-029",
+      "CH11-Theory-004",
+      "LO1d-ProdDev-012"
+    ]
+  },
+  "SPECIES_PARAS": {
+    "maps": [
+      "MAP_MT_MOON_1F"
+    ],
+    "questions": [
+      "NCH11-Life-011",
+      "NCH11-Life-013",
+      "NCH11-Life-016",
+      "NCH11-Life-020",
+      "NCH11-Life-024",
+      "NCH11-Life-029"
+    ]
+  },
+  "SPECIES_ZUBAT": {
+    "maps": [
+      "MAP_MT_MOON_1F"
+    ],
+    "questions": [
+      "CH20-ACA-007",
+      "CH20-Critique-003",
+      "CH20-Critique-017",
+      "CH20-Exp-001",
+      "CH20-Exp-012",
+      "CH20-Exp-019"
+    ]
+  },
+  "SPECIES_CHARMANDER": {
+    "maps": [
+      "MAP_SSANNE_EXTERIOR"
+    ],
+    "questions": [
+      "CH20-Exp-022",
+      "CH20-Exp-024",
+      "CH20-Exp-025",
+      "CH20-Exp-027",
+      "CH20-Exp-029",
+      "CH20-Ind-018"
+    ]
+  },
+  "SPECIES_OMANYTE": {
+    "maps": [
+      "MAP_CINNABAR_ISLAND"
+    ],
+    "questions": [
+      "CH20-Inv-011",
+      "CH20-Jumbo-023",
+      "CH20-Math-002",
+      "CH20-Math-014",
+      "CH20-Math-028",
+      "CH20-Rate-020"
+    ]
+  },
+  "SPECIES_KABUTO": {
+    "maps": [
+      "MAP_CINNABAR_ISLAND"
+    ],
+    "questions": [
+      "CH20-Rate-030",
+      "CH20-Risk-005",
+      "CH20-Risk-013",
+      "CH20-Risk-026",
+      "CH20-Sales-010",
+      "CH20-Strategy-009"
+    ]
+  },
+  "SPECIES_EKANS": {
+    "maps": [
+      "MAP_ROUTE4"
+    ],
+    "questions": [
+      "CH20-Strategy-015",
+      "CH20-Tax-004",
+      "CH20-Tax-021",
+      "CH20-Tier-016",
+      "CH21-ACA-001",
+      "CH21-ACA-007"
+    ]
+  },
+  "SPECIES_HORSEA": {
+    "maps": [
+      "MAP_ROUTE19"
+    ],
+    "questions": [
+      "CH21-ACA-019",
+      "CH21-ACA-021",
+      "CH21-ACA-029",
+      "CH21-CPD-012",
+      "CH21-Data-006",
+      "CH21-Data-013"
+    ]
+  },
+  "SPECIES_KRABBY": {
+    "maps": [
+      "MAP_VERMILION_CITY"
+    ],
+    "questions": [
+      "CH21-Data-018",
+      "CH21-Data-028",
+      "CH21-Exp-023",
+      "CH21-Math-002",
+      "CH21-Math-009",
+      "CH21-Model-003"
+    ]
+  },
+  "SPECIES_TENTACOOL": {
+    "maps": [
+      "MAP_VERMILION_CITY"
+    ],
+    "questions": [
+      "CH21-Model-017",
+      "CH21-Norm-010",
+      "CH21-Norm-022",
+      "CH21-Norm-024",
+      "CH21-Norm-025",
+      "CH21-Risk-016"
+    ]
+  },
+  "SPECIES_STARMIE": {
+    "maps": [
+      "MAP_ROUTE20"
+    ],
+    "questions": [
+      "CH21-SmallGr-005",
+      "CH21-SmallGr-011",
+      "CH21-SmallGr-015",
+      "CH21-SmallGr-026",
+      "CH21-UM-030",
+      "INDCH05-Medical-001"
+    ]
+  },
+  "SPECIES_ABRA": {
+    "maps": [
+      "MAP_ROUTE24"
+    ],
+    "questions": [
+      "INDCH05-Medical-005",
+      "INDCH05-Medical-006",
+      "INDCH05-Medical-008",
+      "INDCH05-Medical-010",
+      "INDCH05-Medical-012",
+      "INDCH05-Medical-014"
+    ]
+  },
+  "SPECIES_BELLSPROUT": {
+    "maps": [
+      "MAP_ROUTE25"
+    ],
+    "questions": [
+      "INDCH05-Medical-015",
+      "INDCH05-Medical-016",
+      "INDCH05-Medical-019",
+      "INDCH05-Medical-021",
+      "INDCH05-Medical-023",
+      "INDCH05-Medical-025"
+    ]
+  },
+  "SPECIES_ODDISH": {
+    "maps": [
+      "MAP_ROUTE24"
+    ],
+    "questions": [
+      "INDCH05-Medical-026",
+      "INDCH05-Medical-027",
+      "INDCH05-Medical-028",
+      "NCH21-Medical-001",
+      "NCH21-Medical-002",
+      "NCH21-Medical-003"
+    ]
+  },
+  "SPECIES_SQUIRTLE": {
+    "maps": [
+      "MAP_SAFARI_ZONE_WEST"
+    ],
+    "questions": [
+      "NCH21-Medical-004",
+      "NCH21-Medical-005",
+      "NCH21-Medical-006",
+      "CH20-Math-008",
+      "CH22-Trend-002",
+      "CH22-Trend-021"
+    ]
+  },
+  "SPECIES_MEOWTH": {
+    "maps": [
+      "MAP_ROUTE5"
+    ],
+    "questions": [
+      "CH24-Life-008",
+      "CH24-Life-022",
+      "CH35-Trend-001",
+      "CH35-Trend-004",
+      "CH35-Trend-006",
+      "CH35-Trend-010"
+    ]
+  },
+  "SPECIES_PIDGEOTTO": {
+    "maps": [
+      "MAP_ROUTE5"
+    ],
+    "questions": [
+      "CH35-Trend-011",
+      "CH35-Trend-013",
+      "CH35-Trend-014",
+      "CH35-Trend-015",
+      "CH35-Trend-016",
+      "CH35-Trend-019"
+    ]
+  },
+  "SPECIES_BEEDRILL": {
+    "maps": [
+      "MAP_ROUTE6"
+    ],
+    "questions": [
+      "CH35-Trend-021",
+      "CH35-Trend-022",
+      "CH35-Trend-024",
+      "CH35-Trend-028",
+      "CH35-Trend-029",
+      "CH35-Trend-030"
+    ]
+  },
+  "SPECIES_BUTTERFREE": {
+    "maps": [
+      "MAP_ROUTE6"
+    ],
+    "questions": [
+      "GI-CH23-006",
+      "GI-CH23-017",
+      "GI-CH23-026",
+      "INDCH05-Trend-003",
+      "INDCH05-Trend-007",
+      "INDCH05-Trend-013"
+    ]
+  },
+  "SPECIES_DIGLETT": {
+    "maps": [
+      "MAP_DIGLETTS_CAVE_B1F"
+    ],
+    "questions": [
+      "INDCH05-Trend-017",
+      "INDCH05-Trend-020",
+      "INDCH05-Trend-022",
+      "INDCH05-Trend-029",
+      "INDCH05-Trend-030",
+      "GI-CH23-001"
+    ]
+  },
+  "SPECIES_DUGTRIO": {
+    "maps": [
+      "MAP_DIGLETTS_CAVE_B1F"
+    ],
+    "questions": [
+      "GI-CH23-002",
+      "GI-CH23-003",
+      "GI-CH23-004",
+      "GI-CH23-005",
+      "GI-CH23-007",
+      "GI-CH23-008"
+    ]
+  },
+  "SPECIES_SHELLDER": {
+    "maps": [
+      "MAP_VERMILION_CITY"
+    ],
+    "questions": [
+      "GI-CH23-009",
+      "GI-CH23-010",
+      "GI-CH23-011",
+      "GI-CH23-012",
+      "GI-CH23-013",
+      "GI-CH23-014"
+    ]
+  },
+  "SPECIES_STARYU": {
+    "maps": [
+      "MAP_ROUTE20"
+    ],
+    "questions": [
+      "GI-CH23-015",
+      "GI-CH23-016",
+      "GI-CH23-018",
+      "GI-CH23-019",
+      "GI-CH23-020",
+      "GI-CH23-021"
+    ]
+  },
+  "SPECIES_CUBONE": {
+    "maps": [
+      "MAP_POKEMON_TOWER_3F"
+    ],
+    "questions": [
+      "GI-CH23-022",
+      "GI-CH23-023",
+      "GI-CH23-024",
+      "GI-CH23-025",
+      "GI-CH23-027",
+      "GI-CH23-028"
+    ]
+  },
+  "SPECIES_GASTLY": {
+    "maps": [
+      "MAP_POKEMON_TOWER_3F"
+    ],
+    "questions": [
+      "GI-CH23-029",
+      "GI-CH23-030",
+      "NCH23-Pharmacy-001",
+      "NCH23-Pharmacy-002",
+      "NCH23-Pharmacy-003",
+      "NCH23-Pharmacy-004"
+    ]
+  },
+  "SPECIES_HAUNTER": {
+    "maps": [
+      "MAP_POKEMON_TOWER_3F"
+    ],
+    "questions": [
+      "CH22-ACA-011",
+      "CH22-Critique-003",
+      "CH22-Critique-013",
+      "CH22-Critique-025",
+      "CH22-Data-006",
+      "CH22-Math-001"
+    ]
+  },
+  "SPECIES_GENGAR": {
+    "maps": [
+      "MAP_CERULEAN_CAVE_1F"
+    ],
+    "questions": [
+      "CH22-Math-004",
+      "CH22-Math-007",
+      "CH22-Math-015",
+      "CH22-Math-018",
+      "CH22-Math-023",
+      "CH22-Math-029"
+    ]
+  },
+  "SPECIES_KADABRA": {
+    "maps": [
+      "MAP_ROUTE8"
+    ],
+    "questions": [
+      "CH22-Strategy-012",
+      "CH22-Strategy-020",
+      "CH22-Theory-005",
+      "CH22-Theory-008",
+      "CH22-Theory-009",
+      "CH22-Theory-016"
+    ]
+  },
+  "SPECIES_PERSIAN": {
+    "maps": [
+      "MAP_ROUTE8"
+    ],
+    "questions": [
+      "CH22-Theory-017",
+      "CH22-Theory-019",
+      "CH22-Theory-024",
+      "CH22-Theory-026",
+      "CH22-Theory-027",
+      "CH22-Theory-028"
+    ]
+  },
+  "SPECIES_VULPIX": {
+    "maps": [
+      "MAP_ROUTE7"
+    ],
+    "questions": [
+      "CH22-Theory-030",
+      "CH22-Trend-022",
+      "NCH22-Dental-001",
+      "NCH22-Dental-002",
+      "NCH22-Dental-003",
+      "NCH22-Dental-004"
+    ]
+  },
+  "SPECIES_FEAROW": {
+    "maps": [
+      "MAP_ROUTE9"
+    ],
+    "questions": [
+      "NCH22-Dental-005",
+      "CH20-Trend-006",
+      "CH21-Trend-004",
+      "CH21-Trend-008",
+      "CH21-Trend-014",
+      "CH21-Trend-020"
+    ]
+  },
+  "SPECIES_NIDORAN_F": {
+    "maps": [
+      "MAP_ROUTE9"
+    ],
+    "questions": [
+      "CH21-Trend-027",
+      "CH35-Trend-002",
+      "CH35-Trend-003",
+      "CH35-Trend-005",
+      "CH35-Trend-007",
+      "CH35-Trend-008"
+    ]
+  },
+  "SPECIES_NIDORAN_M": {
+    "maps": [
+      "MAP_ROUTE9"
+    ],
+    "questions": [
+      "CH35-Trend-009",
+      "CH35-Trend-012",
+      "CH35-Trend-017",
+      "CH35-Trend-018",
+      "CH35-Trend-020",
+      "CH35-Trend-023"
+    ]
+  },
+  "SPECIES_GROWLITHE": {
+    "maps": [
+      "MAP_ROUTE7"
+    ],
+    "questions": [
+      "CH35-Trend-025",
+      "CH35-Trend-026",
+      "CH35-Trend-027",
+      "INDCH05-Trend-009",
+      "NCH35-Trend-001",
+      "NCH35-Trend-002"
+    ]
+  },
+  "SPECIES_GRIMER": {
+    "maps": [
+      "MAP_POKEMON_MANSION_1F"
+    ],
+    "questions": [
+      "NCH35-Trend-003",
+      "NCH35-Trend-004",
+      "NCH35-Trend-005",
+      "NCH35-Trend-006",
+      "NCH35-Trend-007",
+      "CH24-Life-001"
+    ]
+  },
+  "SPECIES_KOFFING": {
+    "maps": [
+      "MAP_POKEMON_MANSION_1F"
+    ],
+    "questions": [
+      "CH24-Life-002",
+      "CH24-Life-003",
+      "CH24-Life-004",
+      "CH24-Life-005",
+      "CH24-Life-006",
+      "CH24-Life-007"
+    ]
+  },
+  "SPECIES_DODUO": {
+    "maps": [
+      "MAP_ROUTE13"
+    ],
+    "questions": [
+      "CH24-Life-009",
+      "CH24-Life-010",
+      "CH24-Life-011",
+      "CH24-Life-013",
+      "CH24-Life-014",
+      "CH24-Life-015"
+    ]
+  },
+  "SPECIES_RATICATE": {
+    "maps": [
+      "MAP_ROUTE11"
+    ],
+    "questions": [
+      "CH24-Life-016",
+      "CH24-Life-017",
+      "CH24-Life-018",
+      "CH24-Life-019",
+      "CH24-Life-020",
+      "CH24-Life-021"
+    ]
+  },
+  "SPECIES_ELECTABUZZ": {
+    "maps": [
+      "MAP_ROUTE10"
+    ],
+    "questions": [
+      "CH24-Life-023",
+      "CH24-Life-024",
+      "CH24-Life-025",
+      "CH24-Life-026",
+      "CH24-Life-027",
+      "CH24-Life-028"
+    ]
+  },
+  "SPECIES_EEVEE": {
+    "maps": [
+      "MAP_CELADON_CITY"
+    ],
+    "questions": [
+      "CH24-Life-029",
+      "CH24-Life-030",
+      "NCH24-Life-001",
+      "NCH24-Life-002",
+      "NCH24-Life-003",
+      "NCH24-Life-004"
+    ]
+  },
+  "SPECIES_VOLTORB": {
+    "maps": [
+      "MAP_ROUTE10"
+    ],
+    "questions": [
+      "NCH24-Life-005",
+      "NCH24-Life-006",
+      "CH24-Life-012",
+      "INDCH05-Disability-002",
+      "INDCH05-Disability-004",
+      "INDCH05-Disability-011"
+    ]
+  },
+  "SPECIES_MACHOP": {
+    "maps": [
+      "MAP_ROCK_TUNNEL_1F"
+    ],
+    "questions": [
+      "INDCH05-Disability-018",
+      "INDCH05-Disability-024",
+      "ASOP23-DATA-001",
+      "ASOP23-DATA-002",
+      "ASOP23-DATA-003",
+      "ASOP23-DATA-004"
+    ]
+  },
+  "SPECIES_ONIX": {
+    "maps": [
+      "MAP_ROCK_TUNNEL_1F"
+    ],
+    "questions": [
+      "ASOP23-DATA-005",
+      "ASOP23-DATA-006",
+      "ASOP23-DATA-007",
+      "ASOP23-DATA-008",
+      "ASOP23-DATA-009",
+      "ASOP23-DATA-010"
+    ]
+  },
+  "SPECIES_GRAVELER": {
+    "maps": [
+      "MAP_ROCK_TUNNEL_1F"
+    ],
+    "questions": [
+      "ASOP25-CRED-001",
+      "ASOP25-CRED-002",
+      "ASOP25-CRED-003",
+      "ASOP25-CRED-004",
+      "ASOP25-CRED-005",
+      "ASOP25-CRED-006"
+    ]
+  },
+  "SPECIES_DROWZEE": {
+    "maps": [
+      "MAP_ROUTE11"
+    ],
+    "questions": [
+      "ASOP25-CRED-007",
+      "ASOP25-CRED-008",
+      "ASOP25-CRED-009",
+      "ASOP41-COMM-001",
+      "ASOP41-COMM-002",
+      "ASOP41-COMM-003"
+    ]
+  },
+  "SPECIES_GLOOM": {
+    "maps": [
+      "MAP_CELADON_CITY"
+    ],
+    "questions": [
+      "ASOP41-COMM-004",
+      "ASOP41-COMM-005",
+      "ASOP41-COMM-006",
+      "ASOP41-COMM-007",
+      "ASOP41-COMM-008",
+      "ASOP12-RISK-001"
+    ]
+  },
+  "SPECIES_VENONAT": {
+    "maps": [
+      "MAP_ROUTE25"
+    ],
+    "questions": [
+      "ASOP12-RISK-002",
+      "ASOP12-RISK-003",
+      "ASOP12-RISK-004",
+      "ASOP12-RISK-005",
+      "ASOP12-RISK-006",
+      "ASOP12-RISK-007"
+    ]
+  },
+  "SPECIES_WEEPINBELL": {
+    "maps": [
+      "MAP_CELADON_CITY"
+    ],
+    "questions": [
+      "ASOP12-RISK-008",
+      "ASOP12-RISK-009",
+      "ASOP12-RISK-010",
+      "ASOP12-RISK-011",
+      "CH29-Underwriting-002",
+      "CH29-Underwriting-005"
+    ]
+  },
+  "SPECIES_DITTO": {
+    "maps": [
+      "MAP_ROUTE14"
+    ],
+    "questions": [
+      "CH29-Underwriting-009",
+      "CH29-Underwriting-018",
+      "CH29-Underwriting-020",
+      "CH29-Underwriting-021",
+      "CH29-Underwriting-023",
+      "CH29-Underwriting-024"
+    ]
+  },
+  "SPECIES_FARFETCHD": {
+    "maps": [
+      "MAP_ROUTE13"
+    ],
+    "questions": [
+      "CH29-Underwriting-030",
+      "CH30-Select-008",
+      "CH34-RA-002",
+      "CH34-RA-005",
+      "CH34-RA-006",
+      "CH34-RA-007"
+    ]
+  },
+  "SPECIES_VILEPLUME": {
+    "maps": [
+      "MAP_ROUTE15"
+    ],
+    "questions": [
+      "CH34-RA-008",
+      "CH34-RA-009",
+      "CH34-RA-010",
+      "CH34-RA-011",
+      "CH34-RA-012",
+      "CH34-RA-015"
+    ]
+  },
+  "SPECIES_VICTREEBEL": {
+    "maps": [
+      "MAP_ROUTE15"
+    ],
+    "questions": [
+      "CH34-RA-016",
+      "CH34-RA-017",
+      "CH34-RA-019",
+      "CH34-RA-021",
+      "CH34-RA-023",
+      "CH34-RA-024"
+    ]
+  },
+  "SPECIES_PIDGEOT": {
+    "maps": [
+      "MAP_ROUTE14"
+    ],
+    "questions": [
+      "CH34-RA-025",
+      "CH34-RA-026",
+      "CH34-RA-028",
+      "CH34-RA-029",
+      "LVL-Calc-021",
+      "LVL-Calc-025"
+    ]
+  },
+  "SPECIES_DODRIO": {
+    "maps": [
+      "MAP_ROUTE16"
+    ],
+    "questions": [
+      "LVL-Princ-013",
+      "NCH29-Disab-001",
+      "NCH34-RA-001",
+      "NCH34-RA-003",
+      "RISK-TRA-003",
+      "RISK-TRA-008"
+    ]
+  },
+  "SPECIES_SEAKING": {
+    "maps": [
+      "MAP_ROUTE21_NORTH"
+    ],
+    "questions": [
+      "RISK-TRA-012",
+      "RISK-TRA-019",
+      "RISK-TRA-021",
+      "RISK-TRA-026",
+      "RISK-TRA-029",
+      "RISK-TRA-030"
+    ]
+  },
+  "SPECIES_CHANSEY": {
+    "maps": [
+      "MAP_SAFARI_ZONE_CENTER"
+    ],
+    "questions": [
+      "ROLE-Risk-005",
+      "ROLE-Risk-016",
+      "CH29-Underwriting-001",
+      "CH30-Select-002",
+      "LVL-Admin-017",
+      "LVL-Sale-024"
+    ]
+  },
+  "SPECIES_DRAGONAIR": {
+    "maps": [
+      "MAP_SAFARI_ZONE_WEST"
+    ],
+    "questions": [
+      "NRole-Actuary-001",
+      "NRole-Reg-001",
+      "NRole-Res-001",
+      "RISK-TRA-004",
+      "ROLE-Reg-001",
+      "ROLE-Reg-013"
+    ]
+  },
+  "SPECIES_DRATINI": {
+    "maps": [
+      "MAP_SAFARI_ZONE_WEST"
+    ],
+    "questions": [
+      "ROLE-TPA-015",
+      "CH29-Underwriting-004",
+      "CH29-Underwriting-007",
+      "CH29-Underwriting-022",
+      "CH29-Underwriting-026",
+      "LVL-Fut-030"
+    ]
+  },
+  "SPECIES_EXEGGCUTE": {
+    "maps": [
+      "MAP_SAFARI_ZONE_EAST"
+    ],
+    "questions": [
+      "NCH29-LG-001",
+      "NCH29-Med-001",
+      "NCH29-Rate-001",
+      "NCH29-Rate-002",
+      "NCH29-Rate-003",
+      "RISK-TRA-006"
+    ]
+  },
+  "SPECIES_KANGASKHAN": {
+    "maps": [
+      "MAP_SAFARI_ZONE_CENTER"
+    ],
+    "questions": [
+      "RISK-TRA-017",
+      "RISK-TRA-023",
+      "LVL-Calc-009",
+      "LVL-Calc-012",
+      "LVL-Strat-020",
+      "COB-ADM-008"
+    ]
+  },
+  "SPECIES_NIDORINA": {
+    "maps": [
+      "MAP_SAFARI_ZONE_NORTH"
+    ],
+    "questions": [
+      "COB-ADM-017",
+      "COB-ADM-022",
+      "COB-ADM-026",
+      "COB-CALC-009",
+      "COB-CALC-010",
+      "COB-CALC-011"
+    ]
+  },
+  "SPECIES_NIDORINO": {
+    "maps": [
+      "MAP_SAFARI_ZONE_NORTH"
+    ],
+    "questions": [
+      "COB-CALC-014",
+      "COB-CALC-018",
+      "COB-CALC-019",
+      "COB-CALC-023",
+      "COB-CALC-024",
+      "COB-CALC-027"
+    ]
+  },
+  "SPECIES_PARASECT": {
+    "maps": [
+      "MAP_CERULEAN_CAVE_1F"
+    ],
+    "questions": [
+      "COB-CRIT-015",
+      "COB-CRIT-016",
+      "COB-CRIT-028",
+      "COB-DEF-001",
+      "COB-DEF-029",
+      "COB-MED-006"
+    ]
+  },
+  "SPECIES_PINSIR": {
+    "maps": [
+      "MAP_SAFARI_ZONE_EAST"
+    ],
+    "questions": [
+      "COB-MED-007",
+      "COB-MED-021",
+      "COB-NAIC-003",
+      "COB-NAIC-004",
+      "COB-NAIC-005",
+      "COB-NAIC-020"
+    ]
+  },
+  "SPECIES_RHYHORN": {
+    "maps": [
+      "MAP_SAFARI_ZONE_NORTH"
+    ],
+    "questions": [
+      "COB-NAIC-030",
+      "COB-SUB-002",
+      "COB-THEORY-012",
+      "COB-THEORY-013",
+      "COB-THEORY-025",
+      "CH29-Underwriting-003"
+    ]
+  },
+  "SPECIES_TAUROS": {
+    "maps": [
+      "MAP_SAFARI_ZONE_CENTER"
+    ],
+    "questions": [
+      "CH29-Underwriting-013",
+      "CH29-Underwriting-027",
+      "CH29-Underwriting-029",
+      "CH30-Select-003",
+      "CH30-Select-010",
+      "CH34-RA-003"
+    ]
+  },
+  "SPECIES_SCYTHER": {
+    "maps": [
+      "MAP_SAFARI_ZONE_EAST"
+    ],
+    "questions": [
+      "LVL-Reg-005",
+      "LVL-Reg-015",
+      "LVL-Reg-022",
+      "LVL-Strat-011",
+      "ROLE-Reg-008",
+      "ROLE-Reg-019"
+    ]
+  },
+  "SPECIES_VENOMOTH": {
+    "maps": [
+      "MAP_CERULEAN_CAVE_1F"
+    ],
+    "questions": [
+      "ROLE-Reg-022",
+      "CH34-RA-001",
+      "CH34-RA-004",
+      "CH34-RA-013",
+      "CH34-RA-014",
+      "CH34-RA-018"
+    ]
+  },
+  "SPECIES_RHYDON": {
+    "maps": [
+      "MAP_ROUTE23"
+    ],
+    "questions": [
+      "CH34-RA-020",
+      "CH34-RA-022",
+      "CH34-RA-027",
+      "CH34-RA-030",
+      "LVL-Calc-016",
+      "NCH34-RA-002"
+    ]
+  },
+  "SPECIES_CLOYSTER": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "CH29-Underwriting-008",
+      "CH29-Underwriting-012",
+      "CH29-Underwriting-019",
+      "CH30-Select-007",
+      "IE-Und-002",
+      "IE-Und-003"
+    ]
+  },
+  "SPECIES_KINGLER": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "IE-Und-005",
+      "IE-Und-006",
+      "IE-Und-008",
+      "IE-Und-009",
+      "IE-Und-010",
+      "IE-Und-013"
+    ]
+  },
+  "SPECIES_SEADRA": {
+    "maps": [
+      "MAP_ROUTE19"
+    ],
+    "questions": [
+      "IE-Und-015",
+      "IE-Und-016",
+      "IE-Und-017",
+      "IE-Und-018",
+      "IE-Und-023",
+      "IE-Und-024"
+    ]
+  },
+  "SPECIES_VAPOREON": {
+    "maps": [
+      "MAP_THREE_ISLAND_BERRY_FOREST"
+    ],
+    "questions": [
+      "IE-Und-025",
+      "IE-Und-028",
+      "IE-Und-030",
+      "LVL-Adv-027",
+      "LVL-Calc-007",
+      "LVL-Comp-003"
+    ]
+  },
+  "SPECIES_WARTORTLE": {
+    "maps": [
+      "MAP_SAFARI_ZONE_WEST"
+    ],
+    "questions": [
+      "LVL-Comp-019",
+      "LVL-Fund-001",
+      "LVL-Gen-010",
+      "NCH26-Fund-001",
+      "NCH26-Fund-002",
+      "ROLE-Fin-009"
+    ]
+  },
+  "SPECIES_TANGELA": {
+    "maps": [
+      "MAP_ROUTE15"
+    ],
+    "questions": [
+      "ROLE-Fin-028",
+      "ROLE-Fund-002",
+      "IE-Und-001",
+      "IE-Und-004",
+      "IE-Und-007",
+      "IE-Und-011"
+    ]
+  },
+  "SPECIES_LICKITUNG": {
+    "maps": [
+      "MAP_ROUTE14"
+    ],
+    "questions": [
+      "IE-Und-012",
+      "IE-Und-014",
+      "IE-Und-019",
+      "IE-Und-020",
+      "IE-Und-021",
+      "IE-Und-022"
+    ]
+  },
+  "SPECIES_EXEGGUTOR": {
+    "maps": [
+      "MAP_SAFARI_ZONE_EAST"
+    ],
+    "questions": [
+      "IE-Und-026",
+      "IE-Und-027",
+      "IE-Und-029",
+      "LVL-Calc-004",
+      "NCH26-Exp-001",
+      "NCH26-Exp-002"
+    ]
+  },
+  "SPECIES_CLEFABLE": {
+    "maps": [
+      "MAP_MT_MOON_B2F"
+    ],
+    "questions": [
+      "NCH26-Exp-003",
+      "NCH26-Retro-001",
+      "NCH26-Retro-002",
+      "NCH26-Retro-003",
+      "LVL-Calc-002",
+      "LVL-Calc-029"
+    ]
+  },
+  "SPECIES_WIGGLYTUFF": {
+    "maps": [
+      "MAP_ROUTE3"
+    ],
+    "questions": [
+      "LVL-Comp-026",
+      "LVL-Risk-008",
+      "LVL-Sale-023",
+      "NLF-StopLoss-001",
+      "NStopLoss-Agg-001",
+      "NStopLoss-Basis-001"
+    ]
+  },
+  "SPECIES_SLOWBRO": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "NStopLoss-Calc-001",
+      "NStopLoss-Laser-001",
+      "NStopLoss-Lev-001",
+      "NStopLoss-Manual-001",
+      "NStopLoss-Res-001",
+      "NStopLoss-Risk-001"
+    ]
+  },
+  "SPECIES_MUK": {
+    "maps": [
+      "MAP_POKEMON_MANSION_1F"
+    ],
+    "questions": [
+      "ROLE-Res-012",
+      "ROLE-Res-021",
+      "ROLE-Stop-003",
+      "ROLE-Stop-004",
+      "ROLE-Stop-006",
+      "ROLE-Stop-011"
+    ]
+  },
+  "SPECIES_WEEZING": {
+    "maps": [
+      "MAP_POKEMON_MANSION_1F"
+    ],
+    "questions": [
+      "ROLE-Stop-014",
+      "ROLE-Stop-018",
+      "ROLE-Stop-020",
+      "ROLE-Stop-023",
+      "ROLE-Stop-024",
+      "ROLE-Stop-025"
+    ]
+  },
+  "SPECIES_NINETALES": {
+    "maps": [
+      "MAP_ROUTE7"
+    ],
+    "questions": [
+      "ROLE-Stop-026",
+      "ROLE-Stop-027",
+      "ROLE-Und-007",
+      "ROLE-Und-017",
+      "ROLE-Und-030",
+      "RISK-TRA-001"
+    ]
+  },
+  "SPECIES_ARCANINE": {
+    "maps": [
+      "MAP_ROUTE8"
+    ],
+    "questions": [
+      "RISK-TRA-002",
+      "RISK-TRA-005",
+      "RISK-TRA-007",
+      "RISK-TRA-009",
+      "RISK-TRA-010",
+      "RISK-TRA-011"
+    ]
+  },
+  "SPECIES_FLAREON": {
+    "maps": [
+      "MAP_MT_EMBER_EXTERIOR"
+    ],
+    "questions": [
+      "RISK-TRA-013",
+      "RISK-TRA-014",
+      "RISK-TRA-015",
+      "RISK-TRA-016",
+      "RISK-TRA-018",
+      "RISK-TRA-020"
+    ]
+  },
+  "SPECIES_PORYGON": {
+    "maps": [
+      "MAP_SILPH_CO_1F"
+    ],
+    "questions": [
+      "RISK-TRA-022",
+      "RISK-TRA-024",
+      "RISK-TRA-025",
+      "RISK-TRA-027",
+      "RISK-TRA-028",
+      "ROLE-Net-010"
+    ]
+  },
+  "SPECIES_TENTACRUEL": {
+    "maps": [
+      "MAP_ROUTE21_NORTH"
+    ],
+    "questions": [
+      "ROLE-Und-029",
+      "CA07-Calc-004",
+      "CA07-Calc-005",
+      "CA07-Calc-011",
+      "CA07-Calc-024",
+      "CA07-Calc-027"
+    ]
+  },
+  "SPECIES_PONYTA": {
+    "maps": [
+      "MAP_MT_EMBER_EXTERIOR"
+    ],
+    "questions": [
+      "CA07-Comm-030",
+      "CA07-Design-008",
+      "CA07-Design-026",
+      "CA07-Elig-017",
+      "CA07-Exec-010",
+      "CA07-Exec-019"
+    ]
+  },
+  "SPECIES_RAPIDASH": {
+    "maps": [
+      "MAP_MT_EMBER_EXTERIOR"
+    ],
+    "questions": [
+      "CA07-Exec-020",
+      "CA07-Fund-028",
+      "CA07-HSA-001",
+      "CA07-HSA-002",
+      "CA07-HSA-003",
+      "CA07-HSA-012"
+    ]
+  },
+  "SPECIES_MR_MIME": {
+    "maps": [
+      "MAP_SAFFRON_CITY"
+    ],
+    "questions": [
+      "CA07-HSA-013",
+      "CA07-HSA-021",
+      "CA07-HSA-023",
+      "CA07-Pers-025",
+      "CA07-Personal-006",
+      "CA07-Personal-016"
+    ]
+  },
+  "SPECIES_ALAKAZAM": {
+    "maps": [
+      "MAP_SAFFRON_CITY"
+    ],
+    "questions": [
+      "CA07-Retire-022",
+      "CA07-Strat-007",
+      "CA07-Strat-014",
+      "CA07-Strat-018",
+      "CA07-Tax-029",
+      "CA07-Term-015"
+    ]
+  },
+  "SPECIES_MAGMAR": {
+    "maps": [],
+    "questions": [
+      "CA07-Theory-009",
+      "GH101-2-001",
+      "GH101-2-002",
+      "GH101-2-003",
+      "GH101-2-004",
+      "GH101-2-005"
+    ]
+  },
+  "SPECIES_CHARMELEON": {
+    "maps": [
+      "MAP_SSANNE_EXTERIOR"
+    ],
+    "questions": [
+      "GH101-2-006",
+      "GH101-2-007",
+      "GH101-2-018",
+      "GH101-2-019",
+      "GH101-2-031",
+      "GH101-24-008"
+    ]
+  },
+  "SPECIES_NIDOQUEEN": {
+    "maps": [
+      "MAP_ROUTE22"
+    ],
+    "questions": [
+      "GH101-24-009",
+      "GH101-24-010",
+      "GH101-24-011",
+      "GH101-24-012",
+      "GH101-24-013",
+      "GH101-24-014"
+    ]
+  },
+  "SPECIES_NIDOKING": {
+    "maps": [
+      "MAP_ROUTE23"
+    ],
+    "questions": [
+      "GH101-24-015",
+      "GH101-24-016",
+      "GH101-24-017",
+      "GH101-24-020",
+      "GH101-24-021",
+      "GH101-24-022"
+    ]
+  },
+  "SPECIES_MACHOKE": {
+    "maps": [
+      "MAP_VICTORY_ROAD_1F"
+    ],
+    "questions": [
+      "GH101-24-023",
+      "GH101-24-024",
+      "GH101-24-025",
+      "GH101-24-026",
+      "GH101-24-027",
+      "GH101-24-028"
+    ]
+  },
+  "SPECIES_CHARIZARD": {
+    "maps": [
+      "MAP_MT_EMBER_EXTERIOR"
+    ],
+    "questions": [
+      "GH101-24-029",
+      "GH101-24-030",
+      "GH101-24-032",
+      "GH101-24-033",
+      "GH101-24-034",
+      "GH101-24-035"
+    ]
+  },
+  "SPECIES_GOLDUCK": {
+    "maps": [
+      "MAP_CERULEAN_CAVE_1F"
+    ],
+    "questions": [
+      "GH101-24-036",
+      "GH101-24-037",
+      "HDHP-ACA-016",
+      "HDHP-Acct-004",
+      "HDHP-Advoc-015",
+      "HDHP-Behav-007"
+    ]
+  },
+  "SPECIES_POLIWRATH": {
+    "maps": [
+      "MAP_THREE_ISLAND_BERRY_FOREST"
+    ],
+    "questions": [
+      "HDHP-Burden-029",
+      "HDHP-Cost-024",
+      "HDHP-Crit-020",
+      "HDHP-DPC-011",
+      "HDHP-Def-002",
+      "HDHP-Drug-009"
+    ]
+  },
+  "SPECIES_HYPNO": {
+    "maps": [
+      "MAP_CERULEAN_CAVE_1F"
+    ],
+    "questions": [
+      "HDHP-Emb-023",
+      "HDHP-Ftr-022",
+      "HDHP-Fund-019",
+      "HDHP-Fut-030",
+      "HDHP-Hist-001",
+      "HDHP-Indiv-025"
+    ]
+  },
+  "SPECIES_SNORLAX": {
+    "maps": [
+      "MAP_ROUTE12"
+    ],
+    "questions": [
+      "HDHP-Limit-010",
+      "HDHP-Math-006",
+      "HDHP-Math-012",
+      "HDHP-Mech-003",
+      "HDHP-Medi-026",
+      "HDHP-OTC-028"
+    ]
+  },
+  "SPECIES_VENUSAUR": {
+    "maps": [
+      "MAP_SAFARI_ZONE_WEST"
+    ],
+    "questions": [
+      "HDHP-Port-017",
+      "HDHP-Prob-018",
+      "HDHP-Ret-027",
+      "HDHP-Select-008",
+      "HDHP-Stack-014",
+      "HDHP-Tax-005"
+    ]
+  },
+  "SPECIES_IVYSAUR": {
+    "maps": [
+      "MAP_PEWTER_CITY"
+    ],
+    "questions": [
+      "HDHP-Trans-021",
+      "HDHP-Trend-013",
+      "PE-PrivateEx-001",
+      "PE-PrivateEx-002",
+      "PE-PrivateEx-003",
+      "PE-PrivateEx-004"
+    ]
+  },
+  "SPECIES_DUNSPARCE": {
+    "maps": [],
+    "questions": [
+      "PE-PrivateEx-005",
+      "PE-PrivateEx-006",
+      "PE-PrivateEx-007",
+      "PE-PrivateEx-008",
+      "PE-PrivateEx-009",
+      "PE-PrivateEx-010"
+    ]
+  },
+  "SPECIES_GOLBAT": {
+    "maps": [
+      "MAP_VICTORY_ROAD_1F"
+    ],
+    "questions": [
+      "PE-PrivateEx-011",
+      "PE-PrivateEx-012",
+      "PE-PrivateEx-013",
+      "PE-PrivateEx-014",
+      "PE-PrivateEx-015",
+      "PE-PrivateEx-016"
+    ]
+  },
+  "SPECIES_JYNX": {
+    "maps": [
+      "MAP_SEAFOAM_ISLANDS_1F"
+    ],
+    "questions": [
+      "PE-PrivateEx-017",
+      "PE-PrivateEx-018",
+      "PE-PrivateEx-019",
+      "PE-PrivateEx-020",
+      "PE-PrivateEx-021",
+      "PE-PrivateEx-022"
+    ]
+  },
+  "SPECIES_SEEL": {
+    "maps": [
+      "MAP_SEAFOAM_ISLANDS_1F"
+    ],
+    "questions": [
+      "PE-PrivateEx-023",
+      "PE-PrivateEx-024",
+      "PE-PrivateEx-025",
+      "PE-PrivateEx-026",
+      "PE-PrivateEx-027",
+      "PE-PrivateEx-028"
+    ]
+  },
+  "SPECIES_OMASTAR": {
+    "maps": [
+      "MAP_CINNABAR_ISLAND"
+    ],
+    "questions": [
+      "PE-PrivateEx-029",
+      "PE-PrivateEx-030",
+      "REC-Math-005",
+      "REC-Math-009",
+      "REC-Math-010",
+      "REC-Math-011"
+    ]
+  },
+  "SPECIES_KABUTOPS": {
+    "maps": [
+      "MAP_CINNABAR_ISLAND"
+    ],
+    "questions": [
+      "REC-Math-013",
+      "REC-Math-015",
+      "REC-Math-021",
+      "REC-Math-022",
+      "REC-Math-025",
+      "REC-Math-029"
+    ]
+  },
+  "SPECIES_DEWGONG": {
+    "maps": [
+      "MAP_SEAFOAM_ISLANDS_1F"
+    ],
+    "questions": [
+      "REC-Regulatory-002",
+      "REC-Regulatory-004",
+      "REC-Regulatory-007",
+      "REC-Regulatory-017",
+      "REC-Regulatory-019",
+      "REC-Regulatory-023"
+    ]
+  },
+  "SPECIES_BLASTOISE": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "REC-Regulatory-027",
+      "REC-Regulatory-030",
+      "REC-Strategy-001",
+      "REC-Strategy-003",
+      "REC-Strategy-006",
+      "REC-Strategy-008"
+    ]
+  },
+  "SPECIES_LAPRAS": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "REC-Strategy-012",
+      "REC-Strategy-014",
+      "REC-Strategy-016",
+      "REC-Strategy-018",
+      "REC-Strategy-020",
+      "REC-Strategy-024"
+    ]
+  },
+  "SPECIES_JOLTEON": {
+    "maps": [
+      "MAP_POWER_PLANT"
+    ],
+    "questions": [
+      "REC-Strategy-026",
+      "REC-Strategy-028",
+      "STRAT-Ben-001",
+      "STRAT-Ben-002",
+      "STRAT-Ben-003",
+      "STRAT-Ben-004"
+    ]
+  },
+  "SPECIES_MAGNEMITE": {
+    "maps": [
+      "MAP_POWER_PLANT"
+    ],
+    "questions": [
+      "STRAT-Ben-005",
+      "STRAT-Ben-006",
+      "STRAT-Ben-007",
+      "STRAT-Ben-008",
+      "STRAT-Ben-009",
+      "STRAT-Ben-010"
+    ]
+  },
+  "SPECIES_MAGNETON": {
+    "maps": [
+      "MAP_POWER_PLANT"
+    ],
+    "questions": [
+      "STRAT-Ben-011",
+      "STRAT-Ben-012",
+      "STRAT-Ben-013",
+      "STRAT-Ben-014",
+      "STRAT-Ben-015",
+      "STRAT-Ben-016"
+    ]
+  },
+  "SPECIES_RAICHU": {
+    "maps": [
+      "MAP_POWER_PLANT"
+    ],
+    "questions": [
+      "STRAT-Ben-017",
+      "STRAT-Ben-018",
+      "STRAT-Ben-019",
+      "STRAT-Ben-020",
+      "STRAT-Ben-021",
+      "STRAT-Ben-022"
+    ]
+  },
+  "SPECIES_ZAPDOS": {
+    "maps": [
+      "MAP_POWER_PLANT"
+    ],
+    "questions": [
+      "STRAT-Ben-023",
+      "STRAT-Ben-024",
+      "STRAT-Ben-025",
+      "STRAT-Ben-026",
+      "STRAT-Ben-027",
+      "STRAT-Ben-028"
+    ]
+  },
+  "SPECIES_DRAGONITE": {
+    "maps": [
+      "MAP_FIVE_ISLAND_WATER_LABYRINTH"
+    ],
+    "questions": [
+      "STRAT-Ben-029",
+      "STRAT-Ben-030",
+      "CH29-Underwriting-006",
+      "CH29-Underwriting-010",
+      "CH30-Select-001",
+      "CH30-Select-004"
+    ]
+  },
+  "SPECIES_ARBOK": {
+    "maps": [
+      "MAP_VICTORY_ROAD_1F"
+    ],
+    "questions": [
+      "CH30-Select-005",
+      "CH30-Select-006",
+      "CH30-Select-011",
+      "CH30-Select-012",
+      "CH30-Select-016",
+      "CH30-Select-018"
+    ]
+  },
+  "SPECIES_PRIMEAPE": {
+    "maps": [
+      "MAP_ROUTE22"
+    ],
+    "questions": [
+      "CH30-Select-019",
+      "CH30-Select-020",
+      "CH30-Select-022",
+      "CH30-Select-023",
+      "CH30-Select-025",
+      "CH30-Select-026"
+    ]
+  },
+  "SPECIES_SANDSLASH": {
+    "maps": [],
+    "questions": [
+      "CH30-Select-027",
+      "CH30-Select-028",
+      "CH30-Select-029",
+      "LVL-Risk-018",
+      "LVL-Strat-006",
+      "LVL-Strat-014"
+    ]
+  },
+  "SPECIES_AERODACTYL": {
+    "maps": [
+      "MAP_CINNABAR_ISLAND"
+    ],
+    "questions": [
+      "LVL-Strat-028",
+      "NCH30-Sel-001",
+      "NCH30-Sel-002",
+      "NCH30-Sel-003",
+      "CH22-Theory-014",
+      "NCH20-Pricing-001"
+    ]
+  },
+  "SPECIES_GOLEM": {
+    "maps": [
+      "MAP_VICTORY_ROAD_1F"
+    ],
+    "questions": [
+      "NCH20-Pricing-002",
+      "NCH20-Pricing-003",
+      "NCH20-Pricing-004",
+      "NCH20-Pricing-005",
+      "NCH20-Pricing-006",
+      "CH05-IDS-017"
+    ]
+  },
+  "SPECIES_MAROWAK": {
+    "maps": [
+      "MAP_VICTORY_ROAD_1F"
+    ],
+    "questions": [
+      "CH05-Net-008",
+      "CH05-Net-024",
+      "CH05-Tier-014",
+      "CH05-APC-027",
+      "CH05-Bonus-006",
+      "CH05-Cap-007"
+    ]
+  },
+  "SPECIES_MACHAMP": {
+    "maps": [
+      "MAP_SILPH_CO_1F"
+    ],
+    "questions": [
+      "CH05-Critique-011",
+      "CH05-Ethics-016",
+      "CH05-Fee-022",
+      "CH05-Prov-002",
+      "CH05-Prov-005",
+      "CH05-Prov-012"
+    ]
+  },
+  "SPECIES_HITMONLEE": {
+    "maps": [
+      "MAP_SAFFRON_CITY"
+    ],
+    "questions": [
+      "CH05-Prov-023",
+      "CH05-RBP-004",
+      "CH05-Spec-013",
+      "CH30-Select-024",
+      "CH30-Select-030",
+      "CH30-Select-009"
+    ]
+  },
+  "SPECIES_ELECTRODE": {
+    "maps": [
+      "MAP_SILPH_CO_1F"
+    ],
+    "questions": [
+      "CH30-Select-013",
+      "CH30-Select-014",
+      "CH30-Select-015",
+      "CH30-Select-017",
+      "CH30-Select-021",
+      "CH29-Underwriting-015"
+    ]
+  },
+  "SPECIES_HITMONCHAN": {
+    "maps": [
+      "MAP_SAFFRON_CITY"
+    ],
+    "questions": [
+      "CH29-Underwriting-014",
+      "CH29-Underwriting-016",
+      "CH29-Underwriting-028",
+      "CH29-Underwriting-011",
+      "CH29-Underwriting-017",
+      "CH29-Underwriting-025"
+    ]
+  }
+}

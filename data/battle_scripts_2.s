@@ -96,6 +96,23 @@ BattleScript_CaughtPokemonDone::
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
 
+@ Quiz capture - skip nickname prompt and Pokedex to streamline flow
+BattleScript_QuizCapture::
+	printstring STRINGID_PLAYERUSEDITEM
+	handleballthrow
+
+@ Called after successful quiz capture ball throw
+@ Simplified flow: "Gotcha!" -> give mon -> "[Pokemon] added to party/box" -> done
+BattleScript_QuizCaptureSuccess::
+	incrementgamestat GAME_STAT_POKEMON_CAPTURES
+	printstring STRINGID_GOTCHAPKMNCAUGHT
+	waitmessage B_WAIT_TIME_LONG
+	givecaughtmon
+	printfromtable gCaughtMonStringIds
+	waitmessage B_WAIT_TIME_LONG
+	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
+	finishturn
+
 BattleScript_OldMan_Pokedude_CaughtMessage::
 	printstring STRINGID_GOTCHAPKMNCAUGHT2
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT

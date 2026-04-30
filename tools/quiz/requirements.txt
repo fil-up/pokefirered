@@ -1,0 +1,12 @@
+# Quiz Build Tools Requirements
+# Python 3.8+ required (uses typing features)
+#
+# No external dependencies - uses only stdlib:
+# - csv
+# - json
+# - argparse
+# - pathlib
+# - typing
+# - collections
+# - re
+# - sys

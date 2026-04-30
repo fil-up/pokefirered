@@ -16,8 +16,10 @@
 #include "constants/maps.h"
 #include "constants/abilities.h"
 #include "constants/items.h"
+#include "quiz/quiz.h"
 
 #define MAX_ENCOUNTER_RATE 1600
+#define MAX_REROLL_ATTEMPTS 10
 
 #define HEADER_NONE 0xFFFF
 
@@ -270,33 +272,70 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo * info, u8 area, u8
 {
     u8 slot = 0;
     u8 level;
-    switch (area)
+    u8 attempts;
+    u16 species;
+    
+    // Reroll loop to skip cleared species (max 10 attempts)
+    for (attempts = 0; attempts < MAX_REROLL_ATTEMPTS; attempts++)
     {
-    case WILD_AREA_LAND:
-        slot = ChooseWildMonIndex_Land();
-        break;
-    case WILD_AREA_WATER:
-        slot = ChooseWildMonIndex_WaterRock();
-        break;
-    case WILD_AREA_ROCKS:
-        slot = ChooseWildMonIndex_WaterRock();
-        break;
+        switch (area)
+        {
+        case WILD_AREA_LAND:
+            slot = ChooseWildMonIndex_Land();
+            break;
+        case WILD_AREA_WATER:
+            slot = ChooseWildMonIndex_WaterRock();
+            break;
+        case WILD_AREA_ROCKS:
+            slot = ChooseWildMonIndex_WaterRock();
+            break;
+        }
+        
+        species = info->wildPokemon[slot].species;
+        
+        // If species is not cleared, use it
+        if (!Quiz_IsSpeciesCleared(species))
+            break;
     }
+    
+    // All attempts exhausted (all species in area cleared) - skip encounter
+    if (attempts >= MAX_REROLL_ATTEMPTS)
+        return FALSE;
+    
     level = ChooseWildMonLevel(&info->wildPokemon[slot]);
     if (flags == WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
     {
         return FALSE;
     }
-    GenerateWildMon(info->wildPokemon[slot].species, level, slot);
+    GenerateWildMon(species, level, slot);
     return TRUE;
 }
 
 static u16 GenerateFishingEncounter(const struct WildPokemonInfo * info, u8 rod)
 {
-    u8 slot = ChooseWildMonIndex_Fishing(rod);
-    u8 level = ChooseWildMonLevel(&info->wildPokemon[slot]);
-    GenerateWildMon(info->wildPokemon[slot].species, level, slot);
-    return info->wildPokemon[slot].species;
+    u8 slot;
+    u8 level;
+    u16 species;
+    u8 attempts;
+    
+    // Reroll loop to skip cleared species (max 10 attempts)
+    for (attempts = 0; attempts < MAX_REROLL_ATTEMPTS; attempts++)
+    {
+        slot = ChooseWildMonIndex_Fishing(rod);
+        species = info->wildPokemon[slot].species;
+        
+        // If species is not cleared, use it
+        if (!Quiz_IsSpeciesCleared(species))
+            break;
+    }
+    
+    // All attempts exhausted (all fish species cleared) - return SPECIES_NONE
+    if (attempts >= MAX_REROLL_ATTEMPTS)
+        return SPECIES_NONE;
+    
+    level = ChooseWildMonLevel(&info->wildPokemon[slot]);
+    GenerateWildMon(species, level, slot);
+    return species;
 }
 
 static bool8 DoWildEncounterRateDiceRoll(u16 encounterRate)
@@ -518,7 +557,12 @@ bool8 DoesCurrentMapHaveFishingMons(void)
 
 void FishingWildEncounter(u8 rod)
 {
-    GenerateFishingEncounter(gWildMonHeaders[GetCurrentMapWildMonHeaderId()].fishingMonsInfo, rod);
+    u16 species = GenerateFishingEncounter(gWildMonHeaders[GetCurrentMapWildMonHeaderId()].fishingMonsInfo, rod);
+    
+    // If all fish species are cleared, skip the battle
+    if (species == SPECIES_NONE)
+        return;
+    
     IncrementGameStat(GAME_STAT_FISHING_CAPTURES);
     StartWildBattle();
 }

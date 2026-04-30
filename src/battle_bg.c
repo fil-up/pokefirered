@@ -10,6 +10,7 @@
 #include "overworld.h"
 #include "text_window.h"
 #include "trig.h"
+#include "quiz/quiz.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
@@ -364,6 +365,24 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] = {
         .height = 4,
         .paletteNum = 7,
         .baseBlock = 0x090
+    },
+    [B_WIN_QUIZ] = {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 21,  // Shifted down 1 tile from top (when gBattle_BG0_Y=160)
+        .width = 28,
+        .height = 6,       // 6 tiles (48 pixels) - fits 3 lines comfortably
+        .paletteNum = 0,
+        .baseBlock = 0x340
+    },
+    [B_WIN_QUIZ_ANSWERS] = {
+        .bg = 0,
+        .tilemapLeft = 1,
+        .tilemapTop = 41,  // Shifted down 1 tile from top (when gBattle_BG0_Y=320)
+        .width = 28,
+        .height = 6,       // 6 tiles (48 pixels) - fits 3 lines comfortably
+        .paletteNum = 0,
+        .baseBlock = 0x340 // Shared with B_WIN_QUIZ (mutually exclusive)
     },
     DUMMY_WIN_TEMPLATE
 };

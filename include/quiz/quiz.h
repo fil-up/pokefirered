@@ -3,7 +3,7 @@
 
 #include "global.h"
 #include "constants/battle.h"  // For B_WIN_QUIZ
-#include "quiz/section_config.h"
+// Note: section_config.h removed in Phase 15 (per-species questions)
 
 // Quiz state constants
 #define QUIZ_STATE_NONE             0
@@ -41,22 +41,16 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId);
 enum QuizTurnResult Quiz_GetTurnResult(void);
 void Quiz_ClearTurnResult(void);
 
-// Save data functions (use current section internally)
+// Save data functions (global species tracking - Phase 15)
 void Quiz_InitSaveData(void);
-u8 Quiz_GetMasteryMask(u16 species);
-void Quiz_SetMasteryMask(u16 species, u8 mask);
+u8 Quiz_GetMasteryCount(u16 species);
+void Quiz_SetMasteryCount(u16 species, u8 count);
 u8 Quiz_GetSpeciesState(u16 species);
-void Quiz_SetSpeciesState(u16 species, u8 state);
+void Quiz_SetSpeciesCleared(u16 species, bool8 cleared);
 
-// Section-aware save data functions (V2)
-void Quiz_InitSaveDataV2(void);
-void Quiz_MigrateSaveData(void);
-u8 Quiz_GetMasteryMaskInSection(u16 species, u8 section);
-void Quiz_SetMasteryMaskInSection(u16 species, u8 section, u8 mask);
-u8 Quiz_GetSpeciesStateInSection(u16 species, u8 section);
-void Quiz_SetSpeciesStateInSection(u16 species, u8 section, u8 state);
-bool8 Quiz_IsSpeciesClearedInSection(u16 species, u8 section);
-void Quiz_SetSpeciesClearedInSection(u16 species, u8 section, bool8 cleared);
+// Legacy aliases for compatibility
+#define Quiz_GetMasteryMask Quiz_GetMasteryCount
+#define Quiz_SetMasteryMask Quiz_SetMasteryCount
 
 // Progress display functions
 void Quiz_GetProgress(u8 *current, u8 *total);

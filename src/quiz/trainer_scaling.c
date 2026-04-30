@@ -75,6 +75,7 @@ static const u16 sLegendarySpecies[] =
     SPECIES_RAYQUAZA,
     SPECIES_JIRACHI,
     SPECIES_DEOXYS,
+    SPECIES_SNORLAX,  // Treated as legendary for quiz purposes
 };
 
 static const u32 sSpecialBattleTypes[] =

@@ -23,6 +23,7 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
+#include "quiz/quiz_hooks.h"
 
 static void PlayerHandleGetMonData(void);
 static void PlayerHandleSetMonData(void);
@@ -83,6 +84,7 @@ static void PlayerCmdEnd(void);
 
 static void PlayerBufferRunCommand(void);
 static void HandleInputChooseTarget(void);
+static void HandleExplanationWait(void);
 static void MoveSelectionDisplayPpNumber(void);
 static void MoveSelectionDisplayPpString(void);
 static void MoveSelectionDisplayMoveType(void);
@@ -173,6 +175,11 @@ static const u8 sTargetIdentities[] = { B_POSITION_PLAYER_LEFT, B_POSITION_PLAYE
 // unknown unused data
 static const u8 sUnused[] = { 0x48, 0x48, 0x20, 0x5a, 0x50, 0x50, 0x50, 0x58 };
 
+// POKE-PALACE: Saved move selection state for explanation wait
+static EWRAM_DATA u8 sSavedMoveSelection = 0;
+static EWRAM_DATA u8 sSavedTarget = 0;
+static EWRAM_DATA bool8 sExplanationDisplayed = FALSE;
+
 void BattleControllerDummy(void)
 {
 }
@@ -224,6 +231,15 @@ static void HandleInputChooseAction(void)
     DoBounceEffect(gActiveBattler, BOUNCE_MON, 7, 1);
     if (JOY_NEW(A_BUTTON))
     {
+        // If waiting for explanation acknowledgment, dismiss it and show the question
+        if (QuizHooks_IsWaitingForExplanation())
+        {
+            PlaySE(SE_SELECT);
+            QuizHooks_AcknowledgeExplanation();
+            QuizHooks_OnCommandMenuShown();  // Now display the next question
+            return;
+        }
+        
         PlaySE(SE_SELECT);
 
         switch (gActionSelectionCursor[gActiveBattler])
@@ -307,6 +323,11 @@ static void HandleInputChooseAction(void)
     {
         SwapHpBarsWithHpText();
     }
+    else if (JOY_NEW(R_BUTTON))
+    {
+        // Scroll quiz text with R button
+        QuizHooks_OnScrollPressed();
+    }
 }
 
 // Unused
@@ -339,9 +360,21 @@ static void HandleInputChooseTarget(void)
     {
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
-        BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler] | (gMultiUsePlayerCursor << 8));
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
-        PlayerBufferExecCompleted();
+        
+        // POKE-PALACE: Check if we need to show explanation first
+        if (QuizHooks_IsWaitingForExplanation())
+        {
+            sSavedMoveSelection = gMoveSelectionCursor[gActiveBattler];
+            sSavedTarget = gMultiUsePlayerCursor;
+            sExplanationDisplayed = FALSE;
+            gBattlerControllerFuncs[gActiveBattler] = HandleExplanationWait;
+        }
+        else
+        {
+            BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler] | (gMultiUsePlayerCursor << 8));
+            PlayerBufferExecCompleted();
+        }
     }
     else if (JOY_NEW(B_BUTTON))
     {
@@ -434,6 +467,34 @@ static void HandleInputChooseTarget(void)
     }
 }
 
+// POKE-PALACE: Wait for player to acknowledge explanation before move execution
+static void HandleExplanationWait(void)
+{
+    // First frame: display the explanation if not already shown
+    if (!sExplanationDisplayed)
+    {
+        QuizHooks_ShowPendingExplanation();
+        sExplanationDisplayed = TRUE;
+    }
+    
+    // Handle A button to acknowledge and proceed with move
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        QuizHooks_AcknowledgeExplanation();
+        sExplanationDisplayed = FALSE;
+        
+        // Now proceed with the saved move selection
+        BtlController_EmitTwoReturnValues(1, 10, sSavedMoveSelection | (sSavedTarget << 8));
+        PlayerBufferExecCompleted();
+    }
+    // Handle R button to scroll explanation pages
+    else if (JOY_NEW(R_BUTTON))
+    {
+        QuizHooks_OnScrollPressed();
+    }
+}
+
 void HandleInputChooseMove(void)
 {
     bool32 canSelectTarget = FALSE;
@@ -445,6 +506,7 @@ void HandleInputChooseMove(void)
         u8 moveTarget;
 
         PlaySE(SE_SELECT);
+        QuizHooks_OnMoveConfirmed(gMoveSelectionCursor[gActiveBattler], moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]);
         if (moveInfo->moves[gMoveSelectionCursor[gActiveBattler]] == MOVE_CURSE)
         {
             if (moveInfo->monType1 != TYPE_GHOST && moveInfo->monType2 != TYPE_GHOST)
@@ -485,8 +547,19 @@ void HandleInputChooseMove(void)
         BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
         if (!canSelectTarget)
         {
-            BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler] | (gMultiUsePlayerCursor << 8));
-            PlayerBufferExecCompleted();
+            // POKE-PALACE: Check if we need to show explanation first
+            if (QuizHooks_IsWaitingForExplanation())
+            {
+                sSavedMoveSelection = gMoveSelectionCursor[gActiveBattler];
+                sSavedTarget = gMultiUsePlayerCursor;
+                sExplanationDisplayed = FALSE;
+                gBattlerControllerFuncs[gActiveBattler] = HandleExplanationWait;
+            }
+            else
+            {
+                BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler] | (gMultiUsePlayerCursor << 8));
+                PlayerBufferExecCompleted();
+            }
         }
         else
         {
@@ -519,6 +592,7 @@ void HandleInputChooseMove(void)
             MoveSelectionDisplayPpNumber();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
+            QuizHooks_OnMoveCursorChanged(gMoveSelectionCursor[gActiveBattler], moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]);
         }
     }
     else if (JOY_NEW(DPAD_RIGHT))
@@ -533,6 +607,7 @@ void HandleInputChooseMove(void)
             MoveSelectionDisplayPpNumber();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
+            QuizHooks_OnMoveCursorChanged(gMoveSelectionCursor[gActiveBattler], moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]);
         }
     }
     else if (JOY_NEW(DPAD_UP))
@@ -546,6 +621,7 @@ void HandleInputChooseMove(void)
             MoveSelectionDisplayPpNumber();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
+            QuizHooks_OnMoveCursorChanged(gMoveSelectionCursor[gActiveBattler], moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]);
         }
     }
     else if (JOY_NEW(DPAD_DOWN))
@@ -560,6 +636,7 @@ void HandleInputChooseMove(void)
             MoveSelectionDisplayPpNumber();
             MoveSelectionDisplayMoveType();
             BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
+            QuizHooks_OnMoveCursorChanged(gMoveSelectionCursor[gActiveBattler], moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]);
         }
     }
     else if (JOY_NEW(SELECT_BUTTON))
@@ -575,6 +652,11 @@ void HandleInputChooseMove(void)
             BattlePutTextOnWindow(gText_BattleSwitchWhich, B_WIN_SWITCH_PROMPT);
             gBattlerControllerFuncs[gActiveBattler] = HandleMoveSwitching;
         }
+    }
+    else if (JOY_NEW(R_BUTTON))
+    {
+        // Scroll quiz text with R button
+        QuizHooks_OnScrollPressed();
     }
 }
 
@@ -1290,6 +1372,10 @@ static void FreeMonSpriteAfterSwitchOutAnim(void)
 
 static void CompleteOnInactiveTextPrinter2(void)
 {
+    // Quiz: Allow R-button scrolling of explanation while waiting for message
+    if (JOY_NEW(R_BUTTON) && QuizHooks_IsWaitingForExplanation())
+        QuizHooks_OnScrollPressed();
+    
     if (!IsTextPrinterActive(0))
         PlayerBufferExecCompleted();
 }
@@ -1386,7 +1472,10 @@ static void MoveSelectionDisplayMoveNames(void)
 
 static void MoveSelectionDisplayPpString(void)
 {
-    StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
+    if (QuizHooks_IsQuizBattle())
+        StringCopy(gDisplayedStringBattle, gText_MoveInterfaceProgress);
+    else
+        StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP);
 }
 
@@ -1398,10 +1487,29 @@ static void MoveSelectionDisplayPpNumber(void)
     if (gBattleBufferA[gActiveBattler][2] == TRUE) // check if we didn't want to display pp number
         return;
     SetPpNumbersPaletteInMoveSelection();
-    moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
-    txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
-    *txtPtr = CHAR_SLASH;
-    ConvertIntToDecimalStringN(++txtPtr, moveInfo->maxPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
+    
+    if (QuizHooks_IsQuizBattle())
+    {
+        u8 current, total;
+        u8 encounterType = QuizHooks_GetEncounterType();
+        
+        // Capture/Gym show encounter progress; Wild/Trainer show mastery progress
+        if (encounterType == QUIZ_ENCOUNTER_CAPTURE || encounterType == QUIZ_ENCOUNTER_GYM)
+            QuizHooks_GetProgress(&current, &total);
+        else
+            QuizHooks_GetMasteryProgress(&current, &total);
+        
+        txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, current, STR_CONV_MODE_RIGHT_ALIGN, 2);
+        *txtPtr = CHAR_SLASH;
+        ConvertIntToDecimalStringN(++txtPtr, total, STR_CONV_MODE_RIGHT_ALIGN, 2);
+    }
+    else
+    {
+        moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+        txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, moveInfo->currentPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
+        *txtPtr = CHAR_SLASH;
+        ConvertIntToDecimalStringN(++txtPtr, moveInfo->maxPp[gMoveSelectionCursor[gActiveBattler]], STR_CONV_MODE_RIGHT_ALIGN, 2);
+    }
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
 }
 
@@ -1410,12 +1518,42 @@ static void MoveSelectionDisplayMoveType(void)
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
 
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
-    *txtPtr++ = EXT_CTRL_CODE_BEGIN;
-    *txtPtr++ = 6;
-    *txtPtr++ = 1;
-    txtPtr = StringCopy(txtPtr, gText_MoveInterfaceDynamicColors);
-    StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
+    if (QuizHooks_IsQuizBattle())
+    {
+        const u8 *encounterLabel;
+        u8 encounterType = QuizHooks_GetEncounterType();
+        
+        switch (encounterType)
+        {
+        case QUIZ_ENCOUNTER_WILD:
+            encounterLabel = gText_QuizEncounterWild;
+            break;
+        case QUIZ_ENCOUNTER_CAPTURE:
+            encounterLabel = gText_QuizEncounterCapture;
+            break;
+        case QUIZ_ENCOUNTER_GYM:
+            encounterLabel = gText_QuizEncounterGym;
+            break;
+        case QUIZ_ENCOUNTER_TRAINER:
+            encounterLabel = gText_QuizEncounterTrainer;
+            break;
+        default:
+            encounterLabel = gText_QuizEncounterWild;
+            break;
+        }
+        
+        txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceDynamicColors);
+        StringCopy(txtPtr, encounterLabel);
+    }
+    else
+    {
+        txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
+        *txtPtr++ = EXT_CTRL_CODE_BEGIN;
+        *txtPtr++ = 6;
+        *txtPtr++ = 1;
+        txtPtr = StringCopy(txtPtr, gText_MoveInterfaceDynamicColors);
+        StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
+    }
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 
@@ -2421,6 +2559,9 @@ static void PlayerHandleChooseAction(void)
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
     BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
+    
+    // Show quiz question when command menu appears
+    QuizHooks_OnCommandMenuShown();
 }
 
 static void PlayerHandleUnknownYesNoBox(void)
@@ -2431,8 +2572,15 @@ static void HandleChooseMoveAfterDma3(void)
 {
     if (!IsDma3ManagerBusyWithBgCopy())
     {
+        struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+        
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = 320;
+        
+        // Show initial quiz answer prompt for the currently selected move
+        QuizHooks_OnMoveSelectionShown(gMoveSelectionCursor[gActiveBattler], 
+                                       moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]);
+        
         gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseMove;
     }
 }

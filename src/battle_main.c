@@ -42,6 +42,8 @@
 #include "constants/pokemon.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
+#include "quiz/quiz.h"
+#include "quiz/quiz_hooks.h"
 
 static void SpriteCB_UnusedDebugSprite(struct Sprite *sprite);
 static void HandleAction_UseMove(void);
@@ -2196,6 +2198,7 @@ void BeginBattleIntroDummy(void)
 void BeginBattleIntro(void)
 {
     BattleStartClearSetData();
+    QuizHooks_OnBattleInit();
     gBattleCommunication[1] = 0;
     gBattleMainFunc = BattleIntroGetMonsData;
 }
@@ -3406,6 +3409,15 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
     u8 holdEffectParam = 0;
     u16 moveBattler1 = 0, moveBattler2 = 0;
 
+    // Quiz mode: player always goes first
+    if (QuizHooks_ShouldForcePlayerFirst())
+    {
+        if (GetBattlerSide(battler1) == B_SIDE_PLAYER)
+            return 0; // battler1 (player) goes first
+        if (GetBattlerSide(battler2) == B_SIDE_PLAYER)
+            return 1; // battler2 (player) goes first
+    }
+
     if (WEATHER_HAS_EFFECT)
     {
         if ((gBattleMons[battler1].ability == ABILITY_SWIFT_SWIM && gBattleWeather & B_WEATHER_RAIN)
@@ -4452,6 +4464,38 @@ static void HandleAction_NothingIsFainted(void)
 
 static void HandleAction_ActionFinished(void)
 {
+    // Check for quiz capture fail - force wild Pokemon to flee
+    if (QuizHooks_ShouldForceFlee())
+    {
+        // Wrong answer during capture quiz - wild Pokemon flees
+        Quiz_ClearTurnResult();
+        gCurrentTurnActionNumber = gBattlersCount;
+        gBattleOutcome = B_OUTCOME_MON_FLED;
+        return;
+    }
+    
+    // Check for quiz capture success - trigger Master Ball throw animation
+    if (QuizHooks_ShouldTriggerCapture())
+    {
+        // All capture quiz questions answered - trigger ball throw!
+        // Use Master Ball since player "mastered" the questions (guaranteed catch)
+        
+        // Clear turn result FIRST to prevent re-triggering during capture flow
+        Quiz_ClearTurnResult();
+        
+        gBattlerAttacker = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        gBattlerTarget = gBattlerAttacker;  // UseItem sets both to same initially
+        gBattle_BG0_X = 0;
+        gBattle_BG0_Y = 0;
+        ClearFuryCutterDestinyBondGrudge(gBattlerAttacker);
+        gLastUsedItem = ITEM_MASTER_BALL;
+        
+        // Use the normal ball throw script - handleballthrow will do the rest
+        gBattlescriptCurrInstr = gBattlescriptsForBallThrow[ITEM_MASTER_BALL];
+        gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+        return;
+    }
+    
     ++gCurrentTurnActionNumber;
     gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
     SpecialStatusesClear();

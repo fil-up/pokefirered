@@ -1,0 +1,397 @@
+{
+  "_comment": "Topic pool configuration per map - questions are selected from this pool based on current map",
+  "question_pool_by_map": {
+    "MAP_PALLET_TOWN": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" },
+      { "category": "Underwriting", "topic": "General Principles" }
+    ],
+    "MAP_ROUTE1": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" },
+      { "category": "Underwriting", "topic": "General Principles" }
+    ],
+    "MAP_ROUTE2": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" },
+      { "category": "Underwriting", "topic": "General Principles" }
+    ],
+    "MAP_VIRIDIAN_CITY": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" },
+      { "category": "Underwriting", "topic": "General Principles" }
+    ],
+    "MAP_VIRIDIAN_FOREST": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_PEWTER_CITY": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_ROUTE3": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_MT_MOON_1F": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_MT_MOON_B1F": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_MT_MOON_B2F": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_ROUTE4": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" }
+    ],
+    "MAP_CERULEAN_CITY": [
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" }
+    ],
+    "MAP_ROUTE24": [
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" }
+    ],
+    "MAP_ROUTE25": [
+      { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" }
+    ],
+    "MAP_ROUTE5": [
+      { "category": "Manual Rates", "topic": "Pharmacy Claim Costs" }
+    ],
+    "MAP_ROUTE6": [
+      { "category": "Manual Rates", "topic": "Pharmacy Claim Costs" }
+    ],
+    "MAP_VERMILION_CITY": [
+      { "category": "Manual Rates", "topic": "Pharmacy Claim Costs" }
+    ],
+    "MAP_SSANNE_1F_CORRIDOR": [
+      { "category": "Manual Rates", "topic": "Pharmacy Claim Costs" }
+    ],
+    "MAP_ROUTE11": [
+      { "category": "Manual Rates", "topic": "Trend Analysis" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" }
+    ],
+    "MAP_DIGLETTS_CAVE_B1F": [
+      { "category": "Manual Rates", "topic": "Trend Analysis" },
+      { "category": "Manual Rates", "topic": "Medical Cost Trend" }
+    ],
+    "MAP_ROUTE7": [
+      { "category": "ASOPs", "topic": "Risk Classification" },
+      { "category": "ASOPs", "topic": "Credibility" }
+    ],
+    "MAP_ROUTE8": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_PEWTER_CITY_MUSEUM_1F": [
+      { "category": "Manual Rates", "topic": "Life Insurance" },
+      { "category": "Plan Provisions", "topic": "Life Insurance" }
+    ],
+    "MAP_ROUTE9": [
+      { "category": "ASOPs", "topic": "Risk Classification" },
+      { "category": "ASOPs", "topic": "Data Quality" },
+      { "category": "ASOPs", "topic": "Credibility" },
+      { "category": "ASOPs", "topic": "Actuarial Communications" }
+    ],
+    "MAP_ROUTE10": [
+      { "category": "Underwriting", "topic": "Experience Rating" },
+      { "category": "Underwriting", "topic": "Funding Methods" },
+      { "category": "Employee Benefits", "topic": "COB" }
+    ],
+    "MAP_ROCK_TUNNEL_1F": [
+      { "category": "Underwriting", "topic": "Stop Loss" },
+      { "category": "Underwriting", "topic": "Funding Methods" }
+    ],
+    "MAP_ROCK_TUNNEL_B1F": [
+      { "category": "Underwriting", "topic": "Stop Loss" },
+      { "category": "Underwriting", "topic": "Funding Methods" }
+    ],
+    "MAP_LAVENDER_TOWN": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_POKEMON_TOWER_1F": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Adjustment" }
+    ],
+    "MAP_POKEMON_TOWER_2F": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Adjustment" }
+    ],
+    "MAP_POKEMON_TOWER_3F": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_POKEMON_TOWER_4F": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_POKEMON_TOWER_5F": [
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_POKEMON_TOWER_6F": [
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_POKEMON_TOWER_7F": [
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_CELADON_CITY": [
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ],
+    "MAP_ROUTE12": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Employee Benefits", "topic": "COB" }
+    ],
+    "MAP_ROUTE13": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Employee Benefits", "topic": "COB" }
+    ],
+    "MAP_ROUTE14": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" }
+    ],
+    "MAP_ROUTE15": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" }
+    ],
+    "MAP_FUCHSIA_CITY": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Employee Benefits", "topic": "COB" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" }
+    ],
+    "MAP_SAFARI_ZONE_CENTER": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Employee Benefits", "topic": "COB" }
+    ],
+    "MAP_SAFARI_ZONE_EAST": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Employee Benefits", "topic": "COB" }
+    ],
+    "MAP_SAFARI_ZONE_NORTH": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" }
+    ],
+    "MAP_SAFARI_ZONE_WEST": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" }
+    ],
+    "MAP_SAFFRON_CITY": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Employee Benefits", "topic": "COB" },
+      { "category": "Plan Provisions", "topic": "ACA Regulations" }
+    ],
+    "MAP_ROUTE19": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Underwriting", "topic": "Experience Rating" },
+      { "category": "ASOPs", "topic": "Credibility" }
+    ],
+    "MAP_ROUTE20": [
+      { "category": "Manual Rates", "topic": "Pharmacy Claim Costs" },
+      { "category": "Underwriting", "topic": "Stop Loss" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_ROUTE21_NORTH": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Underwriting", "topic": "Funding Methods" },
+      { "category": "Employee Benefits", "topic": "COB" }
+    ],
+    "MAP_ROUTE21_SOUTH": [
+      { "category": "Plan Provisions", "topic": "Life Insurance" },
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" }
+    ],
+    "MAP_SEAFOAM_ISLANDS_1F": [
+      { "category": "Manual Rates", "topic": "Trend Analysis" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_SEAFOAM_ISLANDS_B1F": [
+      { "category": "Manual Rates", "topic": "Trend Analysis" },
+      { "category": "Underwriting", "topic": "Risk Assessment" }
+    ],
+    "MAP_SEAFOAM_ISLANDS_B2F": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ],
+    "MAP_SEAFOAM_ISLANDS_B3F": [
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ],
+    "MAP_SEAFOAM_ISLANDS_B4F": [
+      { "category": "ASOPs", "topic": "Credibility" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ],
+    "MAP_CINNABAR_ISLAND": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Underwriting", "topic": "General Principles" }
+    ],
+    "MAP_POKEMON_MANSION_1F": [
+      { "category": "Underwriting", "topic": "Risk Assessment" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ],
+    "MAP_POKEMON_MANSION_2F": [
+      { "category": "Underwriting", "topic": "Risk Assessment" },
+      { "category": "Underwriting", "topic": "Selection" }
+    ],
+    "MAP_POKEMON_MANSION_3F": [
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Selection" }
+    ],
+    "MAP_POKEMON_MANSION_B1F": [
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ],
+    "MAP_ROUTE22": [
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Underwriting", "topic": "General Principles" },
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" }
+    ],
+    "MAP_ROUTE23": [
+      { "category": "Plan Provisions", "topic": "ACA Regulations" },
+      { "category": "Manual Rates", "topic": "Trend Analysis" },
+      { "category": "Underwriting", "topic": "Experience Rating" },
+      { "category": "ASOPs", "topic": "Credibility" }
+    ],
+    "MAP_VICTORY_ROAD_1F": [
+      { "category": "Underwriting", "topic": "Funding Methods" },
+      { "category": "Underwriting", "topic": "Stop Loss" },
+      { "category": "ASOPs", "topic": "Risk Classification" }
+    ],
+    "MAP_VICTORY_ROAD_2F": [
+      { "category": "Underwriting", "topic": "Selection" },
+      { "category": "Underwriting", "topic": "Risk Assessment" },
+      { "category": "ASOPs", "topic": "Data Quality" }
+    ],
+    "MAP_VICTORY_ROAD_3F": [
+      { "category": "Underwriting", "topic": "Risk Adjustment" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" },
+      { "category": "ASOPs", "topic": "Actuarial Communications" }
+    ],
+    "MAP_INDIGO_PLATEAU_EXTERIOR": [
+      { "category": "Employee Benefits", "topic": "Benefit Strategy" },
+      { "category": "Plan Provisions", "topic": "Product Design" },
+      { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+      { "category": "Underwriting", "topic": "Total Risk Analysis" }
+    ]
+  },
+  "gyms_by_map": {
+    "MAP_PEWTER_CITY_GYM": {
+      "gym": 1,
+      "leader": "Brock",
+      "mastery_pool": [
+        { "category": "Plan Provisions", "topic": "Product Design" },
+        { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+        { "category": "Plan Provisions", "topic": "Life Insurance" },
+        { "category": "Underwriting", "topic": "General Principles" }
+      ]
+    },
+    "MAP_CERULEAN_CITY_GYM": {
+      "gym": 2,
+      "leader": "Misty",
+      "mastery_pool": [
+        { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+        { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+        { "category": "Manual Rates", "topic": "Medical Cost Trend" }
+      ]
+    },
+    "MAP_VERMILION_CITY_GYM": {
+      "gym": 3,
+      "leader": "Lt. Surge",
+      "mastery_pool": [
+        { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+        { "category": "Manual Rates", "topic": "Dental Claim Costs" },
+        { "category": "Manual Rates", "topic": "Pharmacy Claim Costs" },
+        { "category": "Manual Rates", "topic": "Trend Analysis" },
+        { "category": "Manual Rates", "topic": "Medical Cost Trend" },
+        { "category": "Manual Rates", "topic": "Life Insurance" }
+      ]
+    },
+    "MAP_CELADON_CITY_GYM": {
+      "gym": 4,
+      "leader": "Erika",
+      "mastery_pool": [
+        { "category": "ASOPs", "topic": "Risk Classification" },
+        { "category": "ASOPs", "topic": "Data Quality" },
+        { "category": "ASOPs", "topic": "Credibility" },
+        { "category": "ASOPs", "topic": "Actuarial Communications" }
+      ]
+    },
+    "MAP_FUCHSIA_CITY_GYM": {
+      "gym": 5,
+      "leader": "Koga",
+      "mastery_pool": [
+        { "category": "Underwriting", "topic": "Experience Rating" },
+        { "category": "Underwriting", "topic": "Funding Methods" },
+        { "category": "Underwriting", "topic": "Stop Loss" }
+      ]
+    },
+    "MAP_SAFFRON_CITY_GYM": {
+      "gym": 6,
+      "leader": "Sabrina",
+      "mastery_pool": [
+        { "category": "Underwriting", "topic": "Selection" },
+        { "category": "Underwriting", "topic": "Risk Adjustment" },
+        { "category": "Underwriting", "topic": "Risk Assessment" },
+        { "category": "Underwriting", "topic": "Total Risk Analysis" }
+      ]
+    },
+    "MAP_CINNABAR_ISLAND_GYM": {
+      "gym": 7,
+      "leader": "Blaine",
+      "mastery_pool": [
+        { "category": "Plan Provisions", "topic": "Product Design" },
+        { "category": "Manual Rates", "topic": "Medical Claim Costs" },
+        { "category": "Manual Rates", "topic": "Trend Analysis" },
+        { "category": "ASOPs", "topic": "Credibility" },
+        { "category": "Underwriting", "topic": "Experience Rating" },
+        { "category": "Employee Benefits", "topic": "Benefit Strategy" }
+      ]
+    },
+    "MAP_VIRIDIAN_CITY_GYM": {
+      "gym": 8,
+      "leader": "Giovanni",
+      "mastery_pool": [
+        { "category": "Underwriting", "topic": "Funding Methods" },
+        { "category": "Underwriting", "topic": "Stop Loss" },
+        { "category": "Underwriting", "topic": "Selection" },
+        { "category": "Underwriting", "topic": "Risk Assessment" },
+        { "category": "Underwriting", "topic": "Risk Adjustment" },
+        { "category": "Underwriting", "topic": "Total Risk Analysis" },
+        { "category": "ASOPs", "topic": "Risk Classification" },
+        { "category": "ASOPs", "topic": "Actuarial Communications" }
+      ]
+    }
+  },
+  "elite_four": [
+    { "member": "E4_1", "name": "Lorelei", "focus": ["Plan Provisions"] },
+    { "member": "E4_2", "name": "Bruno", "focus": ["Manual Rates"] },
+    { "member": "E4_3", "name": "Agatha", "focus": ["Underwriting"] },
+    { "member": "E4_4", "name": "Lance", "focus": ["Employee Benefits"] },
+    { "member": "CHAMPION", "name": "Champion", "focus": ["Any"] }
+  ]
+}

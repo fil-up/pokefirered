@@ -17,6 +17,16 @@
 #include "data.h"
 #include "constants/songs.h"
 
+// DEBUG_QUICK_START: Set to 1 to skip intro sequence for faster testing
+// When enabled:
+// - Auto-advances through Controls Guide (all pages)
+// - Auto-advances through Pikachu Intro
+// - Auto-selects BOY gender
+// - Auto-selects first default name for player and rival
+// - Uses instant text speed
+// Set to 0 for release builds!
+#define DEBUG_QUICK_START 1
+
 #define INTRO_SPECIES SPECIES_NIDORAN_F
 
 enum
@@ -758,7 +768,11 @@ static void Task_NewGameScene(u8 taskId)
         LoadPalette(GetTextWindowPalette(2) + 15, BG_PLTT_ID(0), PLTT_SIZEOF(1));
         break;
     case 5:
+#if DEBUG_QUICK_START
+        sOakSpeechResources->textSpeed = 0; // Instant text
+#else
         sOakSpeechResources->textSpeed = GetTextSpeedSetting();
+#endif
         gTextFlags.canABSpeedUpPrint = TRUE;
         DecompressAndCopyTileDataToVram(1, sControlsGuide_PikachuIntro_Background_Tiles, 0, 0, 0);
         break;
@@ -840,6 +854,13 @@ static void Task_ControlsGuide_HandleInput(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+#if DEBUG_QUICK_START
+        // Auto-advance through all pages
+        gTasks[taskId].tDelta = 1;
+        if (sOakSpeechResources->currentPage < CONTROLS_GUIDE_PAGE_3)
+            BeginNormalPaletteFade(PALETTES_OBJECTS | 0xDFFF, -1, 0, 16, GetTextWindowPalette(2)[15]);
+        gTasks[taskId].func = Task_ControlsGuide_ChangePage;
+#else
         if(JOY_NEW((A_BUTTON | B_BUTTON)))
         {
             if (JOY_NEW(A_BUTTON))
@@ -861,6 +882,7 @@ static void Task_ControlsGuide_HandleInput(u8 taskId)
             PlaySE(SE_SELECT);
             gTasks[taskId].func = Task_ControlsGuide_ChangePage;
         }
+#endif
     }
 }
 
@@ -991,6 +1013,20 @@ static void Task_PikachuIntro_HandleInput(u8 taskId)
         }
         break;
     case PIKACHU_INTRO_HANDLE_INPUT:
+#if DEBUG_QUICK_START
+        // Auto-advance to next page
+        sOakSpeechResources->currentPage++;
+        if (sOakSpeechResources->currentPage == NUM_PIKACHU_INTRO_PAGES)
+        {
+            gMain.state = PIKACHU_INTRO_EXIT;
+        }
+        else
+        {
+            SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG1);
+            SetGpuReg(REG_OFFSET_BLDALPHA, (16 - tBlendTarget) | tBlendTarget);
+            gMain.state++;
+        }
+#else
         if (JOY_NEW((A_BUTTON | B_BUTTON)))
         {
             if (JOY_NEW(A_BUTTON))
@@ -1016,6 +1052,7 @@ static void Task_PikachuIntro_HandleInput(u8 taskId)
                 gMain.state++;
             }
         }
+#endif
         break;
     case PIKACHU_INTRO_PRINT_PAGE_TEXT:
         tBlendTarget -= 2;
@@ -1308,7 +1345,15 @@ static void Task_OakSpeech_ShowGenderOptions(u8 taskId)
 
 static void Task_OakSpeech_HandleGenderInput(u8 taskId)
 {
-    s8 input = Menu_ProcessInputNoWrapAround();
+    s8 input;
+
+#if DEBUG_QUICK_START
+    // Auto-select BOY
+    gSaveBlock2Ptr->playerGender = MALE;
+    gTasks[taskId].func = Task_OakSpeech_ClearGenderWindows;
+    return;
+#else
+    input = Menu_ProcessInputNoWrapAround();
     switch (input)
     {
     case 0: // BOY
@@ -1322,6 +1367,7 @@ static void Task_OakSpeech_HandleGenderInput(u8 taskId)
         return;
     }
     gTasks[taskId].func = Task_OakSpeech_ClearGenderWindows;
+#endif
 
 }
 
@@ -1413,7 +1459,17 @@ static void Task_OakSpeech_RepeatNameQuestion(u8 taskId)
 static void Task_OakSpeech_HandleRivalNameInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    s8 input = Menu_ProcessInput();
+    s8 input;
+
+#if DEBUG_QUICK_START
+    // Auto-select first default name option
+    ClearStdWindowAndFrameToTransparent(tMenuWindowId, TRUE);
+    RemoveWindow(tMenuWindowId);
+    GetDefaultName(sOakSpeechResources->hasPlayerBeenNamed, 0);
+    tNameNotConfirmed = TRUE;
+    gTasks[taskId].func = Task_OakSpeech_ConfirmName;
+#else
+    input = Menu_ProcessInput();
     switch (input)
     {
     case 0: // NEW NAME
@@ -1435,6 +1491,7 @@ static void Task_OakSpeech_HandleRivalNameInput(u8 taskId)
     case MENU_B_PRESSED:
         break;
     }
+#endif
 }
 
 static void Task_OakSpeech_DoNamingScreen(u8 taskId)
@@ -1442,6 +1499,25 @@ static void Task_OakSpeech_DoNamingScreen(u8 taskId)
     if (!gPaletteFade.active)
     {
         GetDefaultName(sOakSpeechResources->hasPlayerBeenNamed, 0);
+#if DEBUG_QUICK_START
+        // Skip the naming screen entirely, just use the default name
+        if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
+        {
+            // Player name set, move to rival naming
+            ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
+            CreateFadeInTask(taskId, 2);
+            gTasks[taskId].tTimer = 40;
+            sOakSpeechResources->hasPlayerBeenNamed = TRUE;
+            gTasks[taskId].func = Task_OakSpeech_FadeOutPlayerPic;
+        }
+        else
+        {
+            // Rival name set, continue to next step
+            gTasks[taskId].tTimer = 40;
+            ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
+            gTasks[taskId].func = Task_OakSpeech_FadeOutRivalPic;
+        }
+#else
         if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
         {
             DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender, 0, 0, CB2_ReturnFromNamingScreen);
@@ -1454,6 +1530,7 @@ static void Task_OakSpeech_DoNamingScreen(u8 taskId)
         }
         DestroyPikachuOrPlatformSprites(taskId, SPRITE_TYPE_PLATFORM);
         FreeAllWindowBuffers();
+#endif
     }
 }
 
@@ -1462,6 +1539,10 @@ static void Task_OakSpeech_ConfirmName(u8 taskId)
     s16 *data = gTasks[taskId].data;
     if (!gPaletteFade.active)
     {
+#if DEBUG_QUICK_START
+        // Skip confirmation dialog entirely, go straight to confirm handler
+        gTasks[taskId].func = Task_OakSpeech_HandleConfirmNameInput;
+#else
         if (tNameNotConfirmed == TRUE)
         {
             if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
@@ -1484,11 +1565,28 @@ static void Task_OakSpeech_ConfirmName(u8 taskId)
                 gTasks[taskId].func = Task_OakSpeech_HandleConfirmNameInput;
             }
         }
+#endif
     }
 }
 
 static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
 {
+#if DEBUG_QUICK_START
+    // Auto-confirm YES
+    gTasks[taskId].tTimer = 40;
+    if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
+    {
+        ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
+        CreateFadeInTask(taskId, 2);
+        gTasks[taskId].func = Task_OakSpeech_FadeOutPlayerPic;
+    }
+    else
+    {
+        StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_RememberRivalsName);
+        OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed);
+        gTasks[taskId].func = Task_OakSpeech_FadeOutRivalPic;
+    }
+#else
     s8 input = Menu_ProcessInputNoWrapClearOnChoose();
     switch (input)
     {
@@ -1517,6 +1615,7 @@ static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
             gTasks[taskId].func = Task_OakSpeech_RepeatNameQuestion;
         break;
     }
+#endif
 }
 
 static void Task_OakSpeech_FadeOutPlayerPic(u8 taskId)

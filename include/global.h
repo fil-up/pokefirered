@@ -635,18 +635,19 @@ struct FameCheckerSaveData
     u16 unk_0_E:2;
 };
 
-// Section-aware quiz save data (V2)
-// Total: 386 bytes - fits in unused_348C (400 bytes)
-#define QUIZ_CLEARED_BYTES_PER_SECTION 20  // 160 species as bits
-#define QUIZ_MASTERY_SLOTS_PER_SECTION 28  // Modulo-28 for mastery
+// Global quiz save data (V3) - Phase 15: Per-species questions
+// Simplified from V2 (section-aware) to global species tracking
+// Total: 174 bytes - fits in unused_348C (400 bytes)
+#define QUIZ_CLEARED_BYTES 20     // 160 species as bits (20 * 8 = 160)
+#define QUIZ_MAX_SPECIES   152    // Max species tracked for mastery
 
 struct QuizSaveDataV2
 {
-    u8 version;                                         // 1 byte - format version (2)
-    u8 currentSection;                                  // 1 byte - cached current section
-    u8 sectionCleared[8][QUIZ_CLEARED_BYTES_PER_SECTION];  // 160 bytes - cleared bits per section
-    u8 masteryMask[8][QUIZ_MASTERY_SLOTS_PER_SECTION];     // 224 bytes - mastery per section
-};  // Total: 386 bytes
+    u8 version;                           // 1 byte - format version (3 for global)
+    u8 padding;                           // 1 byte - alignment
+    u8 speciesCleared[QUIZ_CLEARED_BYTES];  // 20 bytes - cleared status per species (bits)
+    u8 masteryCount[QUIZ_MAX_SPECIES];      // 152 bytes - correct answer count per species
+};  // Total: 174 bytes
 
 STATIC_ASSERT(sizeof(struct QuizSaveDataV2) <= 400, QuizSaveDataV2TooLarge);
 

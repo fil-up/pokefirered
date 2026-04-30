@@ -3790,19 +3790,16 @@ u8 GetMonsStateToDoubles(void)
 
 u8 GetAbilityBySpecies(u16 species, bool8 abilityNum)
 {
-    if (abilityNum)
-        gLastUsedAbility = gSpeciesInfo[species].abilities[1];
-    else
-        gLastUsedAbility = gSpeciesInfo[species].abilities[0];
-
-    return gLastUsedAbility;
+    // POKE-PALACE: Disable all abilities to simplify quiz-focused battles
+    // Abilities like Static cause unwanted status effects that disrupt flow
+    gLastUsedAbility = ABILITY_NONE;
+    return ABILITY_NONE;
 }
 
 u8 GetMonAbility(struct Pokemon *mon)
 {
-    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
-    u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM, NULL);
-    return GetAbilityBySpecies(species, abilityNum);
+    // POKE-PALACE: Disable all abilities to simplify quiz-focused battles
+    return ABILITY_NONE;
 }
 
 static void CreateSecretBaseEnemyParty(struct SecretBaseRecord *secretBaseRecord)

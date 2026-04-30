@@ -42,7 +42,7 @@
 // - Player warps to Route 1 near Viridian City
 // - Sets flags to bypass Oak stopping player
 // Set to 0 for release builds!
-#define DEBUG_QUICK_START 1
+#define DEBUG_QUICK_START 0
 
 // this file's functions
 static void ResetMiniGamesResults(void);

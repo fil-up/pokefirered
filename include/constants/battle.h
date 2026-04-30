@@ -350,6 +350,8 @@
 #define B_WIN_VS_OUTCOME_LEFT    22
 #define B_WIN_VS_OUTCOME_RIGHT   23
 #define B_WIN_OAK_OLD_MAN        24
+#define B_WIN_QUIZ               25  // Question text during command menu (BG0_Y=160)
+#define B_WIN_QUIZ_ANSWERS       26  // Answer hints during move selection (BG0_Y=320)
 
 #define B_TEXT_FLAG_NPC_CONTEXT_FONT    (1 << 6)
 #define B_TEXT_FLAG_WINDOW_CLEAR        (1 << 7)

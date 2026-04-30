@@ -13,9 +13,12 @@
 #define FLOOR_ROOFTOP 127
 
 static void Task_MapNamePopup(u8 taskId);
-static u16 MapNamePopupCreateWindow(bool32 palIntoFadedBuffer);
-static void MapNamePopupPrintMapNameOnWindow(u16 windowId);
+static u16 MapNamePopupCreateWindow(bool32 palIntoFadedBuffer, bool8 hasCompletionStatus, u16 headerId);
+static void MapNamePopupPrintMapNameOnWindow(u16 windowId, bool8 hasCompletionStatus);
+static void MapNamePopupPrintCompletionStatus(u16 windowId, u16 headerId);
 static u8 *MapNamePopupAppendFloorNum(u8 *dest, s8 flags);
+static u16 GetWildMonHeaderIdForCurrentMap(void);
+static bool8 MapHasEncounterTables(u16 headerId);
 
 #define tState              data[0]
 #define tTimer              data[1]
@@ -26,12 +29,21 @@ static u8 *MapNamePopupAppendFloorNum(u8 *dest, s8 flags);
 #define tWindowCleared      data[6]
 #define tWindowDestroyed    data[7]
 #define tPalIntoFadedBuffer data[8]
+#define tHeaderId           data[9]
+#define tHasCompletion      data[10]
 
 void ShowMapNamePopup(bool32 palIntoFadedBuffer)
 {
     u8 taskId;
+    u16 headerId;
+    bool8 hasCompletion;
+    
     if (FlagGet(FLAG_DONT_SHOW_MAP_NAME_POPUP) != TRUE && !QL_IS_PLAYBACK_STATE)
     {
+        // Check if this map has encounter data for completion status
+        headerId = GetWildMonHeaderIdForCurrentMap();
+        hasCompletion = MapHasEncounterTables(headerId);
+        
         taskId = FindTaskIdByFunc(Task_MapNamePopup);
         if (taskId == TASK_NONE)
         {
@@ -41,12 +53,16 @@ void ShowMapNamePopup(bool32 palIntoFadedBuffer)
             gTasks[taskId].tState = 0;
             gTasks[taskId].tPos = 0;
             gTasks[taskId].tPalIntoFadedBuffer = palIntoFadedBuffer;
+            gTasks[taskId].tHeaderId = headerId;
+            gTasks[taskId].tHasCompletion = hasCompletion;
         }
         else
         {
             if (gTasks[taskId].tState != 4)
                 gTasks[taskId].tState = 4;
             gTasks[taskId].tReshow = TRUE;
+            gTasks[taskId].tHeaderId = headerId;
+            gTasks[taskId].tHasCompletion = hasCompletion;
         }
     }
 }
@@ -57,7 +73,7 @@ static void Task_MapNamePopup(u8 taskId)
     switch (task->tState)
     {
     case 0:
-        task->tWindowId = MapNamePopupCreateWindow(task->tPalIntoFadedBuffer);
+        task->tWindowId = MapNamePopupCreateWindow(task->tPalIntoFadedBuffer, task->tHasCompletion, task->tHeaderId);
         task->tWindowExists = TRUE;
         task->tState = 1;
         break;
@@ -66,11 +82,17 @@ static void Task_MapNamePopup(u8 taskId)
             break;
         // fallthrough
     case 2:
-        task->tPos -= 2;
-        if (task->tPos <= -24)
         {
-            task->tState = 3;
-            task->tTimer = 0;
+            // Slide distance depends on window height
+            // Standard window: 2 tiles (16px) needs -24 slide
+            // Completion window: 4 tiles (32px) needs -40 slide
+            s16 slideTarget = task->tHasCompletion ? -40 : -24;
+            task->tPos -= 2;
+            if (task->tPos <= slideTarget)
+            {
+                task->tState = 3;
+                task->tTimer = 0;
+            }
         }
         break;
     case 3:
@@ -87,7 +109,9 @@ static void Task_MapNamePopup(u8 taskId)
         {
             if (task->tReshow)
             {
-                MapNamePopupPrintMapNameOnWindow(task->tWindowId);
+                MapNamePopupPrintMapNameOnWindow(task->tWindowId, task->tHasCompletion);
+                if (task->tHasCompletion)
+                    MapNamePopupPrintCompletionStatus(task->tWindowId, task->tHeaderId);
                 CopyWindowToVram(task->tWindowId, COPYWIN_GFX);
                 task->tState = 1;
                 task->tReshow = FALSE;
@@ -149,7 +173,7 @@ bool32 IsMapNamePopupTaskActive(void)
 
 #define WIN_PAL_NUM  13
 
-static u16 MapNamePopupCreateWindow(bool32 palintoFadedBuffer)
+static u16 MapNamePopupCreateWindow(bool32 palintoFadedBuffer, bool8 hasCompletionStatus, u16 headerId)
 {
     struct WindowTemplate windowTemplate = {
         .bg = 0,
@@ -162,7 +186,16 @@ static u16 MapNamePopupCreateWindow(bool32 palintoFadedBuffer)
     };
     u16 windowId;
     u16 tileNum = 0x01D;
-    if (gMapHeader.floorNum != 0)
+    
+    // Expand window for completion status (second line)
+    if (hasCompletionStatus)
+    {
+        windowTemplate.width = 28;  // Wider to fit completion info
+        windowTemplate.height = 4;  // Taller to fit second line
+        windowTemplate.tilemapTop = 28;  // Position for taller window (shifted down from 27)
+        tileNum = 0x070;  // Use later tile offset
+    }
+    else if (gMapHeader.floorNum != 0)
     {
         if (gMapHeader.floorNum != FLOOR_ROOFTOP)
         {
@@ -184,22 +217,46 @@ static u16 MapNamePopupCreateWindow(bool32 palintoFadedBuffer)
     LoadStdWindowTiles(windowId, tileNum);
     DrawTextBorderOuter(windowId, tileNum, WIN_PAL_NUM);
     PutWindowTilemap(windowId);
-    MapNamePopupPrintMapNameOnWindow(windowId);
+    
+    // Print map name (first line)
+    MapNamePopupPrintMapNameOnWindow(windowId, hasCompletionStatus);
+    
+    // Print completion status (second line) if applicable
+    if (hasCompletionStatus)
+        MapNamePopupPrintCompletionStatus(windowId, headerId);
+    
+    // Copy everything to VRAM at once
     CopyWindowToVram(windowId, COPYWIN_FULL);
     return windowId;
 }
 
-static void MapNamePopupPrintMapNameOnWindow(u16 windowId)
+static void MapNamePopupPrintMapNameOnWindow(u16 windowId, bool8 hasCompletionStatus)
 {
     u8 mapName[25];
-    u32 maxWidth = 112;
+    u32 maxWidth;
     u32 xpos;
     u8 *ptr = GetMapName(mapName, gMapHeader.regionMapSectionId, 0);
+    
+    // Append floor number if applicable (regardless of completion status)
     if (gMapHeader.floorNum != 0)
-    {
         ptr = MapNamePopupAppendFloorNum(ptr, gMapHeader.floorNum);
+    
+    // Determine max width based on window type
+    if (hasCompletionStatus)
+    {
+        // Wide window for completion status (28 tiles * 8 pixels)
+        maxWidth = 224;
+    }
+    else if (gMapHeader.floorNum != 0)
+    {
         maxWidth = gMapHeader.floorNum != FLOOR_ROOFTOP ? 152 : 176;
     }
+    else
+    {
+        // Standard width (14 tiles * 8 pixels)
+        maxWidth = 112;
+    }
+    
     xpos = (maxWidth - GetStringWidth(FONT_NORMAL, mapName, -1)) / 2;
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     AddTextPrinterParameterized(windowId, FONT_NORMAL, mapName, xpos, 2, TEXT_SKIP_DRAW, NULL);
@@ -223,6 +280,8 @@ static u8 *MapNamePopupAppendFloorNum(u8 *dest, s8 floorNum)
     return dest;
 }
 
+#undef tHasCompletion
+#undef tHeaderId
 #undef tPalIntoFadedBuffer
 #undef tWindowDestroyed
 #undef tWindowCleared
@@ -234,21 +293,8 @@ static u8 *MapNamePopupAppendFloorNum(u8 *dest, s8 floorNum)
 #undef tState
 
 // ============================================
-// Route Completion Status Banner
+// Completion Status Helpers (integrated into map name popup)
 // ============================================
-
-static void Task_RouteCompletionStatus(u8 taskId);
-static u16 RouteCompletionStatusCreateWindow(void);
-static void RouteCompletionStatusPrintContent(u16 windowId, u16 headerId);
-
-// Task data defines for status banner
-#define tStatusState              data[0]
-#define tStatusTimer              data[1]
-#define tStatusPos                data[2]
-#define tStatusWindowId           data[4]
-#define tStatusWindowExists       data[5]
-#define tStatusWindowCleared      data[6]
-#define tStatusHeaderId           data[9]
 
 // Terrain label strings
 static const u8 sText_Grass[] = _("Grass-");
@@ -288,133 +334,8 @@ static bool8 MapHasEncounterTables(u16 headerId)
             gWildMonHeaders[headerId].fishingMonsInfo != NULL);
 }
 
-void ShowRouteCompletionStatusBanner(void)
-{
-    u8 taskId;
-    u16 headerId;
-    
-    // Don't show if quest log playback
-    if (QL_IS_PLAYBACK_STATE)
-        return;
-    
-    // Get current map's wild header
-    headerId = GetWildMonHeaderIdForCurrentMap();
-    
-    // Only show if map has encounter tables
-    if (!MapHasEncounterTables(headerId))
-        return;
-    
-    // Check if task already exists
-    taskId = FindTaskIdByFunc(Task_RouteCompletionStatus);
-    if (taskId == TASK_NONE)
-    {
-        taskId = CreateTask(Task_RouteCompletionStatus, 89);  // Higher priority than map name
-        gTasks[taskId].tStatusState = 0;
-        gTasks[taskId].tStatusPos = 0;
-        gTasks[taskId].tStatusHeaderId = headerId;
-    }
-}
-
-static void Task_RouteCompletionStatus(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-    
-    switch (task->tStatusState)
-    {
-    case 0:
-        task->tStatusWindowId = RouteCompletionStatusCreateWindow();
-        RouteCompletionStatusPrintContent(task->tStatusWindowId, task->tStatusHeaderId);
-        CopyWindowToVram(task->tStatusWindowId, COPYWIN_FULL);
-        task->tStatusWindowExists = TRUE;
-        task->tStatusState = 1;
-        break;
-    case 1:
-        if (IsDma3ManagerBusyWithBgCopy())
-            break;
-        // fallthrough
-    case 2:
-        task->tStatusPos += 2;
-        if (task->tStatusPos >= 24)
-        {
-            task->tStatusState = 3;
-            task->tStatusTimer = 0;
-        }
-        break;
-    case 3:
-        task->tStatusTimer++;
-        if (task->tStatusTimer > 120)
-        {
-            task->tStatusTimer = 0;
-            task->tStatusState = 4;
-        }
-        break;
-    case 4:
-        task->tStatusPos -= 2;
-        if (task->tStatusPos <= 0)
-        {
-            task->tStatusState = 5;
-        }
-        break;
-    case 5:
-        if (task->tStatusWindowExists && !task->tStatusWindowCleared)
-        {
-            rbox_fill_rectangle(task->tStatusWindowId);
-            CopyWindowToVram(task->tStatusWindowId, COPYWIN_MAP);
-            task->tStatusWindowCleared = TRUE;
-        }
-        task->tStatusState = 6;
-        break;
-    case 6:
-        if (!IsDma3ManagerBusyWithBgCopy())
-        {
-            if (task->tStatusWindowExists)
-            {
-                RemoveWindow(task->tStatusWindowId);
-                task->tStatusWindowExists = FALSE;
-            }
-            task->tStatusState = 7;
-        }
-        break;
-    case 7:
-        DestroyTask(taskId);
-        return;
-    }
-    
-    // Update BG1 vertical offset for slide animation (opposite direction from map name)
-    // Map name slides up from bottom, status banner slides down from top
-    if (task->tStatusState >= 1 && task->tStatusState <= 4)
-    {
-        SetGpuReg(REG_OFFSET_BG1VOFS, -task->tStatusPos);
-    }
-}
-
-#define STATUS_WIN_PAL_NUM  14
-
-static u16 RouteCompletionStatusCreateWindow(void)
-{
-    struct WindowTemplate windowTemplate = {
-        .bg = 1,  // Use BG1 instead of BG0 to avoid conflict with map name
-        .tilemapLeft = 1,
-        .tilemapTop = 0,  // Top of screen (will slide in)
-        .width = 28,
-        .height = 2,
-        .paletteNum = STATUS_WIN_PAL_NUM,
-        .baseBlock = 0x030  // After map name popup tiles
-    };
-    u16 windowId;
-    u16 tileNum = 0x06A;  // After map name popup border tiles
-    
-    windowId = AddWindow(&windowTemplate);
-    CpuCopy16(GetTextWindowPalette(3), &gPlttBufferUnfaded[BG_PLTT_ID(STATUS_WIN_PAL_NUM)], PLTT_SIZE_4BPP);
-    LoadStdWindowTiles(windowId, tileNum);
-    DrawTextBorderOuter(windowId, tileNum, STATUS_WIN_PAL_NUM);
-    PutWindowTilemap(windowId);
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
-    
-    return windowId;
-}
-
-static void RouteCompletionStatusPrintContent(u16 windowId, u16 headerId)
+// Print completion status on second line of map name popup
+static void MapNamePopupPrintCompletionStatus(u16 windowId, u16 headerId)
 {
     u8 buffer[128];
     u8 *ptr = buffer;
@@ -476,19 +397,26 @@ static void RouteCompletionStatusPrintContent(u16 windowId, u16 headerId)
     
     if (hasContent)
     {
-        // Center the text in the window
+        // Center the text in the window (28 tiles * 8 pixels = 224 pixels)
         u32 textWidth = GetStringWidth(FONT_SMALL, buffer, -1);
-        u32 windowWidth = 28 * 8;  // 28 tiles * 8 pixels
+        u32 windowWidth = 28 * 8;
         u32 xpos = (windowWidth > textWidth) ? (windowWidth - textWidth) / 2 : 0;
-        AddTextPrinterParameterized(windowId, FONT_SMALL, buffer, xpos, 3, TEXT_SKIP_DRAW, NULL);
+        // Print on second line (y = 16 for second row in 4-tile-high window)
+        AddTextPrinterParameterized(windowId, FONT_SMALL, buffer, xpos, 16, TEXT_SKIP_DRAW, NULL);
     }
 }
 
-#undef tStatusHeaderId
-#undef tStatusWindowCleared
-#undef tStatusWindowExists
-#undef tStatusWindowId
-#undef tStatusPos
-#undef tStatusTimer
-#undef tStatusState
-#undef STATUS_WIN_PAL_NUM
+// ============================================
+// Legacy Route Completion Status Banner (DISABLED - now integrated into map popup)
+// ============================================
+
+void ShowRouteCompletionStatusBanner(void)
+{
+    // DISABLED: Completion status is now shown as second line in map name popup
+    // This function is kept for API compatibility but does nothing
+    return;
+}
+
+// Dead code removed - Task_RouteCompletionStatus, RouteCompletionStatusCreateWindow, 
+// and RouteCompletionStatusPrintContent are no longer needed since completion status
+// is now displayed as the second line in the map name popup.
