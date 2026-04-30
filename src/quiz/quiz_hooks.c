@@ -303,6 +303,7 @@ bool8 QuizHooks_ShouldIgnoreTypeImmunity(void)
 
 static bool8 QuizHooks_IsQuizBattle(void)
 {
+    // Quiz rules apply only when the quiz is active and never in Safari battles.
     return Quiz_IsActive() && !(gBattleTypeFlags & BATTLE_TYPE_SAFARI);
 }
 
