@@ -5,6 +5,8 @@
 #include "constants/opponents.h"
 #include "constants/trainers.h"
 
+extern const struct Evolution gEvolutionTable[NUM_SPECIES][EVOS_PER_MON];
+
 static const u16 sGymTrainerIds[] =
 {
     TRAINER_CAMPER_LIAM,
@@ -85,6 +87,83 @@ static bool8 Quiz_IsValidSpecies(u16 species)
     return species > SPECIES_NONE && species < NUM_SPECIES;
 }
 
+static bool8 Quiz_SpeciesHasEvolution(u16 species)
+{
+    u8 i;
+
+    if (!Quiz_IsValidSpecies(species))
+        return FALSE;
+
+    for (i = 0; i < EVOS_PER_MON; i++)
+    {
+        if (gEvolutionTable[species][i].targetSpecies != SPECIES_NONE)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool8 Quiz_SpeciesHasPreEvolution(u16 species)
+{
+    u16 i;
+    u8 j;
+
+    if (!Quiz_IsValidSpecies(species))
+        return FALSE;
+
+    for (i = 1; i < NUM_SPECIES; i++)
+    {
+        for (j = 0; j < EVOS_PER_MON; j++)
+        {
+            if (gEvolutionTable[i][j].targetSpecies == species)
+                return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+static bool8 Quiz_PreEvolutionHasPreEvolution(u16 species)
+{
+    u16 i;
+    u8 j;
+
+    if (!Quiz_IsValidSpecies(species))
+        return FALSE;
+
+    for (i = 1; i < NUM_SPECIES; i++)
+    {
+        for (j = 0; j < EVOS_PER_MON; j++)
+        {
+            if (gEvolutionTable[i][j].targetSpecies == species)
+            {
+                if (Quiz_SpeciesHasPreEvolution(i))
+                    return TRUE;
+            }
+        }
+    }
+
+    return FALSE;
+}
+
+static bool8 Quiz_EvolutionHasEvolution(u16 species)
+{
+    u8 i;
+    u16 targetSpecies;
+
+    if (!Quiz_IsValidSpecies(species))
+        return FALSE;
+
+    for (i = 0; i < EVOS_PER_MON; i++)
+    {
+        targetSpecies = gEvolutionTable[species][i].targetSpecies;
+        if (targetSpecies != SPECIES_NONE && Quiz_SpeciesHasEvolution(targetSpecies))
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
 bool8 Quiz_IsGymTrainerId(u16 trainerId)
 {
     u16 i;
@@ -144,5 +223,36 @@ enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 bat
         return QUIZ_TRAINER_TIER_GYM_TRAINER;
 
     return QUIZ_TRAINER_TIER_REGULAR;
+}
+
+u8 Quiz_GetEvolutionStage(u16 species)
+{
+    if (!Quiz_SpeciesHasPreEvolution(species))
+        return 0;
+
+    if (Quiz_PreEvolutionHasPreEvolution(species))
+        return 2;
+
+    return 1;
+}
+
+u8 Quiz_GetEvolutionLineLength(u16 species)
+{
+    bool8 hasPreEvolution = Quiz_SpeciesHasPreEvolution(species);
+    bool8 hasEvolution = Quiz_SpeciesHasEvolution(species);
+
+    if (!hasPreEvolution && !hasEvolution)
+        return 1;
+
+    if (hasPreEvolution && hasEvolution)
+        return 3;
+
+    if (Quiz_PreEvolutionHasPreEvolution(species))
+        return 3;
+
+    if (Quiz_EvolutionHasEvolution(species))
+        return 3;
+
+    return 2;
 }
 
