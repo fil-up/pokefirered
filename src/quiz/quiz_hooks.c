@@ -178,7 +178,8 @@ bool8 QuizHooks_ApplyDamageOverride(s32 *damage, u8 attacker, u8 target)
     QuizHooks_ForceOpponentTarget(gCurrentMove, attacker);
     QuizHooks_ClampMultiHitCounter();
     gCritMultiplier = 1;
-    gMoveResultFlags &= ~(MOVE_RESULT_SUPER_EFFECTIVE | MOVE_RESULT_NOT_VERY_EFFECTIVE | MOVE_RESULT_DOESNT_AFFECT_FOE);
+    gMoveResultFlags &= ~(MOVE_RESULT_SUPER_EFFECTIVE | MOVE_RESULT_NOT_VERY_EFFECTIVE
+        | MOVE_RESULT_DOESNT_AFFECT_FOE | MOVE_RESULT_CRITICAL);
 
     if ((GET_BATTLER_POSITION(attacker) & BIT_SIDE) == B_SIDE_PLAYER)
     {
