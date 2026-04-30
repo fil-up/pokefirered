@@ -635,6 +635,37 @@ struct FameCheckerSaveData
     u16 unk_0_E:2;
 };
 
+// Section-aware quiz save data (V2)
+// Total: 386 bytes - fits in unused_348C (400 bytes)
+#define QUIZ_CLEARED_BYTES_PER_SECTION 20  // 160 species as bits
+#define QUIZ_MASTERY_SLOTS_PER_SECTION 28  // Modulo-28 for mastery
+
+struct QuizSaveDataV2
+{
+    u8 version;                                         // 1 byte - format version (2)
+    u8 currentSection;                                  // 1 byte - cached current section
+    u8 sectionCleared[8][QUIZ_CLEARED_BYTES_PER_SECTION];  // 160 bytes - cleared bits per section
+    u8 masteryMask[8][QUIZ_MASTERY_SLOTS_PER_SECTION];     // 224 bytes - mastery per section
+};  // Total: 386 bytes
+
+STATIC_ASSERT(sizeof(struct QuizSaveDataV2) <= 400, QuizSaveDataV2TooLarge);
+
+// Quiz save data V1 - DEPRECATED, kept for migration
+#define QUIZ_SAVE_SPECIES_COUNT 31
+
+struct QuizSpeciesSave
+{
+    u8 masteryMask;  // Bitmask of mastered questions (up to 8)
+    u8 state;        // QUIZ_STATE_* constant
+};
+
+struct QuizSaveData
+{
+    u8 version;      // Save format version for migrations
+    u8 padding;      // Alignment padding
+    struct QuizSpeciesSave species[QUIZ_SAVE_SPECIES_COUNT];  // 31 * 2 = 62 bytes
+}; // Total: 64 bytes
+
 struct WonderNewsMetadata
 {
     u8 newsType:2;
@@ -806,13 +837,14 @@ struct SaveBlock1
     /*0x30D0*/ struct Roamer roamer;
     /*0x30EC*/ struct EnigmaBerry enigmaBerry;
     /*0x3120*/ struct MysteryGiftSave mysteryGift;
-    /*0x348C*/ u8 unused_348C[400];
+    /*0x348C*/ struct QuizSaveDataV2 quizDataV2;  // Section-aware quiz data (386 bytes)
+    /*0x360A*/ u8 unused_360A[14];                // Remaining padding (400 - 386 = 14 bytes)
     /*0x361C*/ struct RamScript ramScript;
     /*0x3A08*/ struct RecordMixingGift recordMixingGift; // unused
     /*0x3A18*/ u8 seen2[DEX_FLAGS_NO];
     /*0x3A4C*/ u8 rivalName[PLAYER_NAME_LENGTH + 1];
     /*0x3A54*/ struct FameCheckerSaveData fameChecker[NUM_FAMECHECKER_PERSONS];
-    /*0x3A94*/ u8 unused_3A94[64];
+    /*0x3A94*/ struct QuizSaveData quizData;  // DEPRECATED - V1 quiz data, kept for migration
     /*0x3AD4*/ u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21];
     /*0x3BA8*/ struct TrainerNameRecord trainerNameRecords[20];
     /*0x3C98*/ struct DaycareMon route5DayCareMon;
