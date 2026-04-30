@@ -332,6 +332,12 @@ static void QuizHooks_ClampMultiHitCounter(void)
 {
     if (gMultiHitCounter > 1)
         gMultiHitCounter = 1;
+
+    if (gMultiHitCounter == 0 && gCurrentMove != MOVE_NONE
+        && gBattleMoves[gCurrentMove].effect == EFFECT_MULTI_HIT)
+    {
+        gMultiHitCounter = 1;
+    }
 }
 
 bool8 QuizHooks_ShouldForceFlee(void)
