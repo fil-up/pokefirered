@@ -782,7 +782,10 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
     if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId)
+    {
         ShowMapNamePopup(TRUE);
+        ShowRouteCompletionStatusBanner();
+    }
 }
 
 static void LoadMapFromWarp(bool32 unused)
@@ -1684,7 +1687,10 @@ void CB2_ReturnToFieldFromDiploma(void)
 static void FieldCB_ShowMapNameOnContinue(void)
 {
     if (gMapHeader.showMapName == TRUE)
+    {
         ShowMapNamePopup(FALSE);
+        ShowRouteCompletionStatusBanner();
+    }
     FieldCB_WarpExitFadeFromBlack();
 }
 
@@ -1920,6 +1926,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 inLink)
         else if (gMapHeader.showMapName == TRUE)
         {
             ShowMapNamePopup(FALSE);
+            ShowRouteCompletionStatusBanner();
         }
         (*state)++;
         break;
