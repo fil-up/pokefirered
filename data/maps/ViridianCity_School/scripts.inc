@@ -44,49 +44,21 @@ ViridianCity_School_EventScript_StopReadingNotebook::
 	releaseall
 	end
 
+@ Quiz hack: the blackboard is a lesson. Passing its check question the first
+@ time earns a Potion from the teacher.
 ViridianCity_School_EventScript_Blackboard::
 	lockall
-	msgbox ViridianCity_School_Text_BlackboardListsStatusProblems
-	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
-	end
-
-ViridianCity_School_EventScript_ChooseBlackboardTopic::
-	message ViridianCity_School_Text_ReadWhichTopic
-	waitmessage
-	multichoicegrid 7, 1, MULTICHOICE_TRAINER_SCHOOL_WHITEBOARD, 3, FALSE
-	switch VAR_RESULT
-	case 0, ViridianCity_School_EventScript_ReadSleep
-	case 1, ViridianCity_School_EventScript_ReadPoison
-	case 2, ViridianCity_School_EventScript_ReadParalysis
-	case 3, ViridianCity_School_EventScript_ReadBurn
-	case 4, ViridianCity_School_EventScript_ReadFreeze
-	case 5, ViridianCity_School_EventScript_ExitBlackboard
-	case 127, ViridianCity_School_EventScript_ExitBlackboard
-	end
-
-ViridianCity_School_EventScript_ReadSleep::
-	msgbox ViridianCity_School_Text_ExplainSleep
-	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
-	end
-
-ViridianCity_School_EventScript_ReadBurn::
-	msgbox ViridianCity_School_Text_ExplainBurn
-	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
-	end
-
-ViridianCity_School_EventScript_ReadPoison::
-	msgbox ViridianCity_School_Text_ExplainPoison
-	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
-	end
-
-ViridianCity_School_EventScript_ReadFreeze::
-	msgbox ViridianCity_School_Text_ExplainFreeze
-	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
-	end
-
-ViridianCity_School_EventScript_ReadParalysis::
-	msgbox ViridianCity_School_Text_ExplainParalysis
-	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
+	msgbox ViridianCity_School_Text_BlackboardTodaysLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_DATES_AND_LAGS
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_School_EventScript_ExitBlackboard
+	goto_if_set FLAG_LESSON_REWARD_DATES_AND_LAGS, ViridianCity_School_EventScript_ExitBlackboard
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox ViridianCity_School_Text_PassedTodaysLesson
+	giveitem ITEM_POTION
+	setflag FLAG_LESSON_REWARD_DATES_AND_LAGS
+	releaseall
 	end
 
 ViridianCity_School_EventScript_ExitBlackboard::

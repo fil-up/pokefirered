@@ -191,6 +191,7 @@
 
 // Unused?
 #define FLAG_0x0AF               0x0AF
+#define FLAG_LESSON_REWARD_DATES_AND_LAGS FLAG_0x0AF // Quiz hack: Viridian School lesson reward given
 #define FLAG_0x0B0               0x0B0
 #define FLAG_0x0B1               0x0B1
 #define FLAG_0x0B2               0x0B2

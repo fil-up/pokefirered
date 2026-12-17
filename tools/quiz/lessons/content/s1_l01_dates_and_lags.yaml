@@ -1,0 +1,211 @@
+# Lesson S1.L01: Claim Dates & Lags
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 663-664. Syllabus LO 1a.
+# Every card is one idea. Use *asterisks* to colour a key phrase.
+id: S1_L01
+const: LESSON_DATES_AND_LAGS
+name: Dates & Lags
+section: 1
+lo: 1a
+source: GI Ch. 39 pp. 663-664
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Dates & Lags
+    subtitle: GI Ch. 39  -  LO 1a
+    goals:
+      - {level: list, text: Name the 5 claim dates and 4 lags}
+      - {level: describe, text: Say what each one measures}
+      - {level: compare, text: Tell look-alike dates and lags apart}
+      - {level: calc, text: Work out lags from one claim}
+      - {level: trap, text: Spot a memo that skips IBNR}
+
+  - level: list
+    type: list
+    heading: 5 dates on every claim
+    items:
+      - {name: Valuation date, note: reserve is estimated}
+      - {name: Incurral date, note: insured event happens}
+      - {name: Service date, note: care is delivered}
+      - {name: Reporting date, note: insurer hears of it}
+      - {name: Payment date, note: insurer pays}
+    footer: Incurral date is also called the *loss date*.
+
+  - level: list
+    type: list
+    heading: 4 lags between the dates
+    items:
+      - {name: Reporting lag, note: incurral to reporting}
+      - {name: Service lag, note: incurral to service}
+      - {name: Payment lag, note: incurral to payment}
+      - {name: Accrual lag, note: service to payment}
+    footer: A *lag* is the time between two dates.
+
+  - level: describe
+    type: timeline
+    heading: One claim, in order
+    points:
+      - {id: inc, label: Incurral, date: Mar 4, color: red}
+      - {id: svc, label: Service, date: Mar 16, color: green}
+      - {id: rep, label: Reporting, date: Apr 2, color: blue}
+      - {id: pay, label: Payment, date: Apr 20, color: purple}
+    caption: The *valuation date* can fall anywhere on this line. Whatever is still unpaid on that day needs a reserve.
+    detail:
+      type: term
+      heading: Why the order matters
+      body: A claim *incurred on or before* the valuation date must be reserved for if its benefits are not yet paid.
+      bullets:
+        - It does not matter whether the insurer has heard of it yet.
+        - Unreported claims are where *IBNR* comes from.
+
+  - level: describe
+    type: term
+    heading: Valuation date
+    tag: the "as of" day
+    body: The date at which reserves are *estimated*.
+    bullets:
+      - Every reserve answers one question. What do we still owe as of this day?
+    example: A year-end statement uses a 12/31 valuation date.
+
+  - level: describe
+    type: term
+    heading: Incurral (loss) date
+    tag: the trigger
+    body: The date the event that *creates the liability* occurs.
+    bullets:
+      - It sets which period owns the claim.
+    example: Date of death, disability or hospitalization.
+
+  - level: describe
+    type: term
+    heading: Service date
+    tag: care delivered
+    body: The date a service is *actually rendered*. Each service date must be *assigned an incurral date*.
+    bullets:
+      - Many assignment methods exist, and the choice can move reserves a lot.
+    detail:
+      type: term
+      heading: One incurral, many services
+      body: One hospital stay can produce services on many days. All of them tie back to *one incurral date*.
+      timeline:
+        points:
+          - {id: inc, label: Incurral, color: red}
+          - {id: s1, label: Svc 1, color: green}
+          - {id: s2, label: Svc 2, color: green}
+          - {id: s3, label: Svc 3, color: green}
+
+  - level: describe
+    type: term
+    heading: Reporting & payment dates
+    body: "*Reporting date*: the claim is reported. Before it, the claim is *unreported*. After it, *reported*."
+    bullets:
+      - "*Payment date*: payment is made. The amount moves from *reserve* status to *paid* status."
+
+  - level: describe
+    type: timeline
+    heading: The 4 lags on one claim
+    points:
+      - {id: inc, label: Incurral, color: red}
+      - {id: svc, label: Service, color: green}
+      - {id: rep, label: Reporting, color: blue}
+      - {id: pay, label: Payment, color: purple}
+    spans:
+      - {from: inc, to: svc, label: Service lag, color: green}
+      - {from: inc, to: rep, label: Reporting lag, color: blue}
+      - {from: inc, to: pay, label: Payment lag, color: purple}
+      - {from: svc, to: pay, label: Accrual lag, color: orange}
+    caption: Three lags start at *incurral*. Only the accrual lag starts at *service*.
+
+  - level: compare
+    type: compare
+    heading: Incurral date vs service date
+    left:
+      title: Incurral
+      points:
+        - The *insured event*
+        - One per claim
+        - Picks the *period*
+    right:
+      title: Service
+      points:
+        - Care is *delivered*
+        - Many per claim
+        - Needs an incurral date
+    key: a service after the valuation date can still belong to an earlier incurral.
+
+  - level: compare
+    type: compare
+    heading: Payment lag vs accrual lag
+    left:
+      title: Payment lag
+      points:
+        - Starts at *incurral*
+        - Ends at payment
+        - The triangle's lag
+    right:
+      title: Accrual lag
+      points:
+        - Starts at *service*
+        - Ends at payment
+        - Never the longer one
+    key: same finish line, different starting line.
+
+  - level: calc
+    type: calc
+    heading: Work out the 4 lags
+    table:
+      cols: [Incurral, Service, Reported, Paid]
+      first_left: false
+      rows:
+        - [Mar 4, Mar 16, Apr 2, Apr 20]
+    steps:
+      - "Service lag: Mar 4 to Mar 16 = *12 days*"
+      - "Reporting lag: Mar 4 to Apr 2 = *29 days*"
+      - "Payment lag: Mar 4 to Apr 20 = *47 days*"
+      - "Accrual lag: Mar 16 to Apr 20 = *35 days*"
+    result: "Check: 47 - 12 = *35*"
+    detail:
+      type: calc
+      heading: Counting the days
+      intro: March has 31 days. Count what is left of March, then add the April days.
+      table:
+        cols: [Lag, Rest of Mar, Apr, Total]
+        widths: [3, 3, 2, 2]
+        rows:
+          - [Reporting, 31 - 4 = 27, 2, "*29*"]
+          - [Payment, 31 - 4 = 27, 20, "*47*"]
+          - [Accrual, 31 - 16 = 15, 20, "*35*"]
+      result: Payment lag = service lag + accrual lag
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Claims we had not heard about by 12/31 are not our liability yet, so we hold no reserve for them.
+    flaw: "*Incurral* creates the liability, not reporting. Still unpaid = reserve it."
+    fix: Hold *IBNR* for claims incurred but not yet reported.
+
+  - level: quiz
+    type: check
+    question: "The *reporting lag* is the time between which two dates?"
+    options:
+      up: Service and payment
+      left: Incurral and payment
+      right: Incurral and reporting
+      down: Valuation and payment
+    answer: right
+    right:
+      body: Reporting lag runs from the *incurral date* to the *reporting date*.
+      exam_answer: "Reporting lag: the period between the incurral date and the reporting date."
+    wrong:
+      body: Reporting lag ends when the claim is *reported*, not when it is paid. Incurral to payment is the *payment lag*. Service to payment is the *accrual lag*.
+
+recap:
+  type: recap
+  heading: Recap - Dates & Lags
+  bullets:
+    - {level: list, text: "5 dates and 4 lags between them."}
+    - {level: describe, text: "Three lags start at *incurral*. Accrual lag starts at *service*."}
+    - {level: compare, text: "Incurral = event. Service = care."}
+    - {level: calc, text: "Payment = service + accrual lag."}
+    - {level: trap, text: "Incurred and unpaid at valuation? *Reserve it*, reported or not."}
