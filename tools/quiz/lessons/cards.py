@@ -69,6 +69,29 @@ class Card:
         self.d = ImageDraw.Draw(self.img)
         self.fn = GameFont('normal')
         self.fs = GameFont('small')
+        self.items = []   # focusable regions, in reading order: dict(rect=(x0, y0, x1, y1), detail=spec|None)
+
+    # ---- focus items ----------------------------------------------------
+    def item(self, x0, y0, x1, y1, src=None):
+        """Register a region the D-pad cursor can land on. `src` is the YAML entry it came
+        from. If that entry has a `detail:` card, A opens it while the region is focused."""
+        detail = src.get('detail') if isinstance(src, dict) else None
+        x0, y0 = max(0, x0), max(BODY_TOP - 2, y0)
+        x1, y1 = min(W - 1, x1), min(BODY_BOTTOM, y1)
+        self.items.append(dict(rect=(x0, y0, x1, y1), detail=detail))
+
+    def more_mark(self, xr, cy):
+        """Small A-button badge whose right edge is xr, centred on row cy: 'A shows more here'."""
+        self.badge(xr - 11, cy - 6, 'A', GRAY)
+
+    @staticmethod
+    def entry_text(e, key='text'):
+        """Bullets/steps/points may be plain strings or {text: ..., detail: {...}}."""
+        return e[key] if isinstance(e, dict) else e
+
+    @staticmethod
+    def has_detail(e):
+        return isinstance(e, dict) and bool(e.get('detail'))
 
     # ---- text -----------------------------------------------------------
     def font(self, f):
@@ -287,27 +310,32 @@ def t_list(c, s, level):
         c.badge(cx + 2, cy + (rh - 3) // 2 - 6, str(i + 1), col)
         name = it['name']
         note = it.get('note')
+        mark = 14 if c.has_detail(it) else 0
+        c.item(cx - 1, cy - 1, cx + colw, cy + rh - 2, it)
+        if mark:
+            c.more_mark(cx + colw - 4, cy + (rh - 3) // 2)
         ny = c.vcenter(cy, cy + rh - 3, 1, 'n')
         if note and rh >= 27:
             c.text(cx + 19, cy, name, 'n', INK)
-            c.block(cx + 19, cy + 10, colw - 22, note, 's', GRAY, max_lines=1)
+            c.block(cx + 19, cy + 10, colw - 22 - mark, note, 's', GRAY, max_lines=1)
         elif note:
             x2 = c.text(cx + 19, ny, name, 'n', INK)
-            rest = colw - (x2 - cx) - 6
+            rest = colw - (x2 - cx) - 6 - mark
             if c.text_width(note, 's') > rest:
                 raise CardError('%s: list note too long: %r' % (c.name, note))
             c.text(x2 + 5, c.vcenter(cy, cy + rh - 3, 1, 's') + 1, note, 's', GRAY)
         else:
             c.text(cx + 19, ny, name, 'n', INK)
-        if c.text_width(name) > colw - 22:
+        if c.text_width(name) > colw - 22 - mark:
             raise CardError('%s: list item too long: %r' % (c.name, name))
     if foot:
         c.block(MARGIN, BODY_BOTTOM - 12, W - 2 * MARGIN, s['footer'], 's', GRAY, accent=col,
                 max_lines=1, center=True)
 
 
-def _timeline(c, s, top, level):
-    """Axis with labelled points and lag brackets. Returns the y below it."""
+def _timeline(c, s, top, level, focus=False):
+    """Axis with labelled points and lag brackets. Returns the y below it.
+    With focus=True every point and span becomes a cursor stop."""
     col = LEVELS[level][1]
     pts = s['points']
     x0, x1 = 22, W - 22
@@ -331,6 +359,9 @@ def _timeline(c, s, top, level):
         c.text_center(x, ly, p['label'], 's', pc if 'color' in p else INK)
         if p.get('date'):
             c.text_center(x, axis + 7, p['date'], 's', GRAY)
+        if focus:
+            hw = max(c.text_width(p['label'], 's'), c.text_width(p.get('date', ''), 's'), 12) // 2 + 3
+            c.item(x - hw, ly + 2, x + hw, axis + (19 if p.get('date') else 7), p)
     y = axis + (20 if any(p.get('date') for p in pts) else 8)
     for sp in s.get('spans', []):
         a, b = pos[sp['from']], pos[sp['to']]
@@ -345,20 +376,25 @@ def _timeline(c, s, top, level):
         if lw <= b - a - 4:
             c.rect(mid - lw // 2, y, mid + lw // 2, y + 11, fill=PAPER)
             c.text_center(mid, y, label, 's', sc)
+            x_lo, x_hi = a, b
         else:
             lx = b + 4 if b + 4 + lw < W else a - lw - 2
             c.text(lx, y, label, 's', sc)
+            x_lo, x_hi = min(a, lx), max(b, lx + lw)
+        if focus:
+            c.item(x_lo - 3, y, x_hi + 3, y + 11, sp)
         y += 12
     return y
 
 
 def t_timeline(c, s, level):
     y = c.heading(s['heading'], level)
-    y = _timeline(c, s, y + 2, level)
+    y = _timeline(c, s, y + 2, level, focus=True)
     if s.get('caption'):
         lines = c.wrap(s['caption'], W - 2 * MARGIN, 's')
-        c.block(MARGIN, max(y + 2, BODY_BOTTOM - len(lines) * 11 - 1), W - 2 * MARGIN, s['caption'], 's', INK,
-                accent=LEVELS[level][1])
+        cy = max(y + 2, BODY_BOTTOM - len(lines) * 11 - 1)
+        c.block(MARGIN, cy, W - 2 * MARGIN, s['caption'], 's', INK, accent=LEVELS[level][1])
+        c.item(MARGIN - 3, cy + 2, W - MARGIN + 2, cy + len(lines) * 11 + 2)
 
 
 def t_term(c, s, level):
@@ -370,10 +406,17 @@ def t_term(c, s, level):
         c.text(W - MARGIN - tw + 4, BODY_TOP + 2, s['tag'], 's', col)
     if s.get('timeline'):
         y = _timeline(c, s['timeline'], y, level) + 2
+    y0 = y
     y = c.block(MARGIN, y, W - 2 * MARGIN, s['body'], 'n', INK, accent=col)
+    c.item(MARGIN - 3, y0, W - MARGIN + 2, y)
     for b in s.get('bullets', []):
+        mark = 14 if c.has_detail(b) else 0
         c.rect(MARGIN + 2, y + 5, MARGIN + 4, y + 7, fill=col)
-        y = c.block(MARGIN + 9, y, W - 2 * MARGIN - 9, b, 's', INK, accent=col)
+        y0 = y
+        y = c.block(MARGIN + 9, y, W - 2 * MARGIN - 9 - mark, c.entry_text(b), 's', INK, accent=col)
+        c.item(MARGIN - 3, y0 + 2, W - MARGIN + 2, y + 2, b)
+        if mark:
+            c.more_mark(W - MARGIN, (y0 + y) // 2 + 3)
     if s.get('example'):
         lines = c.wrap(s['example'], W - 2 * MARGIN - 34, 's')
         bh = len(lines) * 11 + 4
@@ -383,6 +426,7 @@ def t_term(c, s, level):
         c.box(MARGIN, by, W - MARGIN - 1, by + bh - 1, fill=tint, outline=col)
         c.text(MARGIN + 4, by + 1, 'e.g.', 's', col)
         c.block(MARGIN + 28, by + 1, W - 2 * MARGIN - 34, s['example'], 's', INK)
+        c.item(MARGIN - 2, by - 2, W - MARGIN + 1, by + bh + 1)
 
 
 def t_compare(c, s, level):
@@ -403,11 +447,17 @@ def t_compare(c, s, level):
             raise CardError('%s: compare title too long: %r' % (c.name, side['title']))
         yy = y + 17
         for p in side['points']:
+            mark = 13 if c.has_detail(p) else 0
             c.rect(x + 4, yy + 5, x + 6, yy + 7, fill=sc)
-            yy = c.block(x + 10, yy, half - 14, p, 's', INK, accent=sc, max_y=bottom - 4) + 1
+            y0 = yy
+            yy = c.block(x + 10, yy, half - 14 - mark, c.entry_text(p), 's', INK, accent=sc, max_y=bottom - 4) + 1
+            c.item(x + 1, y0 + 2, x + half - 2, yy + 1, p)
+            if mark:
+                c.more_mark(x + half - 3, (y0 + yy) // 2 + 3)
     if key_h:
         c.rect(MARGIN, bottom, W - MARGIN - 1, BODY_BOTTOM, fill=LEVELS[level][2])
         c.block(MARGIN + 4, bottom + 2, W - 2 * MARGIN - 8, 'Key: ' + s['key'], 's', INK, accent=col)
+        c.item(MARGIN - 2, bottom - 1, W - MARGIN + 1, BODY_BOTTOM)
 
 
 def _table(c, t, x, y, width, level):
@@ -447,10 +497,17 @@ def t_calc(c, s, level):
     if s.get('intro'):
         y = c.block(MARGIN, y - 1, W - 2 * MARGIN, s['intro'], 's', INK, accent=col) + 2
     if s.get('table'):
+        y0 = y
         y = _table(c, s['table'], MARGIN, y, W - 2 * MARGIN - 1, level)
+        c.item(MARGIN - 2, y0 - 2, W - MARGIN + 1, y - 2)
     for i, step in enumerate(s.get('steps', [])):
+        mark = 14 if c.has_detail(step) else 0
         c.badge(MARGIN, y, str(i + 1), col)
-        y = c.block(MARGIN + 16, y - 1, W - 2 * MARGIN - 16, step, 's', INK, accent=col) + 2
+        y0 = y
+        y = c.block(MARGIN + 16, y - 1, W - 2 * MARGIN - 16 - mark, c.entry_text(step), 's', INK, accent=col) + 2
+        c.item(MARGIN - 3, y0, W - MARGIN + 2, y - 1, step)
+        if mark:
+            c.more_mark(W - MARGIN, (y0 + y) // 2)
     if s.get('result'):
         lines = c.wrap(s['result'], W - 2 * MARGIN - 8, 'n')
         bh = len(lines) * 14 + 3
@@ -460,6 +517,7 @@ def t_calc(c, s, level):
         c.box(MARGIN, by, W - MARGIN - 1, by + bh, fill=tint, outline=col)
         c.block(MARGIN + 4, by + 1, W - 2 * MARGIN - 8, s['result'], 'n', INK, accent=col, center=True,
                 max_y=by + bh)
+        c.item(MARGIN - 2, by - 2, W - MARGIN + 1, by + bh + 2)
 
 
 def t_memo(c, s, level):
@@ -471,6 +529,7 @@ def t_memo(c, s, level):
     c.text(MARGIN + 5, y + 1, s.get('from', 'ACTUARIAL MEMO'), 's', ORANGE)
     c.hline(MARGIN + 4, W - MARGIN - 8, y + 12, ORANGE)
     c.block(MARGIN + 8, y + 13, W - 2 * MARGIN - 20, s['quote'], 'n', INK, max_y=y + mh)
+    c.item(MARGIN - 2, y - 2, W - MARGIN + 1, y + mh + 3)
     y += mh + 4
     for label, text, col, tint in (('FLAW', s['flaw'], RED, LRED), ('FIX', s['fix'], GREEN, LGREEN)):
         lw = 30
@@ -482,41 +541,76 @@ def t_memo(c, s, level):
         c.rect(MARGIN, y, MARGIN + lw - 1, y + bh, fill=col)
         c.text_center(MARGIN + lw // 2, c.vcenter(y, y + bh, 1, 's'), label, 's', WHITE)
         c.block(MARGIN + lw + 4, y + 1, W - 2 * MARGIN - lw - 6, text, 's', INK, accent=col, max_y=y + bh)
+        c.item(MARGIN - 2, y - 1, W - MARGIN + 1, y + bh + 1)
         y += bh + 2
 
 
-DIRS = ('up', 'left', 'right', 'down')
+def _clip_lines(c, text, width, max_lines, f='s'):
+    """Wrap text and keep at most max_lines, ending in an ellipsis if some was cut."""
+    lines = c.wrap(text, width, f)
+    if len(lines) <= max_lines:
+        return lines
+    lines = lines[:max_lines]
+    last = c.plain(lines[-1])
+    while last and c.text_width(last.rstrip() + '\u2026', f) > width:
+        last = last[:-1]
+    lines[-1] = last.rstrip() + '\u2026'
+    return lines
 
 
 def t_check(c, s, level):
-    y = c.block(MARGIN, BODY_TOP + 1, W - 2 * MARGIN, s['question'], 'n', INK, accent=NAVY, max_lines=3)
-    top = max(y + 2, 50)
-    cx, cy = W // 2, top + (BODY_BOTTOM - top) // 2 + 1
-    # d-pad
-    c.rect(cx - 5, cy - 14, cx + 5, cy + 14, fill=GRAY)
-    c.rect(cx - 14, cy - 5, cx + 14, cy + 5, fill=GRAY)
-    for d, (dx, dy) in zip(DIRS, ((0, -10), (-10, 0), (10, 0), (0, 10))):
-        c.tri(cx + dx, cy + dy, d, WHITE, 3)
+    """The lesson's check question: a list of 2-4 answers.
+
+    Drawn once per state. s['_focus'] is None before the player has picked
+    anything, otherwise the index of the highlighted answer. The highlighted
+    answer always shows its full text and takes whatever height that needs;
+    the others shrink to make room and are cut short with an ellipsis.
+    """
     opts = s['options']
-    bw, bh = 92, 25
-    boxes = {
-        'up': (cx - 75, cy - 17 - bh, cx + 75, cy - 17),
-        'down': (cx - 75, cy + 17, cx + 75, cy + 17 + bh),
-        'left': (MARGIN, cy - 12, MARGIN + bw, cy + 12),
-        'right': (W - MARGIN - 1 - bw, cy - 12, W - MARGIN - 1, cy + 12),
-    }
-    for d in DIRS:
-        x0, y0, x1, y1 = boxes[d]
-        if y0 < top - 1 or y1 > BODY_BOTTOM + 1:
-            raise CardError('%s: check question is too long for the option boxes' % c.name)
-        c.box(x0, y0, x1, y1, fill=WHITE, outline=NAVY)
-        lines = c.wrap(opts[d], x1 - x0 - 6, 's')
-        if len(lines) > 2:
-            raise CardError('%s: option %s too long: %r' % (c.name, d, opts[d]))
-        ty = c.vcenter(y0, y1, len(lines), 's')
+    n = len(opts)
+    focus = s.get('_focus')
+    qf = s.get('_qfont', 'n')
+    y = c.block(MARGIN, BODY_TOP + 1, W - 2 * MARGIN, s['question'], qf, INK, accent=NAVY,
+                max_lines=3 if qf == 'n' else 4)
+    top = y + 3
+    gap = 2
+    avail = BODY_BOTTOM - top + 1 - gap * (n - 1)
+    tx = MARGIN + 19
+    tw = W - MARGIN - 5 - tx
+    even = avail // n
+    min_h = 12   # one line of small text, drawn without a box when this tight
+    if even < min_h:
+        raise CardError('%s: check question leaves no room for %d answers' % (c.name, n))
+    heights = [even] * n
+    if focus is not None:
+        need = len(c.wrap(opts[focus], tw, 's')) * 11 + 7
+        if need > even:
+            rest = (avail - need) // (n - 1)
+            if rest < min_h:
+                raise CardError('%s: answer %d is too long to show in full: %r' % (c.name, focus + 1, opts[focus]))
+            heights = [rest] * n
+            heights[focus] = need
+    yy = top
+    for i, opt in enumerate(opts):
+        h = heights[i]
+        on = (i == focus)
+        if on:
+            c.box(MARGIN, yy, W - MARGIN - 1, yy + h - 1, fill=WHITE, outline=NAVY)
+            c.rect(MARGIN + 1, yy + 1, W - MARGIN - 2, yy + h - 2, outline=NAVY)
+            c.rect(MARGIN + 2, yy + 2, MARGIN + 16, yy + h - 3, fill=LBLUE)
+            lines = c.wrap(opt, tw, 's')
+        else:
+            if h >= 14:
+                c.box(MARGIN, yy, W - MARGIN - 1, yy + h - 1, fill=PAPER, outline=LGRAY)
+            else:
+                c.hline(MARGIN + 18, W - MARGIN - 1, yy + h - 1, LGRAY)
+            lines = _clip_lines(c, opt, tw, max(1, (h - 4) // 11), 's')
+        c.badge(MARGIN + 3, yy + (h - 12) // 2, str(i + 1), NAVY if on else GRAY)
+        ty = c.vcenter(yy, yy + h - 1, len(lines), 's')
         for ln in lines:
-            c.text_center((x0 + x1) // 2 + 1, ty, ln, 's', INK)
+            c.text(tx, ty, ln, 's', INK, accent=NAVY)
             ty += 11
+        yy += h + gap
 
 
 def t_result(c, s, level):
@@ -561,4 +655,4 @@ def render(spec, level, counter, hints, name='card'):
     if kind not in TEMPLATES:
         raise CardError('%s: unknown card type %r' % (name, kind))
     TEMPLATES[kind](c, spec, level)
-    return c.img
+    return c

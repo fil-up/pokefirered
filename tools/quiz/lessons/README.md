@@ -27,14 +27,23 @@ lesson that builds is a lesson that renders.
 
 ## Buttons in the viewer
 
+Most cards are split into items (a list row, a timeline point, a bullet, a
+table). One item is in the spotlight and the rest of the card is dimmed.
+
 | Button | Card | Check question |
 |---|---|---|
-| D-pad Right / Down | next card | pick that answer |
-| D-pad Left / Up | previous card | pick that answer |
+| D-pad | move the spotlight that way. With nothing further that way, Right/Down turn to the next card and Left/Up to the previous one | Up/Down move through the answers. Left goes back a card |
+| A | open the spotlit item's detail, else the card's detail, else next card | confirm the highlighted answer |
 | R / L | jump to next / previous level | L = review the cards |
-| A | "More" detail if the card has one, else next card | |
 | SELECT | one-screen recap | |
 | B | back, or exit the lesson | exit |
+
+Items that open their own detail show a small A badge.
+
+The check question never submits from the D-pad. No answer is highlighted
+when the card opens, so pressing A does nothing until the player has moved
+onto an answer. The highlighted answer is always shown in full and grows to
+fit its text, while the other answers shrink to one line with an ellipsis.
 
 ## Writing a lesson
 
@@ -60,10 +69,27 @@ Card types (see `cards.py` for the fields each one takes):
 | `compare` | two columns plus a "Key:" line |
 | `calc` | small table, steps, boxed result |
 | `memo` | a flawed memo with FLAW and FIX (critique practice) |
-| `check` | the 4-way question; needs `answer`, `right`, `wrong` |
+| `check` | the question: `options` is a list of 2 to 4 answers, `answer` is the number of the correct one, plus `right` and `wrong` result cards |
 
 Any normal card can carry a `detail:` card, shown with A. Wrap a phrase in
 `*asterisks*` to colour it. `s1_l01_dates_and_lags.yaml` uses every type.
+
+The templates decide what the spotlight stops on, so you get in-card
+navigation for free. To give one item its own detail, add `detail:` to that
+entry. This works on list items, timeline points and spans, term bullets,
+compare points and calc steps. Bullets, points and steps are normally plain
+strings; write them as `{text: ..., detail: {...}}` to attach one:
+
+    items:
+      - name: Incurral date
+        note: insured event happens
+        detail:
+          type: term
+          heading: Incurral (loss) date
+          body: The date the event that *creates the liability* occurs.
+
+The builder works out which item each D-pad direction leads to from where
+the items sit on the card (`link_items` in `build_lessons.py`).
 
 ## Hooking a lesson to an NPC or sign
 
@@ -77,7 +103,8 @@ one-time reward on a pass.
 
 ## Size
 
-Each card costs roughly 3-4 KB of ROM after compression (about 60 KB for the
-20 images in Dates & Lags). The ROM has well under 1 MB spare below 16 MB, so
+Each card image costs roughly 3-4 KB of ROM after compression (about 115 KB for
+the 33 images in Dates & Lags). Every `detail:` is one more image, and a check
+question is one image per answer plus one. The ROM has well under 1 MB spare below 16 MB, so
 the full curriculum will push the ROM past 16 MB. The linker script already
 allows 32 MB.
