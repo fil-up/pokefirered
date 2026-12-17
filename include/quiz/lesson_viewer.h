@@ -10,10 +10,17 @@
 // tools/quiz/lessons/build_lessons.py. Cards are grouped by "ladder level"
 // (the SOA command verbs): LIST -> DESCRIBE -> COMPARE -> CALC -> TRAP -> QUIZ.
 //
+// Most cards are split into "items" (a list row, a timeline point, a bullet...).
+// One item is always in the spotlight and the rest of the card is dimmed.
+//
 // Controls:
-//   D-pad Right/Down  next card          L / R   jump to previous / next level
-//   D-pad Left/Up     previous card      A       open the card's detail (or next card)
-//   SELECT            recap card         B       back / exit
+//   D-pad    move the spotlight to the item in that direction. With nothing
+//            further that way, Right/Down turn to the next card and Left/Up
+//            to the previous one. Cards without items just turn.
+//   A        open the spotlit item's detail, else the card's detail, else next card
+//   L / R    jump to the previous / next level
+//   SELECT   recap card
+//   B        back / exit
 // On the final check question the D-pad picks an answer instead.
 //
 // From scripts:  showlesson LESSON_xxx   (VAR_RESULT = TRUE if the check was passed)
@@ -34,6 +41,21 @@
 #define LESSON_ANSWER_DOWN  3
 
 #define LESSON_NO_IMAGE 0xFF
+#define LESSON_NO_ITEM  0xFF
+
+#define LESSON_NAV_UP    0
+#define LESSON_NAV_DOWN  1
+#define LESSON_NAV_LEFT  2
+#define LESSON_NAV_RIGHT 3
+
+// A region of a card the D-pad spotlight can land on.
+struct LessonItem
+{
+    u8 x, y;          // top-left pixel
+    u8 width, height; // in pixels
+    u8 detailImage;   // shown on A while spotlit, or LESSON_NO_IMAGE
+    u8 nav[4];        // item reached by LESSON_NAV_*, or LESSON_NO_ITEM to leave the card
+};
 
 struct LessonImage
 {
@@ -50,6 +72,8 @@ struct LessonCard
     u8 answer;      // LESSON_ANSWER_* (check cards only)
     u8 rightImage;  // result card after a correct answer
     u8 wrongImage;  // result card after a wrong answer
+    u8 numItems;    // 0 = no spotlight on this card
+    const struct LessonItem *items;
 };
 
 struct Lesson

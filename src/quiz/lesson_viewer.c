@@ -21,6 +21,11 @@
 
 #define BG_CARD 0
 
+// The card body between the tab bar and the hint bar. Only this band is dimmed.
+#define BODY_TOP    14
+#define BODY_BOTTOM 148
+#define SPOTLIGHT_DIM 3 // out of 16: how much the rest of the card darkens
+
 enum
 {
     VIEW_DECK,          // browsing the main deck
@@ -36,6 +41,7 @@ struct LessonViewer
     MainCallback exitCallback;
     u16 lessonId;
     u8 card;
+    u8 item;            // spotlit item on the current card
     u8 view;
     u8 initState;
     bool8 passed;
@@ -56,6 +62,7 @@ static void Task_LessonViewerInput(u8 taskId);
 static void Task_LessonViewerExit(u8 taskId);
 static void ShowImage(u8 imageId);
 static void ShowCurrentCard(void);
+static void UpdateSpotlight(void);
 
 static const u16 sLessonCardsPal[] = INCBIN_U16("graphics/lessons/cards.gbapal");
 
@@ -144,6 +151,7 @@ static void InitScreen(void)
     ChangeBgX(BG_CARD, 0, BG_COORD_SET);
     ChangeBgY(BG_CARD, 0, BG_COORD_SET);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
     SetBgTilemapBuffer(BG_CARD, sViewer->tilemapBuffer);
     FillBgTilemapBufferRect_Palette0(BG_CARD, 0, 0, 0, 32, 32);
@@ -192,6 +200,11 @@ static void Task_LessonViewerExit(u8 taskId)
     exitCallback = sViewer->exitCallback;
     DestroyTask(taskId);
     SetVBlankCallback(NULL);
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
+    SetGpuReg(REG_OFFSET_WININ, 0);
+    SetGpuReg(REG_OFFSET_WINOUT, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDY, 0);
     UnsetBgTilemapBuffer(BG_CARD);
     FREE_AND_SET_NULL(sViewer);
     SetMainCallback2(exitCallback);
@@ -218,21 +231,74 @@ static void ShowImage(u8 imageId)
     CopyBgTilemapBufferToVram(BG_CARD);
 }
 
+// Dims the card body except for the item under the cursor.
+// WIN0 = the item (no effect), WIN1 = the body (darkened), outside = chrome (no effect).
+// WIN0 has priority over WIN1, so the item stays at full brightness.
+static void UpdateSpotlight(void)
+{
+    const struct LessonCard *card = &sViewer->lesson->cards[sViewer->card];
+    const struct LessonItem *item;
+    s32 x0, y0, x1, y1;
+
+    if (sViewer->view != VIEW_DECK || card->numItems == 0)
+    {
+        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        return;
+    }
+    if (sViewer->item >= card->numItems)
+        sViewer->item = 0;
+    item = &card->items[sViewer->item];
+    x0 = item->x;
+    y0 = item->y;
+    x1 = x0 + item->width;   // exclusive
+    y1 = y0 + item->height;
+    if (y0 < BODY_TOP)
+        y0 = BODY_TOP;
+    if (y1 > BODY_BOTTOM)
+        y1 = BODY_BOTTOM;
+    if (x1 > DISPLAY_WIDTH)
+        x1 = DISPLAY_WIDTH;
+    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(x0, x1));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(y0, y1));
+    SetGpuReg(REG_OFFSET_WIN1H, WIN_RANGE(0, DISPLAY_WIDTH));
+    SetGpuReg(REG_OFFSET_WIN1V, WIN_RANGE(BODY_TOP, BODY_BOTTOM));
+    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ | WININ_WIN1_BG0 | WININ_WIN1_OBJ | WININ_WIN1_CLR);
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_TGT1_BD | BLDCNT_EFFECT_DARKEN);
+    SetGpuReg(REG_OFFSET_BLDY, SPOTLIGHT_DIM);
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
+}
+
 static void ShowCurrentCard(void)
 {
     sViewer->view = VIEW_DECK;
     ShowImage(sViewer->lesson->cards[sViewer->card].image);
+    UpdateSpotlight();
+}
+
+// Any full-card view other than the deck (detail, recap, result).
+static void ShowOverlay(u8 view, u8 imageId)
+{
+    sViewer->view = view;
+    ShowImage(imageId);
+    UpdateSpotlight();
 }
 
 // ---------------------------------------------------------------------------
 // Navigation
 // ---------------------------------------------------------------------------
 
-static void GoToCard(u8 card, u16 se)
+// fromEnd: land on the card's last item (arriving backwards) instead of its first.
+static void GoToCard(u8 card, u16 se, bool8 fromEnd)
 {
     if (card == sViewer->card && sViewer->view == VIEW_DECK)
         return;
     sViewer->card = card;
+    sViewer->item = 0;
+    if (fromEnd && sViewer->lesson->cards[card].numItems != 0)
+        sViewer->item = sViewer->lesson->cards[card].numItems - 1;
     PlaySE(se);
     ShowCurrentCard();
 }
@@ -240,13 +306,36 @@ static void GoToCard(u8 card, u16 se)
 static void NextCard(void)
 {
     if (sViewer->card + 1 < sViewer->lesson->numCards)
-        GoToCard(sViewer->card + 1, SE_SELECT);
+        GoToCard(sViewer->card + 1, SE_DEX_SCROLL, FALSE);
 }
 
 static void PrevCard(void)
 {
     if (sViewer->card > 0)
-        GoToCard(sViewer->card - 1, SE_SELECT);
+        GoToCard(sViewer->card - 1, SE_DEX_SCROLL, TRUE);
+}
+
+// D-pad: move the spotlight, or turn the page when there is nothing further that way.
+static void MoveCursor(u8 dir)
+{
+    const struct LessonCard *card = &sViewer->lesson->cards[sViewer->card];
+
+    if (card->numItems != 0)
+    {
+        u8 next = card->items[sViewer->item].nav[dir];
+
+        if (next != LESSON_NO_ITEM && next < card->numItems)
+        {
+            sViewer->item = next;
+            PlaySE(SE_SELECT);
+            UpdateSpotlight();
+            return;
+        }
+    }
+    if (dir == LESSON_NAV_DOWN || dir == LESSON_NAV_RIGHT)
+        NextCard();
+    else
+        PrevCard();
 }
 
 // R: first card of the next ladder level.
@@ -260,7 +349,7 @@ static void NextLevel(void)
     {
         if (lesson->cards[i].level != level)
         {
-            GoToCard(i, SE_DEX_PAGE);
+            GoToCard(i, SE_DEX_PAGE, FALSE);
             return;
         }
     }
@@ -282,7 +371,7 @@ static void PrevLevel(void)
         while (i > 0 && lesson->cards[i - 1].level == level)
             i--;
     }
-    GoToCard(i, SE_DEX_PAGE);
+    GoToCard(i, SE_DEX_PAGE, FALSE);
 }
 
 static void AnswerCheck(u8 answer)
@@ -292,15 +381,13 @@ static void AnswerCheck(u8 answer)
     if (answer == card->answer)
     {
         sViewer->passed = TRUE;
-        sViewer->view = VIEW_RESULT_RIGHT;
         PlaySE(SE_SUCCESS);
-        ShowImage(card->rightImage);
+        ShowOverlay(VIEW_RESULT_RIGHT, card->rightImage);
     }
     else
     {
-        sViewer->view = VIEW_RESULT_WRONG;
         PlaySE(SE_FAILURE);
-        ShowImage(card->wrongImage);
+        ShowOverlay(VIEW_RESULT_WRONG, card->wrongImage);
     }
 }
 
@@ -315,9 +402,8 @@ static void HandleDeckInput(u8 taskId)
     }
     else if (JOY_NEW(SELECT_BUTTON) && lesson->recapImage != LESSON_NO_IMAGE)
     {
-        sViewer->view = VIEW_RECAP;
         PlaySE(SE_DEX_PAGE);
-        ShowImage(lesson->recapImage);
+        ShowOverlay(VIEW_RECAP, lesson->recapImage);
     }
     else if (JOY_NEW(L_BUTTON))
     {
@@ -340,24 +426,36 @@ static void HandleDeckInput(u8 taskId)
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        if (card->detailImage != LESSON_NO_IMAGE)
+        u8 detail = card->detailImage;
+
+        // The spotlit item's own detail wins over the card's.
+        if (card->numItems != 0 && card->items[sViewer->item].detailImage != LESSON_NO_IMAGE)
+            detail = card->items[sViewer->item].detailImage;
+        if (detail != LESSON_NO_IMAGE)
         {
-            sViewer->view = VIEW_DETAIL;
             PlaySE(SE_CARD_FLIP);
-            ShowImage(card->detailImage);
+            ShowOverlay(VIEW_DETAIL, detail);
         }
         else
         {
             NextCard();
         }
     }
-    else if (JOY_REPT(DPAD_RIGHT | DPAD_DOWN))
+    else if (JOY_REPT(DPAD_DOWN))
     {
-        NextCard();
+        MoveCursor(LESSON_NAV_DOWN);
     }
-    else if (JOY_REPT(DPAD_LEFT | DPAD_UP))
+    else if (JOY_REPT(DPAD_UP))
     {
-        PrevCard();
+        MoveCursor(LESSON_NAV_UP);
+    }
+    else if (JOY_REPT(DPAD_RIGHT))
+    {
+        MoveCursor(LESSON_NAV_RIGHT);
+    }
+    else if (JOY_REPT(DPAD_LEFT))
+    {
+        MoveCursor(LESSON_NAV_LEFT);
     }
 }
 
@@ -394,8 +492,8 @@ static void Task_LessonViewerInput(u8 taskId)
         }
         else if (JOY_NEW(L_BUTTON))
         {
-            sViewer->view = VIEW_DECK;
             sViewer->card = 0;
+            sViewer->item = 0;
             PlaySE(SE_DEX_PAGE);
             ShowCurrentCard();
         }

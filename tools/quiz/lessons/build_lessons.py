@@ -27,8 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 MAX_TILES = 600
 
-HINT_CARD = 'PAD Card   L/R Level   SEL Recap   B Exit'
-HINT_CARD_MORE = 'PAD Card  L/R Level  A More  SEL Recap  B Exit'
+HINT_CARD = 'PAD Move   L/R Level   SEL Recap   B Exit'
+HINT_CARD_MORE = 'PAD Move  A More  L/R Level  SEL Recap  B Exit'
 HINT_DETAIL = 'B Back'
 HINT_CHECK = 'D-PAD Pick your answer   L Review   B Exit'
 HINT_RIGHT = 'A Finish lesson'
@@ -37,6 +37,66 @@ HINT_RECAP = 'SEL or B Back'
 
 DIR_IDS = {'up': 0, 'left': 1, 'right': 2, 'down': 3}
 NO_IMAGE = 0xFF
+NO_ITEM = 0xFF
+MAX_ITEMS = 16
+
+
+def has_any_detail(c):
+    """True if the card, or any entry inside it, carries a `detail:` card."""
+    if c.get('detail'):
+        return True
+
+    def walk(v):
+        if isinstance(v, dict):
+            return any(k == 'detail' or walk(x) for k, x in v.items())
+        if isinstance(v, list):
+            return any(walk(x) for x in v)
+        return False
+    return any(walk(v) for k, v in c.items() if k not in ('right', 'wrong'))
+
+
+def link_items(rects):
+    """For each focus rect, pick the neighbour the D-pad moves to in each direction.
+
+    Returns a list of (up, down, left, right) indices, NO_ITEM where the cursor
+    should fall off the card (the viewer then turns the page).
+    """
+    def centre(r):
+        return (r[0] + r[2]) / 2.0, (r[1] + r[3]) / 2.0
+
+    def overlap(a0, a1, b0, b1):
+        return min(a1, b1) - max(a0, b0) > 0
+
+    out = []
+    for i, a in enumerate(rects):
+        ax, ay = centre(a)
+        nav = []
+        for d in ('up', 'down', 'left', 'right'):
+            best, best_score = NO_ITEM, None
+            for j, b in enumerate(rects):
+                if j == i:
+                    continue
+                bx, by = centre(b)
+                if d in ('up', 'down'):
+                    primary = (by - ay) if d == 'down' else (ay - by)
+                    cross = abs(bx - ax)
+                    lined_up = overlap(a[0], a[2], b[0], b[2])
+                    gap = (b[1] - a[3]) if d == 'down' else (a[1] - b[3])
+                else:
+                    primary = (bx - ax) if d == 'right' else (ax - bx)
+                    cross = abs(by - ay)
+                    lined_up = overlap(a[1], a[3], b[1], b[3])
+                    gap = (b[0] - a[2]) if d == 'right' else (a[0] - b[2])
+                if primary <= 2 or gap < -4:
+                    continue    # not that way, or mostly on top of the current item
+                if not lined_up and cross * 2 > primary:
+                    continue    # too far off to the side to count as "that way"
+                score = max(gap, 0) + primary * 0.01 + (0 if lined_up else 2 * cross)
+                if best_score is None or score < best_score:
+                    best, best_score = j, score
+            nav.append(best)
+        out.append(tuple(nav))
+    return out
 
 
 def to_tiles(img, name):
@@ -94,10 +154,17 @@ def build_lesson(spec):
     os.makedirs(os.path.join(out_dir, 'preview'), exist_ok=True)
     main = spec['cards']
     n = len(main)
-    images = []   # (name, PIL image)
+    images = []   # PIL images
     card_rows = []
 
-    def add(img):
+    def add(card, reuse=True):
+        """Store a rendered card, reusing an identical image if there is one."""
+        img = card.img
+        if reuse:
+            data = img.tobytes()
+            for idx, other in enumerate(images):
+                if other.tobytes() == data:
+                    return idx
         images.append(img)
         return len(images) - 1
 
@@ -108,16 +175,30 @@ def build_lesson(spec):
         name = '%s card %d (%s)' % (lid, i + 1, c['type'])
         if c['type'] == 'check':
             hints = HINT_CHECK
-        elif c.get('detail'):
+        elif has_any_detail(c):
             hints = HINT_CARD_MORE
         else:
             hints = HINT_CARD
-        add(cards.render(c, level, '%d/%d' % (i + 1, n), hints, name))
-        pending.append((i, c, level))
-    for i, c, level in pending:
+        rendered = cards.render(c, level, '%d/%d' % (i + 1, n), hints, name)
+        add(rendered, reuse=False)
+        pending.append((i, c, level, rendered.items))
+    for i, c, level, focus in pending:
         row = dict(image=i, level=level, type='LESSON_CARD_NORMAL', detail=NO_IMAGE, answer=0,
-                   right=NO_IMAGE, wrong=NO_IMAGE)
+                   right=NO_IMAGE, wrong=NO_IMAGE, items=[])
         name = '%s card %d' % (lid, i + 1)
+        if len(focus) > MAX_ITEMS:
+            raise CardError('%s: %d cursor stops on one card (max %d)' % (name, len(focus), MAX_ITEMS))
+        # A cursor is only worth showing when there is something to move between or to open.
+        if len(focus) >= 2 or any(f['detail'] for f in focus):
+            links = link_items([f['rect'] for f in focus])
+            for k, f in enumerate(focus):
+                x0, y0, x1, y1 = f['rect']
+                detail = NO_IMAGE
+                if f['detail']:
+                    detail = add(cards.render(f['detail'], level, '%d/%d' % (i + 1, n), HINT_DETAIL,
+                                              '%s item %d detail' % (name, k + 1)))
+                row['items'].append(dict(x=x0, y=y0, w=x1 - x0 + 1, h=y1 - y0 + 1, detail=detail,
+                                         nav=links[k]))
         if c.get('detail'):
             row['detail'] = add(cards.render(c['detail'], level, '%d/%d' % (i + 1, n), HINT_DETAIL,
                                              name + ' detail'))
@@ -142,6 +223,11 @@ def build_lesson(spec):
         write_if_changed(os.path.join(out_dir, '%02d_map.bin' % idx), tmap)
         img.save(os.path.join(out_dir, 'preview', '%02d.png' % idx))
         stats.append(count)
+    # Drop outputs left over from an earlier, longer build of this lesson.
+    for old in glob.glob(os.path.join(out_dir, '*_tiles.bin')) + glob.glob(os.path.join(out_dir, '*_map.bin')) \
+            + glob.glob(os.path.join(out_dir, 'preview', '*.png')):
+        if int(os.path.basename(old)[:2]) >= len(images):
+            os.remove(old)
     return dict(spec=spec, dir=lid.lower(), images=len(images), cards=card_rows, recap=recap, stats=stats)
 
 
@@ -159,11 +245,23 @@ def gen_c(lessons):
             o.append('    {sLesson_%s_Tiles%02d, sLesson_%s_Map%02d},' % (d, i, d, i))
         o.append('};')
         o.append('')
+        for ci, r in enumerate(L['cards']):
+            if not r['items']:
+                continue
+            o.append('static const struct LessonItem sLesson_%s_Items%02d[] =' % (d, ci))
+            o.append('{')
+            for it in r['items']:
+                o.append('    {.x = %d, .y = %d, .width = %d, .height = %d, .detailImage = %d, .nav = {%d, %d, %d, %d}},'
+                         % ((it['x'], it['y'], it['w'], it['h'], it['detail']) + it['nav']))
+            o.append('};')
+            o.append('')
         o.append('static const struct LessonCard sLesson_%s_Cards[] =' % d)
         o.append('{')
-        for r in L['cards']:
-            o.append('    {.image = %d, .level = %d, .type = %s, .detailImage = %d, .answer = %d, .rightImage = %d, .wrongImage = %d},'
-                     % (r['image'], r['level'], r['type'], r['detail'], r['answer'], r['right'], r['wrong']))
+        for ci, r in enumerate(L['cards']):
+            items = 'sLesson_%s_Items%02d' % (d, ci) if r['items'] else 'NULL'
+            o.append('    {.image = %d, .level = %d, .type = %s, .detailImage = %d, .answer = %d, .rightImage = %d, .wrongImage = %d, .numItems = %d, .items = %s},'
+                     % (r['image'], r['level'], r['type'], r['detail'], r['answer'], r['right'], r['wrong'],
+                        len(r['items']), items))
         o.append('};')
         o.append('')
     o.append('static const struct Lesson sLessons[LESSON_COUNT] =')

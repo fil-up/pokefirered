@@ -1,6 +1,7 @@
 # Lesson S1.L01: Claim Dates & Lags
 # Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 663-664. Syllabus LO 1a.
 # Every card is one idea. Use *asterisks* to colour a key phrase.
+# The D-pad moves a spotlight between the parts of a card. Give a part a `detail:` card and A opens it.
 id: S1_L01
 const: LESSON_DATES_AND_LAGS
 name: Dates & Lags
@@ -21,25 +22,154 @@ cards:
       - {level: calc, text: Work out lags from one claim}
       - {level: trap, text: Spot a memo that skips IBNR}
 
+  # A on a highlighted item opens its detail card.
   - level: list
     type: list
     heading: 5 dates on every claim
     items:
-      - {name: Valuation date, note: reserve is estimated}
-      - {name: Incurral date, note: insured event happens}
-      - {name: Service date, note: care is delivered}
-      - {name: Reporting date, note: insurer hears of it}
-      - {name: Payment date, note: insurer pays}
+      - name: Valuation date
+        note: reserve is estimated
+        detail:
+          type: term
+          heading: Valuation date
+          tag: 'the "as of" day'
+          body: "The date at which reserves are *estimated*."
+          bullets:
+            - "Incurred on or before it and still unpaid? It needs a *reserve*."
+            - "It can fall anywhere on the claim's timeline."
+      - name: Incurral date
+        note: insured event happens
+        detail:
+          type: term
+          heading: Incurral (loss) date
+          tag: the trigger
+          timeline:
+            points:
+              - {id: inc, label: Incurral, color: red}
+              - {id: svc, label: Service}
+              - {id: rep, label: Reporting}
+              - {id: pay, label: Payment}
+          body: "The date the event that *creates the liability* occurs."
+          bullets:
+            - "Also called the *loss date*."
+            - "It sets which period owns the claim."
+      - name: Service date
+        note: care is delivered
+        detail:
+          type: term
+          heading: Service date
+          tag: care delivered
+          timeline:
+            points:
+              - {id: inc, label: Incurral}
+              - {id: svc, label: Service, color: green}
+              - {id: rep, label: Reporting}
+              - {id: pay, label: Payment}
+          body: "The date a service is *actually rendered*."
+          bullets:
+            - "Each service date must be *assigned an incurral date*."
+      - name: Reporting date
+        note: insurer hears of it
+        detail:
+          type: term
+          heading: Reporting date
+          tag: insurer is told
+          timeline:
+            points:
+              - {id: inc, label: Incurral}
+              - {id: svc, label: Service}
+              - {id: rep, label: Reporting, color: blue}
+              - {id: pay, label: Payment}
+          body: "The date the claim is *reported*."
+          bullets:
+            - "Before it the claim is *unreported*. After it, *reported*."
+      - name: Payment date
+        note: insurer pays
+        detail:
+          type: term
+          heading: Payment date
+          tag: cash goes out
+          timeline:
+            points:
+              - {id: inc, label: Incurral}
+              - {id: svc, label: Service}
+              - {id: rep, label: Reporting}
+              - {id: pay, label: Payment, color: purple}
+          body: "The date *payment is made*."
+          bullets:
+            - "The amount moves from *reserve* status to *paid* status."
     footer: Incurral date is also called the *loss date*.
 
   - level: list
     type: list
     heading: 4 lags between the dates
     items:
-      - {name: Reporting lag, note: incurral to reporting}
-      - {name: Service lag, note: incurral to service}
-      - {name: Payment lag, note: incurral to payment}
-      - {name: Accrual lag, note: service to payment}
+      - name: Reporting lag
+        note: incurral to reporting
+        detail:
+          type: term
+          heading: Reporting lag
+          timeline:
+            points:
+              - {id: inc, label: Incurral, color: red}
+              - {id: svc, label: Service}
+              - {id: rep, label: Reporting, color: blue}
+              - {id: pay, label: Payment}
+            spans:
+              - {from: inc, to: rep, label: Reporting lag, color: blue}
+          body: "Time from the *incurral date* to the *reporting date*."
+          bullets:
+            - "Worked claim: Mar 4 to Apr 2 = *29 days*."
+      - name: Service lag
+        note: incurral to service
+        detail:
+          type: term
+          heading: Service lag
+          timeline:
+            points:
+              - {id: inc, label: Incurral, color: red}
+              - {id: svc, label: Service, color: green}
+              - {id: rep, label: Reporting}
+              - {id: pay, label: Payment}
+            spans:
+              - {from: inc, to: svc, label: Service lag, color: green}
+          body: "Time from the *incurral date* to the *service date*."
+          bullets:
+            - "Worked claim: Mar 4 to Mar 16 = *12 days*."
+      - name: Payment lag
+        note: incurral to payment
+        detail:
+          type: term
+          heading: Payment lag
+          timeline:
+            points:
+              - {id: inc, label: Incurral, color: red}
+              - {id: svc, label: Service}
+              - {id: rep, label: Reporting}
+              - {id: pay, label: Payment, color: purple}
+            spans:
+              - {from: inc, to: pay, label: Payment lag, color: purple}
+          body: "Time from the *incurral date* to the *payment date*."
+          bullets:
+            - "Worked claim: Mar 4 to Apr 20 = *47 days*."
+            - "Payment lag = service lag + accrual lag."
+      - name: Accrual lag
+        note: service to payment
+        detail:
+          type: term
+          heading: Accrual lag
+          timeline:
+            points:
+              - {id: inc, label: Incurral}
+              - {id: svc, label: Service, color: green}
+              - {id: rep, label: Reporting}
+              - {id: pay, label: Payment, color: purple}
+            spans:
+              - {from: svc, to: pay, label: Accrual lag, color: orange}
+          body: "Time from the *service date* to the *payment date*."
+          bullets:
+            - "Worked claim: Mar 16 to Apr 20 = *35 days*."
+            - "The only lag that starts at *service*."
     footer: A *lag* is the time between two dates.
 
   - level: describe
