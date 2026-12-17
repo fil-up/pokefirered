@@ -1834,6 +1834,15 @@
 	call EventScript_SetGymTrainers
 	.endm
 
+	@ Opens the full-screen lesson viewer (src/quiz/lesson_viewer.c) on LESSON_* and waits.
+	@ Afterwards VAR_RESULT is TRUE if the player passed the lesson's check question.
+	.macro showlesson lesson:req
+	setvar VAR_0x8004, \lesson
+	fadescreen FADE_TO_BLACK
+	special ShowLesson
+	waitstate
+	.endm
+
 	@ Jumps to dest if the Quest Log is currently showing playback scenes (dest is usually a release/end)
 	.macro goto_if_questlog dest:req
 	special GetQuestLogState

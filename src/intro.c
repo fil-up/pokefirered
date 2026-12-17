@@ -1,4 +1,5 @@
 #include "global.h"
+#include "quiz/lesson_viewer.h"
 #include "gflib.h"
 #include "m4a.h"
 #include "task.h"
@@ -1007,6 +1008,9 @@ void CB2_InitCopyrightScreenAfterBootup(void)
         if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_INVALID)
             Sav2_ClearSetDefault();
         SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+#ifdef LESSON_DEBUG
+        SetMainCallback2(CB2_LessonViewerDebug);
+#endif
     }
 }
 
