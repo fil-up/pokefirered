@@ -21,7 +21,10 @@
 //   L / R    jump to the previous / next level
 //   SELECT   recap card
 //   B        back / exit
-// On the final check question the D-pad picks an answer instead.
+// On the final check question Up/Down move through the answers and A confirms
+// the highlighted one. Nothing is highlighted on arrival, so mashing A through
+// the cards cannot submit an answer by accident. The highlighted answer is
+// drawn at full length; the others shrink to make room.
 //
 // From scripts:  showlesson LESSON_xxx   (VAR_RESULT = TRUE if the check was passed)
 
@@ -35,10 +38,8 @@
 #define LESSON_CARD_NORMAL 0
 #define LESSON_CARD_CHECK  1
 
-#define LESSON_ANSWER_UP    0
-#define LESSON_ANSWER_LEFT  1
-#define LESSON_ANSWER_RIGHT 2
-#define LESSON_ANSWER_DOWN  3
+#define LESSON_MAX_CHOICES 4
+#define LESSON_NO_CHOICE   0xFF
 
 #define LESSON_NO_IMAGE 0xFF
 #define LESSON_NO_ITEM  0xFF
@@ -69,9 +70,11 @@ struct LessonCard
     u8 level;       // LESSON_LEVEL_*
     u8 type;        // LESSON_CARD_*
     u8 detailImage; // shown on A, or LESSON_NO_IMAGE
-    u8 answer;      // LESSON_ANSWER_* (check cards only)
+    u8 answer;      // index of the correct choice (check cards only)
     u8 rightImage;  // result card after a correct answer
     u8 wrongImage;  // result card after a wrong answer
+    u8 numChoices;  // check cards only
+    u8 choiceImages[LESSON_MAX_CHOICES]; // the card redrawn with choice N highlighted
     u8 numItems;    // 0 = no spotlight on this card
     const struct LessonItem *items;
 };

@@ -319,11 +319,11 @@ cards:
     type: check
     question: "The *reporting lag* is the time between which two dates?"
     options:
-      up: Service and payment
-      left: Incurral and payment
-      right: Incurral and reporting
-      down: Valuation and payment
-    answer: right
+      - The service date and the payment date
+      - The incurral date and the payment date
+      - The incurral date and the reporting date
+      - The valuation date and the payment date
+    answer: 3
     right:
       body: Reporting lag runs from the *incurral date* to the *reporting date*.
       exam_answer: "Reporting lag: the period between the incurral date and the reporting date."

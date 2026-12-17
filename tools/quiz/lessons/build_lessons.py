@@ -30,12 +30,13 @@ MAX_TILES = 600
 HINT_CARD = 'PAD Move   L/R Level   SEL Recap   B Exit'
 HINT_CARD_MORE = 'PAD Move  A More  L/R Level  SEL Recap  B Exit'
 HINT_DETAIL = 'B Back'
-HINT_CHECK = 'D-PAD Pick your answer   L Review   B Exit'
+HINT_CHECK = 'PAD Choose an answer   L Review   B Exit'
+HINT_CHECK_PICKED = 'PAD Choose   A Confirm   L Review   B Exit'
 HINT_RIGHT = 'A Finish lesson'
 HINT_WRONG = 'A Try again   L Review the cards'
 HINT_RECAP = 'SEL or B Back'
 
-DIR_IDS = {'up': 0, 'left': 1, 'right': 2, 'down': 3}
+MAX_CHOICES = 4
 NO_IMAGE = 0xFF
 NO_ITEM = 0xFF
 MAX_ITEMS = 16
@@ -174,17 +175,31 @@ def build_lesson(spec):
         level = LEVEL_IDS[c['level']]
         name = '%s card %d (%s)' % (lid, i + 1, c['type'])
         if c['type'] == 'check':
-            hints = HINT_CHECK
-        elif has_any_detail(c):
-            hints = HINT_CARD_MORE
+            opts = c.get('options')
+            if not isinstance(opts, list) or not 2 <= len(opts) <= MAX_CHOICES:
+                raise CardError('%s: options must be a list of 2 to %d answers' % (name, MAX_CHOICES))
+            if not isinstance(c.get('answer'), int) or not 1 <= c['answer'] <= len(opts):
+                raise CardError('%s: answer must be the number (1-%d) of the correct option' % (name, len(opts)))
+            # Every state of the question must fit. Fall back to a small-font question if not.
+            for qfont in ('n', 's'):
+                try:
+                    states = [cards.render(dict(c, _focus=k, _qfont=qfont), level, '%d/%d' % (i + 1, n),
+                                           HINT_CHECK if k is None else HINT_CHECK_PICKED, name)
+                              for k in [None] + list(range(len(opts)))]
+                    break
+                except CardError:
+                    if qfont == 's':
+                        raise
+            c = dict(c, _states=states[1:])
+            rendered = states[0]
         else:
-            hints = HINT_CARD
-        rendered = cards.render(c, level, '%d/%d' % (i + 1, n), hints, name)
+            hints = HINT_CARD_MORE if has_any_detail(c) else HINT_CARD
+            rendered = cards.render(c, level, '%d/%d' % (i + 1, n), hints, name)
         add(rendered, reuse=False)
         pending.append((i, c, level, rendered.items))
     for i, c, level, focus in pending:
         row = dict(image=i, level=level, type='LESSON_CARD_NORMAL', detail=NO_IMAGE, answer=0,
-                   right=NO_IMAGE, wrong=NO_IMAGE, items=[])
+                   right=NO_IMAGE, wrong=NO_IMAGE, items=[], choices=[])
         name = '%s card %d' % (lid, i + 1)
         if len(focus) > MAX_ITEMS:
             raise CardError('%s: %d cursor stops on one card (max %d)' % (name, len(focus), MAX_ITEMS))
@@ -204,7 +219,9 @@ def build_lesson(spec):
                                              name + ' detail'))
         if c['type'] == 'check':
             row['type'] = 'LESSON_CARD_CHECK'
-            row['answer'] = DIR_IDS[c['answer']]
+            row['answer'] = c['answer'] - 1
+            row['choices'] = [add(st) for st in c['_states']]
+            row['items'] = []   # the check card draws its own highlight
             r = dict(c['right'], type='result', verdict='right')
             w = dict(c['wrong'], type='result', verdict='wrong')
             row['right'] = add(cards.render(r, level, '', HINT_RIGHT, name + ' right'))
@@ -259,9 +276,10 @@ def gen_c(lessons):
         o.append('{')
         for ci, r in enumerate(L['cards']):
             items = 'sLesson_%s_Items%02d' % (d, ci) if r['items'] else 'NULL'
-            o.append('    {.image = %d, .level = %d, .type = %s, .detailImage = %d, .answer = %d, .rightImage = %d, .wrongImage = %d, .numItems = %d, .items = %s},'
+            choices = r['choices'] + [NO_IMAGE] * (MAX_CHOICES - len(r['choices']))
+            o.append('    {.image = %d, .level = %d, .type = %s, .detailImage = %d, .answer = %d, .rightImage = %d, .wrongImage = %d, .numChoices = %d, .choiceImages = {%s}, .numItems = %d, .items = %s},'
                      % (r['image'], r['level'], r['type'], r['detail'], r['answer'], r['right'], r['wrong'],
-                        len(r['items']), items))
+                        len(r['choices']), ', '.join(str(x) for x in choices), len(r['items']), items))
         o.append('};')
         o.append('')
     o.append('static const struct Lesson sLessons[LESSON_COUNT] =')

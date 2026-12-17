@@ -545,38 +545,72 @@ def t_memo(c, s, level):
         y += bh + 2
 
 
-DIRS = ('up', 'left', 'right', 'down')
+def _clip_lines(c, text, width, max_lines, f='s'):
+    """Wrap text and keep at most max_lines, ending in an ellipsis if some was cut."""
+    lines = c.wrap(text, width, f)
+    if len(lines) <= max_lines:
+        return lines
+    lines = lines[:max_lines]
+    last = c.plain(lines[-1])
+    while last and c.text_width(last.rstrip() + '\u2026', f) > width:
+        last = last[:-1]
+    lines[-1] = last.rstrip() + '\u2026'
+    return lines
 
 
 def t_check(c, s, level):
-    y = c.block(MARGIN, BODY_TOP + 1, W - 2 * MARGIN, s['question'], 'n', INK, accent=NAVY, max_lines=3)
-    top = max(y + 2, 50)
-    cx, cy = W // 2, top + (BODY_BOTTOM - top) // 2 + 1
-    # d-pad
-    c.rect(cx - 5, cy - 14, cx + 5, cy + 14, fill=GRAY)
-    c.rect(cx - 14, cy - 5, cx + 14, cy + 5, fill=GRAY)
-    for d, (dx, dy) in zip(DIRS, ((0, -10), (-10, 0), (10, 0), (0, 10))):
-        c.tri(cx + dx, cy + dy, d, WHITE, 3)
+    """The lesson's check question: a list of 2-4 answers.
+
+    Drawn once per state. s['_focus'] is None before the player has picked
+    anything, otherwise the index of the highlighted answer. The highlighted
+    answer always shows its full text and takes whatever height that needs;
+    the others shrink to make room and are cut short with an ellipsis.
+    """
     opts = s['options']
-    bw, bh = 92, 25
-    boxes = {
-        'up': (cx - 75, cy - 17 - bh, cx + 75, cy - 17),
-        'down': (cx - 75, cy + 17, cx + 75, cy + 17 + bh),
-        'left': (MARGIN, cy - 12, MARGIN + bw, cy + 12),
-        'right': (W - MARGIN - 1 - bw, cy - 12, W - MARGIN - 1, cy + 12),
-    }
-    for d in DIRS:
-        x0, y0, x1, y1 = boxes[d]
-        if y0 < top - 1 or y1 > BODY_BOTTOM + 1:
-            raise CardError('%s: check question is too long for the option boxes' % c.name)
-        c.box(x0, y0, x1, y1, fill=WHITE, outline=NAVY)
-        lines = c.wrap(opts[d], x1 - x0 - 6, 's')
-        if len(lines) > 2:
-            raise CardError('%s: option %s too long: %r' % (c.name, d, opts[d]))
-        ty = c.vcenter(y0, y1, len(lines), 's')
+    n = len(opts)
+    focus = s.get('_focus')
+    qf = s.get('_qfont', 'n')
+    y = c.block(MARGIN, BODY_TOP + 1, W - 2 * MARGIN, s['question'], qf, INK, accent=NAVY,
+                max_lines=3 if qf == 'n' else 4)
+    top = y + 3
+    gap = 2
+    avail = BODY_BOTTOM - top + 1 - gap * (n - 1)
+    tx = MARGIN + 19
+    tw = W - MARGIN - 5 - tx
+    even = avail // n
+    min_h = 12   # one line of small text, drawn without a box when this tight
+    if even < min_h:
+        raise CardError('%s: check question leaves no room for %d answers' % (c.name, n))
+    heights = [even] * n
+    if focus is not None:
+        need = len(c.wrap(opts[focus], tw, 's')) * 11 + 7
+        if need > even:
+            rest = (avail - need) // (n - 1)
+            if rest < min_h:
+                raise CardError('%s: answer %d is too long to show in full: %r' % (c.name, focus + 1, opts[focus]))
+            heights = [rest] * n
+            heights[focus] = need
+    yy = top
+    for i, opt in enumerate(opts):
+        h = heights[i]
+        on = (i == focus)
+        if on:
+            c.box(MARGIN, yy, W - MARGIN - 1, yy + h - 1, fill=WHITE, outline=NAVY)
+            c.rect(MARGIN + 1, yy + 1, W - MARGIN - 2, yy + h - 2, outline=NAVY)
+            c.rect(MARGIN + 2, yy + 2, MARGIN + 16, yy + h - 3, fill=LBLUE)
+            lines = c.wrap(opt, tw, 's')
+        else:
+            if h >= 14:
+                c.box(MARGIN, yy, W - MARGIN - 1, yy + h - 1, fill=PAPER, outline=LGRAY)
+            else:
+                c.hline(MARGIN + 18, W - MARGIN - 1, yy + h - 1, LGRAY)
+            lines = _clip_lines(c, opt, tw, max(1, (h - 4) // 11), 's')
+        c.badge(MARGIN + 3, yy + (h - 12) // 2, str(i + 1), NAVY if on else GRAY)
+        ty = c.vcenter(yy, yy + h - 1, len(lines), 's')
         for ln in lines:
-            c.text_center((x0 + x1) // 2 + 1, ty, ln, 's', INK)
+            c.text(tx, ty, ln, 's', INK, accent=NAVY)
             ty += 11
+        yy += h + gap
 
 
 def t_result(c, s, level):

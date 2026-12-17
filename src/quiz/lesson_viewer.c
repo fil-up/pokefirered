@@ -24,7 +24,7 @@
 // The card body between the tab bar and the hint bar. Only this band is dimmed.
 #define BODY_TOP    14
 #define BODY_BOTTOM 148
-#define SPOTLIGHT_DIM 3 // out of 16: how much the rest of the card darkens
+#define SPOTLIGHT_DIM 2 // out of 16: how much the rest of the card darkens
 
 enum
 {
@@ -42,6 +42,7 @@ struct LessonViewer
     u16 lessonId;
     u8 card;
     u8 item;            // spotlit item on the current card
+    u8 choice;          // highlighted answer on a check card, or LESSON_NO_CHOICE
     u8 view;
     u8 initState;
     bool8 passed;
@@ -106,6 +107,7 @@ static void CB2_InitLessonViewer(void)
     sViewer->lesson = &sLessons[sPendingLessonId];
     sViewer->exitCallback = sPendingExitCallback;
     sViewer->view = VIEW_DECK;
+    sViewer->choice = LESSON_NO_CHOICE;
     CreateTask(Task_LessonViewerInit, 0);
     SetMainCallback2(CB2_LessonViewer);
 }
@@ -273,8 +275,13 @@ static void UpdateSpotlight(void)
 
 static void ShowCurrentCard(void)
 {
+    const struct LessonCard *card = &sViewer->lesson->cards[sViewer->card];
+
     sViewer->view = VIEW_DECK;
-    ShowImage(sViewer->lesson->cards[sViewer->card].image);
+    if (card->type == LESSON_CARD_CHECK && sViewer->choice < card->numChoices)
+        ShowImage(card->choiceImages[sViewer->choice]);
+    else
+        ShowImage(card->image);
     UpdateSpotlight();
 }
 
@@ -297,6 +304,7 @@ static void GoToCard(u8 card, u16 se, bool8 fromEnd)
         return;
     sViewer->card = card;
     sViewer->item = 0;
+    sViewer->choice = LESSON_NO_CHOICE;
     if (fromEnd && sViewer->lesson->cards[card].numItems != 0)
         sViewer->item = sViewer->lesson->cards[card].numItems - 1;
     PlaySE(se);
@@ -374,6 +382,21 @@ static void PrevLevel(void)
     GoToCard(i, SE_DEX_PAGE, FALSE);
 }
 
+// Up/Down on a check card: step through the answers, wrapping at the ends.
+static void MoveChoice(s8 delta)
+{
+    const struct LessonCard *card = &sViewer->lesson->cards[sViewer->card];
+
+    if (card->numChoices == 0)
+        return;
+    if (sViewer->choice >= card->numChoices)
+        sViewer->choice = (delta > 0) ? 0 : card->numChoices - 1;
+    else
+        sViewer->choice = (sViewer->choice + card->numChoices + delta) % card->numChoices;
+    PlaySE(SE_SELECT);
+    ShowCurrentCard();
+}
+
 static void AnswerCheck(u8 answer)
 {
     const struct LessonCard *card = &sViewer->lesson->cards[sViewer->card];
@@ -415,14 +438,15 @@ static void HandleDeckInput(u8 taskId)
     }
     else if (card->type == LESSON_CARD_CHECK)
     {
-        if (JOY_NEW(DPAD_UP))
-            AnswerCheck(LESSON_ANSWER_UP);
+        // The D-pad only moves the highlight. Only A on a highlighted answer submits.
+        if (JOY_REPT(DPAD_DOWN))
+            MoveChoice(1);
+        else if (JOY_REPT(DPAD_UP))
+            MoveChoice(-1);
         else if (JOY_NEW(DPAD_LEFT))
-            AnswerCheck(LESSON_ANSWER_LEFT);
-        else if (JOY_NEW(DPAD_RIGHT))
-            AnswerCheck(LESSON_ANSWER_RIGHT);
-        else if (JOY_NEW(DPAD_DOWN))
-            AnswerCheck(LESSON_ANSWER_DOWN);
+            PrevCard();
+        else if (JOY_NEW(A_BUTTON) && sViewer->choice < card->numChoices)
+            AnswerCheck(sViewer->choice);
     }
     else if (JOY_NEW(A_BUTTON))
     {
@@ -487,6 +511,8 @@ static void Task_LessonViewerInput(u8 taskId)
     case VIEW_RESULT_WRONG:
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
+            // Back to the question with nothing highlighted, so a second A press cannot resubmit.
+            sViewer->choice = LESSON_NO_CHOICE;
             PlaySE(SE_SELECT);
             ShowCurrentCard();
         }
@@ -494,6 +520,7 @@ static void Task_LessonViewerInput(u8 taskId)
         {
             sViewer->card = 0;
             sViewer->item = 0;
+            sViewer->choice = LESSON_NO_CHOICE;
             PlaySE(SE_DEX_PAGE);
             ShowCurrentCard();
         }

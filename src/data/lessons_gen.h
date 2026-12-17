@@ -58,6 +58,14 @@ static const u32 sLesson_s1_l01_Tiles27[] = INCBIN_U32("graphics/lessons/s1_l01/
 static const u32 sLesson_s1_l01_Map27[] = INCBIN_U32("graphics/lessons/s1_l01/27_map.bin.lz");
 static const u32 sLesson_s1_l01_Tiles28[] = INCBIN_U32("graphics/lessons/s1_l01/28_tiles.bin.lz");
 static const u32 sLesson_s1_l01_Map28[] = INCBIN_U32("graphics/lessons/s1_l01/28_map.bin.lz");
+static const u32 sLesson_s1_l01_Tiles29[] = INCBIN_U32("graphics/lessons/s1_l01/29_tiles.bin.lz");
+static const u32 sLesson_s1_l01_Map29[] = INCBIN_U32("graphics/lessons/s1_l01/29_map.bin.lz");
+static const u32 sLesson_s1_l01_Tiles30[] = INCBIN_U32("graphics/lessons/s1_l01/30_tiles.bin.lz");
+static const u32 sLesson_s1_l01_Map30[] = INCBIN_U32("graphics/lessons/s1_l01/30_map.bin.lz");
+static const u32 sLesson_s1_l01_Tiles31[] = INCBIN_U32("graphics/lessons/s1_l01/31_tiles.bin.lz");
+static const u32 sLesson_s1_l01_Map31[] = INCBIN_U32("graphics/lessons/s1_l01/31_map.bin.lz");
+static const u32 sLesson_s1_l01_Tiles32[] = INCBIN_U32("graphics/lessons/s1_l01/32_tiles.bin.lz");
+static const u32 sLesson_s1_l01_Map32[] = INCBIN_U32("graphics/lessons/s1_l01/32_map.bin.lz");
 
 static const struct LessonImage sLesson_s1_l01_Images[] =
 {
@@ -90,6 +98,10 @@ static const struct LessonImage sLesson_s1_l01_Images[] =
     {sLesson_s1_l01_Tiles26, sLesson_s1_l01_Map26},
     {sLesson_s1_l01_Tiles27, sLesson_s1_l01_Map27},
     {sLesson_s1_l01_Tiles28, sLesson_s1_l01_Map28},
+    {sLesson_s1_l01_Tiles29, sLesson_s1_l01_Map29},
+    {sLesson_s1_l01_Tiles30, sLesson_s1_l01_Map30},
+    {sLesson_s1_l01_Tiles31, sLesson_s1_l01_Map31},
+    {sLesson_s1_l01_Tiles32, sLesson_s1_l01_Map32},
 };
 
 static const struct LessonItem sLesson_s1_l01_Items01[] =
@@ -198,20 +210,20 @@ static const struct LessonItem sLesson_s1_l01_Items12[] =
 
 static const struct LessonCard sLesson_s1_l01_Cards[] =
 {
-    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 0, .items = NULL},
-    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 5, .items = sLesson_s1_l01_Items01},
-    {.image = 2, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 4, .items = sLesson_s1_l01_Items02},
-    {.image = 3, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 23, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 5, .items = sLesson_s1_l01_Items03},
-    {.image = 4, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 3, .items = sLesson_s1_l01_Items04},
-    {.image = 5, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 3, .items = sLesson_s1_l01_Items05},
-    {.image = 6, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 24, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 2, .items = sLesson_s1_l01_Items06},
-    {.image = 7, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 2, .items = sLesson_s1_l01_Items07},
-    {.image = 8, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 9, .items = sLesson_s1_l01_Items08},
-    {.image = 9, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 7, .items = sLesson_s1_l01_Items09},
-    {.image = 10, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 7, .items = sLesson_s1_l01_Items10},
-    {.image = 11, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 25, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 6, .items = sLesson_s1_l01_Items11},
-    {.image = 12, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numItems = 3, .items = sLesson_s1_l01_Items12},
-    {.image = 13, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 2, .rightImage = 26, .wrongImage = 27, .numItems = 0, .items = NULL},
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l01_Items01},
+    {.image = 2, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l01_Items02},
+    {.image = 3, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 23, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l01_Items03},
+    {.image = 4, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l01_Items04},
+    {.image = 5, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l01_Items05},
+    {.image = 6, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 24, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 2, .items = sLesson_s1_l01_Items06},
+    {.image = 7, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 2, .items = sLesson_s1_l01_Items07},
+    {.image = 8, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 9, .items = sLesson_s1_l01_Items08},
+    {.image = 9, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l01_Items09},
+    {.image = 10, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l01_Items10},
+    {.image = 11, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 25, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 6, .items = sLesson_s1_l01_Items11},
+    {.image = 12, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l01_Items12},
+    {.image = 13, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 2, .rightImage = 30, .wrongImage = 31, .numChoices = 4, .choiceImages = {26, 27, 28, 29}, .numItems = 0, .items = NULL},
 };
 
 static const struct Lesson sLessons[LESSON_COUNT] =
@@ -220,6 +232,6 @@ static const struct Lesson sLessons[LESSON_COUNT] =
         .images = sLesson_s1_l01_Images,
         .cards = sLesson_s1_l01_Cards,
         .numCards = ARRAY_COUNT(sLesson_s1_l01_Cards),
-        .recapImage = 28,
+        .recapImage = 32,
     },
 };
