@@ -17,6 +17,32 @@ bool8 Quiz_IsLegendarySpecies(u16 species);
 bool8 Quiz_IsSpecialTrainerEncounter(u32 battleTypeFlags);
 enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 battleTypeFlags);
 
+// ------------------------------------------------------------------
+// Questions per opposing Pokemon (Phase 16, Step 3). Tune these here.
+// ------------------------------------------------------------------
+// Everyone outside a gym or the League: one question per Pokemon.
+#define QUIZ_QUESTIONS_TRAINER          1
+// Trainers standing inside a gym.
+#define QUIZ_QUESTIONS_GYM_TRAINER      2
+// Gym leaders: a short set per Pokemon, and a full five-part set
+// (exam parts (a) to (e)) on the last Pokemon.
+#define QUIZ_QUESTIONS_GYM_LEADER       3
+#define QUIZ_QUESTIONS_GYM_LEADER_ACE   5
+// Elite Four and Champion (the mock exam).
+#define QUIZ_QUESTIONS_LEAGUE           3
+#define QUIZ_QUESTIONS_CHAMPION_ACE     5
+// Ghost Marowak and wild legendaries (unchanged special encounters).
+#define QUIZ_QUESTIONS_SPECIAL          5
+#define QUIZ_QUESTIONS_LEGENDARY        10
+
+// TRUE: a wrong answer in a multi-question fight throws away the progress on
+// the current Pokemon. FALSE: the wrong answer only costs HP. With no healing
+// inside gyms, HP is already the price, so progress is kept.
+#define QUIZ_WRONG_ANSWER_RESETS_PROGRESS FALSE
+
+u16 Quiz_GetGymTotalQuestions(u8 gymId);
+u8 Quiz_GetQuestionsPerPokemon(enum QuizTrainerTier trainerTier, u8 trainerClass, bool8 isLastPokemon);
+
 u8 Quiz_GetEvolutionStage(u16 species);
 u8 Quiz_GetEvolutionLineLength(u16 species);
 

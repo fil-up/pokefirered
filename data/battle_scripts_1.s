@@ -4380,3 +4380,90 @@ BattleScript_ActionSelectionItemsCantBeUsed::
 BattleScript_FlushMessageBox::
 	printstring STRINGID_EMPTYSTRING3
 	return
+
+@ ============================================================
+@ POKE-PALACE quiz turns (see src/quiz/quiz_hooks.c)
+@ In a quiz battle these replace the script of whatever move was
+@ picked, so the move keeps its name and animation but the outcome
+@ comes from the answer. They skip accuracy, PP, type and ability
+@ checks and the move's own effect on purpose.
+@ ============================================================
+
+@ A hit with a charge-then-strike move (Fly, Dig, Solar Beam...):
+@ both halves of the animation play back to back.
+BattleScript_QuizAttackTwoTurn::
+	attackstring
+	attackanimation
+	waitanimation
+	setbyte sB_ANIM_TARGETS_HIT, 0
+	goto BattleScript_QuizAttackAnim
+
+@ A hit: the move plays and lands for gBattleMoveDamage. Used for the
+@ player's move after a correct answer and for the foe's move after a wrong one.
+BattleScript_QuizAttack::
+	attackstring
+BattleScript_QuizAttackAnim:
+	attackanimation
+	waitanimation
+	effectivenesssound
+	hitanimation BS_TARGET
+	waitstate
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_TARGET
+	end
+
+@ Wrong answer: the Pokemon is "confused" and hurts itself.
+BattleScript_QuizWrongAnswer::
+	printstring STRINGID_PKMNISCONFUSED
+	waitmessage B_WAIT_TIME_LONG
+	chosenstatus2animation BS_ATTACKER, STATUS2_CONFUSION
+	waitstate
+	printstring STRINGID_ITHURTCONFUSION
+	waitmessage B_WAIT_TIME_LONG
+	effectivenesssound
+	hitanimation BS_ATTACKER
+	waitstate
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	tryfaintmon BS_ATTACKER
+	end
+
+@ Out of time: the Pokemon flails with STRUGGLE and the recoil finishes it.
+BattleScript_QuizTimeUp::
+	printstring STRINGID_QUIZTIMEUP
+	waitmessage B_WAIT_TIME_LONG
+	attackstring
+	attackanimation
+	waitanimation
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	printstring STRINGID_PKMNHITWITHRECOIL
+	waitmessage B_WAIT_TIME_LONG
+	tryfaintmon BS_ATTACKER
+	end
+
+@ The foe only attacks after a wrong answer. Otherwise its turn passes.
+BattleScript_QuizSkipTurn::
+	end
+
+@ Wrong answers in a row in a gym: the foe's trainer uses a FULL RESTORE
+@ instead of attacking. gBattleMoveDamage holds the (negative) amount healed.
+BattleScript_QuizFoeFullRestore::
+	printstring STRINGID_EMPTYSTRING3
+	pause B_WAIT_TIME_MED
+	playse SE_USE_ITEM
+	printstring STRINGID_TRAINER1USEDITEM
+	waitmessage B_WAIT_TIME_LONG
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	printstring STRINGID_PKMNSITEMRESTOREDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+	end

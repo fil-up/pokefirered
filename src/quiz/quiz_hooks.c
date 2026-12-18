@@ -1,30 +1,40 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "util.h"
+#include "random.h"
 #include "pokemon.h"
 #include "characters.h"
 #include "quiz/quiz.h"
 #include "quiz/quiz_hooks.h"
 #include "quiz/move_rules.h"
+#include "quiz/gym_lock.h"
+#include "quiz/quiz_timer.h"
+#include "battle_scripts.h"
+#include "fieldmap.h"
+#include "constants/hold_effects.h"
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
+#include "constants/items.h"
+#include "constants/pokemon.h"
 
 static EWRAM_DATA bool8 sShowExplanation = FALSE;
+// Party slot (+1) of the Pokemon that just answered wrong and is owed a hit
+// from the foe this turn. 0 = no hit owed.
+static EWRAM_DATA u8 sFoeHitOwedTo = 0;
 
 // Forward declarations
-static void QuizHooks_FillEnemyMoves(void);
 static void QuizHooks_ForceOpponentTarget(u16 move, u8 attacker);
 static void QuizHooks_ClampMultiHitCounter(void);
-static void QuizHooks_ValidateActiveBattlerMoves(void);
-static u16 FindUnusedFillerMove(struct Pokemon *mon, u32 skipSlot);
+static void QuizHooks_SyncAnswerMoves(u8 battler);
 
-// Filler moves to ensure all Pokemon have 4 moves for quiz answers
-// These are simple, low-power, no-priority, no-secondary-effect moves
+// Last-resort moves for an empty answer slot, used only when the species'
+// own level-up list has nothing left to offer.
 static const u16 sFillerMoves[] = {
-    MOVE_TACKLE,      // Normal physical (35 power)
-    MOVE_SCRATCH,     // Normal physical (40 power)
-    MOVE_POUND,       // Normal physical (40 power)
-    MOVE_CUT          // Normal physical (50 power, no priority)
+    MOVE_TACKLE,
+    MOVE_SCRATCH,
+    MOVE_POUND,
+    MOVE_CUT
 };
 
 void QuizHooks_OnBattleInit(void)
@@ -42,103 +52,10 @@ void QuizHooks_OnBattleInit(void)
             Quiz_InitWildEncounter(species, 0, 0);
         }
     }
-    
-    // Ensure all player Pokemon have 4 moves for quiz answers
-    QuizHooks_FillPartyMoves();
-    
-    // Ensure all enemy Pokemon have 4 moves for quiz answers
-    QuizHooks_FillEnemyMoves();
-}
 
-// Helper to find a filler move not already in the moveset
-static u16 FindUnusedFillerMove(struct Pokemon *mon, u32 skipSlot)
-{
-    u32 fillerIdx, k;
-    
-    for (fillerIdx = 0; fillerIdx < ARRAY_COUNT(sFillerMoves); fillerIdx++)
-    {
-        u16 fillerMove = sFillerMoves[fillerIdx];
-        bool8 alreadyUsed = FALSE;
-        
-        for (k = 0; k < MAX_MON_MOVES; k++)
-        {
-            if (k == skipSlot)
-                continue;
-            if (GetMonData(mon, MON_DATA_MOVE1 + k, NULL) == fillerMove)
-            {
-                alreadyUsed = TRUE;
-                break;
-            }
-        }
-        
-        if (!alreadyUsed)
-            return fillerMove;
-    }
-    
-    // Fallback to first filler if all are somehow used
-    return sFillerMoves[0];
-}
-
-void QuizHooks_FillPartyMoves(void)
-{
-    u32 i, j;
-    u16 move;
-    u8 pp;
-
-    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-        return;
-    
-    // Validate and fix move slots for all player party Pokemon
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
-            continue;
-        
-        for (j = 0; j < MAX_MON_MOVES; j++)
-        {
-            move = GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j, NULL);
-            
-            // Replace any move that is not a valid damage-only move
-            if (!Quiz_IsDamageOnlyMove(move))
-            {
-                u16 fillerMove = FindUnusedFillerMove(&gPlayerParty[i], j);
-                SetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j, &fillerMove);
-                pp = gBattleMoves[fillerMove].pp;
-                SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, &pp);
-            }
-        }
-    }
-}
-
-static void QuizHooks_FillEnemyMoves(void)
-{
-    u32 i, j;
-    u16 move;
-    u8 pp;
-
-    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-        return;
-    
-    // Validate and fix move slots for all enemy party Pokemon
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        if (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
-            continue;
-        
-        for (j = 0; j < MAX_MON_MOVES; j++)
-        {
-            move = GetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j, NULL);
-            
-            // Replace any move that is not a valid damage-only move
-            if (!Quiz_IsDamageOnlyMove(move))
-            {
-                u16 fillerMove = FindUnusedFillerMove(&gEnemyParty[i], j);
-                SetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j, &fillerMove);
-                pp = gBattleMoves[fillerMove].pp;
-                SetMonData(&gEnemyParty[i], MON_DATA_PP1 + j, &pp);
-            }
-        }
-    }
+    // Party moves are no longer touched: Pokemon keep the moves they learn.
+    // Empty answer slots are filled in the battle copy only, each time the
+    // command menu opens (see QuizHooks_SyncAnswerMoves).
 }
 
 void QuizHooks_OnWildBattleStart(u16 species, u8 mapGroup, u8 mapNum)
@@ -150,45 +67,92 @@ void QuizHooks_OnWildBattleStart(u16 species, u8 mapGroup, u8 mapNum)
     Quiz_InitWildEncounter(species, mapGroup, mapNum);
 }
 
-// Re-validate the active player battler's moves before the command menu is displayed.
-// This catches any edge cases where moves might have changed mid-battle.
-static void QuizHooks_ValidateActiveBattlerMoves(void)
+static bool8 BattlerHasMove(u8 battler, u16 move)
 {
-    u32 j;
+    u8 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (gBattleMons[battler].moves[i] == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// The four move slots are the four answers, so every slot needs a move.
+// Real moves are copied from the party Pokemon as they are. Empty slots are
+// filled in the battle copy only (the party Pokemon is never changed): first
+// with other moves from the species' level-up list, then with plain fillers.
+// Runs every time the command menu opens, so a move learned mid-battle shows
+// up on the next turn.
+static void QuizHooks_SyncAnswerMoves(u8 battler)
+{
+    struct Pokemon *mon;
+    const u16 *learnset;
     u16 move;
-    u8 pp;
-    u8 battlerPartyIdx;
-    
+    u8 i, j, pp;
+
     if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
         return;
-    
-    // Get the party index of the active player battler
-    battlerPartyIdx = gBattlerPartyIndexes[B_POSITION_PLAYER_LEFT];
-    if (battlerPartyIdx >= PARTY_SIZE)
+    if (battler >= gBattlersCount || GetBattlerSide(battler) != B_SIDE_PLAYER)
         return;
-    
-    for (j = 0; j < MAX_MON_MOVES; j++)
+    if (gBattlerPartyIndexes[battler] >= PARTY_SIZE)
+        return;
+
+    mon = &gPlayerParty[gBattlerPartyIndexes[battler]];
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        move = GetMonData(&gPlayerParty[battlerPartyIdx], MON_DATA_MOVE1 + j, NULL);
-        
-        if (!Quiz_IsDamageOnlyMove(move))
+        move = GetMonData(mon, MON_DATA_MOVE1 + i, NULL);
+        gBattleMons[battler].moves[i] = move;
+        if (move != MOVE_NONE)
         {
-            u16 fillerMove = FindUnusedFillerMove(&gPlayerParty[battlerPartyIdx], j);
-            SetMonData(&gPlayerParty[battlerPartyIdx], MON_DATA_MOVE1 + j, &fillerMove);
-            pp = gBattleMoves[fillerMove].pp;
-            SetMonData(&gPlayerParty[battlerPartyIdx], MON_DATA_PP1 + j, &pp);
-            
-            // Also update the battle mon's moves so the menu reflects the change
-            gBattleMons[B_POSITION_PLAYER_LEFT].moves[j] = fillerMove;
-            gBattleMons[B_POSITION_PLAYER_LEFT].pp[j] = pp;
+            // PP is never spent in a quiz battle; an empty move must still be selectable
+            pp = GetMonData(mon, MON_DATA_PP1 + i, NULL);
+            gBattleMons[battler].pp[i] = (pp != 0) ? pp : 1;
         }
+    }
+
+    learnset = gLevelUpLearnsets[gBattleMons[battler].species];
+    j = 0;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (gBattleMons[battler].moves[i] != MOVE_NONE)
+            continue;
+
+        move = MOVE_NONE;
+        while (learnset[j] != LEVEL_UP_END)
+        {
+            u16 candidate = learnset[j++] & LEVEL_UP_MOVE_ID;
+
+            if (candidate != MOVE_NONE && !BattlerHasMove(battler, candidate))
+            {
+                move = candidate;
+                break;
+            }
+        }
+        if (move == MOVE_NONE)
+        {
+            u8 k;
+
+            move = sFillerMoves[0];
+            for (k = 0; k < ARRAY_COUNT(sFillerMoves); k++)
+            {
+                if (!BattlerHasMove(battler, sFillerMoves[k]))
+                {
+                    move = sFillerMoves[k];
+                    break;
+                }
+            }
+        }
+        gBattleMons[battler].moves[i] = move;
+        gBattleMons[battler].pp[i] = gBattleMoves[move].pp;
     }
 }
 
 void QuizHooks_OnCommandMenuShown(void)
 {
-    // Re-validate moves before showing the command menu
-    QuizHooks_ValidateActiveBattlerMoves();
+    // Make sure all four answer slots hold a move
+    QuizHooks_SyncAnswerMoves(gActiveBattler);
     
     // Check if the opponent Pokemon changed (e.g., trainer sent out a new one)
     // and re-initialize quiz state if needed
@@ -233,6 +197,9 @@ bool8 QuizHooks_ShouldForcePlayerFirst(void)
     return QuizHooks_IsQuizBattle();
 }
 
+// Legacy (pre Step 3b): damage override for moves that run their own script.
+// In a quiz battle every move script is now replaced by
+// QuizHooks_OverrideMoveScript, so this only acts as a safety net.
 bool8 QuizHooks_ApplyDamageOverride(s32 *damage, u8 attacker, u8 target)
 {
     enum QuizTurnResult result;
@@ -399,8 +366,10 @@ bool8 QuizHooks_ShouldSkipRandomDamage(void)
 
 bool8 QuizHooks_IsQuizBattle(void)
 {
-    // Quiz rules apply only when the quiz is active and never in Safari battles.
-    return Quiz_IsActive() && !(gBattleTypeFlags & BATTLE_TYPE_SAFARI);
+    // Quiz rules apply only when the quiz is active, and never in Safari
+    // battles or the scripted tutorial battles.
+    return Quiz_IsActive()
+        && !(gBattleTypeFlags & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_OLD_MAN_TUTORIAL | BATTLE_TYPE_POKEDUDE));
 }
 
 static void QuizHooks_ForceOpponentTarget(u16 move, u8 attacker)
@@ -433,6 +402,269 @@ static void QuizHooks_ClampMultiHitCounter(void)
     {
         gMultiHitCounter = 1;
     }
+}
+
+// ============================================
+// Quiz turns: real moves, quiz outcomes (Step 3b)
+// ============================================
+
+// Moves that play as two animations in the real game (charge, then strike).
+static bool8 IsTwoTurnMove(u16 move)
+{
+    switch (gBattleMoves[move].effect)
+    {
+    case EFFECT_SEMI_INVULNERABLE: // Fly, Dig, Dive, Bounce
+    case EFFECT_RAZOR_WIND:
+    case EFFECT_SKY_ATTACK:
+    case EFFECT_SKULL_BASH:
+    case EFFECT_SOLAR_BEAM:
+    case EFFECT_BIDE:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+// A few animations leave a Pokemon off screen, hidden or reshaped because the
+// real move ends the battle or swaps the sprite. Those borrow another move's
+// animation; the name on screen is still the real move.
+u16 QuizHooks_GetAnimMove(u16 move)
+{
+    if (!QuizHooks_IsQuizBattle())
+        return move;
+
+    switch (move)
+    {
+    case MOVE_ROAR:
+        return MOVE_GROWL;
+    case MOVE_WHIRLWIND:
+        return MOVE_GUST;
+    case MOVE_TELEPORT:
+        return MOVE_CONFUSION;
+    case MOVE_TRANSFORM:
+        return MOVE_POUND;
+    case MOVE_SUBSTITUTE:
+        return MOVE_TACKLE;
+    case MOVE_MEMENTO:
+        return MOVE_NIGHT_SHADE;
+    case MOVE_BATON_PASS:
+        return MOVE_SWIFT;
+    default:
+        return move;
+    }
+}
+
+// How much HP the foe should have left after this correct answer. The foe's
+// HP bar doubles as the progress bar: with 3 questions to go it drops by a
+// third each time. A capture always leaves it standing for the ball.
+static u16 GetFoeHpAfterHit(u8 target, enum QuizTurnResult result)
+{
+    u8 done, total;
+    u32 remaining;
+
+    if (result == QUIZ_TURN_GYM_ALL_CORRECT)
+        return 0;
+
+    Quiz_GetHitProgress(&done, &total);
+    if (result == QUIZ_TURN_CORRECT && !Quiz_IsCaptureMode() && done >= total)
+        return 0;
+    if (done > total)
+        done = total;
+    remaining = (u32)gBattleMons[target].maxHP * (total - done) / total;
+    if (remaining == 0)
+        remaining = 1;
+    return remaining;
+}
+
+// The foe's turn. It only attacks after a wrong answer: its own move plays
+// with its real animation and takes an eighth of the player's max HP. If the
+// Pokemon that answered is gone (fainted from the confusion hit, or the wild
+// Pokemon is about to flee), the foe does nothing.
+// The foe's hit should look like an attack, so a status move (or a move that
+// would knock the foe itself out) is swapped for one of its damaging moves,
+// or for TACKLE when it knows none.
+static u16 PickFoeAttackMove(u16 move)
+{
+    u16 candidates[MAX_MON_MOVES];
+    u16 candidate;
+    u8 count = 0;
+    s32 i;
+
+    if (gBattleMoves[move].power != 0 && gBattleMoves[move].effect != EFFECT_EXPLOSION)
+        return move;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        candidate = gBattleMons[gBattlerAttacker].moves[i];
+        if (candidate != MOVE_NONE
+         && gBattleMoves[candidate].power != 0
+         && gBattleMoves[candidate].effect != EFFECT_EXPLOSION)
+            candidates[count++] = candidate;
+    }
+
+    if (count == 0)
+        return MOVE_TACKLE;
+    return candidates[Random() % count];
+}
+
+// Wrong answers in a row in a multi-question trainer fight: the trainer heals
+// its Pokemon, but only when there is progress to wipe out.
+static bool8 ShouldFoeUseFullRestore(void)
+{
+    if (QUIZ_FULL_RESTORE_WRONG_STREAK == 0)
+        return FALSE;
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || !Quiz_IsGymLeaderMode())
+        return FALSE;
+    if (Quiz_GetWrongStreak() < QUIZ_FULL_RESTORE_WRONG_STREAK)
+        return FALSE;
+    if (gBattleMons[gBattlerAttacker].hp == 0
+     || gBattleMons[gBattlerAttacker].hp >= gBattleMons[gBattlerAttacker].maxHP)
+        return FALSE;
+    return TRUE;
+}
+
+static void OverrideFoeMoveScript(void)
+{
+    u8 target = GetDefaultMoveTarget(gBattlerAttacker);
+    u8 owedTo = sFoeHitOwedTo;
+
+    sFoeHitOwedTo = 0;
+    gBattlescriptCurrInstr = BattleScript_QuizSkipTurn;
+
+    if (owedTo == 0)
+        return;
+
+    if (ShouldFoeUseFullRestore())
+    {
+        // The item takes the foe's turn, as it would in a normal battle
+        gLastUsedItem = ITEM_FULL_RESTORE;
+        gBattleScripting.battler = gBattlerAttacker;  // named in "...restored health!"
+        gMoveResultFlags = 0;
+        gBattleMoveDamage = (s32)gBattleMons[gBattlerAttacker].hp - gBattleMons[gBattlerAttacker].maxHP;
+        Quiz_ResetCurrentPokemonProgress();
+        gBattlescriptCurrInstr = BattleScript_QuizFoeFullRestore;
+        return;
+    }
+
+    if (gCurrentMove == MOVE_NONE)
+        return;
+    if (target >= gBattlersCount || GetBattlerSide(target) != B_SIDE_PLAYER)
+        return;
+    if ((gAbsentBattlerFlags & gBitTable[target]) || gBattleMons[target].hp == 0)
+        return;
+    if (gBattlerPartyIndexes[target] != owedTo - 1)
+        return;
+
+    gCurrentMove = gChosenMove = PickFoeAttackMove(gCurrentMove);
+    gBattlerTarget = target;
+    gMoveResultFlags = 0;
+    gCritMultiplier = 1;
+    gBattleScripting.animTurn = 0;
+    gBattleScripting.animTargetsHit = 0;
+    gBattleMoveDamage = gBattleMons[target].maxHP / QUIZ_FOE_HIT_HP_DIVISOR;
+    if (gBattleMoveDamage < 1)
+        gBattleMoveDamage = 1;
+    if (IsTwoTurnMove(gCurrentMove))
+        gBattlescriptCurrInstr = BattleScript_QuizAttackTwoTurn;
+    else
+        gBattlescriptCurrInstr = BattleScript_QuizAttack;
+}
+
+// Called at the end of HandleAction_UseMove, after the engine has picked the
+// script for the chosen move. In a quiz battle that script is swapped for one
+// of the quiz scripts, so no move ever runs its own effect:
+//   correct answer -> the chosen move's name and animation, quiz-sized hit
+//   wrong answer   -> "is confused!", hurts itself for an eighth of max HP,
+//                     then the foe's move lands for another eighth
+//   out of time    -> STRUGGLE, and the recoil takes the last HP
+//   the foe        -> attacks only after a wrong answer (see above)
+void QuizHooks_OverrideMoveScript(void)
+{
+    enum QuizTurnResult result;
+    u16 hp, remaining;
+    u8 hitFlags;
+
+    if (!QuizHooks_IsQuizBattle())
+        return;
+
+    if (GetBattlerSide(gBattlerAttacker) != B_SIDE_PLAYER)
+    {
+        OverrideFoeMoveScript();
+        return;
+    }
+
+    sFoeHitOwedTo = 0;
+    gMoveResultFlags = 0;
+    gCritMultiplier = 1;
+    gBattleScripting.animTurn = 0;
+    gBattleScripting.animTargetsHit = 0;
+
+    result = Quiz_GetTurnResult();
+    switch (result)
+    {
+    case QUIZ_TURN_TIMEOUT:
+        gCurrentMove = gChosenMove = MOVE_STRUGGLE;
+        gBattlerTarget = GetDefaultMoveTarget(gBattlerAttacker);
+        gBattleMoveDamage = gBattleMons[gBattlerAttacker].hp;
+        gBattlescriptCurrInstr = BattleScript_QuizTimeUp;
+        break;
+
+    case QUIZ_TURN_WRONG:
+    case QUIZ_TURN_GYM_WRONG:
+        // The foe gets its hit in after the confusion damage
+        sFoeHitOwedTo = gBattlerPartyIndexes[gBattlerAttacker] + 1;
+        // fallthrough
+    case QUIZ_TURN_CAPTURE_FAIL:
+        gBattlerTarget = gBattlerAttacker;
+        gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / QUIZ_WRONG_ANSWER_HP_DIVISOR;
+        if (gBattleMoveDamage < 1)
+            gBattleMoveDamage = 1;
+        gBattlescriptCurrInstr = BattleScript_QuizWrongAnswer;
+        break;
+
+    case QUIZ_TURN_CORRECT:
+    case QUIZ_TURN_GYM_CORRECT:
+    case QUIZ_TURN_GYM_ALL_CORRECT:
+    case QUIZ_TURN_CAPTURE_SUCCESS:
+        // Fast answers are critical hits; mastered and weak topics are super
+        // effective and not very effective. The scripts print the messages.
+        hitFlags = Quiz_GetLastHitFlags();
+        gCritMultiplier = (hitFlags & QUIZ_HIT_CRITICAL) ? 2 : 1;
+        if (hitFlags & QUIZ_HIT_SUPER_EFFECTIVE)
+            gMoveResultFlags = MOVE_RESULT_SUPER_EFFECTIVE;
+        else if (hitFlags & QUIZ_HIT_NOT_VERY)
+            gMoveResultFlags = MOVE_RESULT_NOT_VERY_EFFECTIVE;
+
+        gBattlerTarget = GetDefaultMoveTarget(gBattlerAttacker);
+        hp = gBattleMons[gBattlerTarget].hp;
+        remaining = GetFoeHpAfterHit(gBattlerTarget, result);
+        gBattleMoveDamage = (hp > remaining) ? hp - remaining : 0;
+        if (IsTwoTurnMove(gCurrentMove))
+            gBattlescriptCurrInstr = BattleScript_QuizAttackTwoTurn;
+        else
+            gBattlescriptCurrInstr = BattleScript_QuizAttack;
+        break;
+
+    default:
+        // No answer was given (should not happen): the turn simply passes
+        gBattlescriptCurrInstr = BattleScript_QuizSkipTurn;
+        break;
+    }
+}
+
+// Runs the question clock for the Pokemon that is choosing. TRUE = out of time.
+bool8 QuizHooks_TickTimer(void)
+{
+    if (!QuizHooks_IsQuizBattle())
+        return FALSE;
+    if (GetBattlerSide(gActiveBattler) != B_SIDE_PLAYER)
+        return FALSE;
+    return QuizTimer_Tick(gActiveBattler);
+}
+
+bool8 QuizHooks_IsTimedOut(void)
+{
+    return QuizHooks_IsQuizBattle() && Quiz_GetTurnResult() == QUIZ_TURN_TIMEOUT;
 }
 
 bool8 QuizHooks_ShouldForceFlee(void)
@@ -542,4 +774,56 @@ void QuizHooks_GetMasteryProgress(u8 *mastered, u8 *total)
 u8 QuizHooks_GetEncounterType(void)
 {
     return Quiz_GetEncounterType();
+}
+
+// ============================================
+// Gym challenge hooks (lock-in, no healing)
+// ============================================
+
+bool8 QuizHooks_TryBlockWarp(s8 warpEventId)
+{
+    if (warpEventId < 0)
+        return FALSE;
+    return QuizGym_TryBlockExitWarp(&gMapHeader.events->warps[warpEventId]);
+}
+
+bool8 QuizHooks_TryConfirmDoorWarp(s8 warpEventId)
+{
+    if (warpEventId < 0)
+        return FALSE;
+    return QuizGym_TryConfirmEntryWarp(&gMapHeader.events->warps[warpEventId]);
+}
+
+bool8 QuizHooks_IsHealingBlocked(void)
+{
+    return QuizGym_IsPlayerLockedIn();
+}
+
+static const u8 sText_NoHealingInGym[] = _("No healing in a GYM challenge!\nBeat the GYM LEADER first.{PAUSE_UNTIL_PRESS}");
+
+const u8 *QuizHooks_GetHealingBlockedText(void)
+{
+    return sText_NoHealingInGym;
+}
+
+// Held items that restore HP do nothing while the player is locked in a gym.
+u8 QuizHooks_FilterHoldEffect(u8 holdEffect)
+{
+    if (!QuizGym_IsPlayerLockedIn())
+        return holdEffect;
+
+    switch (holdEffect)
+    {
+    case HOLD_EFFECT_RESTORE_HP:
+    case HOLD_EFFECT_LEFTOVERS:
+    case HOLD_EFFECT_SHELL_BELL:
+    case HOLD_EFFECT_CONFUSE_SPICY:
+    case HOLD_EFFECT_CONFUSE_DRY:
+    case HOLD_EFFECT_CONFUSE_SWEET:
+    case HOLD_EFFECT_CONFUSE_BITTER:
+    case HOLD_EFFECT_CONFUSE_SOUR:
+        return HOLD_EFFECT_NONE;
+    default:
+        return holdEffect;
+    }
 }

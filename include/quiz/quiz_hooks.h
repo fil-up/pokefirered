@@ -4,7 +4,6 @@
 #include "global.h"
 
 void QuizHooks_OnBattleInit(void);
-void QuizHooks_FillPartyMoves(void);
 void QuizHooks_OnWildBattleStart(u16 species, u8 mapGroup, u8 mapNum);
 void QuizHooks_OnCommandMenuShown(void);
 void QuizHooks_OnMoveSelectionShown(u8 moveSlot, u16 moveId);
@@ -24,6 +23,12 @@ bool8 QuizHooks_ShouldContinueGymQuiz(void);
 bool8 QuizHooks_ShouldTriggerCapture(void);
 void QuizHooks_AdvanceGymQuestion(void);
 void QuizHooks_OnBattleWon(void);
+
+// Quiz turns (Step 3b): real move names and animations, quiz outcomes
+void QuizHooks_OverrideMoveScript(void);
+u16 QuizHooks_GetAnimMove(u16 move);
+bool8 QuizHooks_TickTimer(void);
+bool8 QuizHooks_IsTimedOut(void);
 
 // UI hooks for explanation display
 bool8 QuizHooks_ShouldShowExplanation(void);
@@ -55,5 +60,13 @@ u8 QuizHooks_GetEncounterType(void);
 
 // Check if current battle is a quiz battle (active and not Safari)
 bool8 QuizHooks_IsQuizBattle(void);
+
+// Gym challenge hooks (lock-in and no healing; see quiz/gym_lock.h)
+// Warp hooks return TRUE if a script took over and the engine must not warp.
+bool8 QuizHooks_TryBlockWarp(s8 warpEventId);
+bool8 QuizHooks_TryConfirmDoorWarp(s8 warpEventId);
+bool8 QuizHooks_IsHealingBlocked(void);
+const u8 *QuizHooks_GetHealingBlockedText(void);
+u8 QuizHooks_FilterHoldEffect(u8 holdEffect);
 
 #endif // GUARD_QUIZ_HOOKS_H

@@ -72,6 +72,12 @@ The input CSV must have these columns:
 
 **Important:** Each question has **4 rows** (one per option A/B/C/D), all sharing the same Question_ID.
 
+### Topics and the player's saved record
+
+Every distinct `Broad_Category` + `Sub_Topic` pair is a **topic**. The generator numbers the topics in sorted order and writes the number on each question (`struct QuizQuestion.topicId`), plus the name tables `gQuizTopicNames`, `gQuizTopicCategories` and `gQuizCategoryNames`.
+
+The game saves the player's right/total counts per topic id (`src/quiz/quiz_stats.c`) and shows them on the GRADES screen. Adding, removing or renaming a topic renumbers them, so the generator also writes `QUIZ_TOPICS_VERSION`, a fingerprint of the topic list: when it changes, the saved counts are cleared the next time the game reads them. Editing questions inside existing topics does not clear anything. The save has room for 64 topics (`QUIZ_STATS_MAX_TOPICS` in `include/global.h`); the build fails if the bank has more.
+
 ---
 
 ## Species Mapping JSON Format

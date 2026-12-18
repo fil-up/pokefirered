@@ -4141,6 +4141,8 @@ static void HandleAction_UseMove(void)
         }
     }
     gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
+    // POKE-PALACE: in a quiz battle the answer decides what the move does
+    QuizHooks_OverrideMoveScript();
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 

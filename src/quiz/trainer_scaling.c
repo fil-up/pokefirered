@@ -1,5 +1,6 @@
 #include "global.h"
 #include "pokemon.h"
+#include "battle.h"
 #include "quiz/trainer_scaling.h"
 #include "constants/battle.h"
 #include "constants/opponents.h"
@@ -50,6 +51,27 @@ static const u16 sGymTrainerIds[] =
     TRAINER_COOLTRAINER_SAMUEL,
     TRAINER_COOLTRAINER_YUJI,
     TRAINER_COOLTRAINER_WARREN,
+};
+
+// Who stands in each gym. `firstTrainer` and `trainerCount` index into
+// sGymTrainerIds above, which is in gym order. Index: gym number - 1.
+struct QuizGymRoster
+{
+    u16 leaderId;
+    u8 firstTrainer;
+    u8 trainerCount;
+};
+
+static const struct QuizGymRoster sGymRosters[] =
+{
+    {TRAINER_LEADER_BROCK,     0, 1},  // Pewter
+    {TRAINER_LEADER_MISTY,     1, 2},  // Cerulean
+    {TRAINER_LEADER_LT_SURGE,  3, 3},  // Vermilion
+    {TRAINER_LEADER_ERIKA,     6, 7},  // Celadon
+    {TRAINER_LEADER_KOGA,     13, 6},  // Fuchsia
+    {TRAINER_LEADER_SABRINA,  19, 7},  // Saffron
+    {TRAINER_LEADER_BLAINE,   26, 7},  // Cinnabar
+    {TRAINER_LEADER_GIOVANNI, 33, 8},  // Viridian
 };
 
 static const u16 sLegendarySpecies[] =
@@ -224,6 +246,62 @@ enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 bat
         return QUIZ_TRAINER_TIER_GYM_TRAINER;
 
     return QUIZ_TRAINER_TIER_REGULAR;
+}
+
+// How many questions the player must answer to knock out one opposing Pokemon.
+u8 Quiz_GetQuestionsPerPokemon(enum QuizTrainerTier trainerTier, u8 trainerClass, bool8 isLastPokemon)
+{
+    if (trainerClass == TRAINER_CLASS_CHAMPION)
+        return isLastPokemon ? QUIZ_QUESTIONS_CHAMPION_ACE : QUIZ_QUESTIONS_LEAGUE;
+
+    if (trainerClass == TRAINER_CLASS_ELITE_FOUR)
+        return QUIZ_QUESTIONS_LEAGUE;
+
+    switch (trainerTier)
+    {
+    case QUIZ_TRAINER_TIER_GYM_LEADER:
+        return isLastPokemon ? QUIZ_QUESTIONS_GYM_LEADER_ACE : QUIZ_QUESTIONS_GYM_LEADER;
+    case QUIZ_TRAINER_TIER_GYM_TRAINER:
+        return QUIZ_QUESTIONS_GYM_TRAINER;
+    case QUIZ_TRAINER_TIER_SPECIAL:
+        return QUIZ_QUESTIONS_SPECIAL;
+    case QUIZ_TRAINER_TIER_RIVAL_BOSS:
+    case QUIZ_TRAINER_TIER_REGULAR:
+    default:
+        return QUIZ_QUESTIONS_TRAINER;
+    }
+}
+
+// Every question a gym asks from the door to the badge: its trainers' and its
+// leader's Pokemon times the questions each one takes. gymId is 1 to 8.
+u16 Quiz_GetGymTotalQuestions(u8 gymId)
+{
+    const struct QuizGymRoster *roster;
+    u16 total = 0;
+    u8 partySize;
+    u8 i;
+
+    if (gymId == 0 || gymId > ARRAY_COUNT(sGymRosters))
+        return 0;
+    roster = &sGymRosters[gymId - 1];
+
+    for (i = 0; i < roster->trainerCount; i++)
+    {
+        u16 trainerId = sGymTrainerIds[roster->firstTrainer + i];
+
+        total += gTrainers[trainerId].partySize
+               * Quiz_GetQuestionsPerPokemon(QUIZ_TRAINER_TIER_GYM_TRAINER, gTrainers[trainerId].trainerClass, FALSE);
+    }
+
+    partySize = gTrainers[roster->leaderId].partySize;
+    if (partySize > 0)
+    {
+        u8 leaderClass = gTrainers[roster->leaderId].trainerClass;
+
+        total += (partySize - 1) * Quiz_GetQuestionsPerPokemon(QUIZ_TRAINER_TIER_GYM_LEADER, leaderClass, FALSE)
+               + Quiz_GetQuestionsPerPokemon(QUIZ_TRAINER_TIER_GYM_LEADER, leaderClass, TRUE);
+    }
+    return total;
 }
 
 u8 Quiz_GetEvolutionStage(u16 species)

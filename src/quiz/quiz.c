@@ -15,6 +15,9 @@
 #include "text_window.h"
 #include "quiz/quiz.h"
 #include "quiz/trainer_scaling.h"
+#include "quiz/gym_lock.h"
+#include "quiz/quiz_timer.h"
+#include "quiz/quiz_stats.h"
 #include "quiz/questions_gen.h"
 #include "quiz/route_completion.h"
 #include "constants/maps.h"
@@ -90,6 +93,10 @@ struct QuizState
     u8 explanationTotalPages; // Total pages of explanation text
     u8 displayMode;           // 0 = command menu (question), 1 = move selection (answers), 2 = explanation
     u8 shuffleMap[4];         // Maps display position to actual choice index for answer randomization
+    u8 lastVerdict;           // Header for the explanation screen (enum QuizVerdict)
+    u8 wrongStreak;           // Wrong answers in a row in trainer multi-question mode
+    u8 progressHalves;        // Trainer battles: damage dealt to the current foe, in half questions
+    u8 lastHitFlags;          // QUIZ_HIT_* for the last right answer
 };
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
@@ -104,6 +111,7 @@ static const u8 sQuizNoQuestionText[] = _("No questions available.");
 static u8 sQuizTextBuffer[256];      // Buffer for paginated output
 static u8 sQuizFullAnswerText[512];  // Buffer for full answer prompt before pagination
 static EWRAM_DATA const u8 *sPendingExplanation = NULL;  // Explanation to display after correct answer
+static EWRAM_DATA const u8 *sPendingRightAnswer = NULL;  // Text of the right answer, shown after a miss
 static EWRAM_DATA bool8 sShowingFaintExplanation = FALSE;  // TRUE when showing explanation during faint (uses B_WIN_QUIZ_EXPLANATION)
 
 // Forward declarations
@@ -254,18 +262,7 @@ static u8 Quiz_BuildFullPool(void)
 // Get gym ID (1-8) from gym map ID, returns 0 if not a gym
 static u8 Quiz_GetGymIdFromMap(u16 mapId)
 {
-    switch (mapId)
-    {
-    case MAP_PEWTER_CITY_GYM:     return 1;
-    case MAP_CERULEAN_CITY_GYM:   return 2;
-    case MAP_VERMILION_CITY_GYM:  return 3;
-    case MAP_CELADON_CITY_GYM:    return 4;
-    case MAP_FUCHSIA_CITY_GYM:    return 5;
-    case MAP_SAFFRON_CITY_GYM:    return 6;
-    case MAP_CINNABAR_ISLAND_GYM: return 7;
-    case MAP_VIRIDIAN_CITY_GYM:   return 8;
-    default:                      return 0;
-    }
+    return QuizGym_GetGymIdForMap(mapId);
 }
 
 static u8 Quiz_GetTrainerPoolType(u8 trainerClass)
@@ -298,6 +295,11 @@ static const struct QuizQuestion *Quiz_SelectGymPoolQuestion(void)
     u8 index;
     const struct QuizQuestion *selected;
     
+    // Refill from every bank when the pool is empty: either the gym pool has no
+    // content yet, or a long fight used every question. A fight must never run
+    // out of questions, because the player could not deal damage any more.
+    if (sQuizState.gymPoolCount == 0)
+        sQuizState.gymPoolCount = Quiz_BuildFullPool();
     if (sQuizState.gymPoolCount == 0)
         return NULL;
     
@@ -344,48 +346,14 @@ static u8 Quiz_CountEnemyPartySize(void)
 
 static u8 Quiz_GetTrainerQuestionsRequired(u16 species, enum QuizTrainerTier trainerTier, bool8 isLastPokemon, u8 trainerClass)
 {
-    u8 requiredQuestions;
-    u8 evolutionStage;
-    u8 lineLength;
+    // Wild legendaries keep their long capture quiz.
+    if (sQuizState.legendaryCapture)
+        return QUIZ_QUESTIONS_LEGENDARY;
 
-    if (Quiz_IsLegendarySpecies(species))
-        return 10;
-
-    switch (trainerTier)
-    {
-    case QUIZ_TRAINER_TIER_GYM_TRAINER:
-        requiredQuestions = 2;
-        break;
-    case QUIZ_TRAINER_TIER_GYM_LEADER:
-    case QUIZ_TRAINER_TIER_RIVAL_BOSS:
-    case QUIZ_TRAINER_TIER_SPECIAL:
-        requiredQuestions = 5;
-        break;
-    case QUIZ_TRAINER_TIER_REGULAR:
-    default:
-        requiredQuestions = 1;
-        break;
-    }
-
-    evolutionStage = Quiz_GetEvolutionStage(species);
-    requiredQuestions += evolutionStage;
-
-    lineLength = Quiz_GetEvolutionLineLength(species);
-    if (lineLength == 1)
-        requiredQuestions += 2;
-    else if (lineLength == 2)
-        requiredQuestions += 1;
-
-    if (isLastPokemon && trainerTier != QUIZ_TRAINER_TIER_REGULAR)
-        requiredQuestions += 2;
-
-    // Elite Four and Champion bonuses
-    if (trainerClass == TRAINER_CLASS_ELITE_FOUR)
-        requiredQuestions += 3;
-    else if (trainerClass == TRAINER_CLASS_CHAMPION)
-        requiredQuestions += 5;
-
-    return requiredQuestions;
+    // Phase 16: flat counts per tier (trainers 1, gyms more). The old
+    // evolution-stage and line-length bonuses are gone.
+    (void)species;
+    return Quiz_GetQuestionsPerPokemon(trainerTier, trainerClass, isLastPokemon);
 }
 
 // ============================================
@@ -485,17 +453,14 @@ static u8 Quiz_CountTextLines(const u8 *text)
     return lines;
 }
 
-// Extract text for a specific page (0-indexed) into sQuizTextBuffer
-// Returns TRUE if there's more text after this page
-static bool8 Quiz_GetTextPage(const u8 *fullText, u8 page)
+// Copy up to maxLines lines of fullText, starting at line startLine, to dst.
+// Returns the end of the copied text (EOS written there).
+static u8 *Quiz_CopyTextLines(u8 *dst, const u8 *fullText, u8 startLine, u8 maxLines)
 {
     const u8 *src = fullText;
-    u8 *dst = sQuizTextBuffer;
-    u8 startLine = page * QUIZ_LINES_PER_PAGE;
     u8 currentLine = 0;
-    u8 linesOnPage = 0;
-    bool8 hasMoreText = FALSE;
-    
+    u8 linesCopied = 0;
+
     // Skip to start line
     while (*src != EOS && currentLine < startLine)
     {
@@ -503,17 +468,15 @@ static bool8 Quiz_GetTextPage(const u8 *fullText, u8 page)
             currentLine++;
         src++;
     }
-    
-    // Copy lines for this page
-    while (*src != EOS && linesOnPage < QUIZ_LINES_PER_PAGE)
+
+    // Copy the lines
+    while (*src != EOS && linesCopied < maxLines)
     {
         if (*src == CHAR_NEWLINE)
         {
-            linesOnPage++;
-            if (linesOnPage < QUIZ_LINES_PER_PAGE)
-            {
+            linesCopied++;
+            if (linesCopied < maxLines)
                 *dst++ = *src;  // Include newline between lines on same page
-            }
         }
         else
         {
@@ -522,11 +485,118 @@ static bool8 Quiz_GetTextPage(const u8 *fullText, u8 page)
         src++;
     }
     *dst = EOS;
-    
-    // Check if there's more text
-    hasMoreText = (*src != EOS);
-    
-    return hasMoreText;
+    return dst;
+}
+
+// Extract text for a specific page (0-indexed) into sQuizTextBuffer
+static void Quiz_GetTextPage(const u8 *fullText, u8 page)
+{
+    Quiz_CopyTextLines(sQuizTextBuffer, fullText, page * QUIZ_LINES_PER_PAGE, QUIZ_LINES_PER_PAGE);
+}
+
+// The explanation screen is three pieces of text shown as one:
+//   the verdict ("Correct!", "Incorrect. ..." or "Time's up! ..."),
+//   the right answer (only after a miss or a time-out),
+//   the explanation from the question bank.
+enum QuizVerdict
+{
+    QUIZ_VERDICT_CORRECT,
+    QUIZ_VERDICT_INCORRECT,
+    QUIZ_VERDICT_TIMEOUT,
+};
+
+#define QUIZ_EXPLANATION_PARTS 3
+
+static const u8 sText_NoExplanation[] = _("");
+static const u8 sText_AnswerCorrect[] = _("Correct!");
+static const u8 sText_AnswerIncorrect[] = _("Incorrect. The answer was:");
+static const u8 sText_AnswerTimeUp[] = _("Time's up! The answer was:");
+
+static const u8 *Quiz_GetExplanationPart(u8 part)
+{
+    const u8 *text;
+
+    switch (part)
+    {
+    case 0:
+        if (sQuizState.lastVerdict == QUIZ_VERDICT_TIMEOUT)
+            return sText_AnswerTimeUp;
+        if (sQuizState.lastVerdict == QUIZ_VERDICT_INCORRECT)
+            return sText_AnswerIncorrect;
+        return sText_AnswerCorrect;
+    case 1:
+        text = sPendingRightAnswer;
+        break;
+    default:
+        text = sPendingExplanation;
+        break;
+    }
+    if (text != NULL && text[0] == EOS)
+        text = NULL;
+    return text;
+}
+
+static u8 Quiz_CountExplanationPages(void)
+{
+    u8 lines = 0;
+    u8 part;
+
+    for (part = 0; part < QUIZ_EXPLANATION_PARTS; part++)
+    {
+        const u8 *text = Quiz_GetExplanationPart(part);
+
+        if (text != NULL)
+            lines += Quiz_CountTextLines(text);
+    }
+    return (lines + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
+}
+
+// Extract one page of the explanation screen into sQuizTextBuffer
+static void Quiz_GetExplanationPage(u8 page)
+{
+    u8 *dst = sQuizTextBuffer;
+    u16 skip = page * QUIZ_LINES_PER_PAGE;
+    u8 room = QUIZ_LINES_PER_PAGE;
+    u8 part;
+
+    *dst = EOS;
+    for (part = 0; part < QUIZ_EXPLANATION_PARTS && room > 0; part++)
+    {
+        const u8 *text = Quiz_GetExplanationPart(part);
+        u8 lines, take;
+
+        if (text == NULL)
+            continue;
+        lines = Quiz_CountTextLines(text);
+        if (skip >= lines)
+        {
+            skip -= lines;
+            continue;
+        }
+        take = lines - skip;
+        if (take > room)
+            take = room;
+        if (dst != sQuizTextBuffer)
+            *dst++ = CHAR_NEWLINE;
+        dst = Quiz_CopyTextLines(dst, text, skip, take);
+        room -= take;
+        skip = 0;
+    }
+}
+
+// Queue the explanation screen for the question that was just answered (or
+// timed out on). It is shown before the turn plays out, and A dismisses it.
+static void Quiz_QueueExplanation(const struct QuizQuestion *question, u8 verdict)
+{
+    sQuizState.lastVerdict = verdict;
+    sPendingRightAnswer = NULL;
+    if (question != NULL && question->explanation != NULL)
+        sPendingExplanation = question->explanation;
+    else
+        sPendingExplanation = sText_NoExplanation;
+    if (question != NULL && verdict != QUIZ_VERDICT_CORRECT && question->correctIndex < QUIZ_ANSWER_COUNT)
+        sPendingRightAnswer = question->choices[question->correctIndex];
+    sQuizState.waitingForExplanationAck = TRUE;
 }
 
 // Enable semi-transparency for quiz window (BG0)
@@ -568,7 +638,7 @@ static void Quiz_DisplayExplanationPage(void)
     if (sPendingExplanation == NULL)
         return;
     
-    Quiz_GetTextPage(sPendingExplanation, sQuizState.explanationScrollPage);
+    Quiz_GetExplanationPage(sQuizState.explanationScrollPage);
     BattlePutTextOnWindow(sQuizTextBuffer, B_WIN_QUIZ);
     Quiz_EnableTransparency();
 }
@@ -592,7 +662,7 @@ bool8 Quiz_ScrollNextPage(void)
             sQuizState.explanationScrollPage = 0;
         
         // Display in B_WIN_QUIZ (visible at command menu, BG0_Y=160)
-        Quiz_GetTextPage(sPendingExplanation, sQuizState.explanationScrollPage);
+        Quiz_GetExplanationPage(sQuizState.explanationScrollPage);
         BattlePutTextOnWindow(sQuizTextBuffer, B_WIN_QUIZ);
         Quiz_EnableTransparency();
         return TRUE;
@@ -776,10 +846,14 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
         sQuizState.gymQuestionsRequired = Quiz_GetTrainerQuestionsRequired(species, trainerTier, isLastPokemon, trainerClass);
         sQuizState.gymQuestionsAnswered = 0;
+        sQuizState.progressHalves = 0;
+        sQuizState.lastHitFlags = 0;
 
         if (sQuizState.gymQuestionsRequired > 1)
         {
-            u16 currentMapId = (mapGroup << 8) | mapNum;
+            // Trainer battles are initialised without a map (0, 0), so read the
+            // player's real location. Gym pools and the gym tier depend on it.
+            u16 currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
             u8 gymId;
             
             sQuizState.isGymLeader = TRUE;
@@ -857,7 +931,7 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
         // Single-question trainer battle - use species bank (Phase 15)
         {
-            sQuizState.currentMapId = (mapGroup << 8) | mapNum;
+            sQuizState.currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
             sQuizState.currentSection = Quiz_GetCurrentSection();
             
             // Phase 15: Use species bank directly
@@ -953,6 +1027,9 @@ void Quiz_ResetBattleState(void)
     sQuizState.isGymLeader = FALSE;
     sQuizState.isTrainerBattle = FALSE;
     sQuizState.legendaryCapture = FALSE;
+    sQuizState.wrongStreak = 0;
+    sQuizState.progressHalves = 0;
+    sQuizState.lastHitFlags = 0;
     sQuizState.gymQuestionsRequired = 0;
     sQuizState.gymQuestionsAnswered = 0;
     sQuizState.gymPoolCount = 0;
@@ -967,6 +1044,7 @@ void Quiz_ResetBattleState(void)
     sQuizState.waitingForExplanationAck = FALSE;
     sPendingExplanation = NULL;
     sShowingFaintExplanation = FALSE;
+    QuizTimer_Reset();
 }
 
 bool8 Quiz_IsCaptureMode(void)
@@ -1066,6 +1144,17 @@ void Quiz_GetMasteryProgress(u8 *mastered, u8 *total)
         return;
     }
     
+    // Trainer battles ask one question per Pokemon, so progress through the
+    // fight is simply how many of the trainer's Pokemon are down.
+    if (sQuizState.isTrainerBattle)
+    {
+        if (mastered != NULL)
+            *mastered = sQuizState.currentEnemyPartyIndex;
+        if (total != NULL)
+            *total = Quiz_CountEnemyPartySize();
+        return;
+    }
+
     // Get bank count for this species
     bank = Quiz_GetBank(sQuizState.currentSpecies);
     if (bank != NULL)
@@ -1096,7 +1185,7 @@ void Quiz_OnCommandMenuShown(void)
     {
         sQuizState.displayMode = 2;  // Explanation mode
         sQuizState.explanationScrollPage = 0;
-        sQuizState.explanationTotalPages = (Quiz_CountTextLines(sPendingExplanation) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
+        sQuizState.explanationTotalPages = Quiz_CountExplanationPages();
         Quiz_DisplayExplanationPage();
         return;
     }
@@ -1111,6 +1200,7 @@ void Quiz_OnCommandMenuShown(void)
     sQuizState.turnResult = QUIZ_TURN_NONE;
     sQuizState.textScrollPage = 0;  // Reset to first page
     sQuizState.displayMode = 0;     // Question mode
+    QuizTimer_Arm();                // The clock runs while a question is on screen
     
     // Calculate total pages and display first page
     sQuizState.textTotalPages = (Quiz_CountTextLines(sQuizState.currentQuestion->prompt) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
@@ -1137,9 +1227,79 @@ void Quiz_OnMoveCursorChanged(u8 moveSlot, u16 moveId)
     Quiz_DisplayAnswerPage();
 }
 
+// Trainer battles: how much a right answer takes off the foe, in half
+// questions. A plain right answer is worth one question (2). Answered fast
+// it is a critical hit (x2). On a topic the player has mastered it is super
+// effective (x2), on a weak topic not very effective (x1/2).
+// Wild battles are left alone: one right answer always wins them.
+static u8 Quiz_RateHit(bool8 correct)
+{
+    u8 halves = 2;
+    u8 rating;
+
+    sQuizState.lastHitFlags = 0;
+    if (!correct || !sQuizState.isTrainerBattle || sQuizState.captureMode || sQuizState.legendaryCapture)
+        return halves;
+
+    if (QuizTimer_WasAnswerFast())
+    {
+        sQuizState.lastHitFlags |= QUIZ_HIT_CRITICAL;
+        halves *= 2;
+    }
+
+    rating = QuizStats_GetRating(sQuizState.currentQuestion->topicId);
+    if (rating == QUIZ_RATING_MASTERED)
+    {
+        sQuizState.lastHitFlags |= QUIZ_HIT_SUPER_EFFECTIVE;
+        halves *= 2;
+    }
+    else if (rating == QUIZ_RATING_WEAK)
+    {
+        sQuizState.lastHitFlags |= QUIZ_HIT_NOT_VERY;
+        halves /= 2;
+    }
+    return halves;
+}
+
+u8 Quiz_GetLastHitFlags(void)
+{
+    return sQuizState.lastHitFlags;
+}
+
+// One-question trainer battles: a fresh question for the same Pokemon
+static void Quiz_SelectNextSingleTrainerQuestion(void)
+{
+    const struct QuizBank *bank = sQuizState.currentBank;
+
+    if (bank != NULL && bank->count > 0)
+    {
+        const struct QuizQuestion *previous = sQuizState.currentQuestion;
+        u8 tries;
+
+        // Not the question that was just answered, when the bank has another
+        for (tries = 0; tries < 8; tries++)
+        {
+            sQuizState.currentQuestionIndex = Random() % bank->count;
+            sQuizState.currentQuestion = bank->questions[sQuizState.currentQuestionIndex];
+            if (sQuizState.currentQuestion != previous)
+                break;
+        }
+    }
+    else
+    {
+        const struct QuizQuestion *question = Quiz_SelectGymPoolQuestion();
+
+        if (question != NULL)
+            sQuizState.currentQuestion = question;
+    }
+    sQuizState.lastHoverIndex = 0xFF;
+    Quiz_ShuffleAnswers();
+}
+
 void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
 {
     u8 actualChoiceIndex;
+    u8 hitHalves;
     
     if (!sQuizState.active)
         return;
@@ -1150,18 +1310,32 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
     if (moveId == MOVE_NONE)
         return;
 
+    // An answer is locked in: stop the clock
+    QuizTimer_Stop();
+
     // Use shuffle map to get the actual choice index that was selected
     actualChoiceIndex = sQuizState.shuffleMap[moveSlot];
+
+    // Size the hit from the record as it stood before this answer, then
+    // add the answer to the record.
+    hitHalves = Quiz_RateHit(actualChoiceIndex == sQuizState.currentQuestion->correctIndex);
+    QuizStats_Record(sQuizState.currentQuestion->topicId,
+                     actualChoiceIndex == sQuizState.currentQuestion->correctIndex);
 
     if (actualChoiceIndex == sQuizState.currentQuestion->correctIndex)
     {
         // Correct answer
         if (sQuizState.isGymLeader)
         {
-            // Trainer multi-question mode: track correct answers
-            sQuizState.gymQuestionsAnswered++;
+            // Trainer multi-question mode: the hit counts for half, one, two or
+            // four questions (see Quiz_RateHit)
+            sQuizState.progressHalves += hitHalves;
+            sQuizState.gymQuestionsAnswered = sQuizState.progressHalves / 2;
+            if (sQuizState.gymQuestionsAnswered > sQuizState.gymQuestionsRequired)
+                sQuizState.gymQuestionsAnswered = sQuizState.gymQuestionsRequired;
+            sQuizState.wrongStreak = 0;
             
-            if (sQuizState.gymQuestionsAnswered >= sQuizState.gymQuestionsRequired)
+            if (sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
             {
                 // All required questions answered correctly
                 if (sQuizState.legendaryCapture)
@@ -1176,13 +1350,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                     sQuizState.turnResult = QUIZ_TURN_GYM_ALL_CORRECT;
                 }
                 
-                // Store explanation for display when command menu appears
-                if (sQuizState.currentQuestion->explanation != NULL
-                    && sQuizState.currentQuestion->explanation[0] != EOS)
-                {
-                    sPendingExplanation = sQuizState.currentQuestion->explanation;
-                    sQuizState.waitingForExplanationAck = TRUE;
-                }
+                Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
             }
             else
             {
@@ -1190,12 +1358,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                 sQuizState.turnResult = QUIZ_TURN_GYM_CORRECT;
                 
                 // Store explanation BEFORE selecting new question
-                if (sQuizState.currentQuestion->explanation != NULL
-                    && sQuizState.currentQuestion->explanation[0] != EOS)
-                {
-                    sPendingExplanation = sQuizState.currentQuestion->explanation;
-                    sQuizState.waitingForExplanationAck = TRUE;
-                }
+                Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
                 
                 // Select a new question for the next round
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
@@ -1220,29 +1383,21 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else if (sQuizState.isTrainerBattle)
         {
-            // Trainer battle: correct answer, no mastery changes
+            // Trainer battle (one question per Pokemon): a plain right answer
+            // is the knockout. A not-very-effective one only takes half, and
+            // the Pokemon gets another question.
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
-            
-            // Store explanation for display when command menu appears
-            if (sQuizState.currentQuestion->explanation != NULL
-                && sQuizState.currentQuestion->explanation[0] != EOS)
-            {
-                sPendingExplanation = sQuizState.currentQuestion->explanation;
-                sQuizState.waitingForExplanationAck = TRUE;
-            }
+            Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
+            sQuizState.progressHalves += hitHalves;
+            if (sQuizState.progressHalves < 2)
+                Quiz_SelectNextSingleTrainerQuestion();
         }
         else
         {
             // Learning mode: correct answer
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
             
-            // Store explanation for display when command menu appears
-            if (sQuizState.currentQuestion->explanation != NULL 
-                && sQuizState.currentQuestion->explanation[0] != EOS)
-            {
-                sPendingExplanation = sQuizState.currentQuestion->explanation;
-                sQuizState.waitingForExplanationAck = TRUE;
-            }
+            Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
             
             // Update seen count (incremented for both correct and wrong in learning mode)
             // This is done after the correct answer block so explanation is stored first
@@ -1258,11 +1413,20 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
     }
     else
     {
-        // Wrong answer
+        // Wrong answer: the explanation is shown here too, headed "Incorrect."
+        // (queued before any branch below swaps in a new question)
+        Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_INCORRECT);
+
         if (sQuizState.isGymLeader)
         {
-            // Trainer multi-question mode: wrong answer - attack fails and streak resets
-            sQuizState.gymQuestionsAnswered = 0;
+            // Trainer multi-question mode: wrong answer - the Pokemon hurts itself
+            // "in confusion" and the foe lands a hit. Progress on this Pokemon is
+            // kept unless the tunable says otherwise.
+            if (QUIZ_WRONG_ANSWER_RESETS_PROGRESS || sQuizState.legendaryCapture)
+            {
+                sQuizState.gymQuestionsAnswered = 0;
+                sQuizState.progressHalves = 0;
+            }
             if (sQuizState.legendaryCapture)
             {
                 // Wild legendary: wrong answer causes flee
@@ -1271,6 +1435,8 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             else
             {
                 sQuizState.turnResult = QUIZ_TURN_GYM_WRONG;
+                if (sQuizState.wrongStreak < 255)
+                    sQuizState.wrongStreak++;
                 // Select a new question for the next turn so player doesn't see the same one
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
                 sQuizState.lastHoverIndex = 0xFF;
@@ -1282,6 +1448,12 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             // Capture mode: fail, flee
             sQuizState.turnResult = QUIZ_TURN_CAPTURE_FAIL;
             // State remains CAPTURE_PENDING (we don't change it)
+        }
+        else if (sQuizState.isTrainerBattle)
+        {
+            // Trainer battle (one question per Pokemon): the Pokemon hurts itself, the foe hits, and the
+            // same question comes round again. Wild mastery is not touched.
+            sQuizState.turnResult = QUIZ_TURN_WRONG;
         }
         else
         {
@@ -1299,6 +1471,100 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             }
         }
     }
+}
+
+// ============================================
+// Timed questions and hit sizing
+// ============================================
+
+// TRUE while a question is on screen and no answer has been locked in.
+bool8 Quiz_IsAwaitingAnswer(void)
+{
+    return sQuizState.active
+        && sQuizState.currentQuestion != NULL
+        && !sQuizState.waitingForExplanationAck
+        && sQuizState.turnResult == QUIZ_TURN_NONE;
+}
+
+// Characters of text the player has to read: the prompt plus all four answers.
+u16 Quiz_GetCurrentQuestionLength(void)
+{
+    u16 length;
+    u8 i;
+
+    if (sQuizState.currentQuestion == NULL)
+        return 0;
+
+    length = StringLength(sQuizState.currentQuestion->prompt);
+    for (i = 0; i < QUIZ_ANSWER_COUNT; i++)
+        length += StringLength(sQuizState.currentQuestion->choices[i]);
+    return length;
+}
+
+// The clock ran out. It counts as a miss: the "Time's up!" screen shows the
+// right answer, and in a multi-question fight it adds to the wrong-answer
+// streak and the next Pokemon gets a different question.
+void Quiz_SetTimedOut(void)
+{
+    if (sQuizState.currentQuestion != NULL)
+    {
+        Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_TIMEOUT);
+        QuizStats_Record(sQuizState.currentQuestion->topicId, FALSE);
+    }
+    sQuizState.lastHitFlags = 0;
+    sQuizState.turnResult = QUIZ_TURN_TIMEOUT;
+
+    if (sQuizState.isGymLeader && !sQuizState.legendaryCapture)
+    {
+        if (sQuizState.wrongStreak < 255)
+            sQuizState.wrongStreak++;
+        sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
+        sQuizState.lastHoverIndex = 0xFF;
+        Quiz_ShuffleAnswers();
+    }
+}
+
+// Wrong answers in a row in trainer multi-question mode
+u8 Quiz_GetWrongStreak(void)
+{
+    return sQuizState.wrongStreak;
+}
+
+// The foe's trainer used a FULL RESTORE: the questions already answered for
+// this Pokemon have to be earned again.
+void Quiz_ResetCurrentPokemonProgress(void)
+{
+    sQuizState.gymQuestionsAnswered = 0;
+    sQuizState.progressHalves = 0;
+    sQuizState.wrongStreak = 0;
+}
+
+// How far the current foe is toward its knockout. Trainer battles count in
+// half questions, because a hit can be worth half a question or several.
+void Quiz_GetHitProgress(u8 *done, u8 *total)
+{
+    if (sQuizState.isGymLeader)
+    {
+        *done = sQuizState.progressHalves;
+        *total = sQuizState.gymQuestionsRequired * 2;
+    }
+    else if (sQuizState.captureMode)
+    {
+        *done = sQuizState.captureProgress;
+        *total = sQuizState.captureTotal;
+    }
+    else if (sQuizState.isTrainerBattle)
+    {
+        *done = sQuizState.progressHalves;
+        *total = 2;
+    }
+    else
+    {
+        *done = 1;
+        *total = 1;
+    }
+    if (*total == 0)
+        *total = 1;
 }
 
 enum QuizTurnResult Quiz_GetTurnResult(void)
@@ -1341,7 +1607,7 @@ static void Quiz_InitSaveDataV3(void)
     u16 i;
     
     gSaveBlock1Ptr->quizDataV2.version = 3;
-    gSaveBlock1Ptr->quizDataV2.padding = 0;
+    gSaveBlock1Ptr->quizDataV2.emuSpeed = 0;  // 1.0x
     
     // Clear all species cleared bits
     for (i = 0; i < QUIZ_CLEARED_BYTES; i++)
@@ -1563,6 +1829,7 @@ void Quiz_AcknowledgeExplanation(void)
     sShowingFaintExplanation = FALSE;
     sQuizState.waitingForExplanationAck = FALSE;
     sPendingExplanation = NULL;
+    sPendingRightAnswer = NULL;
     sQuizState.displayMode = 0;  // Reset to question mode
 }
 
@@ -1574,11 +1841,11 @@ void Quiz_ShowPendingExplanation(void)
     
     sQuizState.displayMode = 2;  // Explanation mode
     sQuizState.explanationScrollPage = 0;
-    sQuizState.explanationTotalPages = (Quiz_CountTextLines(sPendingExplanation) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
+    sQuizState.explanationTotalPages = Quiz_CountExplanationPages();
     sShowingFaintExplanation = TRUE;
     
     // Display explanation text to B_WIN_QUIZ (visible at command menu, BG0_Y=160)
-    Quiz_GetTextPage(sPendingExplanation, sQuizState.explanationScrollPage);
+    Quiz_GetExplanationPage(sQuizState.explanationScrollPage);
     BattlePutTextOnWindow(sQuizTextBuffer, B_WIN_QUIZ);
     Quiz_EnableTransparency();
 }

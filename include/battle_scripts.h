@@ -229,6 +229,12 @@ extern const u8 BattleScript_GhostBallDodge[];
 extern const u8 BattleScript_OldMan_Pokedude_CaughtMessage[];
 extern const u8 BattleScript_SilphScopeUnveiled[];
 extern const u8 BattleScript_QuizCaptureSuccess[];
+extern const u8 BattleScript_QuizAttack[];
+extern const u8 BattleScript_QuizAttackTwoTurn[];
+extern const u8 BattleScript_QuizWrongAnswer[];
+extern const u8 BattleScript_QuizTimeUp[];
+extern const u8 BattleScript_QuizSkipTurn[];
+extern const u8 BattleScript_QuizFoeFullRestore[];
 extern const u8 BattleScript_BattleTowerTrainerBattleWon[];
 
 extern const u8 *const gBattleScriptsForMoveEffects[];

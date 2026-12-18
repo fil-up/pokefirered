@@ -34,6 +34,9 @@ u8 Quiz_GetSectionForMap(u16 mapId)
         case MAP_PEWTER_CITY_POKEMON_CENTER_1F:
         case MAP_PEWTER_CITY_POKEMON_CENTER_2F:
         case MAP_PEWTER_CITY_GYM:
+        // Phase 16: the museum is the "health system museum" (Flow of Funds hall)
+        case MAP_PEWTER_CITY_MUSEUM_1F:
+        case MAP_PEWTER_CITY_MUSEUM_2F:
             return QUIZ_SECTION_BROCK;
 
         // ========================================
@@ -158,8 +161,6 @@ u8 Quiz_GetSectionForMap(u16 mapId)
         case MAP_ROCKET_HIDEOUT_B3F:
         case MAP_ROCKET_HIDEOUT_B4F:
         case MAP_ROCKET_HIDEOUT_ELEVATOR:
-        case MAP_PEWTER_CITY_MUSEUM_1F:
-        case MAP_PEWTER_CITY_MUSEUM_2F:
         case MAP_UNDERGROUND_PATH_WEST_ENTRANCE:
         case MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL:
         case MAP_UNDERGROUND_PATH_EAST_ENTRANCE:
@@ -272,6 +273,52 @@ u8 Quiz_GetSectionForMap(u16 mapId)
         case MAP_CERULEAN_CAVE_1F:
         case MAP_CERULEAN_CAVE_2F:
         case MAP_CERULEAN_CAVE_B1F:
+        // Phase 16: Sevii Islands 1-3 hold the ACA lessons that do not fit
+        // around Viridian (Giovanni's area only has 24 NPC slots)
+        case MAP_ONE_ISLAND:
+        case MAP_ONE_ISLAND_POKEMON_CENTER_1F:
+        case MAP_ONE_ISLAND_POKEMON_CENTER_2F:
+        case MAP_ONE_ISLAND_HOUSE1:
+        case MAP_ONE_ISLAND_HOUSE2:
+        case MAP_ONE_ISLAND_HARBOR:
+        case MAP_ONE_ISLAND_KINDLE_ROAD:
+        case MAP_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA:
+        case MAP_ONE_ISLAND_TREASURE_BEACH:
+        case MAP_MT_EMBER_EXTERIOR:
+        case MAP_MT_EMBER_SUMMIT_PATH_1F:
+        case MAP_MT_EMBER_SUMMIT_PATH_2F:
+        case MAP_MT_EMBER_SUMMIT_PATH_3F:
+        case MAP_MT_EMBER_SUMMIT:
+        case MAP_MT_EMBER_RUBY_PATH_1F:
+        case MAP_MT_EMBER_RUBY_PATH_B1F:
+        case MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS:
+        case MAP_MT_EMBER_RUBY_PATH_B2F:
+        case MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS:
+        case MAP_MT_EMBER_RUBY_PATH_B3F:
+        case MAP_MT_EMBER_RUBY_PATH_B4F:
+        case MAP_MT_EMBER_RUBY_PATH_B5F:
+        case MAP_TWO_ISLAND:
+        case MAP_TWO_ISLAND_JOYFUL_GAME_CORNER:
+        case MAP_TWO_ISLAND_HOUSE:
+        case MAP_TWO_ISLAND_POKEMON_CENTER_1F:
+        case MAP_TWO_ISLAND_POKEMON_CENTER_2F:
+        case MAP_TWO_ISLAND_HARBOR:
+        case MAP_TWO_ISLAND_CAPE_BRINK:
+        case MAP_TWO_ISLAND_CAPE_BRINK_HOUSE:
+        case MAP_THREE_ISLAND:
+        case MAP_THREE_ISLAND_HOUSE1:
+        case MAP_THREE_ISLAND_HOUSE2:
+        case MAP_THREE_ISLAND_HOUSE3:
+        case MAP_THREE_ISLAND_HOUSE4:
+        case MAP_THREE_ISLAND_HOUSE5:
+        case MAP_THREE_ISLAND_POKEMON_CENTER_1F:
+        case MAP_THREE_ISLAND_POKEMON_CENTER_2F:
+        case MAP_THREE_ISLAND_MART:
+        case MAP_THREE_ISLAND_HARBOR:
+        case MAP_THREE_ISLAND_PORT:
+        case MAP_THREE_ISLAND_BOND_BRIDGE:
+        case MAP_THREE_ISLAND_BERRY_FOREST:
+        case MAP_THREE_ISLAND_DUNSPARCE_TUNNEL:
             return QUIZ_SECTION_CHAMPION;
 
         // Default: Return section 1 for unmapped areas

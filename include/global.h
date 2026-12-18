@@ -644,12 +644,26 @@ struct FameCheckerSaveData
 struct QuizSaveDataV2
 {
     u8 version;                           // 1 byte - format version (3 for global)
-    u8 padding;                           // 1 byte - alignment
+    u8 emuSpeed;                          // 1 byte - emulator speed in tenths above 1.0x (0 = 1.0x, 13 = 2.3x)
     u8 speciesCleared[QUIZ_CLEARED_BYTES];  // 20 bytes - cleared status per species (bits)
     u8 masteryCount[QUIZ_MAX_SPECIES];      // 152 bytes - correct answer count per species
 };  // Total: 174 bytes
 
 STATIC_ASSERT(sizeof(struct QuizSaveDataV2) <= 400, QuizSaveDataV2TooLarge);
+
+// Per-topic answer record (see include/quiz/quiz_stats.h). It sits at the very
+// end of SaveBlock1, so a save from before it existed reads as all zeros.
+#define QUIZ_STATS_MAX_TOPICS 64
+
+// Plain byte arrays on purpose: this compiler pads every struct to 4 bytes,
+// so an array of {right, total} pairs would take twice the room.
+struct QuizStatsSave
+{
+    u8 version;   // QUIZ_TOPICS_VERSION the record was made for
+    u8 unused;
+    u8 right[QUIZ_STATS_MAX_TOPICS];  // right answers per topic (recent window)
+    u8 total[QUIZ_STATS_MAX_TOPICS];  // answers per topic (recent window)
+};  // 132 bytes
 
 // Quiz save data V1 - DEPRECATED, kept for migration
 #define QUIZ_SAVE_SPECIES_COUNT 31
@@ -852,6 +866,7 @@ struct SaveBlock1
     /*0x3D24*/ u8 unused_3D24[16];
     /*0x3D34*/ u32 towerChallengeId;
     /*0x3D38*/ struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
+               struct QuizStatsSave quizStats;  // must stay last (new fields go after it)
 }; // size: 0x3D68
 
 struct MapPosition

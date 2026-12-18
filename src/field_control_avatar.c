@@ -30,6 +30,7 @@
 #include "constants/event_objects.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
+#include "quiz/quiz_hooks.h"
 
 #define SIGNPOST_POKECENTER 0
 #define SIGNPOST_POKEMART 1
@@ -831,6 +832,8 @@ static bool8 TryArrowWarp(struct MapPosition *position, u16 metatileBehavior, u8
     {
         if (IsArrowWarpMetatileBehavior(metatileBehavior, direction) == TRUE)
         {
+            if (QuizHooks_TryBlockWarp(warpEventId))
+                return TRUE;
             StoreInitialPlayerAvatarState();
             SetupWarp(&gMapHeader, warpEventId, position);
             DoWarp();
@@ -838,6 +841,8 @@ static bool8 TryArrowWarp(struct MapPosition *position, u16 metatileBehavior, u8
         }
         else if (IsDirectionalStairWarpMetatileBehavior(metatileBehavior, direction) == TRUE)
         {
+            if (QuizHooks_TryBlockWarp(warpEventId))
+                return TRUE;
             delay = 0;
             if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
             {
@@ -859,6 +864,8 @@ static bool8 TryStartWarpEventScript(struct MapPosition *position, u16 metatileB
 
     if (warpEventId != -1 && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
     {
+        if (QuizHooks_TryBlockWarp(warpEventId))
+            return TRUE;
         StoreInitialPlayerAvatarState();
         SetupWarp(&gMapHeader, warpEventId, position);
         if (MetatileBehavior_IsEscalator(metatileBehavior) == TRUE)
@@ -995,8 +1002,12 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, u8 
             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
             if (warpEventId != -1 && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
             {
+                if (QuizHooks_TryBlockWarp(warpEventId))
+                    return TRUE;
                 StoreInitialPlayerAvatarState();
                 SetupWarp(&gMapHeader, warpEventId, position);
+                if (QuizHooks_TryConfirmDoorWarp(warpEventId))
+                    return TRUE;
                 DoDoorWarp();
                 return TRUE;
             }

@@ -1354,6 +1354,7 @@ Text_TestMsg::
 	.include "data/text/berries.inc"
 	.include "data/text/flavor_text.inc"
 	.include "data/scripts/hole.inc"
+	.include "data/scripts/quiz_gym.inc"
 	.include "data/text/trainers.inc"
 	.include "data/scripts/move_tutors.inc"
 	.include "data/scripts/trainer_tower.inc"
