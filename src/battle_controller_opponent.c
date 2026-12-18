@@ -8,6 +8,7 @@
 #include "random.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "quiz/quiz_hooks.h"
 #include "battle_controllers.h"
 #include "battle_message.h"
 #include "battle_interface.h"
@@ -1338,7 +1339,12 @@ static void OpponentHandlePrintSelectionString(void)
 
 static void OpponentHandleChooseAction(void)
 {
-    AI_TrySwitchOrUseItem();
+    // POKE-PALACE: in a quiz battle the foe never acts (no items, no switches);
+    // its turn is skipped in QuizHooks_OverrideMoveScript.
+    if (QuizHooks_IsQuizBattle())
+        BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, (gActiveBattler ^ BIT_SIDE) << 8);
+    else
+        AI_TrySwitchOrUseItem();
     OpponentBufferExecCompleted();
 }
 

@@ -1714,7 +1714,8 @@ static void Cmd_attackanimation(void)
         {
             gActiveBattler = gBattlerAttacker;
 
-            BtlController_EmitMoveAnimation(BUFFER_A, gCurrentMove, gBattleScripting.animTurn, gBattleMovePower, gBattleMoveDamage, gBattleMons[gBattlerAttacker].friendship, &gDisableStructs[gBattlerAttacker]);
+            // POKE-PALACE: a few animations are swapped in quiz battles (see QuizHooks_GetAnimMove)
+            BtlController_EmitMoveAnimation(BUFFER_A, QuizHooks_GetAnimMove(gCurrentMove), gBattleScripting.animTurn, gBattleMovePower, gBattleMoveDamage, gBattleMons[gBattlerAttacker].friendship, &gDisableStructs[gBattlerAttacker]);
             gBattleScripting.animTurn++;
             gBattleScripting.animTargetsHit++;
             MarkBattlerForControllerExec(gBattlerAttacker);

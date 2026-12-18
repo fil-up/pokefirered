@@ -16,6 +16,7 @@
 #include "quiz/quiz.h"
 #include "quiz/trainer_scaling.h"
 #include "quiz/gym_lock.h"
+#include "quiz/quiz_timer.h"
 #include "quiz/questions_gen.h"
 #include "quiz/route_completion.h"
 #include "constants/maps.h"
@@ -930,6 +931,7 @@ void Quiz_ResetBattleState(void)
     sQuizState.waitingForExplanationAck = FALSE;
     sPendingExplanation = NULL;
     sShowingFaintExplanation = FALSE;
+    QuizTimer_Reset();
 }
 
 bool8 Quiz_IsCaptureMode(void)
@@ -1085,6 +1087,7 @@ void Quiz_OnCommandMenuShown(void)
     sQuizState.turnResult = QUIZ_TURN_NONE;
     sQuizState.textScrollPage = 0;  // Reset to first page
     sQuizState.displayMode = 0;     // Question mode
+    QuizTimer_Arm();                // The clock runs while a question is on screen
     
     // Calculate total pages and display first page
     sQuizState.textTotalPages = (Quiz_CountTextLines(sQuizState.currentQuestion->prompt) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
@@ -1123,6 +1126,9 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         return;
     if (moveId == MOVE_NONE)
         return;
+
+    // An answer is locked in: stop the clock
+    QuizTimer_Stop();
 
     // Use shuffle map to get the actual choice index that was selected
     actualChoiceIndex = sQuizState.shuffleMap[moveSlot];
@@ -1235,8 +1241,8 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         // Wrong answer
         if (sQuizState.isGymLeader)
         {
-            // Trainer multi-question mode: wrong answer - the attack fails and the
-            // foe hits back. Progress on this Pokemon is kept unless the tunable says otherwise.
+            // Trainer multi-question mode: wrong answer - the Pokemon hurts itself
+            // "in confusion". Progress on this Pokemon is kept unless the tunable says otherwise.
             if (QUIZ_WRONG_ANSWER_RESETS_PROGRESS || sQuizState.legendaryCapture)
                 sQuizState.gymQuestionsAnswered = 0;
             if (sQuizState.legendaryCapture)
@@ -1261,7 +1267,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else if (sQuizState.isTrainerBattle)
         {
-            // Trainer battle (one question per Pokemon): the foe hits back and the
+            // Trainer battle (one question per Pokemon): the Pokemon hurts itself and the
             // same question comes round again. Wild mastery is not touched.
             sQuizState.turnResult = QUIZ_TURN_WRONG;
         }
@@ -1281,6 +1287,60 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             }
         }
     }
+}
+
+// ============================================
+// Timed questions and hit sizing
+// ============================================
+
+// TRUE while a question is on screen and no answer has been locked in.
+bool8 Quiz_IsAwaitingAnswer(void)
+{
+    return sQuizState.active
+        && sQuizState.currentQuestion != NULL
+        && !sQuizState.waitingForExplanationAck
+        && sQuizState.turnResult == QUIZ_TURN_NONE;
+}
+
+// Characters of text the player has to read: the prompt plus all four answers.
+u16 Quiz_GetCurrentQuestionLength(void)
+{
+    u16 length;
+    u8 i;
+
+    if (sQuizState.currentQuestion == NULL)
+        return 0;
+
+    length = StringLength(sQuizState.currentQuestion->prompt);
+    for (i = 0; i < QUIZ_ANSWER_COUNT; i++)
+        length += StringLength(sQuizState.currentQuestion->choices[i]);
+    return length;
+}
+
+void Quiz_SetTimedOut(void)
+{
+    sQuizState.turnResult = QUIZ_TURN_TIMEOUT;
+}
+
+void Quiz_GetHitProgress(u8 *done, u8 *total)
+{
+    if (sQuizState.isGymLeader)
+    {
+        *done = sQuizState.gymQuestionsAnswered;
+        *total = sQuizState.gymQuestionsRequired;
+    }
+    else if (sQuizState.captureMode)
+    {
+        *done = sQuizState.captureProgress;
+        *total = sQuizState.captureTotal;
+    }
+    else
+    {
+        *done = 1;
+        *total = 1;
+    }
+    if (*total == 0)
+        *total = 1;
 }
 
 enum QuizTurnResult Quiz_GetTurnResult(void)
@@ -1323,7 +1383,7 @@ static void Quiz_InitSaveDataV3(void)
     u16 i;
     
     gSaveBlock1Ptr->quizDataV2.version = 3;
-    gSaveBlock1Ptr->quizDataV2.padding = 0;
+    gSaveBlock1Ptr->quizDataV2.emuSpeed = 0;  // 1.0x
     
     // Clear all species cleared bits
     for (i = 0; i < QUIZ_CLEARED_BYTES; i++)

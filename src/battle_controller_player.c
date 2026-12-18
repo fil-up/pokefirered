@@ -229,6 +229,16 @@ static void HandleInputChooseAction(void)
 
     DoBounceEffect(gActiveBattler, BOUNCE_HEALTHBOX, 7, 1);
     DoBounceEffect(gActiveBattler, BOUNCE_MON, 7, 1);
+
+    // POKE-PALACE: the question clock drains HP while the player thinks.
+    // Out of time: the turn is submitted for them and ends in STRUGGLE.
+    if (QuizHooks_TickTimer())
+    {
+        BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, 0);
+        PlayerBufferExecCompleted();
+        return;
+    }
+
     if (JOY_NEW(A_BUTTON))
     {
         // If waiting for explanation acknowledgment, dismiss it and show the question
@@ -501,6 +511,18 @@ void HandleInputChooseMove(void)
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
 
     PreviewDeterminativeMoveTargets();
+
+    // POKE-PALACE: the question clock keeps running on the answer screen
+    if (QuizHooks_TickTimer())
+    {
+        gMultiUsePlayerCursor = GetBattlerAtPosition((GetBattlerPosition(gActiveBattler) & BIT_SIDE) ^ BIT_SIDE);
+        ResetPaletteFadeControl();
+        BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
+        BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler] | (gMultiUsePlayerCursor << 8));
+        PlayerBufferExecCompleted();
+        return;
+    }
+
     if (JOY_NEW(A_BUTTON))
     {
         u8 moveTarget;
@@ -2587,6 +2609,15 @@ static void HandleChooseMoveAfterDma3(void)
 
 static void PlayerHandleChooseMove(void)
 {
+    // POKE-PALACE: time ran out on the command menu, so there is nothing to
+    // choose. Answer for the player without opening the move menu.
+    if (QuizHooks_IsTimedOut())
+    {
+        BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler]
+            | (GetBattlerAtPosition((GetBattlerPosition(gActiveBattler) & BIT_SIDE) ^ BIT_SIDE) << 8));
+        PlayerBufferExecCompleted();
+        return;
+    }
     InitMoveSelectionsVarsAndStrings();
     gBattlerControllerFuncs[gActiveBattler] = HandleChooseMoveAfterDma3;
 }

@@ -10,6 +10,7 @@
 #include "strings.h"
 #include "field_fadetransition.h"
 #include "gba/m4a_internal.h"
+#include "quiz/quiz_timer.h"
 
 // can't include the one in menu_helpers.h since Task_OptionMenu needs bool32 for matching
 bool32 IsActiveOverworldLinkBusy(void);
@@ -23,6 +24,7 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_EMUSPEED,  // POKE-PALACE: emulator fast-forward speed, for the question clock
     MENUITEM_CANCEL,
     MENUITEM_COUNT
 };
@@ -61,7 +63,6 @@ static void Task_OptionMenu(u8 taskId);
 static u8 OptionMenu_ProcessInput(void);
 static void BufferOptionMenuString(u8 selection);
 static void CloseAndSaveOptionMenu(u8 taskId);
-static void PrintOptionMenuHeader(void);
 static void DrawOptionMenuBg(void);
 static void LoadOptionMenuItemNames(void);
 static void UpdateSettingSelectionDisplay(u16 selection);
@@ -79,13 +80,15 @@ static const struct WindowTemplate sOptionMenuWinTemplates[] =
         .baseBlock = 2
     },
     {
+        // POKE-PALACE: 8 rows need 14 tiles. The "OPTION" box (window 0) is
+        // no longer drawn, so this window takes its space and its tiles.
         .bg = 0,
         .tilemapLeft = 2,
-        .tilemapTop = 7,
+        .tilemapTop = 4,
         .width = 26,
-        .height = 12,
+        .height = 14,
         .paletteNum = 1,
-        .baseBlock = 0x36
+        .baseBlock = 2
     },
     {
         .bg = 2,
@@ -131,7 +134,9 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
 };
 
 static const u16 sOptionMenuPalette[] = INCBIN_U16("graphics/misc/option_menu.gbapal");
-static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, 0};
+static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, QUIZ_EMU_SPEED_MAX - QUIZ_EMU_SPEED_MIN + 1, 0};
+
+static const u8 sText_EmuSpeed[] = _("EMU SPEED");
 
 static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
@@ -141,6 +146,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_SOUND]       = gText_Sound,
     [MENUITEM_BUTTONMODE]  = gText_ButtonMode,
     [MENUITEM_FRAMETYPE]   = gText_Frame,
+    [MENUITEM_EMUSPEED]    = sText_EmuSpeed,
     [MENUITEM_CANCEL]      = gText_OptionMenuCancel,
 };
 
@@ -212,6 +218,7 @@ void CB2_OptionsMenuFromStartMenu(void)
     sOptionMenuPtr->option[MENUITEM_SOUND] = gSaveBlock2Ptr->optionsSound;
     sOptionMenuPtr->option[MENUITEM_BUTTONMODE] = gSaveBlock2Ptr->optionsButtonMode;
     sOptionMenuPtr->option[MENUITEM_FRAMETYPE] = gSaveBlock2Ptr->optionsWindowFrameType;
+    sOptionMenuPtr->option[MENUITEM_EMUSPEED] = QuizTimer_GetEmuSpeed() - QUIZ_EMU_SPEED_MIN;
     
     for (i = 0; i < MENUITEM_COUNT - 1; i++)
     {
@@ -253,7 +260,7 @@ static void CB2_OptionMenu(void)
             return;
         break;
     case 4:
-        PrintOptionMenuHeader();
+        // The header is printed on the top bar by OptionMenu_PickSwitchCancel
         break;
     case 5:
         DrawOptionMenuBg();
@@ -318,6 +325,7 @@ static void OptionMenu_PickSwitchCancel(void)
     s32 x;
     x = 0xE4 - GetStringWidth(FONT_SMALL, gText_PickSwitchCancel, 0);
     FillWindowPixelBuffer(2, PIXEL_FILL(15)); 
+    AddTextPrinterParameterized3(2, FONT_SMALL, 8, 0, sOptionMenuPickSwitchCancelTextColor, 0, gText_Option);
     AddTextPrinterParameterized3(2, FONT_SMALL, x, 0, sOptionMenuPickSwitchCancelTextColor, 0, gText_PickSwitchCancel);
     PutWindowTilemap(2);
     CopyWindowToVram(2, COPYWIN_FULL);
@@ -498,6 +506,15 @@ static void BufferOptionMenuString(u8 selection)
         StringAppendN(str, buf, 3);
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, str);
         break;
+    case MENUITEM_EMUSPEED:
+        // Shown as e.g. "2.3x"
+        str[0] = CHAR_0 + (sOptionMenuPtr->option[selection] + QUIZ_EMU_SPEED_MIN) / 10;
+        str[1] = CHAR_PERIOD;
+        str[2] = CHAR_0 + (sOptionMenuPtr->option[selection] + QUIZ_EMU_SPEED_MIN) % 10;
+        str[3] = CHAR_x;
+        str[4] = EOS;
+        AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, str);
+        break;
     default:
         break;
     }
@@ -516,40 +533,24 @@ static void CloseAndSaveOptionMenu(u8 taskId)
     gSaveBlock2Ptr->optionsSound = sOptionMenuPtr->option[MENUITEM_SOUND];
     gSaveBlock2Ptr->optionsButtonMode = sOptionMenuPtr->option[MENUITEM_BUTTONMODE];
     gSaveBlock2Ptr->optionsWindowFrameType = sOptionMenuPtr->option[MENUITEM_FRAMETYPE];
+    QuizTimer_SetEmuSpeed(sOptionMenuPtr->option[MENUITEM_EMUSPEED] + QUIZ_EMU_SPEED_MIN);
     SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
     FREE_AND_SET_NULL(sOptionMenuPtr);
     DestroyTask(taskId);
 }
 
-static void PrintOptionMenuHeader(void)
-{
-    FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_TEXT_OPTION, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
-    PutWindowTilemap(0);
-    CopyWindowToVram(0, COPYWIN_FULL);
-}
-
+// POKE-PALACE: one frame around the options list. The separate "OPTION" box
+// is gone to make room for an eighth row; the title sits on the top bar.
 static void DrawOptionMenuBg(void)
 {
-    u8 h;
-    h = 2;
-    
-    FillBgTilemapBufferRect(1, 0x1B3, 1, 2, 1, 1, 3);
-    FillBgTilemapBufferRect(1, 0x1B4, 2, 2, 0x1B, 1, 3);
-    FillBgTilemapBufferRect(1, 0x1B5, 0x1C, 2, 1, 1, 3);
-    FillBgTilemapBufferRect(1, 0x1B6, 1, 3, 1, h, 3);
-    FillBgTilemapBufferRect(1, 0x1B8, 0x1C, 3, 1, h, 3);
-    FillBgTilemapBufferRect(1, 0x1B9, 1, 5, 1, 1, 3);
-    FillBgTilemapBufferRect(1, 0x1BA, 2, 5, 0x1B, 1, 3);
-    FillBgTilemapBufferRect(1, 0x1BB, 0x1C, 5, 1, 1, 3);
-    FillBgTilemapBufferRect(1, 0x1AA, 1, 6, 1, 1, h);
-    FillBgTilemapBufferRect(1, 0x1AB, 2, 6, 0x1A, 1, h);
-    FillBgTilemapBufferRect(1, 0x1AC, 0x1C, 6, 1, 1, h);
-    FillBgTilemapBufferRect(1, 0x1AD, 1, 7, 1, 0x10, h);
-    FillBgTilemapBufferRect(1, 0x1AF, 0x1C, 7, 1, 0x10, h);
-    FillBgTilemapBufferRect(1, 0x1B0, 1, 0x13, 1, 1, h);
-    FillBgTilemapBufferRect(1, 0x1B1, 2, 0x13, 0x1A, 1, h);
-    FillBgTilemapBufferRect(1, 0x1B2, 0x1C, 0x13, 1, 1, h);
+    FillBgTilemapBufferRect(1, 0x1AA, 1, 3, 1, 1, 2);
+    FillBgTilemapBufferRect(1, 0x1AB, 2, 3, 0x1A, 1, 2);
+    FillBgTilemapBufferRect(1, 0x1AC, 0x1C, 3, 1, 1, 2);
+    FillBgTilemapBufferRect(1, 0x1AD, 1, 4, 1, 14, 2);
+    FillBgTilemapBufferRect(1, 0x1AF, 0x1C, 4, 1, 14, 2);
+    FillBgTilemapBufferRect(1, 0x1B0, 1, 18, 1, 1, 2);
+    FillBgTilemapBufferRect(1, 0x1B1, 2, 18, 0x1A, 1, 2);
+    FillBgTilemapBufferRect(1, 0x1B2, 0x1C, 18, 1, 1, 2);
     CopyBgTilemapBufferToVram(1);
 }
 
@@ -569,7 +570,7 @@ static void UpdateSettingSelectionDisplay(u16 selection)
     u16 maxLetterHeight, y;
     
     maxLetterHeight = GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT);
-    y = selection * (maxLetterHeight - 1) + 0x3A;
+    y = selection * (maxLetterHeight - 1) + 0x22; // options window starts at tile row 4
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(y, y + maxLetterHeight));
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0x10, 0xE0));
 }

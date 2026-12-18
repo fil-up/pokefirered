@@ -307,6 +307,10 @@ u8 TrySetCantSelectMoveBattleScript(void)
     u16 move = gBattleMons[gActiveBattler].moves[gBattleBufferB[gActiveBattler][2]];
     u16 *choicedMove = &gBattleStruct->choicedMove[gActiveBattler];
 
+    // POKE-PALACE: a move slot is an answer, so it can always be picked
+    if (QuizHooks_IsQuizBattle())
+        return 0;
+
     if (gDisableStructs[gActiveBattler].disabledMove == move && move != MOVE_NONE)
     {
         gBattleScripting.battler = gActiveBattler;

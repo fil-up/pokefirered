@@ -644,7 +644,7 @@ struct FameCheckerSaveData
 struct QuizSaveDataV2
 {
     u8 version;                           // 1 byte - format version (3 for global)
-    u8 padding;                           // 1 byte - alignment
+    u8 emuSpeed;                          // 1 byte - emulator speed in tenths above 1.0x (0 = 1.0x, 13 = 2.3x)
     u8 speciesCleared[QUIZ_CLEARED_BYTES];  // 20 bytes - cleared status per species (bits)
     u8 masteryCount[QUIZ_MAX_SPECIES];      // 152 bytes - correct answer count per species
 };  // Total: 174 bytes
