@@ -5,7 +5,8 @@
     { "id": "RES101", "section": 1, "name": "1 Reserving 101" },
     { "id": "FOF", "section": 1, "name": "1 Flow of Funds", "area": "FOF" },
     { "id": "RESCALC", "section": 2, "name": "2 Reserving calc" },
-    { "id": "BEYOND", "section": 3, "name": "3 Beyond IBNR" }
+    { "id": "BEYOND", "section": 3, "name": "3 Beyond IBNR" },
+    { "id": "FINSTMT", "section": 4, "name": "4 Financial statements" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -44,7 +45,18 @@
     { "id": "S3.L07", "block": "BEYOND", "name": "ASOP 5 incurred claims" },
     { "id": "S3.L08", "block": "BEYOND", "name": "ASOP 42 other liabilities" },
     { "id": "S3.L09", "block": "BEYOND", "name": "ASOP 7 cash flow analysis" },
-    { "id": "S3.L10", "block": "BEYOND", "name": "ASOP 23 and 41" }
+    { "id": "S3.L10", "block": "BEYOND", "name": "ASOP 23 and 41" },
+    { "id": "S4.L01", "block": "FINSTMT", "name": "Premium accounting" },
+    { "id": "S4.L02", "block": "FINSTMT", "name": "Claims expense, reserves" },
+    { "id": "S4.L03", "block": "FINSTMT", "name": "Expenses, DAC, ASO" },
+    { "id": "S4.L04", "block": "FINSTMT", "name": "Reinsurance, capitation" },
+    { "id": "S4.L05", "block": "FINSTMT", "name": "Refunds, corridors, MLR" },
+    { "id": "S4.L06", "block": "FINSTMT", "name": "Accounting vs actuarial" },
+    { "id": "S4.L07", "block": "FINSTMT", "name": "Who reports what" },
+    { "id": "S4.L08", "block": "FINSTMT", "name": "GAAP for insurers" },
+    { "id": "S4.L09", "block": "FINSTMT", "name": "Statutory vs GAAP" },
+    { "id": "S4.L10", "block": "FINSTMT", "name": "The actuarial opinion" },
+    { "id": "S4.L11", "block": "FINSTMT", "name": "ASOP 21 and auditors" }
   ],
   "sections": {
     "1": {
@@ -60,6 +72,11 @@
     "3": {
       "_comment": "Wild species of Routes 5, 6, 11 and Diglett's Cave, in the order the player meets them; three questions each, in lesson order.",
       "wild_species": ["SPECIES_MEOWTH", "SPECIES_PIDGEOTTO", "SPECIES_BUTTERFREE", "SPECIES_BEEDRILL", "SPECIES_DIGLETT", "SPECIES_DUGTRIO", "SPECIES_DROWZEE", "SPECIES_RATICATE"],
+      "bank_size": 3
+    },
+    "4": {
+      "_comment": "Financial statements (4a): wild species of Routes 9 and 10, Rock Tunnel and Route 8, in the order the player meets them; three questions each, in lesson order.",
+      "wild_species": ["SPECIES_NIDORAN_F", "SPECIES_NIDORAN_M", "SPECIES_FEAROW", "SPECIES_VOLTORB", "SPECIES_MACHOP", "SPECIES_ONIX", "SPECIES_KADABRA", "SPECIES_PERSIAN"],
       "bank_size": 3
     }
   },

@@ -7,8 +7,8 @@
 // Topics (lessons) and categories (topic blocks) for the saved record and
 // the GRADES screen. Topic ids are positions in config_201u.json: add new
 // topics at the end, and raise "version" there if an existing one moves.
-#define QUIZ_TOPIC_COUNT 37
-#define QUIZ_CATEGORY_COUNT 4
+#define QUIZ_TOPIC_COUNT 48
+#define QUIZ_CATEGORY_COUNT 5
 #define QUIZ_TOPICS_VERSION 100
 extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
 extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];
@@ -49,6 +49,9 @@ struct Quiz201UScenarioSet
 // Indexed by pool: section 1-8, then areas (0 is empty)
 extern const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT];
 extern const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1];
+// Midterm boss scenarios (Gym_Scenario names that start with "Midterm"),
+// asked by a story boss inside the section instead of the gym leader
+extern const struct Quiz201UScenarioSet gQuiz201UMidterms[QUIZ_201U_NUM_SECTIONS + 1];
 
 // 201-U bank for a wild species, or NULL when its section has no 201-U content yet
 const struct QuizBank *Quiz201U_GetBank(u16 species);

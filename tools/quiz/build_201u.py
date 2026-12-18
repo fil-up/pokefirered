@@ -267,6 +267,9 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         '// Indexed by pool: section 1-8, then areas (0 is empty)',
         'extern const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT];',
         'extern const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1];',
+        '// Midterm boss scenarios (Gym_Scenario names that start with "Midterm"),',
+        '// asked by a story boss inside the section instead of the gym leader',
+        'extern const struct Quiz201UScenarioSet gQuiz201UMidterms[QUIZ_201U_NUM_SECTIONS + 1];',
         '',
         '// 201-U bank for a wild species, or NULL when its section has no 201-U content yet',
         'const struct QuizBank *Quiz201U_GetBank(u16 species);',
@@ -348,23 +351,29 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         c.append(f'    [{section}] = {{ {", ".join(entries)} }},')
     c += ['};', '']
 
-    # Gym leader scenarios, in the order they first appear in the CSV
+    # Gym leader scenarios, in the order they first appear in the CSV. A scenario
+    # whose name starts with "Midterm" belongs to the section's midterm boss.
     scenario_sets = defaultdict(OrderedDict)
+    midterm_sets = defaultdict(OrderedDict)
     for q in questions:
         if q['scenario']:
-            scenario_sets[q['section']].setdefault(q['scenario'], []).append(q)
-    for section, scenarios in sorted(scenario_sets.items()):
-        for k, (sc_id, parts) in enumerate(scenarios.items()):
-            c.append(f'static const struct QuizQuestion *const sScenario_S{section}_{k}[] = {{  // {sc_id}')
-            c += [f'    &sU_{sanitize_id(q["id"])},' for q in parts]
+            target = midterm_sets if q['scenario'].lower().startswith('midterm') else scenario_sets
+            target[q['section']].setdefault(q['scenario'], []).append(q)
+    for label, sets in (('Scenario', scenario_sets), ('Midterm', midterm_sets)):
+        for section, scenarios in sorted(sets.items()):
+            for k, (sc_id, parts) in enumerate(scenarios.items()):
+                c.append(f'static const struct QuizQuestion *const s{label}_S{section}_{k}[] = {{  // {sc_id}')
+                c += [f'    &sU_{sanitize_id(q["id"])},' for q in parts]
+                c += ['};', '']
+            c.append(f'static const struct Quiz201UScenario s{label}s_S{section}[] = {{')
+            c += [f'    {{ s{label}_S{section}_{k}, {len(parts)} }},' for k, parts in enumerate(scenarios.values())]
             c += ['};', '']
-        c.append(f'static const struct Quiz201UScenario sScenarios_S{section}[] = {{')
-        c += [f'    {{ sScenario_S{section}_{k}, {len(parts)} }},' for k, parts in enumerate(scenarios.values())]
+        c.append(f'const struct Quiz201UScenarioSet gQuiz201U{label}s[QUIZ_201U_NUM_SECTIONS + 1] = {{')
+        for section, scenarios in sorted(sets.items()):
+            c.append(f'    [{section}] = {{ s{label}s_S{section}, {len(scenarios)} }},')
+        if not sets:
+            c.append('    [0] = { NULL, 0 },')
         c += ['};', '']
-    c.append('const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] = {')
-    for section, scenarios in sorted(scenario_sets.items()):
-        c.append(f'    [{section}] = {{ sScenarios_S{section}, {len(scenarios)} }},')
-    c += ['};', '']
 
     # Wild species banks
     for species, members in banks.items():
@@ -390,7 +399,8 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
     (out_dir / 'src' / 'quiz' / 'questions_201u_gen.c').write_text('\n'.join(c), encoding='utf-8')
 
     print(f'{len(questions)} questions, {len(topics)} topics in {len(blocks)} blocks, '
-          f'{len(banks)} species banks, {sum(len(s) for s in scenario_sets.values())} scenarios')
+          f'{len(banks)} species banks, {sum(len(s) for s in scenario_sets.values())} scenarios, '
+          f'{sum(len(s) for s in midterm_sets.values())} midterm scenarios')
     by = defaultdict(int)
     for q in questions:
         by[(q['pool'], 'scenario' if q['scenario'] else q['tier'])] += 1

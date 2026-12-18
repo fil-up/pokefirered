@@ -40,6 +40,13 @@ enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 bat
 // inside gyms, HP is already the price, so progress is kept.
 #define QUIZ_WRONG_ANSWER_RESETS_PROGRESS FALSE
 
+// Midterm boss: a story trainer outside any gym who fights like a gym leader
+// (3 questions per Pokemon, 5 on the last) with the section's midterm
+// scenarios. Giovanni in the Rocket Hideout tests Section 4a, financial
+// statements, before Erika's gym tests all of Section 4.
+#define QUIZ_MIDTERM_TRAINER            TRAINER_BOSS_GIOVANNI
+bool8 Quiz_IsMidtermBoss(u16 trainerId);
+
 u16 Quiz_GetGymTotalQuestions(u8 gymId);
 u8 Quiz_GetQuestionsPerPokemon(enum QuizTrainerTier trainerTier, u8 trainerClass, bool8 isLastPokemon);
 

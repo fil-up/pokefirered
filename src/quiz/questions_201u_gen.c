@@ -10,6 +10,7 @@ static const u8 sCategoryName_0[] = _("1 Reserving 101");
 static const u8 sCategoryName_1[] = _("1 Flow of Funds");
 static const u8 sCategoryName_2[] = _("2 Reserving calc");
 static const u8 sCategoryName_3[] = _("3 Beyond IBNR");
+static const u8 sCategoryName_4[] = _("4 Financial statements");
 static const u8 sTopicName_0[] = _("Dates and lags");
 static const u8 sTopicName_1[] = _("Unpaid claim pieces");
 static const u8 sTopicName_2[] = _("Basis, margin, controls");
@@ -47,12 +48,24 @@ static const u8 sTopicName_33[] = _("ASOP 5 incurred claims");
 static const u8 sTopicName_34[] = _("ASOP 42 other liabilities");
 static const u8 sTopicName_35[] = _("ASOP 7 cash flow analysis");
 static const u8 sTopicName_36[] = _("ASOP 23 and 41");
+static const u8 sTopicName_37[] = _("Premium accounting");
+static const u8 sTopicName_38[] = _("Claims expense, reserves");
+static const u8 sTopicName_39[] = _("Expenses, DAC, ASO");
+static const u8 sTopicName_40[] = _("Reinsurance, capitation");
+static const u8 sTopicName_41[] = _("Refunds, corridors, MLR");
+static const u8 sTopicName_42[] = _("Accounting vs actuarial");
+static const u8 sTopicName_43[] = _("Who reports what");
+static const u8 sTopicName_44[] = _("GAAP for insurers");
+static const u8 sTopicName_45[] = _("Statutory vs GAAP");
+static const u8 sTopicName_46[] = _("The actuarial opinion");
+static const u8 sTopicName_47[] = _("ASOP 21 and auditors");
 
 const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_0,
     sCategoryName_1,
     sCategoryName_2,
     sCategoryName_3,
+    sCategoryName_4,
 };
 
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
@@ -93,6 +106,17 @@ const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_34,
     sTopicName_35,
     sTopicName_36,
+    sTopicName_37,
+    sTopicName_38,
+    sTopicName_39,
+    sTopicName_40,
+    sTopicName_41,
+    sTopicName_42,
+    sTopicName_43,
+    sTopicName_44,
+    sTopicName_45,
+    sTopicName_46,
+    sTopicName_47,
 };
 
 const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
@@ -133,6 +157,17 @@ const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
     3,  // S3.L08 ASOP 42 other liabilities
     3,  // S3.L09 ASOP 7 cash flow analysis
     3,  // S3.L10 ASOP 23 and 41
+    4,  // S4.L01 Premium accounting
+    4,  // S4.L02 Claims expense, reserves
+    4,  // S4.L03 Expenses, DAC, ASO
+    4,  // S4.L04 Reinsurance, capitation
+    4,  // S4.L05 Refunds, corridors, MLR
+    4,  // S4.L06 Accounting vs actuarial
+    4,  // S4.L07 Who reports what
+    4,  // S4.L08 GAAP for insurers
+    4,  // S4.L09 Statutory vs GAAP
+    4,  // S4.L10 The actuarial opinion
+    4,  // S4.L11 ASOP 21 and auditors
 };
 
 // Questions
@@ -4096,6 +4131,1116 @@ static const struct QuizQuestion sU_S3_GYM_C5 = {
     .explanation = sU_S3_GYM_C5_Explain,
 };
 
+static const u8 sU_S4_FS_001_Prompt[] = _("Premium paid early, before its due date and\nbefore coverage starts, is booked as:");
+static const u8 sU_S4_FS_001_Choice0[] = _("Due and unpaid premium");
+static const u8 sU_S4_FS_001_Choice1[] = _("A claim reserve");
+static const u8 sU_S4_FS_001_Choice2[] = _("Advance premium liability");
+static const u8 sU_S4_FS_001_Choice3[] = _("Earned premium");
+static const u8 sU_S4_FS_001_Explain[] = _("Paid before it is due: advance premium, a\nliability. It is earned when the coverage\nmonth arrives.");
+static const struct QuizQuestion sU_S4_FS_001 = {
+    .prompt = sU_S4_FS_001_Prompt,
+    .choices = { sU_S4_FS_001_Choice0, sU_S4_FS_001_Choice1, sU_S4_FS_001_Choice2, sU_S4_FS_001_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 37,
+    .explanation = sU_S4_FS_001_Explain,
+};
+
+static const u8 sU_S4_FS_002_Prompt[] = _("Quarterly premium of 3,000 is due and paid\nJan 1. Unearned premium at Jan 31?");
+static const u8 sU_S4_FS_002_Choice0[] = _("0");
+static const u8 sU_S4_FS_002_Choice1[] = _("1,000");
+static const u8 sU_S4_FS_002_Choice2[] = _("2,000");
+static const u8 sU_S4_FS_002_Choice3[] = _("3,000");
+static const u8 sU_S4_FS_002_Explain[] = _("Two of three months are still ahead: 3,000 x\n2/3 = 2,000. It falls to 1,000, then 0.");
+static const struct QuizQuestion sU_S4_FS_002 = {
+    .prompt = sU_S4_FS_002_Prompt,
+    .choices = { sU_S4_FS_002_Choice0, sU_S4_FS_002_Choice1, sU_S4_FS_002_Choice2, sU_S4_FS_002_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 37,
+    .explanation = sU_S4_FS_002_Explain,
+};
+
+static const u8 sU_S4_FS_003_Prompt[] = _("Premium due Jan 1 is still unpaid on Jan 31,\nbut coverage runs on in the grace period.\nThe insurer books:");
+static const u8 sU_S4_FS_003_Choice0[] = _("Advance premium");
+static const u8 sU_S4_FS_003_Choice1[] = _("Unearned premium");
+static const u8 sU_S4_FS_003_Choice2[] = _("Nothing until paid");
+static const u8 sU_S4_FS_003_Choice3[] = _("Due and unpaid premium, an asset");
+static const u8 sU_S4_FS_003_Explain[] = _("Coverage was given, so premium is earned and\na receivable (due and unpaid) is set up\nuntil cash arrives.");
+static const struct QuizQuestion sU_S4_FS_003 = {
+    .prompt = sU_S4_FS_003_Prompt,
+    .choices = { sU_S4_FS_003_Choice0, sU_S4_FS_003_Choice1, sU_S4_FS_003_Choice2, sU_S4_FS_003_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 37,
+    .explanation = sU_S4_FS_003_Explain,
+};
+
+static const u8 sU_S4_FS_004_Prompt[] = _("Paid claims 9.0M. The UCL rises from 10.0M\nto 11.0M. Claims expense?");
+static const u8 sU_S4_FS_004_Choice0[] = _("8.0M");
+static const u8 sU_S4_FS_004_Choice1[] = _("9.0M");
+static const u8 sU_S4_FS_004_Choice2[] = _("10.0M");
+static const u8 sU_S4_FS_004_Choice3[] = _("11.0M");
+static const u8 sU_S4_FS_004_Explain[] = _("Claims expense = paid + change in UCL =\n9.0 + 1.0 = 10.0M.");
+static const struct QuizQuestion sU_S4_FS_004 = {
+    .prompt = sU_S4_FS_004_Prompt,
+    .choices = { sU_S4_FS_004_Choice0, sU_S4_FS_004_Choice1, sU_S4_FS_004_Choice2, sU_S4_FS_004_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 38,
+    .explanation = sU_S4_FS_004_Explain,
+};
+
+static const u8 sU_S4_FS_005_Prompt[] = _("For group medical, claims in course of\nsettlement and IBNR are estimated together\nas the:");
+static const u8 sU_S4_FS_005_Choice0[] = _("Unpaid claim liability");
+static const u8 sU_S4_FS_005_Choice1[] = _("Disabled life reserve");
+static const u8 sU_S4_FS_005_Choice2[] = _("Policy reserve");
+static const u8 sU_S4_FS_005_Choice3[] = _("Premium deficiency reserve");
+static const u8 sU_S4_FS_005_Explain[] = _("Medical is reserved in bulk: one block-level\nunpaid claim liability (UCL) for ICOS plus\nIBNR.");
+static const struct QuizQuestion sU_S4_FS_005 = {
+    .prompt = sU_S4_FS_005_Prompt,
+    .choices = { sU_S4_FS_005_Choice0, sU_S4_FS_005_Choice1, sU_S4_FS_005_Choice2, sU_S4_FS_005_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 38,
+    .explanation = sU_S4_FS_005_Explain,
+};
+
+static const u8 sU_S4_FS_006_Prompt[] = _("Which product holds policy reserves on top\nof its claim reserves?");
+static const u8 sU_S4_FS_006_Choice0[] = _("Group medical");
+static const u8 sU_S4_FS_006_Choice1[] = _("Group dental");
+static const u8 sU_S4_FS_006_Choice2[] = _("ASO medical");
+static const u8 sU_S4_FS_006_Choice3[] = _("Individual disability income");
+static const u8 sU_S4_FS_006_Explain[] = _("Level, non-cancelable IDI premiums pre-fund\nlater years, so policy reserves are needed\ntoo.");
+static const struct QuizQuestion sU_S4_FS_006 = {
+    .prompt = sU_S4_FS_006_Prompt,
+    .choices = { sU_S4_FS_006_Choice0, sU_S4_FS_006_Choice1, sU_S4_FS_006_Choice2, sU_S4_FS_006_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 38,
+    .explanation = sU_S4_FS_006_Explain,
+};
+
+static const u8 sU_S4_FS_007_Prompt[] = _("A new claim system costs 60M and will be\nused for 120 months. Monthly expense?");
+static const u8 sU_S4_FS_007_Choice0[] = _("50K");
+static const u8 sU_S4_FS_007_Choice1[] = _("500K");
+static const u8 sU_S4_FS_007_Choice2[] = _("5M");
+static const u8 sU_S4_FS_007_Choice3[] = _("60M");
+static const u8 sU_S4_FS_007_Explain[] = _("Capitalize, then amortize straight-line: 60M\n/ 120 = 500K a month.");
+static const struct QuizQuestion sU_S4_FS_007 = {
+    .prompt = sU_S4_FS_007_Prompt,
+    .choices = { sU_S4_FS_007_Choice0, sU_S4_FS_007_Choice1, sU_S4_FS_007_Choice2, sU_S4_FS_007_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 39,
+    .explanation = sU_S4_FS_007_Explain,
+};
+
+static const u8 sU_S4_FS_008_Prompt[] = _("Under GAAP, ASO fees are revenue. The claims\nthe employer funds are:");
+static const u8 sU_S4_FS_008_Choice0[] = _("Ceded premium");
+static const u8 sU_S4_FS_008_Choice1[] = _("Capitation");
+static const u8 sU_S4_FS_008_Choice2[] = _("Pass-through: not revenue or expense");
+static const u8 sU_S4_FS_008_Choice3[] = _("Premium and claims expense");
+static const u8 sU_S4_FS_008_Explain[] = _("ASO is not insurance. Claims pass through\nthe balance sheet only.");
+static const struct QuizQuestion sU_S4_FS_008 = {
+    .prompt = sU_S4_FS_008_Prompt,
+    .choices = { sU_S4_FS_008_Choice0, sU_S4_FS_008_Choice1, sU_S4_FS_008_Choice2, sU_S4_FS_008_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 39,
+    .explanation = sU_S4_FS_008_Explain,
+};
+
+static const u8 sU_S4_FS_009_Prompt[] = _("Under quota share reinsurance, the direct\nwriter records ceded premium as:");
+static const u8 sU_S4_FS_009_Choice0[] = _("An asset");
+static const u8 sU_S4_FS_009_Choice1[] = _("Contra-revenue");
+static const u8 sU_S4_FS_009_Choice2[] = _("Claims expense");
+static const u8 sU_S4_FS_009_Choice3[] = _("Admin expense");
+static const u8 sU_S4_FS_009_Explain[] = _("Net premium = gross premium - ceded premium.\nCeded claims are contra-expense.");
+static const struct QuizQuestion sU_S4_FS_009 = {
+    .prompt = sU_S4_FS_009_Prompt,
+    .choices = { sU_S4_FS_009_Choice0, sU_S4_FS_009_Choice1, sU_S4_FS_009_Choice2, sU_S4_FS_009_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 40,
+    .explanation = sU_S4_FS_009_Explain,
+};
+
+static const u8 sU_S4_FS_010_Prompt[] = _("Global capitation paid to a provider group is\nbooked as:");
+static const u8 sU_S4_FS_010_Choice0[] = _("Admin expense");
+static const u8 sU_S4_FS_010_Choice1[] = _("Ceded premium");
+static const u8 sU_S4_FS_010_Choice2[] = _("A receivable");
+static const u8 sU_S4_FS_010_Choice3[] = _("Claims expense as paid, with no UCL for\nthose services");
+static const u8 sU_S4_FS_010_Explain[] = _("Capitation is provider pay with cash flows\nthat do not depend on use, so no UCL.");
+static const struct QuizQuestion sU_S4_FS_010 = {
+    .prompt = sU_S4_FS_010_Prompt,
+    .choices = { sU_S4_FS_010_Choice0, sU_S4_FS_010_Choice1, sU_S4_FS_010_Choice2, sU_S4_FS_010_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 40,
+    .explanation = sU_S4_FS_010_Explain,
+};
+
+static const u8 sU_S4_FS_011_Prompt[] = _("An ACA risk adjustment payable reduces:");
+static const u8 sU_S4_FS_011_Choice0[] = _("Admin expense");
+static const u8 sU_S4_FS_011_Choice1[] = _("Investment income");
+static const u8 sU_S4_FS_011_Choice2[] = _("Earned premium");
+static const u8 sU_S4_FS_011_Choice3[] = _("Claims expense");
+static const u8 sU_S4_FS_011_Explain[] = _("Risk transfers adjust premium: a payable\nlowers earned premium, a receivable raises\nit.");
+static const struct QuizQuestion sU_S4_FS_011 = {
+    .prompt = sU_S4_FS_011_Prompt,
+    .choices = { sU_S4_FS_011_Choice0, sU_S4_FS_011_Choice1, sU_S4_FS_011_Choice2, sU_S4_FS_011_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 41,
+    .explanation = sU_S4_FS_011_Explain,
+};
+
+static const u8 sU_S4_FS_012_Prompt[] = _("MLR threshold 80%. Three-year MLR 77%, no\ncredibility adjustment, premium 10M. Rebate?");
+static const u8 sU_S4_FS_012_Choice0[] = _("0");
+static const u8 sU_S4_FS_012_Choice1[] = _("100K");
+static const u8 sU_S4_FS_012_Choice2[] = _("300K");
+static const u8 sU_S4_FS_012_Choice3[] = _("3M");
+static const u8 sU_S4_FS_012_Explain[] = _("(80% - 77%) x 10M = 300K.");
+static const struct QuizQuestion sU_S4_FS_012 = {
+    .prompt = sU_S4_FS_012_Prompt,
+    .choices = { sU_S4_FS_012_Choice0, sU_S4_FS_012_Choice1, sU_S4_FS_012_Choice2, sU_S4_FS_012_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 41,
+    .explanation = sU_S4_FS_012_Explain,
+};
+
+static const u8 sU_S4_FS_013_Prompt[] = _("Accounting-view claims for a closed quarter:");
+static const u8 sU_S4_FS_013_Choice0[] = _("Never change after the close");
+static const u8 sU_S4_FS_013_Choice1[] = _("Change as runout comes in");
+static const u8 sU_S4_FS_013_Choice2[] = _("Leave out prior-period effects");
+static const u8 sU_S4_FS_013_Choice3[] = _("Follow date of service");
+static const u8 sU_S4_FS_013_Explain[] = _("Once the ledger closes, the period is fixed.\nIt includes prior-period effects.");
+static const struct QuizQuestion sU_S4_FS_013 = {
+    .prompt = sU_S4_FS_013_Prompt,
+    .choices = { sU_S4_FS_013_Choice0, sU_S4_FS_013_Choice1, sU_S4_FS_013_Choice2, sU_S4_FS_013_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 42,
+    .explanation = sU_S4_FS_013_Explain,
+};
+
+static const u8 sU_S4_FS_014_Prompt[] = _("Results by date of service, which keep\nchanging as runout comes in, are the:");
+static const u8 sU_S4_FS_014_Choice0[] = _("Cash view");
+static const u8 sU_S4_FS_014_Choice1[] = _("Actuarial view");
+static const u8 sU_S4_FS_014_Choice2[] = _("Accounting view");
+static const u8 sU_S4_FS_014_Choice3[] = _("Tax view");
+static const u8 sU_S4_FS_014_Explain[] = _("The actuarial view assigns claims to the\nperiod of service and updates with runout.");
+static const struct QuizQuestion sU_S4_FS_014 = {
+    .prompt = sU_S4_FS_014_Prompt,
+    .choices = { sU_S4_FS_014_Choice0, sU_S4_FS_014_Choice1, sU_S4_FS_014_Choice2, sU_S4_FS_014_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 42,
+    .explanation = sU_S4_FS_014_Explain,
+};
+
+static const u8 sU_S4_FS_015_Prompt[] = _("A public insurer files its annual GAAP\nstatements with the SEC on:");
+static const u8 sU_S4_FS_015_Choice0[] = _("Form 5500");
+static const u8 sU_S4_FS_015_Choice1[] = _("Form 10-K");
+static const u8 sU_S4_FS_015_Choice2[] = _("Form 10-Q");
+static const u8 sU_S4_FS_015_Choice3[] = _("The Orange Blank");
+static const u8 sU_S4_FS_015_Explain[] = _("10-K is annual (with the audit report); 10-Q\nis quarterly.");
+static const struct QuizQuestion sU_S4_FS_015 = {
+    .prompt = sU_S4_FS_015_Prompt,
+    .choices = { sU_S4_FS_015_Choice0, sU_S4_FS_015_Choice1, sU_S4_FS_015_Choice2, sU_S4_FS_015_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 43,
+    .explanation = sU_S4_FS_015_Explain,
+};
+
+static const u8 sU_S4_FS_016_Prompt[] = _("The statutory annual statement blank for\nhealth insurers is the:");
+static const u8 sU_S4_FS_016_Choice0[] = _("Orange Blank");
+static const u8 sU_S4_FS_016_Choice1[] = _("Blue Blank");
+static const u8 sU_S4_FS_016_Choice2[] = _("Yellow Blank");
+static const u8 sU_S4_FS_016_Choice3[] = _("Form 10-K");
+static const u8 sU_S4_FS_016_Explain[] = _("Orange is health, Blue is life and A&H,\nYellow is P&C.");
+static const struct QuizQuestion sU_S4_FS_016 = {
+    .prompt = sU_S4_FS_016_Prompt,
+    .choices = { sU_S4_FS_016_Choice0, sU_S4_FS_016_Choice1, sU_S4_FS_016_Choice2, sU_S4_FS_016_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 43,
+    .explanation = sU_S4_FS_016_Explain,
+};
+
+static const u8 sU_S4_FS_017_Prompt[] = _("Most US health insurers report GAAP under:");
+static const u8 sU_S4_FS_017_Choice0[] = _("ASC 954");
+static const u8 sU_S4_FS_017_Choice1[] = _("ASC 606");
+static const u8 sU_S4_FS_017_Choice2[] = _("SSAP 54");
+static const u8 sU_S4_FS_017_Choice3[] = _("ASC 944");
+static const u8 sU_S4_FS_017_Explain[] = _("ASC 944 is for insurance entities. ASC 954 is\nfor health care entities like some HMOs.");
+static const struct QuizQuestion sU_S4_FS_017 = {
+    .prompt = sU_S4_FS_017_Prompt,
+    .choices = { sU_S4_FS_017_Choice0, sU_S4_FS_017_Choice1, sU_S4_FS_017_Choice2, sU_S4_FS_017_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 44,
+    .explanation = sU_S4_FS_017_Explain,
+};
+
+static const u8 sU_S4_FS_018_Prompt[] = _("A 12-month group medical contract the\ninsurer can reprice at renewal is:");
+static const u8 sU_S4_FS_018_Choice0[] = _("Universal life");
+static const u8 sU_S4_FS_018_Choice1[] = _("Short-duration");
+static const u8 sU_S4_FS_018_Choice2[] = _("Long-duration");
+static const u8 sU_S4_FS_018_Choice3[] = _("Limited-payment");
+static const u8 sU_S4_FS_018_Explain[] = _("Short-duration: fixed short period, insurer\ncan cancel or reprice. UCL but no policy\nreserves.");
+static const struct QuizQuestion sU_S4_FS_018 = {
+    .prompt = sU_S4_FS_018_Prompt,
+    .choices = { sU_S4_FS_018_Choice0, sU_S4_FS_018_Choice1, sU_S4_FS_018_Choice2, sU_S4_FS_018_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 44,
+    .explanation = sU_S4_FS_018_Explain,
+};
+
+static const u8 sU_S4_FS_019_Prompt[] = _("Under statutory accounting, an asset that\ndoes not count toward surplus is:");
+static const u8 sU_S4_FS_019_Choice0[] = _("Earned");
+static const u8 sU_S4_FS_019_Choice1[] = _("Nonadmitted");
+static const u8 sU_S4_FS_019_Choice2[] = _("Admitted");
+static const u8 sU_S4_FS_019_Choice3[] = _("A reserve credit");
+static const u8 sU_S4_FS_019_Explain[] = _("Statutory surplus = admitted assets -\nliabilities. Nonadmitted assets are left out.");
+static const struct QuizQuestion sU_S4_FS_019 = {
+    .prompt = sU_S4_FS_019_Prompt,
+    .choices = { sU_S4_FS_019_Choice0, sU_S4_FS_019_Choice1, sU_S4_FS_019_Choice2, sU_S4_FS_019_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 45,
+    .explanation = sU_S4_FS_019_Explain,
+};
+
+static const u8 sU_S4_FS_020_Prompt[] = _("Deferred acquisition cost under statutory\naccounting is:");
+static const u8 sU_S4_FS_020_Choice0[] = _("Amortized over 10 years");
+static const u8 sU_S4_FS_020_Choice1[] = _("Admitted in full");
+static const u8 sU_S4_FS_020_Choice2[] = _("Held as a reserve");
+static const u8 sU_S4_FS_020_Choice3[] = _("Not recognized");
+static const u8 sU_S4_FS_020_Explain[] = _("SAP expenses acquisition costs at once. That\nis why new business causes surplus strain.");
+static const struct QuizQuestion sU_S4_FS_020 = {
+    .prompt = sU_S4_FS_020_Prompt,
+    .choices = { sU_S4_FS_020_Choice0, sU_S4_FS_020_Choice1, sU_S4_FS_020_Choice2, sU_S4_FS_020_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 45,
+    .explanation = sU_S4_FS_020_Explain,
+};
+
+static const u8 sU_S4_FS_021_Prompt[] = _("The traditional 75/25 rule says a statutory\nliability should:");
+static const u8 sU_S4_FS_021_Choice0[] = _("Pay 75% in year one");
+static const u8 sU_S4_FS_021_Choice1[] = _("Have about a 75% chance of proving enough");
+static const u8 sU_S4_FS_021_Choice2[] = _("Equal 75% of best estimate");
+static const u8 sU_S4_FS_021_Choice3[] = _("Carry a 25% margin");
+static const u8 sU_S4_FS_021_Explain[] = _("Statutory purpose implies conservatism:\nabout a 75% chance of being sufficient, not\n50/50.");
+static const struct QuizQuestion sU_S4_FS_021 = {
+    .prompt = sU_S4_FS_021_Prompt,
+    .choices = { sU_S4_FS_021_Choice0, sU_S4_FS_021_Choice1, sU_S4_FS_021_Choice2, sU_S4_FS_021_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 46,
+    .explanation = sU_S4_FS_021_Explain,
+};
+
+static const u8 sU_S4_FS_022_Prompt[] = _("In good and sufficient provision, sufficient\nmeans:");
+static const u8 sU_S4_FS_022_Choice0[] = _("Adequate, with margin for reasonably adverse\ndeviation");
+static const u8 sU_S4_FS_022_Choice1[] = _("Not excessive");
+static const u8 sU_S4_FS_022_Choice2[] = _("Exactly best estimate");
+static const u8 sU_S4_FS_022_Choice3[] = _("Approved by regulators");
+static const u8 sU_S4_FS_022_Explain[] = _("Sufficient: enough with margin. Good:\nhistorically, not excessive.");
+static const struct QuizQuestion sU_S4_FS_022 = {
+    .prompt = sU_S4_FS_022_Prompt,
+    .choices = { sU_S4_FS_022_Choice0, sU_S4_FS_022_Choice1, sU_S4_FS_022_Choice2, sU_S4_FS_022_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 46,
+    .explanation = sU_S4_FS_022_Explain,
+};
+
+static const u8 sU_S4_FS_023_Prompt[] = _("Under ASOP 21, the actuary who assists the\nauditor is the:");
+static const u8 sU_S4_FS_023_Choice0[] = _("Responding actuary");
+static const u8 sU_S4_FS_023_Choice1[] = _("Appointed actuary");
+static const u8 sU_S4_FS_023_Choice2[] = _("Pricing actuary");
+static const u8 sU_S4_FS_023_Choice3[] = _("Reviewing actuary");
+static const u8 sU_S4_FS_023_Explain[] = _("Reviewing actuary: works for the auditor or\nexaminer. Responding actuary: speaks for the\ncompany.");
+static const struct QuizQuestion sU_S4_FS_023 = {
+    .prompt = sU_S4_FS_023_Prompt,
+    .choices = { sU_S4_FS_023_Choice0, sU_S4_FS_023_Choice1, sU_S4_FS_023_Choice2, sU_S4_FS_023_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 47,
+    .explanation = sU_S4_FS_023_Explain,
+};
+
+static const u8 sU_S4_FS_024_Prompt[] = _("ASOP 21 does NOT cover:");
+static const u8 sU_S4_FS_024_Choice0[] = _("Financial audits");
+static const u8 sU_S4_FS_024_Choice1[] = _("Financial examinations");
+static const u8 sU_S4_FS_024_Choice2[] = _("Financial reviews");
+static const u8 sU_S4_FS_024_Choice3[] = _("Rate filings");
+static const u8 sU_S4_FS_024_Explain[] = _("Out of scope: rate filings, tax returns,\nForm 5500 schedules and contract performance\naudits.");
+static const struct QuizQuestion sU_S4_FS_024 = {
+    .prompt = sU_S4_FS_024_Prompt,
+    .choices = { sU_S4_FS_024_Choice0, sU_S4_FS_024_Choice1, sU_S4_FS_024_Choice2, sU_S4_FS_024_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 47,
+    .explanation = sU_S4_FS_024_Explain,
+};
+
+static const u8 sU_S4_FS_101_Prompt[] = _("Premium of 1,000 covers the 15th to the 14th\nof next month. Paid on the 15th. At\nmonth-end:");
+static const u8 sU_S4_FS_101_Choice0[] = _("Unearned 1,000");
+static const u8 sU_S4_FS_101_Choice1[] = _("Advance premium 1,000");
+static const u8 sU_S4_FS_101_Choice2[] = _("Earned 500, unearned 500");
+static const u8 sU_S4_FS_101_Choice3[] = _("Earned 1,000");
+static const u8 sU_S4_FS_101_Explain[] = _("Half the coverage month has passed: 500\nearned, 500 still unearned.");
+static const struct QuizQuestion sU_S4_FS_101 = {
+    .prompt = sU_S4_FS_101_Prompt,
+    .choices = { sU_S4_FS_101_Choice0, sU_S4_FS_101_Choice1, sU_S4_FS_101_Choice2, sU_S4_FS_101_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 37,
+    .explanation = sU_S4_FS_101_Explain,
+};
+
+static const u8 sU_S4_FS_102_Prompt[] = _("Earned premium equals cash premium received\nplus:");
+static const u8 sU_S4_FS_102_Choice0[] = _("Change in due and unpaid, less change in\nunearned and advance");
+static const u8 sU_S4_FS_102_Choice1[] = _("Change in UCL");
+static const u8 sU_S4_FS_102_Choice2[] = _("Change in DAC");
+static const u8 sU_S4_FS_102_Choice3[] = _("Ceded premium");
+static const u8 sU_S4_FS_102_Explain[] = _("Revenue = cash + change in related assets -\nchange in related liabilities. Exam answer:\nEarned = cash + chg due and unpaid - chg\nunearned/advance premium.");
+static const struct QuizQuestion sU_S4_FS_102 = {
+    .prompt = sU_S4_FS_102_Prompt,
+    .choices = { sU_S4_FS_102_Choice0, sU_S4_FS_102_Choice1, sU_S4_FS_102_Choice2, sU_S4_FS_102_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 37,
+    .explanation = sU_S4_FS_102_Explain,
+};
+
+static const u8 sU_S4_FS_103_Prompt[] = _("A group cancels after a 2,000 due-and-unpaid\nentry was booked for its last month. The\nright step:");
+static const u8 sU_S4_FS_103_Choice0[] = _("Book a claim");
+static const u8 sU_S4_FS_103_Choice1[] = _("Reverse it: Dr earned premium, Cr due and\nunpaid");
+static const u8 sU_S4_FS_103_Choice2[] = _("Keep the receivable");
+static const u8 sU_S4_FS_103_Choice3[] = _("Move it to unearned premium");
+static const u8 sU_S4_FS_103_Explain[] = _("No coverage was owed, so the premium is not\nearned. Reverse the entry. Exam answer:\nCancellation reverses the late-pay entry:\nDr earned premium / Cr due and unpaid.");
+static const struct QuizQuestion sU_S4_FS_103 = {
+    .prompt = sU_S4_FS_103_Prompt,
+    .choices = { sU_S4_FS_103_Choice0, sU_S4_FS_103_Choice1, sU_S4_FS_103_Choice2, sU_S4_FS_103_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 37,
+    .explanation = sU_S4_FS_103_Explain,
+};
+
+static const u8 sU_S4_FS_104_Prompt[] = _("Medical rates reset yearly, but disability\nrates can stay level for years because\ndisability benefits are:");
+static const u8 sU_S4_FS_104_Choice0[] = _("Always cancellable");
+static const u8 sU_S4_FS_104_Choice1[] = _("Paid by the government");
+static const u8 sU_S4_FS_104_Choice2[] = _("Smaller");
+static const u8 sU_S4_FS_104_Choice3[] = _("Fixed-dollar, not inflationary");
+static const u8 sU_S4_FS_104_Explain[] = _("Medical costs rise with inflation and\npractice; a fixed monthly indemnity does\nnot. Exam answer: Inflationary benefits\n(medical) reprice yearly; fixed-dollar\nbenefits can carry multi-year guarantees.");
+static const struct QuizQuestion sU_S4_FS_104 = {
+    .prompt = sU_S4_FS_104_Prompt,
+    .choices = { sU_S4_FS_104_Choice0, sU_S4_FS_104_Choice1, sU_S4_FS_104_Choice2, sU_S4_FS_104_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 37,
+    .explanation = sU_S4_FS_104_Explain,
+};
+
+static const u8 sU_S4_FS_105_Prompt[] = _("Paid claims 50M. Beginning UCL 12M, ending\nUCL 10M. Claims expense?");
+static const u8 sU_S4_FS_105_Choice0[] = _("38M");
+static const u8 sU_S4_FS_105_Choice1[] = _("48M");
+static const u8 sU_S4_FS_105_Choice2[] = _("50M");
+static const u8 sU_S4_FS_105_Choice3[] = _("52M");
+static const u8 sU_S4_FS_105_Explain[] = _("50 + 10 - 12 = 48M. A falling UCL lowers\nexpense.");
+static const struct QuizQuestion sU_S4_FS_105 = {
+    .prompt = sU_S4_FS_105_Prompt,
+    .choices = { sU_S4_FS_105_Choice0, sU_S4_FS_105_Choice1, sU_S4_FS_105_Choice2, sU_S4_FS_105_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 38,
+    .explanation = sU_S4_FS_105_Explain,
+};
+
+static const u8 sU_S4_FS_106_Prompt[] = _("For one LTD incurral month, the liabilities\nusually move:");
+static const u8 sU_S4_FS_106_Choice0[] = _("From pending to IBNR");
+static const u8 sU_S4_FS_106_Choice1[] = _("From IBNR, to pending, to DLR and accrued,\nthen release");
+static const u8 sU_S4_FS_106_Choice2[] = _("From DLR to IBNR");
+static const u8 sU_S4_FS_106_Choice3[] = _("UCL only");
+static const u8 sU_S4_FS_106_Explain[] = _("At first all IBNR. Pending appears after the\nelimination period, then seriatim DLR\nreplaces both. Exam answer: LTD emergence:\nIBNR, then pending, then DLR plus accrued;\nreleased as claims terminate.");
+static const struct QuizQuestion sU_S4_FS_106 = {
+    .prompt = sU_S4_FS_106_Prompt,
+    .choices = { sU_S4_FS_106_Choice0, sU_S4_FS_106_Choice1, sU_S4_FS_106_Choice2, sU_S4_FS_106_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 38,
+    .explanation = sU_S4_FS_106_Explain,
+};
+
+static const u8 sU_S4_FS_107_Prompt[] = _("A pending LTD claim would carry a DLR of 80K\nif approved. Approval chance 60%. Pending\nreserve?");
+static const u8 sU_S4_FS_107_Choice0[] = _("32K");
+static const u8 sU_S4_FS_107_Choice1[] = _("48K");
+static const u8 sU_S4_FS_107_Choice2[] = _("80K");
+static const u8 sU_S4_FS_107_Choice3[] = _("128K");
+static const u8 sU_S4_FS_107_Explain[] = _("80K x 60% = 48K.");
+static const struct QuizQuestion sU_S4_FS_107 = {
+    .prompt = sU_S4_FS_107_Prompt,
+    .choices = { sU_S4_FS_107_Choice0, sU_S4_FS_107_Choice1, sU_S4_FS_107_Choice2, sU_S4_FS_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 38,
+    .explanation = sU_S4_FS_107_Explain,
+};
+
+static const u8 sU_S4_FS_108_Prompt[] = _("IDI block: paid 5.0M, DLR up 1.0M, policy\nreserves 47.0M to 47.5M, other items flat.\nClaims expense?");
+static const u8 sU_S4_FS_108_Choice0[] = _("5.5M");
+static const u8 sU_S4_FS_108_Choice1[] = _("6.0M");
+static const u8 sU_S4_FS_108_Choice2[] = _("6.5M");
+static const u8 sU_S4_FS_108_Choice3[] = _("7.0M");
+static const u8 sU_S4_FS_108_Explain[] = _("5.0 + 1.0 + 0.5 = 6.5M. IDI adds the\nchange in policy reserves.");
+static const struct QuizQuestion sU_S4_FS_108 = {
+    .prompt = sU_S4_FS_108_Prompt,
+    .choices = { sU_S4_FS_108_Choice0, sU_S4_FS_108_Choice1, sU_S4_FS_108_Choice2, sU_S4_FS_108_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 38,
+    .explanation = sU_S4_FS_108_Explain,
+};
+
+static const u8 sU_S4_FS_109_Prompt[] = _("A loss adjustment expense liability is held\nbecause:");
+static const u8 sU_S4_FS_109_Choice0[] = _("Only ASO needs it");
+static const u8 sU_S4_FS_109_Choice1[] = _("Settling claims already incurred will still\ncost money");
+static const u8 sU_S4_FS_109_Choice2[] = _("Agents are owed commissions");
+static const u8 sU_S4_FS_109_Choice3[] = _("It replaces DAC");
+static const u8 sU_S4_FS_109_Explain[] = _("LAE is an explicit exception to not accruing\nfuture service costs. Exam answer: LAE\nliability: future cost of adjudicating\nincurred claims, often a percent of UCL.");
+static const struct QuizQuestion sU_S4_FS_109 = {
+    .prompt = sU_S4_FS_109_Prompt,
+    .choices = { sU_S4_FS_109_Choice0, sU_S4_FS_109_Choice1, sU_S4_FS_109_Choice2, sU_S4_FS_109_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 39,
+    .explanation = sU_S4_FS_109_Explain,
+};
+
+static const u8 sU_S4_FS_110_Prompt[] = _("An insurer fronts 5M of claims for an ASO\ncustomer, to be repaid next week. It books:");
+static const u8 sU_S4_FS_110_Choice0[] = _("5M of premium revenue");
+static const u8 sU_S4_FS_110_Choice1[] = _("Nothing");
+static const u8 sU_S4_FS_110_Choice2[] = _("An ASO customer receivable");
+static const u8 sU_S4_FS_110_Choice3[] = _("Claims expense and a UCL");
+static const u8 sU_S4_FS_110_Explain[] = _("Fronted claims are an asset until repaid. No\nincome statement effect. Exam answer: Dr\nASO customer receivable / Cr Cash; no claim\nliability for ASO business.");
+static const struct QuizQuestion sU_S4_FS_110 = {
+    .prompt = sU_S4_FS_110_Prompt,
+    .choices = { sU_S4_FS_110_Choice0, sU_S4_FS_110_Choice1, sU_S4_FS_110_Choice2, sU_S4_FS_110_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 39,
+    .explanation = sU_S4_FS_110_Explain,
+};
+
+static const u8 sU_S4_FS_111_Prompt[] = _("ASO fees: GAAP vs statutory?");
+static const u8 sU_S4_FS_111_Choice0[] = _("Both netted");
+static const u8 sU_S4_FS_111_Choice1[] = _("GAAP netted; statutory revenue");
+static const u8 sU_S4_FS_111_Choice2[] = _("GAAP: revenue. Statutory: netted against\nadmin expenses");
+static const u8 sU_S4_FS_111_Choice3[] = _("Both revenue");
+static const u8 sU_S4_FS_111_Explain[] = _("Netting under SAP makes profitable ASO\nbusiness look like lower expenses. Exam\nanswer: SAP nets ASO fees against\nadministrative expenses; GAAP shows them as\nrevenue.");
+static const struct QuizQuestion sU_S4_FS_111 = {
+    .prompt = sU_S4_FS_111_Prompt,
+    .choices = { sU_S4_FS_111_Choice0, sU_S4_FS_111_Choice1, sU_S4_FS_111_Choice2, sU_S4_FS_111_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 39,
+    .explanation = sU_S4_FS_111_Explain,
+};
+
+static const u8 sU_S4_FS_112_Prompt[] = _("Excess of loss attaches at 500K per\nclaimant. One claimant costs 700K. Recovery?");
+static const u8 sU_S4_FS_112_Choice0[] = _("0");
+static const u8 sU_S4_FS_112_Choice1[] = _("200K");
+static const u8 sU_S4_FS_112_Choice2[] = _("500K");
+static const u8 sU_S4_FS_112_Choice3[] = _("700K");
+static const u8 sU_S4_FS_112_Explain[] = _("The reinsurer pays above the attachment\npoint: 700K - 500K = 200K.");
+static const struct QuizQuestion sU_S4_FS_112 = {
+    .prompt = sU_S4_FS_112_Prompt,
+    .choices = { sU_S4_FS_112_Choice0, sU_S4_FS_112_Choice1, sU_S4_FS_112_Choice2, sU_S4_FS_112_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 40,
+    .explanation = sU_S4_FS_112_Explain,
+};
+
+static const u8 sU_S4_FS_113_Prompt[] = _("Ceded reserves on the balance sheet: GAAP\nvs statutory?");
+static const u8 sU_S4_FS_113_Choice0[] = _("GAAP: an asset. Statutory: netted against\nreserves");
+static const u8 sU_S4_FS_113_Choice1[] = _("Both assets");
+static const u8 sU_S4_FS_113_Choice2[] = _("Both netted");
+static const u8 sU_S4_FS_113_Choice3[] = _("GAAP netted; statutory asset");
+static const u8 sU_S4_FS_113_Explain[] = _("GAAP grosses up the balance sheet; SAP\nshows reserves net of reinsurance. Exam\nanswer: Reinsurance reserve credit: GAAP\nasset; SAP contra-liability.");
+static const struct QuizQuestion sU_S4_FS_113 = {
+    .prompt = sU_S4_FS_113_Prompt,
+    .choices = { sU_S4_FS_113_Choice0, sU_S4_FS_113_Choice1, sU_S4_FS_113_Choice2, sU_S4_FS_113_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 40,
+    .explanation = sU_S4_FS_113_Explain,
+};
+
+static const u8 sU_S4_FS_114_Prompt[] = _("Gain-share: provider gets 50% of (target LR\n80% - actual 78%) x premium 20M. Bonus?");
+static const u8 sU_S4_FS_114_Choice0[] = _("100K");
+static const u8 sU_S4_FS_114_Choice1[] = _("200K");
+static const u8 sU_S4_FS_114_Choice2[] = _("400K");
+static const u8 sU_S4_FS_114_Choice3[] = _("1.6M");
+static const u8 sU_S4_FS_114_Explain[] = _("50% x 2% x 20M = 200K.");
+static const struct QuizQuestion sU_S4_FS_114 = {
+    .prompt = sU_S4_FS_114_Prompt,
+    .choices = { sU_S4_FS_114_Choice0, sU_S4_FS_114_Choice1, sU_S4_FS_114_Choice2, sU_S4_FS_114_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 40,
+    .explanation = sU_S4_FS_114_Explain,
+};
+
+static const u8 sU_S4_FS_115_Prompt[] = _("The expected provider incentive payout for\nthe year is 1.0M. Three months in, the\naccrual is:");
+static const u8 sU_S4_FS_115_Choice0[] = _("0");
+static const u8 sU_S4_FS_115_Choice1[] = _("83K");
+static const u8 sU_S4_FS_115_Choice2[] = _("250K");
+static const u8 sU_S4_FS_115_Choice3[] = _("1.0M");
+static const u8 sU_S4_FS_115_Explain[] = _("Accrue pro rata as claims expense: 3/12 x\n1.0M = 250K. Exam answer: Provider\nincentive liability accrues pro rata through\nthe program year.");
+static const struct QuizQuestion sU_S4_FS_115 = {
+    .prompt = sU_S4_FS_115_Prompt,
+    .choices = { sU_S4_FS_115_Choice0, sU_S4_FS_115_Choice1, sU_S4_FS_115_Choice2, sU_S4_FS_115_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 40,
+    .explanation = sU_S4_FS_115_Explain,
+};
+
+static const u8 sU_S4_FS_116_Prompt[] = _("Part D corridor: costs are 115% of target.\nSharing: 0 within 5%, 50% from 5 to 10%,\n80% beyond. CMS pays?");
+static const u8 sU_S4_FS_116_Choice0[] = _("2.5% of target");
+static const u8 sU_S4_FS_116_Choice1[] = _("4% of target");
+static const u8 sU_S4_FS_116_Choice2[] = _("15% of target");
+static const u8 sU_S4_FS_116_Choice3[] = _("6.5% of target");
+static const u8 sU_S4_FS_116_Explain[] = _("50% x 5% + 80% x 5% = 2.5% + 4.0% =\n6.5% of target.");
+static const struct QuizQuestion sU_S4_FS_116 = {
+    .prompt = sU_S4_FS_116_Prompt,
+    .choices = { sU_S4_FS_116_Choice0, sU_S4_FS_116_Choice1, sU_S4_FS_116_Choice2, sU_S4_FS_116_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 4,
+    .topicId = 41,
+    .explanation = sU_S4_FS_116_Explain,
+};
+
+static const u8 sU_S4_FS_117_Prompt[] = _("An experience-rated refund to a group is\naccounted for as:");
+static const u8 sU_S4_FS_117_Choice0[] = _("An investment loss");
+static const u8 sU_S4_FS_117_Choice1[] = _("A return of premium");
+static const u8 sU_S4_FS_117_Choice2[] = _("Claims expense");
+static const u8 sU_S4_FS_117_Choice3[] = _("Admin expense");
+static const u8 sU_S4_FS_117_Explain[] = _("Refunds reduce earned premium. The ERR\nliability is set up through premium. Exam\nanswer: Experience rating refunds are return\nof premium.");
+static const struct QuizQuestion sU_S4_FS_117 = {
+    .prompt = sU_S4_FS_117_Prompt,
+    .choices = { sU_S4_FS_117_Choice0, sU_S4_FS_117_Choice1, sU_S4_FS_117_Choice2, sU_S4_FS_117_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 41,
+    .explanation = sU_S4_FS_117_Explain,
+};
+
+static const u8 sU_S4_FS_118_Prompt[] = _("Prorated ultimate method: projected\nfull-year refund 240K. Accrual at end of Q1?");
+static const u8 sU_S4_FS_118_Choice0[] = _("0");
+static const u8 sU_S4_FS_118_Choice1[] = _("60K");
+static const u8 sU_S4_FS_118_Choice2[] = _("120K");
+static const u8 sU_S4_FS_118_Choice3[] = _("240K");
+static const u8 sU_S4_FS_118_Explain[] = _("3/12 x 240K = 60K.");
+static const struct QuizQuestion sU_S4_FS_118 = {
+    .prompt = sU_S4_FS_118_Prompt,
+    .choices = { sU_S4_FS_118_Choice0, sU_S4_FS_118_Choice1, sU_S4_FS_118_Choice2, sU_S4_FS_118_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 41,
+    .explanation = sU_S4_FS_118_Explain,
+};
+
+static const u8 sU_S4_FS_119_Prompt[] = _("An experience-rated group ends the year in\ndeficit. Can the insurer book an asset for\nit?");
+static const u8 sU_S4_FS_119_Choice0[] = _("Yes, at 50%");
+static const u8 sU_S4_FS_119_Choice1[] = _("No: it is not recoverable if the group\nleaves");
+static const u8 sU_S4_FS_119_Choice2[] = _("Yes, always");
+static const u8 sU_S4_FS_119_Choice3[] = _("Only under SAP");
+static const u8 sU_S4_FS_119_Explain[] = _("Deficits carry forward against future\nsurplus only if the group renews. Exam\nanswer: Deficit carryforward is not legally\nrecoverable, so no asset is recorded.");
+static const struct QuizQuestion sU_S4_FS_119 = {
+    .prompt = sU_S4_FS_119_Prompt,
+    .choices = { sU_S4_FS_119_Choice0, sU_S4_FS_119_Choice1, sU_S4_FS_119_Choice2, sU_S4_FS_119_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 41,
+    .explanation = sU_S4_FS_119_Explain,
+};
+
+static const u8 sU_S4_FS_120_Prompt[] = _("Prior-month UCL was 1,175. This quarter\n1,215 was paid on those months and 85 is\nstill unpaid. Development?");
+static const u8 sU_S4_FS_120_Choice0[] = _("0");
+static const u8 sU_S4_FS_120_Choice1[] = _("40 unfavorable");
+static const u8 sU_S4_FS_120_Choice2[] = _("125 unfavorable");
+static const u8 sU_S4_FS_120_Choice3[] = _("125 favorable");
+static const u8 sU_S4_FS_120_Explain[] = _("1,175 - (1,215 + 85) = -125: the old\nestimate was 125 too low.");
+static const struct QuizQuestion sU_S4_FS_120 = {
+    .prompt = sU_S4_FS_120_Prompt,
+    .choices = { sU_S4_FS_120_Choice0, sU_S4_FS_120_Choice1, sU_S4_FS_120_Choice2, sU_S4_FS_120_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 42,
+    .explanation = sU_S4_FS_120_Explain,
+};
+
+static const u8 sU_S4_FS_121_Prompt[] = _("Run-rate view: favorable development 6,000;\nPfAD re-established 5,000. Prior-period\neffect to remove?");
+static const u8 sU_S4_FS_121_Choice0[] = _("1,000");
+static const u8 sU_S4_FS_121_Choice1[] = _("5,000");
+static const u8 sU_S4_FS_121_Choice2[] = _("6,000");
+static const u8 sU_S4_FS_121_Choice3[] = _("11,000");
+static const u8 sU_S4_FS_121_Explain[] = _("Only the development beyond the\nre-established margin is removed: 6,000 -\n5,000.");
+static const struct QuizQuestion sU_S4_FS_121 = {
+    .prompt = sU_S4_FS_121_Prompt,
+    .choices = { sU_S4_FS_121_Choice0, sU_S4_FS_121_Choice1, sU_S4_FS_121_Choice2, sU_S4_FS_121_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 42,
+    .explanation = sU_S4_FS_121_Explain,
+};
+
+static const u8 sU_S4_FS_122_Prompt[] = _("Pricing and MLR settlements are based on\nwhich view?");
+static const u8 sU_S4_FS_122_Choice0[] = _("Actuarial view");
+static const u8 sU_S4_FS_122_Choice1[] = _("Accounting view");
+static const u8 sU_S4_FS_122_Choice2[] = _("Tax view");
+static const u8 sU_S4_FS_122_Choice3[] = _("Cash view");
+static const u8 sU_S4_FS_122_Explain[] = _("They need results by date of service, so the\nactuarial view. Exam answer: Actuarial view\n(by incurred period) feeds pricing and\nsettlements.");
+static const struct QuizQuestion sU_S4_FS_122 = {
+    .prompt = sU_S4_FS_122_Prompt,
+    .choices = { sU_S4_FS_122_Choice0, sU_S4_FS_122_Choice1, sU_S4_FS_122_Choice2, sU_S4_FS_122_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 42,
+    .explanation = sU_S4_FS_122_Explain,
+};
+
+static const u8 sU_S4_FS_123_Prompt[] = _("Statutory financial statements are prepared\nfor:");
+static const u8 sU_S4_FS_123_Choice0[] = _("Only public companies");
+static const u8 sU_S4_FS_123_Choice1[] = _("Each licensed insurance entity,\nunconsolidated");
+static const u8 sU_S4_FS_123_Choice2[] = _("The consolidated group");
+static const u8 sU_S4_FS_123_Choice3[] = _("Only the parent");
+static const u8 sU_S4_FS_123_Explain[] = _("SAP is standalone by licensed entity. A\nlarge group may file dozens. Exam answer:\nStatutory: standalone statements per\nlicensed entity on NAIC blanks.");
+static const struct QuizQuestion sU_S4_FS_123 = {
+    .prompt = sU_S4_FS_123_Prompt,
+    .choices = { sU_S4_FS_123_Choice0, sU_S4_FS_123_Choice1, sU_S4_FS_123_Choice2, sU_S4_FS_123_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 43,
+    .explanation = sU_S4_FS_123_Explain,
+};
+
+static const u8 sU_S4_FS_124_Prompt[] = _("An insurer pays claims to a hospital it\nowns. In the consolidated GAAP statements:");
+static const u8 sU_S4_FS_124_Choice0[] = _("Both stay in");
+static const u8 sU_S4_FS_124_Choice1[] = _("Only the revenue stays");
+static const u8 sU_S4_FS_124_Choice2[] = _("It becomes reinsurance");
+static const u8 sU_S4_FS_124_Choice3[] = _("The claims and hospital revenue are\neliminated");
+static const u8 sU_S4_FS_124_Explain[] = _("Consolidation removes business between\naffiliates so the group does not report\nbusiness with itself. Exam answer:\nElimination entries: Dr hospital revenue /\nCr claims expense.");
+static const struct QuizQuestion sU_S4_FS_124 = {
+    .prompt = sU_S4_FS_124_Prompt,
+    .choices = { sU_S4_FS_124_Choice0, sU_S4_FS_124_Choice1, sU_S4_FS_124_Choice2, sU_S4_FS_124_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 43,
+    .explanation = sU_S4_FS_124_Explain,
+};
+
+static const u8 sU_S4_FS_125_Prompt[] = _("Internal management reports often use a\nrun-rate basis, which:");
+static const u8 sU_S4_FS_125_Choice0[] = _("Leaves out prior-period effects to compare\nwith budget");
+static const u8 sU_S4_FS_125_Choice1[] = _("Is required by GAAP");
+static const u8 sU_S4_FS_125_Choice2[] = _("Ignores membership");
+static const u8 sU_S4_FS_125_Choice3[] = _("Uses tax reserves");
+static const u8 sU_S4_FS_125_Explain[] = _("Run-rate removes development from earlier\nperiods, net of margin re-established. Exam\nanswer: Management reporting: PMPM,\nrun-rate, internal granularity.");
+static const struct QuizQuestion sU_S4_FS_125 = {
+    .prompt = sU_S4_FS_125_Prompt,
+    .choices = { sU_S4_FS_125_Choice0, sU_S4_FS_125_Choice1, sU_S4_FS_125_Choice2, sU_S4_FS_125_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 43,
+    .explanation = sU_S4_FS_125_Explain,
+};
+
+static const u8 sU_S4_FS_126_Prompt[] = _("Which GAAP class usually carries multi-year\nDAC and policy reserves?");
+static const u8 sU_S4_FS_126_Choice0[] = _("ASO");
+static const u8 sU_S4_FS_126_Choice1[] = _("Capitation");
+static const u8 sU_S4_FS_126_Choice2[] = _("Long-duration");
+static const u8 sU_S4_FS_126_Choice3[] = _("Short-duration");
+static const u8 sU_S4_FS_126_Explain[] = _("Long-duration contracts (LTC, IDI) pre-fund,\nso policy reserves and multi-year DAC. Exam\nanswer: Long-duration: liability for future\npolicy benefits and DAC amortized over the\ncontract life.");
+static const struct QuizQuestion sU_S4_FS_126 = {
+    .prompt = sU_S4_FS_126_Prompt,
+    .choices = { sU_S4_FS_126_Choice0, sU_S4_FS_126_Choice1, sU_S4_FS_126_Choice2, sU_S4_FS_126_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 44,
+    .explanation = sU_S4_FS_126_Explain,
+};
+
+static const u8 sU_S4_FS_127_Prompt[] = _("Which is NOT a change made by LDTI (ASU\n2018-12)?");
+static const u8 sU_S4_FS_127_Choice0[] = _("Single-A discount rate through OCI");
+static const u8 sU_S4_FS_127_Choice1[] = _("No loss recognition test");
+static const u8 sU_S4_FS_127_Choice2[] = _("Assumptions locked in for life");
+static const u8 sU_S4_FS_127_Choice3[] = _("Assumptions unlocked yearly");
+static const u8 sU_S4_FS_127_Explain[] = _("Lock-in was the old FAS 60 rule. LDTI\nunlocks yearly and drops PfAD and loss\nrecognition testing. Exam answer: LDTI:\nunlocking, no PfAD, single-A rate via OCI,\ncohorts, level DAC, no LRT.");
+static const struct QuizQuestion sU_S4_FS_127 = {
+    .prompt = sU_S4_FS_127_Prompt,
+    .choices = { sU_S4_FS_127_Choice0, sU_S4_FS_127_Choice1, sU_S4_FS_127_Choice2, sU_S4_FS_127_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 44,
+    .explanation = sU_S4_FS_127_Explain,
+};
+
+static const u8 sU_S4_FS_128_Prompt[] = _("GAAP and discounting: an insurer usually\ndiscounts:");
+static const u8 sU_S4_FS_128_Choice0[] = _("UCL only");
+static const u8 sU_S4_FS_128_Choice1[] = _("Neither, ever");
+static const u8 sU_S4_FS_128_Choice2[] = _("Seriatim DLR, but not bulk UCL");
+static const u8 sU_S4_FS_128_Choice3[] = _("Both DLR and UCL");
+static const u8 sU_S4_FS_128_Explain[] = _("Discounting is allowed where payment pattern\nand amount are fixed per claim: DLR, not\nmedical UCL. Exam answer: Discount seriatim\nDLR; do not discount bulk UCL.");
+static const struct QuizQuestion sU_S4_FS_128 = {
+    .prompt = sU_S4_FS_128_Prompt,
+    .choices = { sU_S4_FS_128_Choice0, sU_S4_FS_128_Choice1, sU_S4_FS_128_Choice2, sU_S4_FS_128_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 44,
+    .explanation = sU_S4_FS_128_Explain,
+};
+
+static const u8 sU_S4_FS_129_Prompt[] = _("Which is NOT one of the three statutory\naccounting concepts?");
+static const u8 sU_S4_FS_129_Choice0[] = _("Consistency");
+static const u8 sU_S4_FS_129_Choice1[] = _("Recognition");
+static const u8 sU_S4_FS_129_Choice2[] = _("Going concern");
+static const u8 sU_S4_FS_129_Choice3[] = _("Conservatism");
+static const u8 sU_S4_FS_129_Explain[] = _("SAP rests on conservatism, consistency and\nrecognition. Going concern is a GAAP idea.\nExam answer: SAP concepts: conservatism,\nconsistency, recognition.");
+static const struct QuizQuestion sU_S4_FS_129 = {
+    .prompt = sU_S4_FS_129_Prompt,
+    .choices = { sU_S4_FS_129_Choice0, sU_S4_FS_129_Choice1, sU_S4_FS_129_Choice2, sU_S4_FS_129_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 45,
+    .explanation = sU_S4_FS_129_Explain,
+};
+
+static const u8 sU_S4_FS_130_Prompt[] = _("Prepaid expenses: GAAP vs statutory?");
+static const u8 sU_S4_FS_130_Choice0[] = _("Both expensed later");
+static const u8 sU_S4_FS_130_Choice1[] = _("GAAP nonadmitted");
+static const u8 sU_S4_FS_130_Choice2[] = _("GAAP: an asset. Statutory: nonadmitted");
+static const u8 sU_S4_FS_130_Choice3[] = _("Both assets");
+static const u8 sU_S4_FS_130_Explain[] = _("They cannot pay policyholders, so SAP does\nnot count them in surplus. Exam answer:\nPrepaid expenses are nonadmitted under NAIC\nSAP.");
+static const struct QuizQuestion sU_S4_FS_130 = {
+    .prompt = sU_S4_FS_130_Prompt,
+    .choices = { sU_S4_FS_130_Choice0, sU_S4_FS_130_Choice1, sU_S4_FS_130_Choice2, sU_S4_FS_130_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 45,
+    .explanation = sU_S4_FS_130_Explain,
+};
+
+static const u8 sU_S4_FS_131_Prompt[] = _("A state lets one insurer depart from NAIC\nSAP by agreement. That is a:");
+static const u8 sU_S4_FS_131_Choice0[] = _("Prescribed practice");
+static const u8 sU_S4_FS_131_Choice1[] = _("GAAP override");
+static const u8 sU_S4_FS_131_Choice2[] = _("Interpretation");
+static const u8 sU_S4_FS_131_Choice3[] = _("Permitted practice");
+static const u8 sU_S4_FS_131_Explain[] = _("Prescribed: a state rule for all similar\ninsurers. Permitted: one insurer,\nnegotiated. Disclose both. Exam answer:\nPermitted practice: insurer-specific\ndeparture; disclose its effect on income and\nsurplus.");
+static const struct QuizQuestion sU_S4_FS_131 = {
+    .prompt = sU_S4_FS_131_Prompt,
+    .choices = { sU_S4_FS_131_Choice0, sU_S4_FS_131_Choice1, sU_S4_FS_131_Choice2, sU_S4_FS_131_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 45,
+    .explanation = sU_S4_FS_131_Explain,
+};
+
+static const u8 sU_S4_FS_132_Prompt[] = _("Management books the actuary's 50/50 best\nestimate with no margin. In the opinion the\nactuary may:");
+static const u8 sU_S4_FS_132_Choice0[] = _("Sign the usual wording");
+static const u8 sU_S4_FS_132_Choice1[] = _("Refuse to sign");
+static const u8 sU_S4_FS_132_Choice2[] = _("Add a 25% margin");
+static const u8 sU_S4_FS_132_Choice3[] = _("Change sufficient to reasonable");
+static const u8 sU_S4_FS_132_Explain[] = _("A best estimate is not sufficient with\nmargin, so the wording can say reasonable.\nExam answer: Opinion wording can change from\ngood and sufficient to reasonable for a best\nestimate.");
+static const struct QuizQuestion sU_S4_FS_132 = {
+    .prompt = sU_S4_FS_132_Prompt,
+    .choices = { sU_S4_FS_132_Choice0, sU_S4_FS_132_Choice1, sU_S4_FS_132_Choice2, sU_S4_FS_132_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 4,
+    .topicId = 46,
+    .explanation = sU_S4_FS_132_Explain,
+};
+
+static const u8 sU_S4_FS_133_Prompt[] = _("A client asks the actuary not to review one\nliability. The opinion should:");
+static const u8 sU_S4_FS_133_Choice0[] = _("Change its wording for the scope limit");
+static const u8 sU_S4_FS_133_Choice1[] = _("Keep the standard wording");
+static const u8 sU_S4_FS_133_Choice2[] = _("Drop the item silently");
+static const u8 sU_S4_FS_133_Choice3[] = _("Double the margin");
+static const u8 sU_S4_FS_133_Explain[] = _("The actuary cannot then say all needed\nliabilities were set up. Exam answer: Scope\nlimitations require modified opinion wording.");
+static const struct QuizQuestion sU_S4_FS_133 = {
+    .prompt = sU_S4_FS_133_Prompt,
+    .choices = { sU_S4_FS_133_Choice0, sU_S4_FS_133_Choice1, sU_S4_FS_133_Choice2, sU_S4_FS_133_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 46,
+    .explanation = sU_S4_FS_133_Explain,
+};
+
+static const u8 sU_S4_FS_134_Prompt[] = _("Under ASOP 21, the responding actuary should\nbe ready to discuss:");
+static const u8 sU_S4_FS_134_Choice0[] = _("Personal pay");
+static const u8 sU_S4_FS_134_Choice1[] = _("Rate filings");
+static const u8 sU_S4_FS_134_Choice2[] = _("Data, methods, assumptions, models,\ncontrols, risks, reasoning");
+static const u8 sU_S4_FS_134_Choice3[] = _("Only the final number");
+static const u8 sU_S4_FS_134_Explain[] = _("Seven discussion items, including controls\nover actuarial processes. Exam answer: ASOP\n21 3.5.4: data, methods and assumptions,\nsources, models, controls, risks, reasoning.");
+static const struct QuizQuestion sU_S4_FS_134 = {
+    .prompt = sU_S4_FS_134_Prompt,
+    .choices = { sU_S4_FS_134_Choice0, sU_S4_FS_134_Choice1, sU_S4_FS_134_Choice2, sU_S4_FS_134_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 47,
+    .explanation = sU_S4_FS_134_Explain,
+};
+
+static const u8 sU_S4_FS_135_Prompt[] = _("The reviewing actuary once consulted for the\naudited insurer's affiliate. ASOP 21 says:");
+static const u8 sU_S4_FS_135_Choice0[] = _("Tell only the insurer");
+static const u8 sU_S4_FS_135_Choice1[] = _("Disclose the relationship to the auditor or\nexaminer");
+static const u8 sU_S4_FS_135_Choice2[] = _("Withdraw at once");
+static const u8 sU_S4_FS_135_Choice3[] = _("Say nothing");
+static const u8 sU_S4_FS_135_Explain[] = _("Relationships with the entity or its\naffiliates must be disclosed. Exam answer:\nReviewing actuary discloses any relationship\nwith the entity or affiliates.");
+static const struct QuizQuestion sU_S4_FS_135 = {
+    .prompt = sU_S4_FS_135_Prompt,
+    .choices = { sU_S4_FS_135_Choice0, sU_S4_FS_135_Choice1, sU_S4_FS_135_Choice2, sU_S4_FS_135_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 47,
+    .explanation = sU_S4_FS_135_Explain,
+};
+
+static const u8 sU_S4_GYM_101_Prompt[] = _("Corridor balances with one agency are\nnetted: the insurer owes 4.0M and is owed\n3.5M. Entry?");
+static const u8 sU_S4_GYM_101_Choice0[] = _("Payable 4.0M, receivable 3.5M");
+static const u8 sU_S4_GYM_101_Choice1[] = _("Dr receivable 0.5M");
+static const u8 sU_S4_GYM_101_Choice2[] = _("Dr earned premium 0.5M, Cr payable 0.5M");
+static const u8 sU_S4_GYM_101_Choice3[] = _("Cr earned premium 0.5M");
+static const u8 sU_S4_GYM_101_Explain[] = _("Net amount owed is a return of premium: 0.5M\npayable.");
+static const struct QuizQuestion sU_S4_GYM_101 = {
+    .prompt = sU_S4_GYM_101_Prompt,
+    .choices = { sU_S4_GYM_101_Choice0, sU_S4_GYM_101_Choice1, sU_S4_GYM_101_Choice2, sU_S4_GYM_101_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 41,
+    .explanation = sU_S4_GYM_101_Explain,
+};
+
+static const u8 sU_S4_GYM_102_Prompt[] = _("Q2 claims include 125 of unfavorable\ndevelopment on Q1. The CFO says Q2 trend\njumped. Best critique?");
+static const u8 sU_S4_GYM_102_Choice0[] = _("Agree: Q2 trend is up");
+static const u8 sU_S4_GYM_102_Choice1[] = _("Restate Q1 in the ledger");
+static const u8 sU_S4_GYM_102_Choice2[] = _("Ignore development");
+static const u8 sU_S4_GYM_102_Choice3[] = _("That is prior-period effect; compare\nactuarial-view Q2 claims");
+static const u8 sU_S4_GYM_102_Explain[] = _("The accounting view mixes in prior periods.\nTrend should be read by date of service.\nExam answer: Separate prior-period\ndevelopment from current-period claims\nbefore reading trend.");
+static const struct QuizQuestion sU_S4_GYM_102 = {
+    .prompt = sU_S4_GYM_102_Prompt,
+    .choices = { sU_S4_GYM_102_Choice0, sU_S4_GYM_102_Choice1, sU_S4_GYM_102_Choice2, sU_S4_GYM_102_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 42,
+    .explanation = sU_S4_GYM_102_Explain,
+};
+
+static const u8 sU_S4_GYM_103_Prompt[] = _("Memo: statutory and GAAP surplus must match\nbecause UCL is the same on both bases. Best\ncritique?");
+static const u8 sU_S4_GYM_103_Choice0[] = _("GAAP has no UCL");
+static const u8 sU_S4_GYM_103_Choice1[] = _("Other items differ: DAC, nonadmitted assets,\nreinsurance, ASO fees");
+static const u8 sU_S4_GYM_103_Choice2[] = _("Correct as written");
+static const u8 sU_S4_GYM_103_Choice3[] = _("Only taxes differ");
+static const u8 sU_S4_GYM_103_Explain[] = _("UCL rarely differs, but many other items do.\nExam answer: SAP vs GAAP differences include\nDAC, nonadmitted assets, reinsurance\npresentation, PDR grouping, ASO fees.");
+static const struct QuizQuestion sU_S4_GYM_103 = {
+    .prompt = sU_S4_GYM_103_Prompt,
+    .choices = { sU_S4_GYM_103_Choice0, sU_S4_GYM_103_Choice1, sU_S4_GYM_103_Choice2, sU_S4_GYM_103_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 45,
+    .explanation = sU_S4_GYM_103_Explain,
+};
+
+static const u8 sU_S4_GYM_104_Prompt[] = _("A plan books reserves below the midpoint\nwith a 2% margin and no claim adjustment\nexpense. Best move?");
+static const u8 sU_S4_GYM_104_Choice0[] = _("Raise only next year");
+static const u8 sU_S4_GYM_104_Choice1[] = _("Push for a CAE provision; else a qualified\nor inadequate opinion");
+static const u8 sU_S4_GYM_104_Choice2[] = _("Sign: 2% covers CAE");
+static const u8 sU_S4_GYM_104_Choice3[] = _("Sign and stay quiet");
+static const u8 sU_S4_GYM_104_Explain[] = _("CAE needs its own provision. If management\nwill not book it, the opinion must say so.\nExam answer: Options: persuade management,\nqualified opinion, or inadequate-reserve\nopinion.");
+static const struct QuizQuestion sU_S4_GYM_104 = {
+    .prompt = sU_S4_GYM_104_Prompt,
+    .choices = { sU_S4_GYM_104_Choice0, sU_S4_GYM_104_Choice1, sU_S4_GYM_104_Choice2, sU_S4_GYM_104_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 46,
+    .explanation = sU_S4_GYM_104_Explain,
+};
+
+static const u8 sU_S4_MID_A1_Prompt[] = _("Game Corner Health, Q1. Paid claims 8.0M;\nUCL rose from 3.0M to 3.4M. (a) Claims\nexpense?");
+static const u8 sU_S4_MID_A1_Choice0[] = _("7.6M");
+static const u8 sU_S4_MID_A1_Choice1[] = _("8.0M");
+static const u8 sU_S4_MID_A1_Choice2[] = _("8.4M");
+static const u8 sU_S4_MID_A1_Choice3[] = _("11.4M");
+static const u8 sU_S4_MID_A1_Explain[] = _("8.0 + 3.4 - 3.0 = 8.4M.");
+static const struct QuizQuestion sU_S4_MID_A1 = {
+    .prompt = sU_S4_MID_A1_Prompt,
+    .choices = { sU_S4_MID_A1_Choice0, sU_S4_MID_A1_Choice1, sU_S4_MID_A1_Choice2, sU_S4_MID_A1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 38,
+    .explanation = sU_S4_MID_A1_Explain,
+};
+
+static const u8 sU_S4_MID_A2_Prompt[] = _("Game Corner Health (b): Q1 premium 10.0M.\nRisk adjustment payable for the year 2.0M,\naccrued pro rata. Q1 earned premium?");
+static const u8 sU_S4_MID_A2_Choice0[] = _("8.0M");
+static const u8 sU_S4_MID_A2_Choice1[] = _("9.5M");
+static const u8 sU_S4_MID_A2_Choice2[] = _("10.0M");
+static const u8 sU_S4_MID_A2_Choice3[] = _("10.5M");
+static const u8 sU_S4_MID_A2_Explain[] = _("Q1 share of the payable: 2.0M / 4 = 0.5M,\nwhich reduces premium: 9.5M.");
+static const struct QuizQuestion sU_S4_MID_A2 = {
+    .prompt = sU_S4_MID_A2_Prompt,
+    .choices = { sU_S4_MID_A2_Choice0, sU_S4_MID_A2_Choice1, sU_S4_MID_A2_Choice2, sU_S4_MID_A2_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 41,
+    .explanation = sU_S4_MID_A2_Explain,
+};
+
+static const u8 sU_S4_MID_A3_Prompt[] = _("Game Corner Health (c): Q1 loss ratio from\n(a) and (b)?");
+static const u8 sU_S4_MID_A3_Choice0[] = _("84.0%");
+static const u8 sU_S4_MID_A3_Choice1[] = _("88.4%");
+static const u8 sU_S4_MID_A3_Choice2[] = _("89.5%");
+static const u8 sU_S4_MID_A3_Choice3[] = _("95.0%");
+static const u8 sU_S4_MID_A3_Explain[] = _("8.4 / 9.5 = 88.4%. Premium is net of the\nrisk adjustment accrual.");
+static const struct QuizQuestion sU_S4_MID_A3 = {
+    .prompt = sU_S4_MID_A3_Prompt,
+    .choices = { sU_S4_MID_A3_Choice0, sU_S4_MID_A3_Choice1, sU_S4_MID_A3_Choice2, sU_S4_MID_A3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 41,
+    .explanation = sU_S4_MID_A3_Explain,
+};
+
+static const u8 sU_S4_MID_B1_Prompt[] = _("Hideout Mutual cedes 50% quota share. Gross\npremium 20M, gross incurred claims 16M. (a)\nNet incurred claims?");
+static const u8 sU_S4_MID_B1_Choice0[] = _("4M");
+static const u8 sU_S4_MID_B1_Choice1[] = _("8M");
+static const u8 sU_S4_MID_B1_Choice2[] = _("12M");
+static const u8 sU_S4_MID_B1_Choice3[] = _("16M");
+static const u8 sU_S4_MID_B1_Explain[] = _("Net = gross - ceded = 16 - 8 = 8M.");
+static const struct QuizQuestion sU_S4_MID_B1 = {
+    .prompt = sU_S4_MID_B1_Prompt,
+    .choices = { sU_S4_MID_B1_Choice0, sU_S4_MID_B1_Choice1, sU_S4_MID_B1_Choice2, sU_S4_MID_B1_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 40,
+    .explanation = sU_S4_MID_B1_Explain,
+};
+
+static const u8 sU_S4_MID_B2_Prompt[] = _("Hideout Mutual (b): ceded reserves are 3M.\nWhere do they show?");
+static const u8 sU_S4_MID_B2_Choice0[] = _("Both: 3M asset");
+static const u8 sU_S4_MID_B2_Choice1[] = _("Both: netted");
+static const u8 sU_S4_MID_B2_Choice2[] = _("Only in footnotes");
+static const u8 sU_S4_MID_B2_Choice3[] = _("GAAP: 3M asset. Statutory: netted against\nreserves");
+static const u8 sU_S4_MID_B2_Explain[] = _("GAAP grosses up (FAS 113); SAP nets (SSAP\n61R). Exam answer: Reserve credit: GAAP\nasset, SAP contra-liability.");
+static const struct QuizQuestion sU_S4_MID_B2 = {
+    .prompt = sU_S4_MID_B2_Prompt,
+    .choices = { sU_S4_MID_B2_Choice0, sU_S4_MID_B2_Choice1, sU_S4_MID_B2_Choice2, sU_S4_MID_B2_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 40,
+    .explanation = sU_S4_MID_B2_Explain,
+};
+
+static const u8 sU_S4_MID_B3_Prompt[] = _("Hideout Mutual (c): the reinsurer can never\nlose more than its fee. Under GAAP:");
+static const u8 sU_S4_MID_B3_Choice0[] = _("Ignore the treaty");
+static const u8 sU_S4_MID_B3_Choice1[] = _("No risk transfer: use deposit accounting");
+static const u8 sU_S4_MID_B3_Choice2[] = _("Normal reinsurance accounting");
+static const u8 sU_S4_MID_B3_Choice3[] = _("Book it as capitation");
+static const u8 sU_S4_MID_B3_Explain[] = _("Reinsurance accounting needs a reasonable\nchance of significant loss to the reinsurer.\nExam answer: Without risk transfer, use\ndeposit accounting.");
+static const struct QuizQuestion sU_S4_MID_B3 = {
+    .prompt = sU_S4_MID_B3_Prompt,
+    .choices = { sU_S4_MID_B3_Choice0, sU_S4_MID_B3_Choice1, sU_S4_MID_B3_Choice2, sU_S4_MID_B3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 40,
+    .explanation = sU_S4_MID_B3_Explain,
+};
+
+static const u8 sU_S4_MID_C1_Prompt[] = _("Rocket Holdings files statutory statements\nfor its HMO. (a) Which blank?");
+static const u8 sU_S4_MID_C1_Choice0[] = _("Yellow");
+static const u8 sU_S4_MID_C1_Choice1[] = _("Form 10-K");
+static const u8 sU_S4_MID_C1_Choice2[] = _("Orange");
+static const u8 sU_S4_MID_C1_Choice3[] = _("Blue");
+static const u8 sU_S4_MID_C1_Explain[] = _("Mostly medical business files the Orange\n(health) blank. Exam answer: Health\nstatement test: predominantly medical\nwriters file the Orange Blank.");
+static const struct QuizQuestion sU_S4_MID_C1 = {
+    .prompt = sU_S4_MID_C1_Prompt,
+    .choices = { sU_S4_MID_C1_Choice0, sU_S4_MID_C1_Choice1, sU_S4_MID_C1_Choice2, sU_S4_MID_C1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 43,
+    .explanation = sU_S4_MID_C1_Explain,
+};
+
+static const u8 sU_S4_MID_C2_Prompt[] = _("Rocket Holdings (b): best-estimate UCL\n100M; it books a 5% margin for adverse\ndeviation. Recorded UCL?");
+static const u8 sU_S4_MID_C2_Choice0[] = _("95M");
+static const u8 sU_S4_MID_C2_Choice1[] = _("100M");
+static const u8 sU_S4_MID_C2_Choice2[] = _("105M");
+static const u8 sU_S4_MID_C2_Choice3[] = _("150M");
+static const u8 sU_S4_MID_C2_Explain[] = _("100 x 1.05 = 105M.");
+static const struct QuizQuestion sU_S4_MID_C2 = {
+    .prompt = sU_S4_MID_C2_Prompt,
+    .choices = { sU_S4_MID_C2_Choice0, sU_S4_MID_C2_Choice1, sU_S4_MID_C2_Choice2, sU_S4_MID_C2_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 42,
+    .explanation = sU_S4_MID_C2_Explain,
+};
+
+static const u8 sU_S4_MID_C3_Prompt[] = _("Rocket Holdings (c): next year the prior UCL\ndevelops 6M favorable and the 5M margin is\nset up again. Run-rate effect to remove?");
+static const u8 sU_S4_MID_C3_Choice0[] = _("1M");
+static const u8 sU_S4_MID_C3_Choice1[] = _("5M");
+static const u8 sU_S4_MID_C3_Choice2[] = _("6M");
+static const u8 sU_S4_MID_C3_Choice3[] = _("11M");
+static const u8 sU_S4_MID_C3_Explain[] = _("Only development beyond the re-established\nmargin: 6 - 5 = 1M.");
+static const struct QuizQuestion sU_S4_MID_C3 = {
+    .prompt = sU_S4_MID_C3_Prompt,
+    .choices = { sU_S4_MID_C3_Choice0, sU_S4_MID_C3_Choice1, sU_S4_MID_C3_Choice2, sU_S4_MID_C3_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 42,
+    .explanation = sU_S4_MID_C3_Explain,
+};
+
+static const u8 sU_S4_MID_C4_Prompt[] = _("Rocket Holdings (d): its reserves are 20%\nabove the high end of the range. Opinion\nsays good and sufficient. Concern?");
+static const u8 sU_S4_MID_C4_Choice0[] = _("Switch to GAAP");
+static const u8 sU_S4_MID_C4_Choice1[] = _("Good historically means not excessive:\nreword or discuss margin");
+static const u8 sU_S4_MID_C4_Choice2[] = _("None: more is safer");
+static const u8 sU_S4_MID_C4_Choice3[] = _("Reserves are inadequate");
+static const u8 sU_S4_MID_C4_Explain[] = _("Over-reserving moves earnings and can be\nseen as hiding money. Exam answer: Good =\nnot excessive; sufficient = adequate with\nmargin.");
+static const struct QuizQuestion sU_S4_MID_C4 = {
+    .prompt = sU_S4_MID_C4_Prompt,
+    .choices = { sU_S4_MID_C4_Choice0, sU_S4_MID_C4_Choice1, sU_S4_MID_C4_Choice2, sU_S4_MID_C4_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 46,
+    .explanation = sU_S4_MID_C4_Explain,
+};
+
+static const u8 sU_S4_MID_C5_Prompt[] = _("Rocket Holdings (e): state examiners ask the\nappointed actuary for support. Under ASOP 21\nthe actuary should:");
+static const u8 sU_S4_MID_C5_Choice0[] = _("Refuse: memos are private");
+static const u8 sU_S4_MID_C5_Choice1[] = _("Send only the opinion");
+static const u8 sU_S4_MID_C5_Choice2[] = _("Let management answer");
+static const u8 sU_S4_MID_C5_Choice3[] = _("Respond within scope, explain data, methods,\ncontrols, risks");
+static const u8 sU_S4_MID_C5_Explain[] = _("Be responsive, prefer written requests in\nscope, and keep confidential data under\nPrecept 9. Exam answer: Responding actuary:\nresponsive, within scope, ready to discuss\ndata, methods, controls, risks.");
+static const struct QuizQuestion sU_S4_MID_C5 = {
+    .prompt = sU_S4_MID_C5_Prompt,
+    .choices = { sU_S4_MID_C5_Choice0, sU_S4_MID_C5_Choice1, sU_S4_MID_C5_Choice2, sU_S4_MID_C5_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 6,
+    .topicId = 47,
+    .explanation = sU_S4_MID_C5_Explain,
+};
+
 static const struct QuizQuestion *const sPool_S1_wild[] = {
     &sU_S1_RES_001,
     &sU_S1_RES_011,
@@ -4316,6 +5461,78 @@ static const struct QuizQuestion *const sPool_S3_gym[] = {
     &sU_S3_GYM_110,
 };
 
+static const struct QuizQuestion *const sPool_S4_wild[] = {
+    &sU_S4_FS_001,
+    &sU_S4_FS_002,
+    &sU_S4_FS_003,
+    &sU_S4_FS_004,
+    &sU_S4_FS_005,
+    &sU_S4_FS_006,
+    &sU_S4_FS_007,
+    &sU_S4_FS_008,
+    &sU_S4_FS_009,
+    &sU_S4_FS_010,
+    &sU_S4_FS_011,
+    &sU_S4_FS_012,
+    &sU_S4_FS_013,
+    &sU_S4_FS_014,
+    &sU_S4_FS_015,
+    &sU_S4_FS_016,
+    &sU_S4_FS_017,
+    &sU_S4_FS_018,
+    &sU_S4_FS_019,
+    &sU_S4_FS_020,
+    &sU_S4_FS_021,
+    &sU_S4_FS_022,
+    &sU_S4_FS_023,
+    &sU_S4_FS_024,
+};
+
+static const struct QuizQuestion *const sPool_S4_trainer[] = {
+    &sU_S4_FS_101,
+    &sU_S4_FS_102,
+    &sU_S4_FS_103,
+    &sU_S4_FS_104,
+    &sU_S4_FS_105,
+    &sU_S4_FS_106,
+    &sU_S4_FS_107,
+    &sU_S4_FS_108,
+    &sU_S4_FS_109,
+    &sU_S4_FS_110,
+    &sU_S4_FS_111,
+    &sU_S4_FS_112,
+    &sU_S4_FS_113,
+    &sU_S4_FS_114,
+    &sU_S4_FS_115,
+    &sU_S4_FS_116,
+    &sU_S4_FS_117,
+    &sU_S4_FS_118,
+    &sU_S4_FS_119,
+    &sU_S4_FS_120,
+    &sU_S4_FS_121,
+    &sU_S4_FS_122,
+    &sU_S4_FS_123,
+    &sU_S4_FS_124,
+    &sU_S4_FS_125,
+    &sU_S4_FS_126,
+    &sU_S4_FS_127,
+    &sU_S4_FS_128,
+    &sU_S4_FS_129,
+    &sU_S4_FS_130,
+    &sU_S4_FS_131,
+    &sU_S4_FS_132,
+    &sU_S4_FS_133,
+    &sU_S4_FS_134,
+    &sU_S4_FS_135,
+};
+
+static const struct QuizQuestion *const sPool_S4_gym[] = {
+    &sU_S4_GYM_101,
+    &sU_S4_GYM_102,
+    &sU_S4_GYM_103,
+    &sU_S4_GYM_104,
+};
+
 static const struct QuizQuestion *const sPool_S9_wild[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -4370,7 +5587,7 @@ const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER
     [1] = { { sPool_S1_wild, 21 }, { sPool_S1_trainer, 28 }, { sPool_S1_gym, 17 } },
     [2] = { { sPool_S2_wild, 21 }, { sPool_S2_trainer, 30 }, { sPool_S2_gym, 7 } },
     [3] = { { sPool_S3_wild, 24 }, { sPool_S3_trainer, 35 }, { sPool_S3_gym, 10 } },
-    [4] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
+    [4] = { { sPool_S4_wild, 24 }, { sPool_S4_trainer, 35 }, { sPool_S4_gym, 4 } },
     [5] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [6] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [7] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
@@ -4446,6 +5663,36 @@ const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] 
     [1] = { sScenarios_S1, 2 },
     [2] = { sScenarios_S2, 2 },
     [3] = { sScenarios_S3, 3 },
+};
+
+static const struct QuizQuestion *const sMidterm_S4_0[] = {  // Midterm A Game Corner Health
+    &sU_S4_MID_A1,
+    &sU_S4_MID_A2,
+    &sU_S4_MID_A3,
+};
+
+static const struct QuizQuestion *const sMidterm_S4_1[] = {  // Midterm B Hideout Mutual
+    &sU_S4_MID_B1,
+    &sU_S4_MID_B2,
+    &sU_S4_MID_B3,
+};
+
+static const struct QuizQuestion *const sMidterm_S4_2[] = {  // Midterm C Rocket Holdings
+    &sU_S4_MID_C1,
+    &sU_S4_MID_C2,
+    &sU_S4_MID_C3,
+    &sU_S4_MID_C4,
+    &sU_S4_MID_C5,
+};
+
+static const struct Quiz201UScenario sMidterms_S4[] = {
+    { sMidterm_S4_0, 3 },
+    { sMidterm_S4_1, 3 },
+    { sMidterm_S4_2, 5 },
+};
+
+const struct Quiz201UScenarioSet gQuiz201UMidterms[QUIZ_201U_NUM_SECTIONS + 1] = {
+    [4] = { sMidterms_S4, 3 },
 };
 
 static const struct QuizQuestion *const sBankQuestions_SPECIES_PIDGEY[] = {
@@ -4617,6 +5864,62 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_RATICATE[] = {
 };
 static const struct QuizBank sBank_SPECIES_RATICATE = { sBankQuestions_SPECIES_RATICATE, 3 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NIDORAN_F[] = {
+    &sU_S4_FS_001,
+    &sU_S4_FS_002,
+    &sU_S4_FS_003,
+};
+static const struct QuizBank sBank_SPECIES_NIDORAN_F = { sBankQuestions_SPECIES_NIDORAN_F, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NIDORAN_M[] = {
+    &sU_S4_FS_004,
+    &sU_S4_FS_005,
+    &sU_S4_FS_006,
+};
+static const struct QuizBank sBank_SPECIES_NIDORAN_M = { sBankQuestions_SPECIES_NIDORAN_M, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_FEAROW[] = {
+    &sU_S4_FS_007,
+    &sU_S4_FS_008,
+    &sU_S4_FS_009,
+};
+static const struct QuizBank sBank_SPECIES_FEAROW = { sBankQuestions_SPECIES_FEAROW, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VOLTORB[] = {
+    &sU_S4_FS_010,
+    &sU_S4_FS_011,
+    &sU_S4_FS_012,
+};
+static const struct QuizBank sBank_SPECIES_VOLTORB = { sBankQuestions_SPECIES_VOLTORB, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MACHOP[] = {
+    &sU_S4_FS_013,
+    &sU_S4_FS_014,
+    &sU_S4_FS_015,
+};
+static const struct QuizBank sBank_SPECIES_MACHOP = { sBankQuestions_SPECIES_MACHOP, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ONIX[] = {
+    &sU_S4_FS_016,
+    &sU_S4_FS_017,
+    &sU_S4_FS_018,
+};
+static const struct QuizBank sBank_SPECIES_ONIX = { sBankQuestions_SPECIES_ONIX, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_KADABRA[] = {
+    &sU_S4_FS_019,
+    &sU_S4_FS_020,
+    &sU_S4_FS_021,
+};
+static const struct QuizBank sBank_SPECIES_KADABRA = { sBankQuestions_SPECIES_KADABRA, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PERSIAN[] = {
+    &sU_S4_FS_022,
+    &sU_S4_FS_023,
+    &sU_S4_FS_024,
+};
+static const struct QuizBank sBank_SPECIES_PERSIAN = { sBankQuestions_SPECIES_PERSIAN, 3 };
+
 static const struct QuizQuestion *const sBankQuestions_SPECIES_JIGGLYPUFF[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -4694,6 +5997,22 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_DROWZEE;
     case SPECIES_RATICATE:
         return &sBank_SPECIES_RATICATE;
+    case SPECIES_NIDORAN_F:
+        return &sBank_SPECIES_NIDORAN_F;
+    case SPECIES_NIDORAN_M:
+        return &sBank_SPECIES_NIDORAN_M;
+    case SPECIES_FEAROW:
+        return &sBank_SPECIES_FEAROW;
+    case SPECIES_VOLTORB:
+        return &sBank_SPECIES_VOLTORB;
+    case SPECIES_MACHOP:
+        return &sBank_SPECIES_MACHOP;
+    case SPECIES_ONIX:
+        return &sBank_SPECIES_ONIX;
+    case SPECIES_KADABRA:
+        return &sBank_SPECIES_KADABRA;
+    case SPECIES_PERSIAN:
+        return &sBank_SPECIES_PERSIAN;
     case SPECIES_JIGGLYPUFF:
         return &sBank_SPECIES_JIGGLYPUFF;
     case SPECIES_SANDSHREW:

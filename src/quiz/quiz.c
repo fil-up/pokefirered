@@ -934,7 +934,9 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
                 if (trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER && section <= QUIZ_201U_NUM_SECTIONS)
                 {
-                    const struct Quiz201UScenarioSet *set = &gQuiz201UScenarios[section];
+                    const struct Quiz201UScenarioSet *set = Quiz_IsMidtermBoss(gTrainerBattleOpponent_A)
+                                                          ? &gQuiz201UMidterms[section]
+                                                          : &gQuiz201UScenarios[section];
 
                     if (sQuizState.currentEnemyPartyIndex < set->count)
                         sQuizState.scenario = &set->scenarios[sQuizState.currentEnemyPartyIndex];
