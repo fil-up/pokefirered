@@ -34,6 +34,11 @@
 // A wrong answer costs max HP / this twice over: once when the Pokemon hurts
 // itself in confusion, once when the foe's move lands.
 #define QUIZ_WRONG_ANSWER_HP_DIVISOR 8
+// In multi-question trainer fights (gyms and the League): after this many
+// wrong answers in a row the foe's trainer uses a FULL RESTORE instead of
+// attacking, which wipes the progress on the current Pokemon. 0 turns it off.
+#define QUIZ_FULL_RESTORE_WRONG_STREAK 2
+
 #define QUIZ_FOE_HIT_HP_DIVISOR      8
 
 // Emulator speed is stored in tenths: 10 = 1.0x, 23 = 2.3x.

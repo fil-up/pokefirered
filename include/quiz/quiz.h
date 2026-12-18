@@ -96,5 +96,7 @@ void Quiz_SetTimedOut(void);
 // Progress of the current target toward being knocked out or caught:
 // `done` correct answers out of `total`. Used to size each hit.
 void Quiz_GetHitProgress(u8 *done, u8 *total);
+u8 Quiz_GetWrongStreak(void);
+void Quiz_ResetCurrentPokemonProgress(void);
 
 #endif // GUARD_QUIZ_H

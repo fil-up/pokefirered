@@ -234,6 +234,7 @@ extern const u8 BattleScript_QuizAttackTwoTurn[];
 extern const u8 BattleScript_QuizWrongAnswer[];
 extern const u8 BattleScript_QuizTimeUp[];
 extern const u8 BattleScript_QuizSkipTurn[];
+extern const u8 BattleScript_QuizFoeFullRestore[];
 extern const u8 BattleScript_BattleTowerTrainerBattleWon[];
 
 extern const u8 *const gBattleScriptsForMoveEffects[];

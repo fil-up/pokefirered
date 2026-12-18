@@ -93,6 +93,7 @@ struct QuizState
     u8 displayMode;           // 0 = command menu (question), 1 = move selection (answers), 2 = explanation
     u8 shuffleMap[4];         // Maps display position to actual choice index for answer randomization
     bool8 lastAnswerCorrect;  // Header for the explanation screen: "Correct!" or "Incorrect."
+    u8 wrongStreak;           // Wrong answers in a row in trainer multi-question mode
 };
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
@@ -962,6 +963,7 @@ void Quiz_ResetBattleState(void)
     sQuizState.isGymLeader = FALSE;
     sQuizState.isTrainerBattle = FALSE;
     sQuizState.legendaryCapture = FALSE;
+    sQuizState.wrongStreak = 0;
     sQuizState.gymQuestionsRequired = 0;
     sQuizState.gymQuestionsAnswered = 0;
     sQuizState.gymPoolCount = 0;
@@ -1185,6 +1187,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         {
             // Trainer multi-question mode: track correct answers
             sQuizState.gymQuestionsAnswered++;
+            sQuizState.wrongStreak = 0;
             
             if (sQuizState.gymQuestionsAnswered >= sQuizState.gymQuestionsRequired)
             {
@@ -1278,6 +1281,8 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             else
             {
                 sQuizState.turnResult = QUIZ_TURN_GYM_WRONG;
+                if (sQuizState.wrongStreak < 255)
+                    sQuizState.wrongStreak++;
                 // Select a new question for the next turn so player doesn't see the same one
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
                 sQuizState.lastHoverIndex = 0xFF;
@@ -1345,6 +1350,20 @@ u16 Quiz_GetCurrentQuestionLength(void)
 void Quiz_SetTimedOut(void)
 {
     sQuizState.turnResult = QUIZ_TURN_TIMEOUT;
+}
+
+// Wrong answers in a row in trainer multi-question mode
+u8 Quiz_GetWrongStreak(void)
+{
+    return sQuizState.wrongStreak;
+}
+
+// The foe's trainer used a FULL RESTORE: the questions already answered for
+// this Pokemon have to be earned again.
+void Quiz_ResetCurrentPokemonProgress(void)
+{
+    sQuizState.gymQuestionsAnswered = 0;
+    sQuizState.wrongStreak = 0;
 }
 
 void Quiz_GetHitProgress(u8 *done, u8 *total)

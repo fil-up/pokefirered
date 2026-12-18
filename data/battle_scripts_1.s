@@ -4448,3 +4448,18 @@ BattleScript_QuizTimeUp::
 @ The foe only attacks after a wrong answer. Otherwise its turn passes.
 BattleScript_QuizSkipTurn::
 	end
+
+@ Wrong answers in a row in a gym: the foe's trainer uses a FULL RESTORE
+@ instead of attacking. gBattleMoveDamage holds the (negative) amount healed.
+BattleScript_QuizFoeFullRestore::
+	printstring STRINGID_EMPTYSTRING3
+	pause B_WAIT_TIME_MED
+	playse SE_USE_ITEM
+	printstring STRINGID_TRAINER1USEDITEM
+	waitmessage B_WAIT_TIME_LONG
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	printstring STRINGID_PKMNSITEMRESTOREDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+	end

@@ -15,6 +15,7 @@
 #include "constants/hold_effects.h"
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
+#include "constants/items.h"
 #include "constants/pokemon.h"
 
 static EWRAM_DATA bool8 sShowExplanation = FALSE;
@@ -506,6 +507,22 @@ static u16 PickFoeAttackMove(u16 move)
     return candidates[Random() % count];
 }
 
+// Wrong answers in a row in a multi-question trainer fight: the trainer heals
+// its Pokemon, but only when there is progress to wipe out.
+static bool8 ShouldFoeUseFullRestore(void)
+{
+    if (QUIZ_FULL_RESTORE_WRONG_STREAK == 0)
+        return FALSE;
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || !Quiz_IsGymLeaderMode())
+        return FALSE;
+    if (Quiz_GetWrongStreak() < QUIZ_FULL_RESTORE_WRONG_STREAK)
+        return FALSE;
+    if (gBattleMons[gBattlerAttacker].hp == 0
+     || gBattleMons[gBattlerAttacker].hp >= gBattleMons[gBattlerAttacker].maxHP)
+        return FALSE;
+    return TRUE;
+}
+
 static void OverrideFoeMoveScript(void)
 {
     u8 target = GetDefaultMoveTarget(gBattlerAttacker);
@@ -514,7 +531,22 @@ static void OverrideFoeMoveScript(void)
     sFoeHitOwedTo = 0;
     gBattlescriptCurrInstr = BattleScript_QuizSkipTurn;
 
-    if (owedTo == 0 || gCurrentMove == MOVE_NONE)
+    if (owedTo == 0)
+        return;
+
+    if (ShouldFoeUseFullRestore())
+    {
+        // The item takes the foe's turn, as it would in a normal battle
+        gLastUsedItem = ITEM_FULL_RESTORE;
+        gBattleScripting.battler = gBattlerAttacker;  // named in "...restored health!"
+        gMoveResultFlags = 0;
+        gBattleMoveDamage = (s32)gBattleMons[gBattlerAttacker].hp - gBattleMons[gBattlerAttacker].maxHP;
+        Quiz_ResetCurrentPokemonProgress();
+        gBattlescriptCurrInstr = BattleScript_QuizFoeFullRestore;
+        return;
+    }
+
+    if (gCurrentMove == MOVE_NONE)
         return;
     if (target >= gBattlersCount || GetBattlerSide(target) != B_SIDE_PLAYER)
         return;
