@@ -111,6 +111,7 @@ Text is wrapped by real pixel width using the small font's width table in `src/t
 - **Trainers** on a section's maps: the section's trainer tier, drawn without repeats in a battle.
 - **Gym trainers**: the loose gym-tier questions first, then the trainer tier.
 - **Gym leader**: scenario 1 for the first Pokemon, scenario 2 for the second, and so on. A part only moves on with a right answer; a FULL RESTORE sends the scenario back to part (a). If the parts run out, or a Pokemon has no scenario, questions come from the gym pool.
+- **Elite Four (mock exam)**: each member asks the gym-tier questions of two sections (Lorelei 1-2, Bruno 3-4, Agatha 5-6, Lance 7-8), then the trainer tier of those sections if a long fight runs out. The Champion mixes the gym tier of all eight, and the Champion's last party Pokemon asks the final gym scenario of the player's weakest section on GRADES (`gQuizCategorySections` maps categories to sections).
 
 ### config_201u.json
 

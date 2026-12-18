@@ -231,6 +231,8 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         'extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];',
         'extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];',
         'extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];',
+        '// Gym section (1-8) each category belongs to',
+        'extern const u8 gQuizCategorySections[QUIZ_CATEGORY_COUNT];',
         '',
         f'#define QUIZ_201U_NUM_SECTIONS {NUM_SECTIONS}',
         '// Pools 1-8 are the gym sections. Higher numbers are areas: a few maps',
@@ -298,6 +300,8 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         c.append(f'static const u8 sTopicName_{i}[] = _("{escape_string(t["name"], apply_word_wrap=False)}");')
     c += ['', 'const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {']
     c += [f'    sCategoryName_{i},' for i in range(len(blocks))]
+    c += ['};', '', 'const u8 gQuizCategorySections[QUIZ_CATEGORY_COUNT] = {']
+    c += [f'    {int(b["section"])},  // {b["name"]}' for b in blocks]
     c += ['};', '', 'const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {']
     c += [f'    sTopicName_{i},' for i in range(len(topics))]
     c += ['};', '', 'const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {']

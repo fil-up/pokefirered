@@ -125,6 +125,19 @@ const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_9,
 };
 
+const u8 gQuizCategorySections[QUIZ_CATEGORY_COUNT] = {
+    1,  // 1 Reserving 101
+    1,  // 1 Flow of Funds
+    2,  // 2 Reserving calc
+    3,  // 3 Beyond IBNR
+    4,  // 4 Financial statements
+    4,  // 4 RBC and reinsurance
+    5,  // 5 Medicare
+    6,  // 6 Regulation
+    7,  // 7 Medicaid
+    8,  // 8 ACA
+};
+
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_0,
     sTopicName_1,

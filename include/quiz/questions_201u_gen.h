@@ -13,6 +13,8 @@
 extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
 extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];
 extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];
+// Gym section (1-8) each category belongs to
+extern const u8 gQuizCategorySections[QUIZ_CATEGORY_COUNT];
 
 #define QUIZ_201U_NUM_SECTIONS 8
 // Pools 1-8 are the gym sections. Higher numbers are areas: a few maps
