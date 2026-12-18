@@ -453,4 +453,5 @@ gSpecials::
 	def_special LoopWingFlapSound
 	def_special CreateEnemyEventMon
 	def_special ShowLesson
+	def_special QuizGym_DoEntryWarp
 gSpecialsEnd::

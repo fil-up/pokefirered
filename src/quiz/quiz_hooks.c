@@ -6,6 +6,9 @@
 #include "quiz/quiz.h"
 #include "quiz/quiz_hooks.h"
 #include "quiz/move_rules.h"
+#include "quiz/gym_lock.h"
+#include "fieldmap.h"
+#include "constants/hold_effects.h"
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
 
@@ -542,4 +545,56 @@ void QuizHooks_GetMasteryProgress(u8 *mastered, u8 *total)
 u8 QuizHooks_GetEncounterType(void)
 {
     return Quiz_GetEncounterType();
+}
+
+// ============================================
+// Gym challenge hooks (lock-in, no healing)
+// ============================================
+
+bool8 QuizHooks_TryBlockWarp(s8 warpEventId)
+{
+    if (warpEventId < 0)
+        return FALSE;
+    return QuizGym_TryBlockExitWarp(&gMapHeader.events->warps[warpEventId]);
+}
+
+bool8 QuizHooks_TryConfirmDoorWarp(s8 warpEventId)
+{
+    if (warpEventId < 0)
+        return FALSE;
+    return QuizGym_TryConfirmEntryWarp(&gMapHeader.events->warps[warpEventId]);
+}
+
+bool8 QuizHooks_IsHealingBlocked(void)
+{
+    return QuizGym_IsPlayerLockedIn();
+}
+
+static const u8 sText_NoHealingInGym[] = _("No healing in a GYM challenge!\nBeat the GYM LEADER first.{PAUSE_UNTIL_PRESS}");
+
+const u8 *QuizHooks_GetHealingBlockedText(void)
+{
+    return sText_NoHealingInGym;
+}
+
+// Held items that restore HP do nothing while the player is locked in a gym.
+u8 QuizHooks_FilterHoldEffect(u8 holdEffect)
+{
+    if (!QuizGym_IsPlayerLockedIn())
+        return holdEffect;
+
+    switch (holdEffect)
+    {
+    case HOLD_EFFECT_RESTORE_HP:
+    case HOLD_EFFECT_LEFTOVERS:
+    case HOLD_EFFECT_SHELL_BELL:
+    case HOLD_EFFECT_CONFUSE_SPICY:
+    case HOLD_EFFECT_CONFUSE_DRY:
+    case HOLD_EFFECT_CONFUSE_SWEET:
+    case HOLD_EFFECT_CONFUSE_BITTER:
+    case HOLD_EFFECT_CONFUSE_SOUR:
+        return HOLD_EFFECT_NONE;
+    default:
+        return holdEffect;
+    }
 }

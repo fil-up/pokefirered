@@ -15,6 +15,7 @@
 #include "text_window.h"
 #include "quiz/quiz.h"
 #include "quiz/trainer_scaling.h"
+#include "quiz/gym_lock.h"
 #include "quiz/questions_gen.h"
 #include "quiz/route_completion.h"
 #include "constants/maps.h"
@@ -254,18 +255,7 @@ static u8 Quiz_BuildFullPool(void)
 // Get gym ID (1-8) from gym map ID, returns 0 if not a gym
 static u8 Quiz_GetGymIdFromMap(u16 mapId)
 {
-    switch (mapId)
-    {
-    case MAP_PEWTER_CITY_GYM:     return 1;
-    case MAP_CERULEAN_CITY_GYM:   return 2;
-    case MAP_VERMILION_CITY_GYM:  return 3;
-    case MAP_CELADON_CITY_GYM:    return 4;
-    case MAP_FUCHSIA_CITY_GYM:    return 5;
-    case MAP_SAFFRON_CITY_GYM:    return 6;
-    case MAP_CINNABAR_ISLAND_GYM: return 7;
-    case MAP_VIRIDIAN_CITY_GYM:   return 8;
-    default:                      return 0;
-    }
+    return QuizGym_GetGymIdForMap(mapId);
 }
 
 static u8 Quiz_GetTrainerPoolType(u8 trainerClass)
@@ -298,6 +288,11 @@ static const struct QuizQuestion *Quiz_SelectGymPoolQuestion(void)
     u8 index;
     const struct QuizQuestion *selected;
     
+    // Refill from every bank when the pool is empty: either the gym pool has no
+    // content yet, or a long fight used every question. A fight must never run
+    // out of questions, because the player could not deal damage any more.
+    if (sQuizState.gymPoolCount == 0)
+        sQuizState.gymPoolCount = Quiz_BuildFullPool();
     if (sQuizState.gymPoolCount == 0)
         return NULL;
     
@@ -344,48 +339,14 @@ static u8 Quiz_CountEnemyPartySize(void)
 
 static u8 Quiz_GetTrainerQuestionsRequired(u16 species, enum QuizTrainerTier trainerTier, bool8 isLastPokemon, u8 trainerClass)
 {
-    u8 requiredQuestions;
-    u8 evolutionStage;
-    u8 lineLength;
+    // Wild legendaries keep their long capture quiz.
+    if (sQuizState.legendaryCapture)
+        return QUIZ_QUESTIONS_LEGENDARY;
 
-    if (Quiz_IsLegendarySpecies(species))
-        return 10;
-
-    switch (trainerTier)
-    {
-    case QUIZ_TRAINER_TIER_GYM_TRAINER:
-        requiredQuestions = 2;
-        break;
-    case QUIZ_TRAINER_TIER_GYM_LEADER:
-    case QUIZ_TRAINER_TIER_RIVAL_BOSS:
-    case QUIZ_TRAINER_TIER_SPECIAL:
-        requiredQuestions = 5;
-        break;
-    case QUIZ_TRAINER_TIER_REGULAR:
-    default:
-        requiredQuestions = 1;
-        break;
-    }
-
-    evolutionStage = Quiz_GetEvolutionStage(species);
-    requiredQuestions += evolutionStage;
-
-    lineLength = Quiz_GetEvolutionLineLength(species);
-    if (lineLength == 1)
-        requiredQuestions += 2;
-    else if (lineLength == 2)
-        requiredQuestions += 1;
-
-    if (isLastPokemon && trainerTier != QUIZ_TRAINER_TIER_REGULAR)
-        requiredQuestions += 2;
-
-    // Elite Four and Champion bonuses
-    if (trainerClass == TRAINER_CLASS_ELITE_FOUR)
-        requiredQuestions += 3;
-    else if (trainerClass == TRAINER_CLASS_CHAMPION)
-        requiredQuestions += 5;
-
-    return requiredQuestions;
+    // Phase 16: flat counts per tier (trainers 1, gyms more). The old
+    // evolution-stage and line-length bonuses are gone.
+    (void)species;
+    return Quiz_GetQuestionsPerPokemon(trainerTier, trainerClass, isLastPokemon);
 }
 
 // ============================================
@@ -779,7 +740,9 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
         if (sQuizState.gymQuestionsRequired > 1)
         {
-            u16 currentMapId = (mapGroup << 8) | mapNum;
+            // Trainer battles are initialised without a map (0, 0), so read the
+            // player's real location. Gym pools and the gym tier depend on it.
+            u16 currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
             u8 gymId;
             
             sQuizState.isGymLeader = TRUE;
@@ -857,7 +820,7 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
         // Single-question trainer battle - use species bank (Phase 15)
         {
-            sQuizState.currentMapId = (mapGroup << 8) | mapNum;
+            sQuizState.currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
             sQuizState.currentSection = Quiz_GetCurrentSection();
             
             // Phase 15: Use species bank directly
@@ -1066,6 +1029,17 @@ void Quiz_GetMasteryProgress(u8 *mastered, u8 *total)
         return;
     }
     
+    // Trainer battles ask one question per Pokemon, so progress through the
+    // fight is simply how many of the trainer's Pokemon are down.
+    if (sQuizState.isTrainerBattle)
+    {
+        if (mastered != NULL)
+            *mastered = sQuizState.currentEnemyPartyIndex;
+        if (total != NULL)
+            *total = Quiz_CountEnemyPartySize();
+        return;
+    }
+
     // Get bank count for this species
     bank = Quiz_GetBank(sQuizState.currentSpecies);
     if (bank != NULL)
@@ -1261,8 +1235,10 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         // Wrong answer
         if (sQuizState.isGymLeader)
         {
-            // Trainer multi-question mode: wrong answer - attack fails and streak resets
-            sQuizState.gymQuestionsAnswered = 0;
+            // Trainer multi-question mode: wrong answer - the attack fails and the
+            // foe hits back. Progress on this Pokemon is kept unless the tunable says otherwise.
+            if (QUIZ_WRONG_ANSWER_RESETS_PROGRESS || sQuizState.legendaryCapture)
+                sQuizState.gymQuestionsAnswered = 0;
             if (sQuizState.legendaryCapture)
             {
                 // Wild legendary: wrong answer causes flee
@@ -1282,6 +1258,12 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             // Capture mode: fail, flee
             sQuizState.turnResult = QUIZ_TURN_CAPTURE_FAIL;
             // State remains CAPTURE_PENDING (we don't change it)
+        }
+        else if (sQuizState.isTrainerBattle)
+        {
+            // Trainer battle (one question per Pokemon): the foe hits back and the
+            // same question comes round again. Wild mastery is not touched.
+            sQuizState.turnResult = QUIZ_TURN_WRONG;
         }
         else
         {

@@ -38,6 +38,7 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/field_weather.h"
+#include "quiz/quiz_hooks.h"
 
 static EWRAM_DATA void (*sItemUseOnFieldCB)(u8 taskId) = NULL;
 
@@ -406,14 +407,38 @@ static void DoSetUpItemUseCallback(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+// Quiz hack: healing items are refused while the player is locked in a gym.
+// Returns TRUE if it showed the refusal message and the item must not be used.
+static bool8 TryBlockHealingItem(u8 taskId)
+{
+    if (!QuizHooks_IsHealingBlocked())
+        return FALSE;
+
+    if (GetPocketByItemId(gSpecialVar_ItemId) == POCKET_BERRY_POUCH)
+    {
+        StringExpandPlaceholders(gStringVar4, QuizHooks_GetHealingBlockedText());
+        DisplayItemMessageInBerryPouch(taskId, FONT_NORMAL, gStringVar4, Task_BerryPouch_DestroyDialogueWindowAndRefreshListMenu);
+    }
+    else
+    {
+        // Healing items are only ever used from the bag (field or battle)
+        DisplayItemMessageInCurrentContext(taskId, FALSE, FONT_NORMAL, QuizHooks_GetHealingBlockedText());
+    }
+    return TRUE;
+}
+
 void FieldUseFunc_Medicine(u8 taskId)
 {
+    if (TryBlockHealingItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_Medicine;
     DoSetUpItemUseCallback(taskId);
 }
 
 void FieldUseFunc_Ether(u8 taskId)
 {
+    if (TryBlockHealingItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_TryRestorePP;
     DoSetUpItemUseCallback(taskId);
 }
@@ -426,6 +451,8 @@ void FieldUseFunc_PpUp(u8 taskId)
 
 void FieldUseFunc_RareCandy(u8 taskId)
 {
+    if (TryBlockHealingItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_RareCandy;
     DoSetUpItemUseCallback(taskId);
 }
@@ -438,6 +465,8 @@ void FieldUseFunc_EvoItem(u8 taskId)
 
 void FieldUseFunc_SacredAsh(u8 taskId)
 {
+    if (TryBlockHealingItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_SacredAsh;
     SetUpItemUseCallback(taskId);
 }
@@ -801,6 +830,8 @@ static void ItemUse_SwitchToPartyMenuInBattle(u8 taskId)
 
 void BattleUseFunc_Medicine(u8 taskId)
 {
+    if (TryBlockHealingItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_MedicineStep;
     ItemUse_SwitchToPartyMenuInBattle(taskId);
 }
@@ -814,6 +845,8 @@ static void BattleUseFunc_SacredAsh(u8 taskId)
 
 void BattleUseFunc_Ether(u8 taskId)
 {
+    if (TryBlockHealingItem(taskId))
+        return;
     gItemUseCB = ItemUseCB_TryRestorePP;
     ItemUse_SwitchToPartyMenuInBattle(taskId);
 }

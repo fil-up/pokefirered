@@ -25,6 +25,7 @@
 #include "constants/hold_effects.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_script_commands.h"
+#include "quiz/quiz_hooks.h"
 
 #define SOUND_MOVES_END 0xFFFF
 
@@ -2513,6 +2514,10 @@ u8 ItemBattleEffects(u8 caseID, u8 battlerId, bool8 moveTurn)
         atkHoldEffect = ItemId_GetHoldEffect(atkItem);
         atkHoldEffectParam = ItemId_GetHoldEffectParam(atkItem);
     }
+
+    // Quiz hack: no healing from held items while locked in a gym
+    battlerHoldEffect = QuizHooks_FilterHoldEffect(battlerHoldEffect);
+    atkHoldEffect = QuizHooks_FilterHoldEffect(atkHoldEffect);
 
     // def variables are unused
     defItem = gBattleMons[gBattlerTarget].item;

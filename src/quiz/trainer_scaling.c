@@ -226,6 +226,30 @@ enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 bat
     return QUIZ_TRAINER_TIER_REGULAR;
 }
 
+// How many questions the player must answer to knock out one opposing Pokemon.
+u8 Quiz_GetQuestionsPerPokemon(enum QuizTrainerTier trainerTier, u8 trainerClass, bool8 isLastPokemon)
+{
+    if (trainerClass == TRAINER_CLASS_CHAMPION)
+        return isLastPokemon ? QUIZ_QUESTIONS_CHAMPION_ACE : QUIZ_QUESTIONS_LEAGUE;
+
+    if (trainerClass == TRAINER_CLASS_ELITE_FOUR)
+        return QUIZ_QUESTIONS_LEAGUE;
+
+    switch (trainerTier)
+    {
+    case QUIZ_TRAINER_TIER_GYM_LEADER:
+        return isLastPokemon ? QUIZ_QUESTIONS_GYM_LEADER_ACE : QUIZ_QUESTIONS_GYM_LEADER;
+    case QUIZ_TRAINER_TIER_GYM_TRAINER:
+        return QUIZ_QUESTIONS_GYM_TRAINER;
+    case QUIZ_TRAINER_TIER_SPECIAL:
+        return QUIZ_QUESTIONS_SPECIAL;
+    case QUIZ_TRAINER_TIER_RIVAL_BOSS:
+    case QUIZ_TRAINER_TIER_REGULAR:
+    default:
+        return QUIZ_QUESTIONS_TRAINER;
+    }
+}
+
 u8 Quiz_GetEvolutionStage(u16 species)
 {
     if (!Quiz_SpeciesHasPreEvolution(species))

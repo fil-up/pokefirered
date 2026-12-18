@@ -56,4 +56,12 @@ u8 QuizHooks_GetEncounterType(void);
 // Check if current battle is a quiz battle (active and not Safari)
 bool8 QuizHooks_IsQuizBattle(void);
 
+// Gym challenge hooks (lock-in and no healing; see quiz/gym_lock.h)
+// Warp hooks return TRUE if a script took over and the engine must not warp.
+bool8 QuizHooks_TryBlockWarp(s8 warpEventId);
+bool8 QuizHooks_TryConfirmDoorWarp(s8 warpEventId);
+bool8 QuizHooks_IsHealingBlocked(void);
+const u8 *QuizHooks_GetHealingBlockedText(void);
+u8 QuizHooks_FilterHoldEffect(u8 holdEffect);
+
 #endif // GUARD_QUIZ_HOOKS_H
