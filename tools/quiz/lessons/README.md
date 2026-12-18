@@ -165,6 +165,25 @@ captain scene and its lessons would be lost.
 | S3.L09 ASOP 7 Cash Flow Analysis | Pokemon Fan Club, right rules sign | Burn Heal |
 | S3.L10 ASOP 23 and 41 | Vermilion City sign (33,6) | Escape Rope |
 
+## Where the Section 4a lessons are (Route 9 to Route 8)
+
+All are on the way from Cerulean through Rock Tunnel to Lavender and on to
+Celadon, so none can be missed.
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S4.L01 Premium Accounting | Route 9 sign (29,7) | Potion |
+| S4.L02 Claims Expense | Route 10 Pokemon Center, youngster | Poke Ball |
+| S4.L03 Expenses and ASO | Route 10 north Rock Tunnel sign (7,21) | Antidote |
+| S4.L04 Sharing the Risk | Rock Tunnel 1F sign (14,33) | Repel |
+| S4.L05 Refunds, Corridors | Route 10 south Rock Tunnel sign (15,59) | Escape Rope |
+| S4.L06 Two Views of Claims | Lavender Pokemon Center, gentleman | Super Potion |
+| S4.L07 Who Reports What | Lavender Town sign (15,11) | Great Ball |
+| S4.L08 GAAP for Insurers | Lavender Mart, balding man | Awakening |
+| S4.L09 Statutory vs GAAP | Volunteer House, fan magazine (keeps its Fame Checker entry) | Paralyze Heal |
+| S4.L10 Actuarial Opinion | Pokemon Tower sign (21,7) | Ice Heal |
+| S4.L11 ASOP 21 | Route 8 Underground Path sign (16,5) | Full Heal |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -180,10 +199,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 37 lessons
-of Sections 1 to 3 are 607 images and about 2.2 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 48 lessons
+of Sections 1 to 4a are 759 images and about 2.7 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 18.2 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 18.7 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`

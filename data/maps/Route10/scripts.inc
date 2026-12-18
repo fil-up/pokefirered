@@ -5,11 +5,33 @@ Route10_EventScript_Unused::
 	end
 
 Route10_EventScript_NorthRockTunnelSign::
-	msgbox Route10_Text_RockTunnelDetourToLavender, MSGBOX_SIGN
+	lockall
+	msgbox Route10_Text_NorthRockTunnelSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_EXPENSES_DAC_ASO
+	goto_if_eq VAR_RESULT, FALSE, Route10_EventScript_NorthRockTunnelSign_Done
+	goto_if_set FLAG_LESSON_REWARD_EXPENSES_DAC_ASO, Route10_EventScript_NorthRockTunnelSign_Done
+	msgbox Route10_Text_NorthRockTunnelSignReward
+	giveitem ITEM_ANTIDOTE
+	setflag FLAG_LESSON_REWARD_EXPENSES_DAC_ASO
+Route10_EventScript_NorthRockTunnelSign_Done::
+	releaseall
 	end
 
 Route10_EventScript_SouthRockTunnelSign::
-	msgbox Route10_Text_RockTunnel, MSGBOX_SIGN
+	lockall
+	msgbox Route10_Text_SouthRockTunnelSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_REFUNDS_CORRIDORS_MLR
+	goto_if_eq VAR_RESULT, FALSE, Route10_EventScript_SouthRockTunnelSign_Done
+	goto_if_set FLAG_LESSON_REWARD_REFUNDS_CORRIDORS_MLR, Route10_EventScript_SouthRockTunnelSign_Done
+	msgbox Route10_Text_SouthRockTunnelSignReward
+	giveitem ITEM_ESCAPE_ROPE
+	setflag FLAG_LESSON_REWARD_REFUNDS_CORRIDORS_MLR
+Route10_EventScript_SouthRockTunnelSign_Done::
+	releaseall
 	end
 
 Route10_EventScript_PowerPlantSign::

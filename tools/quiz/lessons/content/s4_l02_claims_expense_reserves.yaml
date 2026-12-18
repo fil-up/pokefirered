@@ -1,0 +1,108 @@
+# Lesson S4.L02: Claims Expense and Reserves
+# Source: GH201-400 Sec 2.3 Benefits cycle (printed pp.20-30). Syllabus LO 2a.
+id: S4_L02
+const: LESSON_CLAIMS_EXPENSE_RESERVES
+name: Claims Expense and Reserves
+section: 4
+lo: 2a
+source: GH201-400 Sec 2.3
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Claims Expense
+    subtitle: GH201-400  -  LO 2a
+    goals:
+      - {level: list, text: Name the claim liabilities}
+      - {level: calc, text: Claims expense}
+      - {level: compare, text: Medical vs LTD vs IDI}
+      - {level: calc, text: A pending reserve}
+
+  - level: list
+    type: list
+    heading: LTD claim liabilities
+    items:
+      - name: IBNR
+        note: not yet reported
+      - name: Pending
+        note: reported, not approved
+      - name: DLR
+        note: open claims, seriatim
+      - name: Accrued
+        note: part month owed
+    footer: "Medical uses one bulk *UCL* instead."
+
+  - level: describe
+    type: term
+    heading: How LTD liabilities move
+    body: "One incurral month starts as *all IBNR*."
+    bullets:
+      - "After the elimination period, pending reserves appear."
+      - "Approved claims move to DLR; released as claims end."
+
+  - level: calc
+    type: calc
+    heading: Claims expense
+    table:
+      cols: [Group medical, Amount]
+      widths: [3, 1]
+      rows:
+        - [Paid claims, "9.0M"]
+        - [UCL at start, "10.0M"]
+        - [UCL at end, "11.0M"]
+    steps:
+      - "9.0 + 11.0 - 10.0"
+    result: "Claims expense = *10.0M*"
+
+  - level: calc
+    type: calc
+    heading: Pending reserve
+    table:
+      cols: [Pending claim, Amount]
+      widths: [3, 1]
+      rows:
+        - [DLR if approved, "80K"]
+        - [Chance approved, "60%"]
+    steps:
+      - "80K x 60%"
+    result: "Pending reserve = *48K*"
+
+  - level: compare
+    type: compare
+    heading: Which reserves?
+    left:
+      title: Group medical, LTD
+      points:
+        - No pre-funding
+        - "Claim liabilities *only*"
+    right:
+      title: IDI, LTC
+      points:
+        - Level premium
+        - "Add *policy reserves*"
+    key: "IDI claims expense adds the change in policy reserves."
+
+  - level: quiz
+    type: check
+    question: "IDI: paid 5.0M, DLR up *1.0M*, policy reserves 47.0M to *47.5M*. Claims expense?"
+    options:
+      - "5.5M"
+      - "6.0M"
+      - "6.5M"
+      - "7.0M"
+    answer: 3
+    right:
+      body: "5.0 + 1.0 + 0.5 = *6.5M*."
+      exam_answer: "IDI claims expense = paid + chg DLR + chg other claim items + chg policy reserves."
+    wrong:
+      body: "Add paid, the DLR change and the policy reserve change: *6.5M*."
+
+recap:
+  type: recap
+  heading: Recap - Claims Expense
+  bullets:
+    - {level: calc, text: "Claims expense = paid + change in UCL."}
+    - {level: list, text: "LTD: IBNR, pending, DLR, accrued."}
+    - {level: calc, text: "Pending = DLR x chance of approval."}
+    - {level: compare, text: "Pre-funded products add policy reserves."}

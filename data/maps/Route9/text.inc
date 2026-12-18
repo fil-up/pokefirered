@@ -104,3 +104,13 @@ Route9_Text_RouteSign::
     .string "ROUTE 9\n"
     .string "CERULEAN CITY - ROCK TUNNEL$"
 
+
+Route9_Text_RouteSignLesson::
+    .string "ROUTE 9\n"
+    .string "CERULEAN CITY - ROCK TUNNEL\p"
+    .string "A toll notice is posted below:\n"
+    .string "PAID IS NOT THE SAME AS EARNED.$"
+
+Route9_Text_RouteSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

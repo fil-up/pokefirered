@@ -265,16 +265,27 @@
 #define FLAG_0x0D3               0x0D3
 #define FLAG_LESSON_REWARD_ASOP_23_AND_41 FLAG_0x0D3 // Quiz hack: lesson reward given
 #define FLAG_0x0D4               0x0D4
+#define FLAG_LESSON_REWARD_PREMIUM_ACCOUNTING FLAG_0x0D4 // Quiz hack: lesson reward given
 #define FLAG_0x0D5               0x0D5
+#define FLAG_LESSON_REWARD_CLAIMS_EXPENSE_RESERVES FLAG_0x0D5 // Quiz hack: lesson reward given
 #define FLAG_0x0D6               0x0D6
+#define FLAG_LESSON_REWARD_EXPENSES_DAC_ASO FLAG_0x0D6 // Quiz hack: lesson reward given
 #define FLAG_0x0D7               0x0D7
+#define FLAG_LESSON_REWARD_REINSURANCE_CAPITATION FLAG_0x0D7 // Quiz hack: lesson reward given
 #define FLAG_0x0D8               0x0D8
+#define FLAG_LESSON_REWARD_REFUNDS_CORRIDORS_MLR FLAG_0x0D8 // Quiz hack: lesson reward given
 #define FLAG_0x0D9               0x0D9
+#define FLAG_LESSON_REWARD_ACCOUNTING_VS_ACTUARIAL FLAG_0x0D9 // Quiz hack: lesson reward given
 #define FLAG_0x0DA               0x0DA
+#define FLAG_LESSON_REWARD_WHO_REPORTS_WHAT FLAG_0x0DA // Quiz hack: lesson reward given
 #define FLAG_0x0DB               0x0DB
+#define FLAG_LESSON_REWARD_GAAP_FOR_INSURERS FLAG_0x0DB // Quiz hack: lesson reward given
 #define FLAG_0x0DC               0x0DC
+#define FLAG_LESSON_REWARD_STATUTORY_VS_GAAP FLAG_0x0DC // Quiz hack: lesson reward given
 #define FLAG_0x0DD               0x0DD
+#define FLAG_LESSON_REWARD_THE_ACTUARIAL_OPINION FLAG_0x0DD // Quiz hack: lesson reward given
 #define FLAG_0x0DE               0x0DE
+#define FLAG_LESSON_REWARD_ASOP_21_AUDITORS FLAG_0x0DE // Quiz hack: lesson reward given
 #define FLAG_0x0DF               0x0DF
 #define FLAG_0x0E0               0x0E0
 #define FLAG_0x0E1               0x0E1

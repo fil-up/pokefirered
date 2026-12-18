@@ -1,0 +1,95 @@
+# Lesson S4.L09: Statutory vs GAAP
+# Source: GH201-400 Sec 6 (printed pp.112-123). Syllabus LO 2b.
+id: S4_L09
+const: LESSON_STATUTORY_VS_GAAP
+name: Statutory vs GAAP
+section: 4
+lo: 2b
+source: GH201-400 Sec 6
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Statutory vs GAAP
+    subtitle: GH201-400  -  LO 2b
+    goals:
+      - {level: list, text: Name the SAP concepts}
+      - {level: describe, text: Nonadmitted assets}
+      - {level: compare, text: Where SAP and GAAP differ}
+      - {level: trap, text: Same UCL means same surplus}
+
+  - level: list
+    type: list
+    heading: Statutory concepts
+    items:
+      - name: Conservatism
+        note: margin for policyholders
+      - name: Consistency
+        note: comparable, rule-based
+      - name: Recognition
+        note: only usable assets
+    footer: "Going concern is a *GAAP* idea."
+
+  - level: describe
+    type: term
+    heading: Nonadmitted assets
+    body: "Assets that cannot pay policyholders do not count in *surplus*."
+    bullets:
+      - "Surplus = admitted assets - liabilities."
+      - "Prepaid expenses, most intangibles: *nonadmitted*."
+
+  - level: describe
+    type: term
+    heading: Departures from SAP
+    body: "Prescribed: a *state* rule for all. Permitted: one insurer, negotiated."
+    bullets:
+      - "Disclose the effect on income and surplus."
+
+  - level: compare
+    type: compare
+    heading: Where they differ
+    left:
+      title: Statutory
+      points:
+        - "No DAC"
+        - Reserves net of reinsurance
+        - "ASO fees net of admin"
+    right:
+      title: GAAP
+      points:
+        - DAC asset
+        - Reserve credit as asset
+        - ASO fees as revenue
+    key: "the UCL itself rarely differs."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our UCL is the same on both bases, so statutory and GAAP surplus match."
+    flaw: "Many *other* items differ."
+    fix: "Check DAC, nonadmitted assets, reinsurance, PDR, *ASO fees*."
+
+  - level: quiz
+    type: check
+    question: "A state lets *one* insurer depart from NAIC SAP by agreement. That is a:"
+    options:
+      - "Prescribed practice"
+      - "Permitted practice"
+      - "GAAP override"
+      - "Interpretation"
+    answer: 2
+    right:
+      body: "Permitted: insurer-specific. Prescribed applies to *all* similar insurers."
+      exam_answer: "Permitted practice; disclose its effect on income and surplus."
+    wrong:
+      body: "One insurer, by agreement: a *permitted* practice."
+
+recap:
+  type: recap
+  heading: Recap - Statutory vs GAAP
+  bullets:
+    - {level: list, text: "Conservatism, consistency, recognition."}
+    - {level: describe, text: "Surplus = admitted assets - liabilities."}
+    - {level: compare, text: "SAP: no DAC, net reserves, ASO net."}
+    - {level: trap, text: "Same UCL does not mean same surplus."}

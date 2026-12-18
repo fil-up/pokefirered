@@ -81,3 +81,13 @@ RockTunnel_1F_Text_RouteSign::
     .string "ROCK TUNNEL\n"
     .string "CERULEAN CITY - LAVENDER TOWN$"
 
+
+RockTunnel_1F_Text_RouteSignLesson::
+    .string "ROCK TUNNEL\n"
+    .string "CERULEAN CITY - LAVENDER TOWN\p"
+    .string "Scratched into the rock: NEVER\n"
+    .string "CARRY THE WHOLE LOAD ALONE.$"
+
+RockTunnel_1F_Text_RouteSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

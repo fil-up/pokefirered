@@ -1,0 +1,103 @@
+# Lesson S4.L01: Premium Accounting
+# Source: GH201-400 Health Insurance Accounting Basics, Sec 2.1 (printed pp.10-16). Syllabus LO 2a.
+id: S4_L01
+const: LESSON_PREMIUM_ACCOUNTING
+name: Premium Accounting
+section: 4
+lo: 2a
+source: GH201-400 Sec 2.1
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Premium Accounting
+    subtitle: GH201-400  -  LO 2a
+    goals:
+      - {level: list, text: Name the premium balances}
+      - {level: calc, text: Unearned premium by month}
+      - {level: compare, text: Advance vs unearned}
+      - {level: trap, text: Cancelled after a late-pay entry}
+
+  - level: list
+    type: list
+    heading: Premium balances
+    items:
+      - name: Earned premium
+        note: revenue as covered
+      - name: Unearned premium
+        note: coverage still ahead
+      - name: Advance premium
+        note: paid before due
+      - name: Due and unpaid
+        note: due, not collected
+    footer: "Rule of thumb: premium is a *credit*."
+
+  - level: describe
+    type: term
+    heading: Three entries behind one
+    body: "Dr Cash / Cr Earned premium is really *three* entries."
+    bullets:
+      - "Coverage starts: Dr due and unpaid / Cr unearned."
+      - "Cash arrives: Dr cash / Cr due and unpaid."
+      - "Coverage given: Dr unearned / Cr *earned*."
+
+  - level: calc
+    type: calc
+    heading: Quarterly premium
+    table:
+      cols: [Quarterly mode, Amount]
+      widths: [3, 1]
+      rows:
+        - [Premium paid Jan 1, "3,000"]
+        - [UPR at Jan 31, "2,000"]
+        - [UPR at Feb 28, "1,000"]
+    steps:
+      - "3,000 x 2/3 = 2,000, then 3,000 x 1/3"
+      - "Quarter-end: *0*"
+    result: "UPR falls *1,000* a month"
+
+  - level: compare
+    type: compare
+    heading: Two liabilities
+    left:
+      title: Advance premium
+      points:
+        - "Paid *before* due"
+        - Coverage not started
+    right:
+      title: Unearned premium
+      points:
+        - "*Due*, maybe paid"
+        - Coverage period ahead
+    key: "both turn into earned premium as coverage is given."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Group X cancelled for nonpayment, but we kept its 2,000 due-and-unpaid receivable."
+    flaw: "No coverage is owed, so that premium is *not earned*."
+    fix: "Reverse it: Dr earned premium / Cr *due and unpaid*."
+
+  - level: quiz
+    type: check
+    question: "Premium of *1,000* covers the 15th to the 14th of next month. Paid on the 15th. Earned at month-end?"
+    options:
+      - "0"
+      - "500"
+      - "1,000"
+    answer: 2
+    right:
+      body: "Half the coverage month is used: *500* earned, 500 unearned."
+      exam_answer: "Dr Cash 1,000 / Cr Earned 500, Cr Unearned 500."
+    wrong:
+      body: "Half the month has passed, so *500* is earned."
+
+recap:
+  type: recap
+  heading: Recap - Premium Accounting
+  bullets:
+    - {level: list, text: "Earned, unearned, advance, due and unpaid."}
+    - {level: calc, text: "UPR = premium x unexpired share."}
+    - {level: compare, text: "Advance: before due. Unearned: due, not used."}
+    - {level: trap, text: "Cancelled: reverse the receivable."}

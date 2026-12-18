@@ -1,0 +1,93 @@
+# Lesson S4.L08: GAAP for Insurers
+# Source: GH201-400 Sec 5 (printed pp.97-111). Syllabus LO 2a, 2b.
+id: S4_L08
+const: LESSON_GAAP_FOR_INSURERS
+name: GAAP for Insurers
+section: 4
+lo: 2b
+source: GH201-400 Sec 5
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: GAAP for Insurers
+    subtitle: GH201-400  -  LO 2a, 2b
+    goals:
+      - {level: list, text: Name the ASC topics}
+      - {level: compare, text: Short vs long duration}
+      - {level: describe, text: What LDTI changed}
+      - {level: trap, text: Discounting the UCL}
+
+  - level: list
+    type: list
+    heading: ASC topics
+    items:
+      - name: ASC 944
+        note: insurance entities
+      - name: ASC 954
+        note: health care entities
+      - name: ASC 606
+        note: revenue, incl. ASO fees
+    footer: "FASB keeps the codification; ASUs amend it."
+
+  - level: describe
+    type: term
+    heading: LDTI (ASU 2018-12)
+    body: "Long-duration rules changed: no more *lock-in*."
+    bullets:
+      - "Unlock assumptions yearly; no PfAD; single-A rate via OCI."
+      - "No loss recognition test; level DAC; cohorts."
+
+  - level: describe
+    type: term
+    heading: Discounting claims
+    body: "Allowed only where pattern and amount are *fixed per claim*."
+    bullets:
+      - "So discount seriatim DLR, not bulk medical UCL."
+
+  - level: compare
+    type: compare
+    heading: Contract classes
+    left:
+      title: Short-duration
+      points:
+        - 12-month medical
+        - "UCL, *no* policy reserves"
+    right:
+      title: Long-duration
+      points:
+        - "LTC, IDI"
+        - "Policy reserves, *DAC*"
+    key: "gray areas: group LTD and life go either way."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We discounted our group medical UCL at 4% to match the DLR."
+    flaw: "Bulk UCL has no fixed *per-claim* pattern."
+    fix: "Discount *seriatim DLR* only."
+
+  - level: quiz
+    type: check
+    question: "Which is *NOT* a change made by LDTI?"
+    options:
+      - "Yearly unlocking"
+      - "Single-A discount rate"
+      - "Lock-in for life"
+      - "No loss recognition test"
+    answer: 3
+    right:
+      body: "Lock-in was the *old* FAS 60 rule that LDTI removed."
+      exam_answer: "LDTI: unlocking, no PfAD, single-A rate via OCI, cohorts, level DAC, no LRT."
+    wrong:
+      body: "LDTI *ended* lock-in. The others are LDTI changes."
+
+recap:
+  type: recap
+  heading: Recap - GAAP for Insurers
+  bullets:
+    - {level: list, text: "ASC 944 insurers, 954 health care, 606 revenue."}
+    - {level: compare, text: "Short: UCL. Long: policy reserves, DAC."}
+    - {level: describe, text: "LDTI: unlock yearly, no PfAD, no LRT."}
+    - {level: trap, text: "Discount DLR, not UCL."}

@@ -14,3 +14,13 @@ LavenderTown_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls::
     .string "wears skulls, right?\p"
     .string "People will pay a lot for one.$"
 
+
+LavenderTown_PokemonCenter_1F_Text_GentlemanLesson::
+    .string "TEAM ROCKET will do anything for\n"
+    .string "the sake of money!\p"
+    .string "Even cook the books. Do you know\n"
+    .string "who keeps the books honest?$"
+
+LavenderTown_PokemonCenter_1F_Text_GentlemanReward::
+    .string "Well said. Take this, and keep\n"
+    .string "your own books clean.$"

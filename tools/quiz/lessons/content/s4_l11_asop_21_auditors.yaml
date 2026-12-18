@@ -1,0 +1,89 @@
+# Lesson S4.L11: ASOP 21 and Auditors
+# Source: ASOP 21, Responding to or Assisting Auditors or Examiners (2016). Syllabus LO 2e.
+id: S4_L11
+const: LESSON_ASOP_21_AUDITORS
+name: ASOP 21 and Auditors
+section: 4
+lo: 2e
+source: ASOP 21
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: ASOP 21
+    subtitle: Auditors and examiners  -  LO 2e
+    goals:
+      - {level: list, text: What to be ready to discuss}
+      - {level: describe, text: Scope and exclusions}
+      - {level: compare, text: Reviewing vs responding}
+      - {level: trap, text: Hiding a relationship}
+
+  - level: list
+    type: list
+    heading: Be ready to discuss
+    items:
+      - name: Data
+        note: and its sources
+      - name: Methods
+        note: assumptions, reasons
+      - name: Models
+        note: and controls
+      - name: Risks
+        note: significant ones
+      - name: Reasoning
+        note: for conclusions
+
+  - level: describe
+    type: term
+    heading: Scope
+    body: "Financial audits, reviews and *examinations*."
+    bullets:
+      - "Not: rate filings, tax returns, Form 5500, contract audits."
+      - "Revised 2016 for Sarbanes-Oxley and risk-focused audits."
+
+  - level: compare
+    type: compare
+    heading: Two actuaries
+    left:
+      title: Reviewing
+      points:
+        - "Works for the *auditor*"
+        - Discloses relationships
+    right:
+      title: Responding
+      points:
+        - "Speaks for the *company*"
+        - Responsive, in scope
+    key: "both follow ASOP 41 and keep data confidential (Precept 9)."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "I once consulted for the insurer's affiliate, but no need to tell the auditor."
+    flaw: "ASOP 21 asks the reviewer to *disclose* it."
+    fix: "Tell the auditor or *examiner* about the relationship."
+
+  - level: quiz
+    type: check
+    question: "Which does ASOP 21 *NOT* cover?"
+    options:
+      - "Financial audits"
+      - "Rate filings"
+      - "Financial reviews"
+      - "Examinations"
+    answer: 2
+    right:
+      body: "Rate filings are *out* of scope."
+      exam_answer: "ASOP 21 excludes rate filings, tax returns, Form 5500 schedules and contract performance audits."
+    wrong:
+      body: "Audits, reviews and examinations are in; *rate filings* are out."
+
+recap:
+  type: recap
+  heading: Recap - ASOP 21
+  bullets:
+    - {level: list, text: "Data, methods, models, risks, reasoning."}
+    - {level: describe, text: "Audits, reviews, examinations only."}
+    - {level: compare, text: "Reviewing for auditor; responding for company."}
+    - {level: trap, text: "Disclose relationships."}

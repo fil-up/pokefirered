@@ -23,3 +23,13 @@ LavenderTown_Mart_Text_SoldNuggetFromMountainsFor5000::
     .string "きんのたまを　ひろい　ましてね！\p"
     .string "つかえない　しなもの　ですが\n"
     .string "うったら　なんと　5000¥でした$"
+
+LavenderTown_Mart_Text_BaldingManLesson::
+    .string "I'm searching for items that raise\n"
+    .string "the stats of POKéMON.\p"
+    .string "And for the GAAP rules that raise\n"
+    .string "an insurer's stock price!$"
+
+LavenderTown_Mart_Text_BaldingManReward::
+    .string "Sharp! Here, I bought one too\n"
+    .string "many of these.$"

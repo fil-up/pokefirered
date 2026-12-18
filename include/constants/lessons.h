@@ -41,6 +41,17 @@
 #define LESSON_ASOP_42_OTHER_LIABILITIES 34  // S3_L08: ASOP 42 Other Liabilities (ASOP 42)
 #define LESSON_ASOP_7_CASH_FLOW          35  // S3_L09: ASOP 7 Cash Flow Analysis (ASOP 7)
 #define LESSON_ASOP_23_AND_41            36  // S3_L10: ASOP 23 and 41 (ASOP 23, ASOP 41)
-#define LESSON_COUNT                     37
+#define LESSON_PREMIUM_ACCOUNTING        37  // S4_L01: Premium Accounting (GH201-400 Sec 2.1)
+#define LESSON_CLAIMS_EXPENSE_RESERVES   38  // S4_L02: Claims Expense and Reserves (GH201-400 Sec 2.3)
+#define LESSON_EXPENSES_DAC_ASO          39  // S4_L03: Expenses, DAC and ASO (GH201-400 Sec 2.4, 3.1)
+#define LESSON_REINSURANCE_CAPITATION    40  // S4_L04: Reinsurance and Capitation (GH201-400 Sec 3.4-3.7)
+#define LESSON_REFUNDS_CORRIDORS_MLR     41  // S4_L05: Refunds, Corridors and MLR (GH201-400 Sec 3.8-3.10)
+#define LESSON_ACCOUNTING_VS_ACTUARIAL   42  // S4_L06: Accounting vs Actuarial View (GH201-400 Sec 4.1, 4.5)
+#define LESSON_WHO_REPORTS_WHAT          43  // S4_L07: Who Reports What (GH201-400 Sec 4.2-4.5)
+#define LESSON_GAAP_FOR_INSURERS         44  // S4_L08: GAAP for Insurers (GH201-400 Sec 5)
+#define LESSON_STATUTORY_VS_GAAP         45  // S4_L09: Statutory vs GAAP (GH201-400 Sec 6)
+#define LESSON_THE_ACTUARIAL_OPINION     46  // S4_L10: The Actuarial Opinion (Read. Think. Write. (2004))
+#define LESSON_ASOP_21_AUDITORS          47  // S4_L11: ASOP 21 and Auditors (ASOP 21)
+#define LESSON_COUNT                     48
 
 #endif // GUARD_CONSTANTS_LESSONS_H
