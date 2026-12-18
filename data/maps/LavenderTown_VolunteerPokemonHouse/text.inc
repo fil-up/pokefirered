@@ -65,3 +65,13 @@ LavenderTown_VolunteerPokemonHouse_Text_PokemonMagazinesLineShelf::
     .string "POKéMON INSIDER…\p"
     .string "POKéMON FAN…$"
 
+
+LavenderTown_VolunteerPokemonHouse_Text_PokemonFanMagazineLesson::
+    .string "POKéMON FAN MAGAZINE\n"
+    .string "Monthly Grand Prize Drawing!\p"
+    .string "The form is gone, but the back page\n"
+    .string "compares two sets of books.$"
+
+LavenderTown_VolunteerPokemonHouse_Text_PokemonFanMagazineReward::
+    .string "A coupon is still stuck to the\n"
+    .string "page!$"

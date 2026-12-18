@@ -71,3 +71,13 @@ Route6_Text_UndergroundPathSign::
     .string "UNDERGROUND PATH\n"
     .string "CERULEAN CITY - VERMILION CITY$"
 
+
+Route6_Text_UndergroundPathSignLesson::
+    .string "UNDERGROUND PATH\n"
+    .string "CERULEAN CITY - VERMILION CITY\p"
+    .string "A flyer is taped to the post:\n"
+    .string "PAID AHEAD? IT ISN'T EARNED YET!$"
+
+Route6_Text_UndergroundPathSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

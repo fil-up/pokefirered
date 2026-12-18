@@ -18,8 +18,21 @@ ViridianCity_PokemonCenter_1F_EventScript_Boy::
 	msgbox ViridianCity_PokemonCenter_1F_Text_PokeCenterInEveryTown, MSGBOX_NPC
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox ViridianCity_PokemonCenter_1F_Text_FeelFreeToUsePC, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox ViridianCity_PokemonCenter_1F_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_BASIS_MARGIN_CONTROLS
+	goto_if_eq VAR_RESULT, FALSE, ViridianCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_BASIS_MARGIN_CONTROLS, ViridianCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	msgbox ViridianCity_PokemonCenter_1F_Text_GentlemanReward
+	giveitem ITEM_ANTIDOTE
+	setflag FLAG_LESSON_REWARD_BASIS_MARGIN_CONTROLS
+ViridianCity_PokemonCenter_1F_EventScript_Gentleman_Done::
+	release
 	end
 
 ViridianCity_PokemonCenter_1F_EventScript_Youngster::

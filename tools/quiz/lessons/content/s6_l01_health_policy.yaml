@@ -1,0 +1,94 @@
+# Lesson S6.L01: Health Policy
+# Source: GI Ch. 4 pp.39-49. Syllabus LO 3a.
+id: S6_L01
+const: LESSON_HEALTH_POLICY
+name: Health Policy
+section: 6
+lo: 3a
+source: GI Ch. 4 pp.39-49
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Health Policy
+  subtitle: GI Ch. 4  -  LO 3a
+  goals:
+  - level: list
+    text: The triple aim
+  - level: list
+    text: Six quality aims
+  - level: describe
+    text: Where waste comes from
+  - level: compare
+    text: Other systems
+- level: list
+  type: list
+  heading: The triple aim
+  items:
+  - name: Better care
+    note: for individuals
+  - name: Better health
+    note: for populations
+  - name: Lower cost
+    note: per capita
+  footer: Replaced the cost, quality, access triangle.
+- level: list
+  type: term
+  heading: Six quality aims
+  body: Care should be *safe, effective, patient-centered, timely, efficient* and *equitable*.
+  bullets:
+  - 'Measures: AHRQ, NQF, NCQA (HEDIS).'
+  - 'Never events: Medicare will not pay.'
+- level: describe
+  type: term
+  heading: Waste
+  body: About *25%* of US spending, near 1 trillion a year.
+  bullets:
+  - Fee-for-service rewards volume.
+  - Third-party payment, defensive care.
+- level: compare
+  type: compare
+  heading: Other systems
+  left:
+    title: Tax-funded
+    points:
+    - Canada, UK
+    - '*Single payer*'
+  right:
+    title: Insurance-based
+    points:
+    - 'Germany: sickness funds'
+    - 'Netherlands: *risk adj.*'
+  key: US public share is rising toward 42%.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: We spend the most on health, so our outcomes must be the best.
+  flaw: The US spends about *1.5x* the OECD share of GDP without better results.
+  fix: Judge spending by outcomes; aim for all three aims.
+- level: quiz
+  type: check
+  question: Which is NOT one of the six IOM quality aims?
+  options:
+  - Safe
+  - Timely
+  - Profitable
+  - Equitable
+  answer: 3
+  right:
+    body: Profit is not a quality aim.
+    exam_answer: 'IOM: safe, effective, patient-centered, timely, efficient, equitable.'
+  wrong:
+    body: 'The six: safe, effective, patient-centered, timely, efficient, *equitable*.'
+recap:
+  type: recap
+  heading: Recap - Health Policy
+  bullets:
+  - level: list
+    text: Better care, better health, lower cost.
+  - level: list
+    text: Safe, effective, patient-centered, timely, efficient, equitable.
+  - level: describe
+    text: FFS and third-party payment drive waste.
+  - level: compare
+    text: Single payer vs insurance-based systems.

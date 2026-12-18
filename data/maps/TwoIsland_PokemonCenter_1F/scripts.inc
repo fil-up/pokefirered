@@ -15,7 +15,19 @@ TwoIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 TwoIsland_PokemonCenter_1F_EventScript_GBAKid::
-	msgbox TwoIsland_PokemonCenter_1F_Text_HaveYouVisitedGameCorner, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox TwoIsland_PokemonCenter_1F_Text_GBAKidLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_TAXES_WAIVERS_NON_ACA
+	goto_if_eq VAR_RESULT, FALSE, TwoIsland_PokemonCenter_1F_EventScript_GBAKid_Done
+	goto_if_set FLAG_LESSON_REWARD_TAXES_WAIVERS_NON_ACA, TwoIsland_PokemonCenter_1F_EventScript_GBAKid_Done
+	msgbox TwoIsland_PokemonCenter_1F_Text_GBAKidReward
+	giveitem ITEM_PP_UP
+	setflag FLAG_LESSON_REWARD_TAXES_WAIVERS_NON_ACA
+TwoIsland_PokemonCenter_1F_EventScript_GBAKid_Done::
+	release
 	end
 
 TwoIsland_PokemonCenter_1F_EventScript_BugCatcher::

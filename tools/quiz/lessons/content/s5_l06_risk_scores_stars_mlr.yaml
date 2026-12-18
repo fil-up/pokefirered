@@ -1,0 +1,98 @@
+# Lesson S5.L06: Risk Scores, Stars and MLR
+# Source: GI Ch. 9 pp.142-143. Syllabus LO 4a.
+id: S5_L06
+const: LESSON_RISK_SCORES_STARS_MLR
+name: Risk Scores, Stars and MLR
+section: 5
+lo: 4a
+source: GI Ch. 9 pp.142-143
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Risk, Stars, MLR
+    subtitle: GI Ch. 9  -  LO 4a
+    goals:
+      - {level: describe, text: How CMS-HCC works}
+      - {level: calc, text: Risk-adjusted payment}
+      - {level: calc, text: MLR remittance}
+      - {level: trap, text: Inpatient-only coding}
+
+  - level: describe
+    type: term
+    heading: CMS-HCC
+    body: "Diagnoses from *all settings* plus demographics give a risk score that scales payment."
+    bullets:
+      - "Additive across unrelated conditions."
+      - "Hierarchies: only the worst related one."
+
+  - level: calc
+    type: calc
+    heading: Risk-adjusted pay
+    table:
+      cols: [Member, Value]
+      widths: [3, 1]
+      rows:
+        - [Base rate PMPM, "1,000"]
+        - [Risk score, "1.25"]
+    steps:
+      - "1,000 x 1.25"
+    result: "Payment = *1,250 PMPM*"
+
+  - level: list
+    type: list
+    heading: ACA changes to MA
+    items:
+      - name: Benchmarks
+        note: tied to FFS cost
+      - name: Star ratings
+        note: bonuses, rebate share
+      - name: 85% MLR
+        note: repay any shortfall
+    footer: "Under 3 stars for 3 years: contract can end."
+
+  - level: calc
+    type: calc
+    heading: MLR remittance
+    table:
+      cols: [MA plan, Amount]
+      widths: [3, 1]
+      rows:
+        - [Revenue, "100M"]
+        - [Claims + quality, "82M"]
+    steps:
+      - "MLR 82% vs 85% minimum"
+      - "3% x 100M"
+    result: "Repay *3M* to CMS"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Under PIP-DCG we just need more admissions to raise risk scores."
+    flaw: "Inpatient-only models *reward admissions*; CMS-HCC replaced it."
+    fix: "Capture all diagnoses accurately, in every setting."
+
+  - level: quiz
+    type: check
+    question: "Revenue *120M*, claims plus quality *99M*, no taxes. Remittance?"
+    options:
+      - "0"
+      - "3M"
+      - "18M"
+      - "21M"
+    answer: 2
+    right:
+      body: "Need 85% x 120 = 102M; short *3M*."
+      exam_answer: "Remittance = 85% x revenue - (claims + quality) = 3M."
+    wrong:
+      body: "85% of 120M is 102M; 102 - 99 = *3M*."
+
+recap:
+  type: recap
+  heading: Recap - Risk, Stars
+  bullets:
+    - {level: describe, text: "HCC: additive, hierarchical."}
+    - {level: calc, text: "Pay = base x risk score."}
+    - {level: list, text: "Stars: bonuses and bigger rebates."}
+    - {level: calc, text: "MLR under 85%: repay the gap."}

@@ -84,3 +84,22 @@ Route10_Text_RockTunnel::
 Route10_Text_PowerPlant::
     .string "POWER PLANT$"
 
+
+Route10_Text_NorthRockTunnelSignLesson::
+    .string "ROCK TUNNEL\n"
+    .string "Detour to LAVENDER TOWN\p"
+    .string "A hiker's note says: WHAT DID IT\n"
+    .string "COST TO GET HERE? DEFER IT?$"
+
+Route10_Text_NorthRockTunnelSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+Route10_Text_SouthRockTunnelSignLesson::
+    .string "ROCK TUNNEL\p"
+    .string "Someone added: MADE TOO MUCH?\n"
+    .string "YOU MAY OWE SOME BACK.$"
+
+Route10_Text_SouthRockTunnelSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

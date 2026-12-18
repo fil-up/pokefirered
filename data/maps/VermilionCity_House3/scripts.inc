@@ -20,5 +20,16 @@ VermilionCity_House3_EventScript_Pidgey::
 	end
 
 VermilionCity_House3_EventScript_Letter::
-	msgbox VermilionCity_House3_Text_DearPippiLetter, MSGBOX_SIGN
+	lockall
+	msgbox VermilionCity_House3_Text_LetterLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PDR_CALCULATING
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_House3_EventScript_Letter_Done
+	goto_if_set FLAG_LESSON_REWARD_PDR_CALCULATING, VermilionCity_House3_EventScript_Letter_Done
+	msgbox VermilionCity_House3_Text_LetterReward
+	giveitem ITEM_GREAT_BALL
+	setflag FLAG_LESSON_REWARD_PDR_CALCULATING
+VermilionCity_House3_EventScript_Letter_Done::
+	releaseall
 	end

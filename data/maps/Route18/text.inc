@@ -38,3 +38,13 @@ Route18_Text_CyclingRoadSign::
     .string "CYCLING ROAD\n"
     .string "No pedestrians permitted!$"
 
+
+Route18_Text_RouteSignLesson::
+    .string "ROUTE 18\n"
+    .string "CELADON CITY - FUCHSIA CITY\p"
+    .string "A clinic flyer is taped on: WHAT\n"
+    .string "DOES MEDICAID COVER?$"
+
+Route18_Text_RouteSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

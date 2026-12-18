@@ -2,11 +2,33 @@ Route13_MapScripts::
 	.byte 0
 
 Route13_EventScript_TrainerTips1::
-	msgbox Route13_Text_LookToLeftOfThatPost, MSGBOX_SIGN
+	lockall
+	msgbox Route13_Text_TrainerTips1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PARTS_A_AND_B
+	goto_if_eq VAR_RESULT, FALSE, Route13_EventScript_TrainerTips1_Done
+	goto_if_set FLAG_LESSON_REWARD_PARTS_A_AND_B, Route13_EventScript_TrainerTips1_Done
+	msgbox Route13_Text_TrainerTips1Reward
+	giveitem ITEM_POKE_BALL
+	setflag FLAG_LESSON_REWARD_PARTS_A_AND_B
+Route13_EventScript_TrainerTips1_Done::
+	releaseall
 	end
 
 Route13_EventScript_TrainerTips2::
-	msgbox Route13_Text_SelectToSwitchItems, MSGBOX_SIGN
+	lockall
+	msgbox Route13_Text_TrainerTips2Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MEDIGAP_FINANCING
+	goto_if_eq VAR_RESULT, FALSE, Route13_EventScript_TrainerTips2_Done
+	goto_if_set FLAG_LESSON_REWARD_MEDIGAP_FINANCING, Route13_EventScript_TrainerTips2_Done
+	msgbox Route13_Text_TrainerTips2Reward
+	giveitem ITEM_ANTIDOTE
+	setflag FLAG_LESSON_REWARD_MEDIGAP_FINANCING
+Route13_EventScript_TrainerTips2_Done::
+	releaseall
 	end
 
 Route13_EventScript_RouteSign::

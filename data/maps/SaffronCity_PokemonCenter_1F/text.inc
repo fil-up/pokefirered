@@ -18,3 +18,11 @@ SaffronCity_PokemonCenter_1F_Text_TeamRocketTookOff::
     .string "We can go out safely again!\l"
     .string "That's great!$"
 
+
+SaffronCity_PokemonCenter_1F_Text_GentlemanLesson::
+    .string "SILPH CO. is widely known to all.\p"
+    .string "Its insurance arm answers to the\n"
+    .string "state, not to TEAM ROCKET!$"
+
+SaffronCity_PokemonCenter_1F_Text_GentlemanReward::
+    .string "Well put! Take this.$"

@@ -1,0 +1,179 @@
+# Lesson S1.L06: Reserve Methods
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 669-678. Syllabus LO 1a, 1c.
+id: S1_L06
+const: LESSON_RESERVE_METHODS
+name: Reserve Methods
+section: 1
+lo: 1a
+source: GI Ch. 39 pp. 669-678
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Reserve Methods
+    subtitle: GI Ch. 39  -  LO 1a, 1c
+    goals:
+      - {level: list, text: Name the six reserve methods}
+      - {level: describe, text: Say what each one needs and fits}
+      - {level: compare, text: Know which ones miss IBNR}
+      - {level: calc, text: "Run factor, loss ratio, average size"}
+
+  - level: list
+    type: list
+    heading: Six ways to set a reserve
+    items:
+      - name: Factor
+        note: "% of premium"
+        detail:
+          type: term
+          heading: Factor method
+          tag: short lags
+          body: Reserve = a *percentage* of premium, set from past run-off.
+          bullets:
+            - "Group life IBNR: typically *8% to 12%* of annual in-force premium."
+            - "Plus: simple, needs little data."
+            - "Minus: assumes claim lags *stay stable*."
+      - name: Development
+        note: claim triangle
+        detail:
+          type: term
+          heading: Lag (development) method
+          tag: the workhorse
+          body: Past payment patterns by *incurral* and *payment* period project what is still to be paid.
+          bullets:
+            - "Needs: paid claims by incurral and payment period, plus premium or exposed lives."
+            - It has its own lesson in Pewter City.
+      - name: Tabular
+        note: per-claim PV
+        detail:
+          type: term
+          heading: Tabular method
+          tag: LTD
+          body: A reserve *for each claim*, from tables of expected *recovery* and *mortality*, discounted with interest.
+          bullets:
+            - Required by industry practice and regulators for group *LTD*.
+      - name: Average size
+        note: size x count
+        detail:
+          type: term
+          heading: Average size claim method
+          body: "Reported reserve = *average size* x *number of reported claims* - payments so far."
+          bullets:
+            - Works when closed claims look like a fully developed block.
+            - Not for a new block.
+            - "*IBNR* needs its own reserve."
+      - name: Loss ratio
+        note: EP x LR - paid
+        detail:
+          type: term
+          heading: Loss ratio method
+          tag: thin data
+          body: "Reserve = *earned premium* x *expected loss ratio* - paid claims."
+          bullets:
+            - The loss ratio is often the *pricing* assumption.
+            - For new blocks and months that are not credible.
+            - A good check on other methods.
+      - name: Examiner's
+        note: case by case
+        detail:
+          type: term
+          heading: Examiner's method
+          tag: case reserves
+          body: Claim staff estimate what is *left to pay* on each known claim.
+          bullets:
+            - Common for claims in *lawsuits* (involve legal).
+            - Not practical for many frequent claims.
+            - "*IBNR* needs its own reserve."
+
+  - level: compare
+    type: compare
+    heading: Does it cover IBNR?
+    left:
+      title: Whole block
+      points:
+        - Factor
+        - Development
+        - Loss ratio
+        - IBNR is *inside*
+    right:
+      title: Known claims
+      points:
+        - Average size
+        - Examiner's
+        - Add IBNR *separately*
+    key: a method built on reported claims cannot see unreported ones.
+
+  - level: calc
+    type: calc
+    heading: Factor method
+    table:
+      cols: [Year-end, In-force, Run-off]
+      rows:
+        - [Last year, "10,000", "900"]
+        - [This year, "15,000", "?"]
+    steps:
+      - "Factor: 900 / 10,000 = *9%*"
+      - "Reserve: 9% x 15,000 = *1,350*"
+    result: "Reserve = *1,350*"
+
+  - level: calc
+    type: calc
+    heading: Loss ratio method
+    table:
+      cols: [Item, Amount]
+      widths: [3, 1]
+      rows:
+        - [Earned premium, "2,000"]
+        - [Expected loss ratio, 85%]
+        - [Paid to date, "1,400"]
+    steps:
+      - "Ultimate: 2,000 x 85% = *1,700*"
+      - "Reserve: 1,700 - 1,400 = *300*"
+    result: "Reserve = *300*"
+
+  - level: calc
+    type: calc
+    heading: Average size claim method
+    table:
+      cols: [Item, Amount]
+      widths: [3, 1]
+      rows:
+        - [Average closed claim, 8]
+        - [Reported open claims, 50]
+        - [Paid on them so far, 150]
+    steps:
+      - "Expected: 8 x 50 = *400*"
+      - "Reported reserve: 400 - 150 = *250*"
+    result: "Then add *IBNR*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Our examiners set a case reserve on every open claim, so no IBNR is needed.
+    flaw: "Case reserves only cover *known* claims."
+    fix: Add IBNR, from a *loss ratio* or past IBNR counts.
+
+  - level: quiz
+    type: check
+    question: "Which method do industry practice and regulators require for *group LTD* claims?"
+    options:
+      - Development method
+      - Loss ratio method
+      - Tabular method
+      - Factor method
+    answer: 3
+    right:
+      body: LTD pays for years on one claim, so each claim gets its own *tabular* reserve.
+      exam_answer: "Tabular method: per-claim present value of future benefits using recovery, mortality and interest."
+    wrong:
+      body: "LTD needs a reserve *per claim* from recovery and mortality tables. That is the *tabular* method."
+
+recap:
+  type: recap
+  heading: Recap - Reserve Methods
+  bullets:
+    - {level: list, text: "Factor, development, tabular, average size, loss ratio, examiner's."}
+    - {level: describe, text: "LTD = tabular. New block = loss ratio."}
+    - {level: compare, text: "Average size and examiner's need IBNR added."}
+    - {level: calc, text: "Loss ratio: EP x LR - paid."}

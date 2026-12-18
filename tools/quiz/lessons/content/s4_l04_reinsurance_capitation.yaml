@@ -1,0 +1,109 @@
+# Lesson S4.L04: Reinsurance and Capitation
+# Source: GH201-400 Sec 3.4-3.7 (printed pp.49-61). Syllabus LO 2a, 2b.
+id: S4_L04
+const: LESSON_REINSURANCE_CAPITATION
+name: Reinsurance and Capitation
+section: 4
+lo: 2a
+source: GH201-400 Sec 3.4-3.7
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Sharing the Risk
+    subtitle: GH201-400  -  LO 2a, 2b
+    goals:
+      - {level: list, text: Name the risk-sharing deals}
+      - {level: calc, text: "Recoveries, gain-shares"}
+      - {level: compare, text: Ceded reserves GAAP vs SAP}
+      - {level: trap, text: A UCL on capitation}
+
+  - level: list
+    type: list
+    heading: Sharing risk
+    items:
+      - name: Quota share
+        note: fixed percent ceded
+      - name: Excess of loss
+        note: above attachment
+      - name: Capitation
+        note: fixed PMPM to provider
+      - name: Incentives
+        note: bonus, withhold, gain-share
+    footer: "Net = gross - *ceded*."
+
+  - level: calc
+    type: calc
+    heading: Excess of loss
+    table:
+      cols: [Claimant, Amount]
+      widths: [3, 1]
+      rows:
+        - [Attachment point, "500K"]
+        - [Claims, "700K"]
+    steps:
+      - "700K - 500K"
+    result: "Recovery = *200K*"
+
+  - level: calc
+    type: calc
+    heading: Gain-share
+    table:
+      cols: [Provider group, Amount]
+      widths: [3, 1]
+      rows:
+        - [Target loss ratio, "80%"]
+        - [Actual loss ratio, "78%"]
+        - [Share, "50%"]
+        - [Premium, "20M"]
+    steps:
+      - "50% x 2% x 20M"
+      - "Accrue *pro rata* through the year"
+    result: "Bonus = *200K*"
+
+  - level: compare
+    type: compare
+    heading: Ceded reserves
+    left:
+      title: GAAP
+      points:
+        - "Shown as an *asset*"
+        - Balance sheet grossed up
+    right:
+      title: Statutory
+      points:
+        - "*Netted* against reserves"
+        - SSAP 61R
+    key: "both need real risk transfer, or use deposit accounting."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We set up a UCL for services under our global capitation contract."
+    flaw: "Capitation is paid whatever the use, so *no UCL*."
+    fix: "Expense capitation *as paid*; accrue only special items."
+
+  - level: quiz
+    type: check
+    question: "Expected provider incentive for the year is *1.0M*. Accrual after three months?"
+    options:
+      - "0"
+      - "83K"
+      - "250K"
+      - "1.0M"
+    answer: 3
+    right:
+      body: "Pro rata: 3/12 x 1.0M = *250K*, as claims expense."
+      exam_answer: "Provider incentive liability accrues pro rata: Dr incentive expense 250K / Cr liability."
+    wrong:
+      body: "Accrue the elapsed share: 3/12 x 1.0M = *250K*."
+
+recap:
+  type: recap
+  heading: Recap - Reinsurance, Capitation
+  bullets:
+    - {level: calc, text: "XOL recovery = claims above attachment."}
+    - {level: calc, text: "Gain-share = share x LR gap x premium."}
+    - {level: compare, text: "Ceded reserves: GAAP asset, SAP net."}
+    - {level: trap, text: "Capitation: expense as paid, no UCL."}

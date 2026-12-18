@@ -7,7 +7,18 @@ RockTunnel_1F_OnTransition::
 	end
 
 RockTunnel_1F_EventScript_RouteSign::
-	msgbox RockTunnel_1F_Text_RouteSign, MSGBOX_SIGN
+	lockall
+	msgbox RockTunnel_1F_Text_RouteSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_REINSURANCE_CAPITATION
+	goto_if_eq VAR_RESULT, FALSE, RockTunnel_1F_EventScript_RouteSign_Done
+	goto_if_set FLAG_LESSON_REWARD_REINSURANCE_CAPITATION, RockTunnel_1F_EventScript_RouteSign_Done
+	msgbox RockTunnel_1F_Text_RouteSignReward
+	giveitem ITEM_REPEL
+	setflag FLAG_LESSON_REWARD_REINSURANCE_CAPITATION
+RockTunnel_1F_EventScript_RouteSign_Done::
+	releaseall
 	end
 
 RockTunnel_1F_EventScript_Lenny::

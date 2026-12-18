@@ -1,0 +1,125 @@
+# Lesson S2.L01: Claim Triangles
+# Source: GH201-100 Health Reserves (study note), printed pp. 8, 11, 26-28 (Exhibits 1-2). Syllabus LO 1c, 1e.
+id: S2_L01
+const: LESSON_CLAIM_TRIANGLES
+name: Claim Triangles
+section: 2
+lo: 1c
+source: Health Reserves pp. 26-28
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Claim Triangles
+    subtitle: Health Reserves Exh. 1-2  -  LO 1c, 1e
+    goals:
+      - {level: list, text: Name what a triangle needs}
+      - {level: calc, text: Turn increments into a running total}
+      - {level: compare, text: Incremental vs cumulative}
+      - {level: trap, text: "Catch a paid that isn't paid"}
+
+  - level: list
+    type: list
+    heading: When development works
+    items:
+      - name: Dates recorded
+        note: incurred and paid
+      - name: Steady lags
+        note: fairly consistent
+      - name: Short incurral
+        note: vs the run-out
+        detail:
+          type: term
+          heading: Short incurral periods
+          body: Group claims into *months* (or quarters), short next to how long they take to pay.
+          bullets:
+            - A year-long cell would mix early and late claims.
+            - Medical runs out in months, so months work.
+      - name: Enough volume
+        note: credible cells
+      - name: Exposure
+        note: premium or members
+
+  - level: describe
+    type: term
+    heading: Reading the triangle
+    tag: Exhibit 1
+    body: Rows are *incurred months*. Columns are *lags*, months from incurral to payment.
+    bullets:
+      - "Lag = payment month - incurred month."
+      - "Lag 0 = paid in the month it was incurred."
+      - Newer rows are shorter. Their future is the reserve.
+    example: "A March claim paid in May sits at lag 2."
+
+  - level: describe
+    type: term
+    heading: How much history
+    tag: 24 months
+    body: About *24 months* of incurral rows for medical completion factors.
+    bullets:
+      - Companies keep *48 to 60 months* to study trend.
+      - Track membership or premium for each row too.
+
+  - level: compare
+    type: compare
+    heading: Incremental vs cumulative
+    left:
+      title: Incremental
+      points:
+        - Paid *in* that lag
+        - Rises then falls
+        - Exhibit 1
+    right:
+      title: Cumulative
+      points:
+        - Paid *through* that lag
+        - Only goes up
+        - Exhibit 2
+    key: factors are built from the cumulative triangle.
+
+  - level: calc
+    type: calc
+    heading: Cumulate a row
+    table:
+      cols: [Lag, Incremental, Cumulative]
+      rows:
+        - ["0", "200", "200"]
+        - ["1", "400", "600"]
+        - ["2", "160", "760"]
+        - ["3", "40", "800"]
+    steps:
+      - "Add each lag to the total so far"
+      - "200 + 400 + 160 + 40 = *800*"
+    result: "January ultimate = *800*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Our extract counts held checks as paid. Close enough to the ledger.
+    flaw: "Held checks are *not paid*, so unpaid is *understated*."
+    fix: Agree on what paid means and *reconcile* to the ledger.
+
+  - level: quiz
+    type: check
+    question: "January incremental paid: lag 0 *200*, lag 1 *400*, lag 2 *160*. Cumulative at lag 2?"
+    options:
+      - "160"
+      - "560"
+      - "600"
+      - "760"
+    answer: 4
+    right:
+      body: "200 + 400 + 160 = *760*. Cumulative adds every lag so far."
+      exam_answer: "Cumulative paid (lag 2) = sum of lags 0 to 2 = 760."
+    wrong:
+      body: "Cumulative is the *running total*: 200 + 400 + 160 = *760*."
+
+recap:
+  type: recap
+  heading: Recap - Claim Triangles
+  bullets:
+    - {level: list, text: "Dates, steady lags, short cells, volume, exposure."}
+    - {level: describe, text: "Rows = incurred month. Columns = lag."}
+    - {level: calc, text: "Cumulative = running total of increments."}
+    - {level: trap, text: "Reconcile paid to the ledger first."}

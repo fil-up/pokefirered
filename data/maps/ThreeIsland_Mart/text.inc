@@ -15,3 +15,11 @@ ThreeIsland_Mart_Text_BikersWereAboutToTrashMart::
     .string "this POKéMON MART.\p"
     .string "Am I glad they decided to leave!$"
 
+
+ThreeIsland_Mart_Text_BugCatcherLesson::
+    .string "I sometimes buy medicine here.\p"
+    .string "My mom's bronze plan is free, but\n"
+    .string "gold costs less than silver. Why?$"
+
+ThreeIsland_Mart_Text_BugCatcherReward::
+    .string "That makes sense! Take this.$"

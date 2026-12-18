@@ -48,6 +48,16 @@ MtMoon_1F_EventScript_BaldingMan::
 	faceplayer
 	famechecker FAMECHECKER_BROCK, 4
 	msgbox MtMoon_1F_Text_BrockHelpsExcavateFossils
+	msgbox MtMoon_1F_Text_BaldingManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_AVERAGING_FACTORS
+	goto_if_eq VAR_RESULT, FALSE, MtMoon_1F_EventScript_BaldingMan_Done
+	goto_if_set FLAG_LESSON_REWARD_AVERAGING_FACTORS, MtMoon_1F_EventScript_BaldingMan_Done
+	msgbox MtMoon_1F_Text_BaldingManReward
+	giveitem ITEM_REPEL
+	setflag FLAG_LESSON_REWARD_AVERAGING_FACTORS
+MtMoon_1F_EventScript_BaldingMan_Done::
 	release
 	end
 

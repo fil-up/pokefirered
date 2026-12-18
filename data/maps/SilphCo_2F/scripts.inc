@@ -12,7 +12,18 @@ SilphCo_2F_EventScript_ThunderWaveTutor::
 	end
 
 SilphCo_2F_EventScript_FloorSign::
-	msgbox SilphCo_2F_Text_FloorSign, MSGBOX_SIGN
+	lockall
+	msgbox SilphCo_2F_Text_FloorSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_DRUG_PATENTS_ABUSES
+	goto_if_eq VAR_RESULT, FALSE, SilphCo_2F_EventScript_FloorSign_Done
+	goto_if_set FLAG_LESSON_REWARD_DRUG_PATENTS_ABUSES, SilphCo_2F_EventScript_FloorSign_Done
+	msgbox SilphCo_2F_Text_FloorSignReward
+	giveitem ITEM_SUPER_REPEL
+	setflag FLAG_LESSON_REWARD_DRUG_PATENTS_ABUSES
+SilphCo_2F_EventScript_FloorSign_Done::
+	releaseall
 	end
 
 SilphCo_2F_EventScript_Connor::

@@ -1,0 +1,103 @@
+# Lesson S7.L04: Managed Care
+# Source: GH201-406 pp.7-8, 16-17; GI Ch. 9 pp.146-147. Syllabus LO 4b.
+id: S7_L04
+const: LESSON_MANAGED_CARE_PAY
+name: Managed Care
+section: 7
+lo: 4b
+source: GH201-406 pp.7-8, 16-17; GI Ch. 9 pp.146-147
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: Managed Care
+  subtitle: GH201-406, GI Ch. 9  -  LO 4b
+  goals:
+  - level: list
+    text: Why states use MCOs
+  - level: compare
+    text: Extras vs substitutes
+  - level: compare
+    text: Two provider payments
+  - level: trap
+    text: Pricing extras
+- level: list
+  type: list
+  heading: Why MCOs
+  items:
+  - name: Budget
+    note: predictable cost
+  - name: Care
+    note: coordination
+  - name: Access
+    note: networks
+  - name: Quality
+    note: accountability
+  footer: About 82% of members are in managed care.
+- level: compare
+  type: compare
+  heading: Extras
+  left:
+    title: Value-added
+    points:
+    - MCO pays
+    - '*Not in rates*'
+  right:
+    title: In-lieu-of
+    points:
+    - Cheaper substitute
+    - '*In rates*'
+  key: 'ILOS example: short IMD stay.'
+- level: compare
+  type: compare
+  heading: Provider pay
+  left:
+    title: Directed (SDP)
+    points:
+    - State tells MCO
+    - '*Via capitation*'
+  right:
+    title: Supplemental
+    points:
+    - State pays
+    - '*Via FFS*'
+  key: 'SDP rules: 42 CFR 438.6(c).'
+- level: describe
+  type: term
+  heading: Low fees
+  body: FFS Medicaid pays in full at *low rates*, which limits access.
+  bullets:
+  - MCO capitation must beat FFS cost.
+  - States carve some services out.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Put our free gym passes into the capitation rate.
+  flaw: 'Gym passes are *value-added*: the MCO pays.'
+  fix: Only state plan services and ILOS go in rates.
+- level: quiz
+  type: check
+  question: 'The state tells MCOs to pay rural hospitals 10% more. This is a:'
+  options:
+  - Value-added benefit
+  - Carve-out
+  - Supplemental payment
+  - State directed payment
+  answer: 4
+  right:
+    body: 'Paid through MCOs: a *state directed payment*.'
+    exam_answer: SDPs pass through MCO capitation; supplemental payments are FFS.
+  wrong:
+    body: State-required MCO payments are *SDPs*.
+recap:
+  type: recap
+  heading: Recap - Managed Care
+  bullets:
+  - level: list
+    text: Budget, care, access, quality.
+  - level: compare
+    text: VAB outside rates; ILOS inside.
+  - level: compare
+    text: SDP via MCO; supplemental FFS.
+  - level: trap
+    text: Extras are MCO money.

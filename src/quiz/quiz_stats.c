@@ -1,5 +1,5 @@
 #include "global.h"
-#include "quiz/questions_gen.h"
+#include "quiz/questions_201u_gen.h"
 #include "quiz/quiz_stats.h"
 
 STATIC_ASSERT(QUIZ_TOPIC_COUNT <= QUIZ_STATS_MAX_TOPICS, QuizStatsTooManyTopics);

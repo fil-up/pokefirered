@@ -1,0 +1,104 @@
+# Lesson S8.L07: Subsidy Math
+# Source: GH201-405 pp.3-8. Syllabus LO 4c.
+id: S8_L07
+const: LESSON_SUBSIDY_MATH
+name: Subsidy Math
+section: 8
+lo: 4c
+source: GH201-405 pp.3-8
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: Subsidy Math
+  subtitle: GH201-405  -  LO 4c
+  goals:
+  - level: calc
+    text: Subsidy and net premium
+  - level: describe
+    text: Lower rates, higher net
+  - level: describe
+    text: Competition
+  - level: trap
+    text: Age effect
+- level: calc
+  type: calc
+  heading: Subsidy
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Income
+      - 48,000
+    - - Contribution
+      - 7.5%
+    - - Benchmark
+      - '350'
+  steps:
+  - 48,000 x 7.5% / 12 = 300
+  - 350 - 300
+  result: Subsidy = *50*
+- level: describe
+  type: term
+  heading: Lower gross rates
+  body: A 10% cut lowers the subsidy *more* than a cheap plan premium.
+  bullets:
+  - 'Below benchmark: net rises.'
+  - 'Above benchmark: net falls.'
+- level: describe
+  type: term
+  heading: Competition
+  body: A new cheap silver lowers the *second-lowest silver*, so every subsidy shrinks.
+  bullets:
+  - 'Existing plans: net rises.'
+  - 'Invasive entrant: Lionfish.'
+- level: compare
+  type: compare
+  heading: Age effect
+  left:
+    title: Age 24
+    points:
+    - Bronze 270
+    - Net *220*
+  right:
+    title: Age 64
+    points:
+    - Bronze 810
+    - Net *60*
+  key: Subsidy scales 3:1; contribution does not.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: More insurers means subsidized members will pay less.
+  flaw: More insurers *lower the benchmark*, cutting subsidies.
+  fix: Net premiums on existing plans go up.
+- level: quiz
+  type: check
+  question: Contribution 300; benchmark at age 64 is 1,050; bronze costs 810. Net bronze premium?
+  options:
+  - '0'
+  - '60'
+  - '510'
+  - '750'
+  answer: 2
+  right:
+    body: Subsidy 750; 810 - 750 = *60*.
+    exam_answer: Subsidy = benchmark - contribution; net = max(0, premium - subsidy).
+  wrong:
+    body: Subsidy 750, so net is *60*.
+recap:
+  type: recap
+  heading: Recap - Subsidy Math
+  bullets:
+  - level: calc
+    text: Subsidy = benchmark - contribution.
+  - level: describe
+    text: Rate cuts can raise net.
+  - level: describe
+    text: Competition shrinks subsidies.
+  - level: trap
+    text: Older subsidized pay less.

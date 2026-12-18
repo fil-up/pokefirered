@@ -16,3 +16,15 @@ ViridianCity_PokemonCenter_1F_Text_PokeCentersHealMons::
     .string "They make all POKéMON completely\n"
     .string "healthy.$"
 
+
+ViridianCity_PokemonCenter_1F_Text_GentlemanLesson::
+    .string "I audit claim reserves for a living.\p"
+    .string "Two actuaries, same claims,\n"
+    .string "two different reserves. Why?\p"
+    .string "Basis, margin and controls.\n"
+    .string "Here, have a look.$"
+
+ViridianCity_PokemonCenter_1F_Text_GentlemanReward::
+    .string "Well done! A margin for the forest\n"
+    .string "ahead wouldn't hurt either.\p"
+    .string "Take this.$"

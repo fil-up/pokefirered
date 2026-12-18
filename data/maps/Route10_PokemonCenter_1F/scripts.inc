@@ -26,7 +26,19 @@ Route10_PokemonCenter_1F_EventScript_Gentleman::
 	end
 
 Route10_PokemonCenter_1F_EventScript_Youngster::
-	msgbox Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox Route10_PokemonCenter_1F_Text_YoungsterLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_CLAIMS_EXPENSE_RESERVES
+	goto_if_eq VAR_RESULT, FALSE, Route10_PokemonCenter_1F_EventScript_Youngster_Done
+	goto_if_set FLAG_LESSON_REWARD_CLAIMS_EXPENSE_RESERVES, Route10_PokemonCenter_1F_EventScript_Youngster_Done
+	msgbox Route10_PokemonCenter_1F_Text_YoungsterReward
+	giveitem ITEM_POKE_BALL
+	setflag FLAG_LESSON_REWARD_CLAIMS_EXPENSE_RESERVES
+Route10_PokemonCenter_1F_EventScript_Youngster_Done::
+	release
 	end
 
 Route10_PokemonCenter_1F_EventScript_Aide::

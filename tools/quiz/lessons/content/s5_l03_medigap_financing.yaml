@@ -1,0 +1,103 @@
+# Lesson S5.L03: Medigap and Financing
+# Source: GI Ch. 9 pp.137-139. Syllabus LO 4a.
+id: S5_L03
+const: LESSON_MEDIGAP_FINANCING
+name: Medigap and Financing
+section: 5
+lo: 4a
+source: GI Ch. 9 pp.137-139
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Medigap, Funding
+    subtitle: GI Ch. 9  -  LO 4a
+    goals:
+      - {level: describe, text: What Medigap does}
+      - {level: compare, text: HI vs SMI trust funds}
+      - {level: calc, text: HI payroll tax}
+      - {level: trap, text: Part B going broke}
+
+  - level: describe
+    type: term
+    heading: Medigap
+    body: "Private, *standardized* plans A to N that fill original Medicare cost sharing."
+    bullets:
+      - "Only for people in original Medicare."
+      - "Cannot be sold with Medicare Advantage."
+
+  - level: compare
+    type: compare
+    heading: Trust funds
+    left:
+      title: HI (Part A)
+      points:
+        - "*Payroll tax*"
+        - Can run dry
+    right:
+      title: SMI (B, D)
+      points:
+        - "*General revenue*"
+        - Plus premiums
+    key: "SMI is reset yearly; HI was projected to run out in 2026."
+
+  - level: calc
+    type: calc
+    heading: HI payroll tax
+    table:
+      cols: [Worker, Amount]
+      widths: [3, 1]
+      rows:
+        - [Wages, "250K"]
+        - [Rate, "2.9%"]
+        - [Extra above 200K, "0.9%"]
+    steps:
+      - "2.9% x 250K = 7.25K"
+      - "0.9% x 50K = 0.45K"
+    result: "HI tax = *7.70K*, no cap"
+
+  - level: list
+    type: list
+    heading: Solvency levers
+    items:
+      - name: Raise taxes
+        note: or premiums
+      - name: Cut benefits
+        note: or raise cost sharing
+      - name: Eligibility age
+        note: raise it
+      - name: Pay providers
+        note: less, or smarter
+    footer: "The Trustees report to Congress each year."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Part B will go broke in 2026, just like the HI trust fund."
+    flaw: "SMI is *reset yearly* from general revenue and premiums."
+    fix: "Only HI depends on payroll tax and can be exhausted."
+
+  - level: quiz
+    type: check
+    question: "A member in a *Medicare Advantage* plan wants a Medigap policy. Allowed?"
+    options:
+      - "Yes, any plan"
+      - "Yes, plan N only"
+      - "No: Medigap is for original Medicare"
+      - "Only if over 75"
+    answer: 3
+    right:
+      body: "Medigap fills *original Medicare* gaps; MA already replaces A and B."
+      exam_answer: "Medigap cannot be sold to someone enrolled in Medicare Advantage."
+    wrong:
+      body: "Medigap is for *original Medicare* only."
+
+recap:
+  type: recap
+  heading: Recap - Medigap, Funding
+  bullets:
+    - {level: describe, text: "Medigap: plans A-N, original Medicare."}
+    - {level: compare, text: "HI payroll tax; SMI revenue + premiums."}
+    - {level: calc, text: "HI tax 2.9% + 0.9% above threshold."}
+    - {level: trap, text: "SMI cannot run dry like HI."}

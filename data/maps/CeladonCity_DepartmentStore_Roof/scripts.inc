@@ -190,7 +190,19 @@ CeladonCity_DepartmentStore_Roof_EventScript_NotThirstyAfterAll::
 	end
 
 CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM::
-	msgbox CeladonCity_DepartmentStore_Roof_Text_MySisterIsImmature, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox CeladonCity_DepartmentStore_Roof_Text_CooltrainerMLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RBC_RATIO_SHORTCUTS
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM_Done
+	goto_if_set FLAG_LESSON_REWARD_RBC_RATIO_SHORTCUTS, CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM_Done
+	msgbox CeladonCity_DepartmentStore_Roof_Text_CooltrainerMReward
+	giveitem ITEM_GREAT_BALL
+	setflag FLAG_LESSON_REWARD_RBC_RATIO_SHORTCUTS
+CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM_Done::
+	release
 	end
 
 CeladonCity_DepartmentStore_Roof_EventScript_FloorSign::

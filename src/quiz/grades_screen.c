@@ -10,9 +10,10 @@
 #include "graphics.h"
 #include "field_fadetransition.h"
 #include "constants/songs.h"
-#include "quiz/questions_gen.h"
+#include "quiz/questions_201u_gen.h"
 #include "quiz/quiz_stats.h"
 #include "quiz/grades_screen.h"
+#include "quiz/grades_map.h"
 
 // GRADES screen (START menu).
 //
@@ -22,7 +23,8 @@
 //   The two lines at the bottom spell out the highlighted row.
 //
 //   Up/Down move, A opens a category, Left/Right flip between categories,
-//   B goes back and leaves.
+//   B goes back and leaves. SELECT (categories) opens the town map with each
+//   place's percent and category (grades_map.c); B there comes back here.
 
 #define ALL_CATEGORIES 0xFF
 
@@ -52,6 +54,7 @@ struct GradesScreen
     u8 cursor[2];  // highlighted row, per level
     u8 scroll[2];  // first row shown, per level
     u8 count;      // rows at this level
+    bool8 toMap;   // leaving for the town map, not the field
     u8 items[QUIZ_STATS_MAX_TOPICS];  // category ids (level 0) or topic ids (level 1)
 };
 
@@ -59,6 +62,14 @@ static EWRAM_DATA struct GradesScreen *sGrades = NULL;
 
 static void CB2_LoadGrades(void);
 static void CB2_Grades(void);
+// The town map's B button comes back here; gMain.savedCallback still holds
+// the field return.
+void CB2_QuizGradesReturnFromMap(void)
+{
+    QuizGradesMap_Close();
+    CB2_QuizGradesFromStartMenu();
+}
+
 static void VBlankCB_Grades(void);
 static void Task_Grades(u8 taskId);
 static void BuildItems(void);
@@ -110,7 +121,7 @@ static const struct BgTemplate sBgTemplates[] =
 };
 
 static const u8 sText_Title[]          = _("GRADES");
-static const u8 sText_HintCategories[] = _("{DPAD_UPDOWN}PICK {A_BUTTON}TOPICS {B_BUTTON}EXIT");
+static const u8 sText_HintCategories[] = _("{DPAD_UPDOWN}PICK {A_BUTTON}TOPICS {SELECT_BUTTON}MAP {B_BUTTON}EXIT");
 static const u8 sText_HintTopics[]     = _("{DPAD_UPDOWN}PICK {DPAD_LEFTRIGHT}CATEGORY {B_BUTTON}BACK");
 static const u8 sText_AllTopics[]      = _("ALL TOPICS");
 static const u8 sText_NoAnswers[]      = _("--");
@@ -461,6 +472,12 @@ static bool8 HandleInput(void)
             PlaySE(SE_SELECT);
             OpenCategory(sGrades->items[sGrades->cursor[0]]);
         }
+        else if (JOY_NEW(SELECT_BUTTON))
+        {
+            PlaySE(SE_SELECT);
+            sGrades->toMap = TRUE;
+            return TRUE;
+        }
         else if (JOY_NEW(B_BUTTON | START_BUTTON))
         {
             PlaySE(SE_SELECT);
@@ -527,9 +544,16 @@ static void Task_Grades(u8 taskId)
             sGrades->taskState++;
         break;
     default:
+        FreeAllWindowBuffers();
+        if (sGrades->toMap)
+        {
+            FREE_AND_SET_NULL(sGrades);
+            DestroyTask(taskId);
+            QuizGradesMap_Open(CB2_QuizGradesReturnFromMap);
+            break;
+        }
         gFieldCallback = FieldCB_DefaultWarpExit;
         SetMainCallback2(gMain.savedCallback);
-        FreeAllWindowBuffers();
         FREE_AND_SET_NULL(sGrades);
         DestroyTask(taskId);
         break;

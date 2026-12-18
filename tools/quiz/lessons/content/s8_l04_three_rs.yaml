@@ -1,0 +1,102 @@
+# Lesson S8.L04: The Three Rs
+# Source: GI Ch. 19 pp.305-306. Syllabus LO 4c.
+id: S8_L04
+const: LESSON_THREE_RS
+name: The Three Rs
+section: 8
+lo: 4c
+source: GI Ch. 19 pp.305-306
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: The Three Rs
+  subtitle: GI Ch. 19  -  LO 4c
+  goals:
+  - level: list
+    text: The three Rs
+  - level: calc
+    text: Transitional reinsurance
+  - level: describe
+    text: Corridor shortfall
+  - level: trap
+    text: Risk adjustment direction
+- level: list
+  type: list
+  heading: Three Rs
+  items:
+  - name: Reinsurance
+    note: 2014-16
+  - name: Risk corridors
+    note: 2014-16
+  - name: Risk adjustment
+    note: '*permanent*'
+  footer: Eased the move to guaranteed issue.
+- level: calc
+  type: calc
+  heading: Reinsurance
+  table:
+    cols:
+    - Term
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Attachment
+      - 45K
+    - - Cap
+      - 250K
+    - - Coinsurance
+      - 80%
+    - - Member claims
+      - 95K
+  steps:
+  - 80% x (95K - 45K)
+  result: Payment = *40K*
+- level: describe
+  type: term
+  heading: Corridors
+  body: Run *budget neutral*, so 2014 paid only 12.6% (then 3.8%, 1.0%).
+  bullets:
+  - '2020 Supreme Court: insurers owed 12B.'
+  - Shortfall sank many CO-OPs.
+- level: describe
+  type: term
+  heading: Risk adjustment
+  body: Plans with *lower* risk pay; plans with *higher* risk receive.
+  bullets:
+  - Individual and small group.
+  - Budget neutral; HHS-HCC model.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Our members are healthy, so risk adjustment will pay us.
+  flaw: Healthy, low-risk plans *pay in*.
+  fix: Price to the market average risk.
+- level: quiz
+  type: check
+  question: Reinsurance 80% from 45K to 250K. A member costs 300K. Payment?
+  options:
+  - 164K
+  - 200K
+  - 204K
+  - 240K
+  answer: 1
+  right:
+    body: 80% x (250K - 45K) = *164K*; nothing above the cap.
+    exam_answer: Payment = coinsurance x (min(claims, cap) - attachment).
+  wrong:
+    body: 'Stop at the cap: *164K*.'
+recap:
+  type: recap
+  heading: Recap - The Three Rs
+  bullets:
+  - level: list
+    text: Reinsurance, corridors temporary.
+  - level: calc
+    text: Coins x (claims - attachment).
+  - level: describe
+    text: Corridors prorated, paid in 2020.
+  - level: trap
+    text: Low-risk plans pay in.

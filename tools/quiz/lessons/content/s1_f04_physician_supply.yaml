@@ -1,0 +1,118 @@
+# Lesson S1.F04: Physician Supply & Groups
+# Source: Getzen, Health Economics and Financing, sections 6.2-6.3 (book pp. 117-124). Syllabus LO 5b.
+id: S1_F04
+const: LESSON_PHYSICIAN_SUPPLY
+name: Physician Supply & Groups
+section: 1
+lo: 5b
+source: Getzen pp. 117-124
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Physician Supply
+    subtitle: Getzen Ch. 6  -  LO 5b
+    goals:
+      - {level: calc, text: Run a stock and flow}
+      - {level: describe, text: Explain why supply moves slowly}
+      - {level: compare, text: Weigh solo against group practice}
+      - {level: trap, text: Spot a quick fix for a shortage}
+
+  - level: calc
+    type: calc
+    heading: Stock and flow
+    table:
+      cols: [Physicians, Count]
+      widths: [3, 1]
+      rows:
+        - [Stock, "650,000"]
+        - [Graduates in, "17,000"]
+        - [From abroad in, "7,000"]
+        - [Retire or die, "16,000"]
+    steps:
+      - "Net: 17,000 + 7,000 - 16,000 = *8,000*"
+      - "8,000 / 650,000 = *1.2%*"
+    result: "The stock grows *1.2%* a year"
+
+  - level: describe
+    type: term
+    heading: Why supply is slow
+    tag: 3% a year
+    body: A 33-year career means only *3%* of the stock turns over each year.
+    bullets:
+      - Doubling graduates adds just 3% a year.
+      - Training takes about *8 years*.
+      - School places, not exams, set supply.
+
+  - level: list
+    type: list
+    heading: Other sources of supply
+    items:
+      - name: International graduates
+        note: about 26% of supply
+      - name: Osteopathic physicians
+        note: growing steadily
+      - name: APRNs and PAs
+        note: big in primary care
+
+  - level: compare
+    type: compare
+    heading: Solo vs large group
+    left:
+      title: Solo
+      points:
+        - Own boss
+        - Rent is 12% of cost
+        - About 201K income
+    right:
+      title: Large group
+      points:
+        - Shared staff
+        - Market power
+        - Above 300K income
+    key: management cost limits how big a group gets.
+
+  - level: calc
+    type: calc
+    heading: Comparative advantage
+    table:
+      cols: [PA task, Per day, MD min]
+      rows:
+        - [Intakes, 12, 15]
+        - [Follow-ups, 16, 5]
+    steps:
+      - "Intakes: 12 x 15 = *180* minutes"
+      - "Follow-ups: 16 x 5 = *80* minutes"
+    result: "PA does intakes: frees *3 hours*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Double the medical school places and the shortage is gone next year.
+    flaw: "Graduates are a small *flow* into a big *stock*, 8 years on."
+    fix: Add *international graduates* and *APRNs or PAs* now.
+
+  - level: quiz
+    type: check
+    question: Graduates double. Turnover is *3%* a year. Growth of the stock in year one?
+    options:
+      - "3%"
+      - "6%"
+      - "50%"
+      - "100%"
+    answer: 1
+    right:
+      body: "Inflow goes from 3% to 6% while 3% still leave. Net *3%*."
+      exam_answer: "Doubling graduates raises inflow to 6% of the stock against 3% outflow, so the stock grows 3% a year."
+    wrong:
+      body: "Compare *flow* to *stock*. 6% in minus 3% out is only *3%* a year."
+
+recap:
+  type: recap
+  heading: Recap - Physician Supply
+  bullets:
+    - {level: calc, text: "Stock change = inflow - outflow."}
+    - {level: describe, text: "3% turnover and 8 years of training."}
+    - {level: compare, text: "Groups gain scale, power, risk sharing."}
+    - {level: trap, text: "More school places is a slow fix."}

@@ -1,6 +1,11 @@
 #include "global.h"
 #include "quiz/section_config.h"
 #include "constants/map_groups.h"
+#include "constants/flags.h"
+#include "event_data.h"
+#include "overworld.h"
+#include "constants/region_map_sections.h"
+#include "quiz/grades_map.h"
 
 // Get the section number (1-8) for a given map ID
 // Sections are aligned with gym progression:
@@ -258,6 +263,12 @@ u8 Quiz_GetSectionForMap(u16 mapId)
         // SECTION 8: Pre-Champion (Final challenge)
         // ========================================
         case MAP_ROUTE22:
+            // The rival's first fight on Route 22 comes right after Oak's
+            // parcel, long before the ACA. Route 22 joins Section 8 once the
+            // player can reach Giovanni (seventh badge).
+            if (!FlagGet(FLAG_BADGE07_GET))
+                return QUIZ_SECTION_BROCK;
+            return QUIZ_SECTION_CHAMPION;
         case MAP_ROUTE23:
         case MAP_VICTORY_ROAD_1F:
         case MAP_VICTORY_ROAD_2F:
@@ -332,4 +343,14 @@ u8 Quiz_GetCurrentSection(void)
 {
     u16 currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
     return Quiz_GetSectionForMap(currentMapId);
+}
+
+// Sevii Islands 4 to 7 (post-game) belong to no section: no GRADES category
+// on the town map. Their trainers ask a mixed review of every section.
+bool8 Quiz_IsReviewMap(u16 mapId)
+{
+    u8 mapsec = Overworld_GetMapHeaderByGroupAndId(mapId >> 8, mapId & 0xFF)->regionMapSectionId;
+
+    return mapsec >= SEVII_MAPSEC_START && mapsec < MAPSEC_NONE
+        && QuizGradesMap_GetCategory(mapsec) == QUIZ_GRADES_MAPSEC_NONE;
 }

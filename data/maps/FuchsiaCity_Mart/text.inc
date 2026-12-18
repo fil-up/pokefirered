@@ -8,3 +8,12 @@ FuchsiaCity_Mart_Text_DidYouTryXSpeed::
     .string "Did you try X SPEED?\n"
     .string "It speeds up a POKéMON in battle.$"
 
+
+FuchsiaCity_Mart_Text_GentlemanLesson::
+    .string "Don't they have any pennants\n"
+    .string "promoting the SAFARI ZONE?\p"
+    .string "My plan gives me a gym pass and\n"
+    .string "a grocery card. Is that allowed?$"
+
+FuchsiaCity_Mart_Text_GentlemanReward::
+    .string "Good to know! Here, have this.$"

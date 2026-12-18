@@ -1,0 +1,115 @@
+# Lesson S3.L01: Non-IBNR Reserves Map
+# Source: GH201-100 Health Reserves (non-IBNR chapters) via the Study Map notes. Syllabus LO 1f.
+id: S3_L01
+const: LESSON_NON_IBNR_RESERVES_MAP
+name: Non-IBNR Reserves Map
+section: 3
+lo: 1f
+source: Health Reserves, non-IBNR liabilities
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: Non-IBNR Reserves
+    subtitle: Health Reserves  -  LO 1f
+    goals:
+      - {level: list, text: Name the non-IBNR items}
+      - {level: calc, text: Roll a stabilization reserve}
+      - {level: compare, text: Receivable vs payable}
+      - {level: trap, text: Keep claim pieces separate}
+
+  - level: list
+    type: list
+    heading: Beyond the claim reserve
+    items:
+      - name: Active life
+        note: UPR + contract
+      - name: PDR
+        note: future losses
+      - name: Provider
+        note: pools, withholds
+      - name: Stabilization
+        note: owed to groups
+      - name: Rebates
+        note: MLR refunds
+    footer: "Also: ACA and Part D accruals."
+
+  - level: describe
+    type: term
+    heading: Active life reserves
+    body: "Cover policies *not in claim status* yet."
+    bullets:
+      - "Unearned premium: paid for time *not yet covered*."
+      - "Contract reserve: early premium that *pre-funds* later claims."
+    example: "Active life = contract reserve + UPR."
+
+  - level: describe
+    type: term
+    heading: Government program accruals
+    body: "Book what you expect to *pay or receive* before it settles."
+    bullets:
+      - "ACA risk adjustment is *permanent* and zero-sum."
+      - "ACA reinsurance and risk corridors *ended* after 2016."
+      - "MLR rebates are accrued before the year closes."
+
+  - level: calc
+    type: calc
+    heading: Stabilization reserve
+    table:
+      cols: [Item, Amount]
+      widths: [3, 1]
+      rows:
+        - [Prior balance, "300"]
+        - [Premium + interest, "1,215"]
+        - [Claims + retention, "1,170"]
+    steps:
+      - "300 + 1,215 - 1,170 = *345*"
+      - "Owed to the employer: a *liability*"
+    result: "New balance = *345*"
+
+  - level: compare
+    type: compare
+    heading: ACA risk adjustment
+    left:
+      title: Risk below average
+      points:
+        - Pays into the pool
+        - "Book a *payable*"
+    right:
+      title: Risk above average
+      points:
+        - Receives from the pool
+        - "Book a *receivable*"
+    key: "zero-sum: the market's payables and receivables net to zero."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our non-IBNR reserves include claims in course of settlement."
+    flaw: "In course of settlement is part of the *unpaid claim* liability."
+    fix: "Non-IBNR means UPR, contract, *PDR*, provider items, rebates."
+
+  - level: quiz
+    type: check
+    question: "Which is *NOT* a non-IBNR reserve or liability?"
+    options:
+      - "MLR rebate liability"
+      - "Pending claims"
+      - "Contract reserve"
+      - "Provider withhold"
+    answer: 2
+    right:
+      body: "Pending claims are part of the *unpaid claim* liability."
+      exam_answer: "Non-IBNR: UPR, contract reserves, PDR, provider liabilities, CSR, rebates."
+    wrong:
+      body: "Pending claims sit in the claim liability. The rest are *non-IBNR* items."
+
+recap:
+  type: recap
+  heading: Recap - Non-IBNR Map
+  bullets:
+    - {level: list, text: "Active life, PDR, provider, CSR, rebates."}
+    - {level: describe, text: "Active life = contract + unearned premium."}
+    - {level: calc, text: "CSR = prior + in - claims - charges."}
+    - {level: compare, text: "Below-average risk: payable."}

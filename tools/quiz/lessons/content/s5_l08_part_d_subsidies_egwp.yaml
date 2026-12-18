@@ -1,0 +1,101 @@
+# Lesson S5.L08: Part D Subsidies and EGWPs
+# Source: GH201-403 pp.1-4. Syllabus LO 4a.
+id: S5_L08
+const: LESSON_PART_D_SUBSIDIES_EGWP
+name: Part D Subsidies and EGWPs
+section: 5
+lo: 4a
+source: GH201-403 pp.1-4
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Part D Subsidies
+    subtitle: GH201-403  -  LO 4a
+    goals:
+      - {level: list, text: Employer options}
+      - {level: calc, text: RDS and late penalty}
+      - {level: compare, text: RDS vs EGWP}
+      - {level: trap, text: Ignoring creditable coverage}
+
+  - level: list
+    type: list
+    heading: Employer options
+    items:
+      - name: RDS
+        note: 28% subsidy
+      - name: 800-series EGWP
+        note: via a carrier
+      - name: Direct EGWP
+        note: contract with CMS
+      - name: Individual plans
+        note: employer funds
+    footer: "Add *wrap* coverage to match active benefits."
+
+  - level: compare
+    type: compare
+    heading: RDS vs EGWP
+    left:
+      title: RDS
+      points:
+        - "*28%* of spend"
+        - Lost tax deduction
+    right:
+      title: EGWP
+      points:
+        - "*35-40%* savings"
+        - Carrier compliance
+    key: "most employers now favor EGWPs."
+
+  - level: calc
+    type: calc
+    heading: Late penalty
+    table:
+      cols: [Member, Value]
+      widths: [3, 1]
+      rows:
+        - [Base premium, "32.74"]
+        - [Months uncovered, "24"]
+    steps:
+      - "1% x 32.74 x 24"
+    result: "Penalty = *7.86* a month"
+
+  - level: describe
+    type: term
+    heading: Low-income help
+    body: "Up to *150% FPL*: LIPS pays premium, LICS pays cost sharing."
+    bullets:
+      - "Auto-enrolled into a basic PDP if no choice."
+      - "Premium: 25.5% of the average bid."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our retiree plan is not creditable, but we won't tell anyone."
+    flaw: "Members then face a *late penalty* forever."
+    fix: "Test creditable coverage and notify members each year."
+
+  - level: quiz
+    type: check
+    question: "Qualifying retiree drug spend *10M*. RDS subsidy?"
+    options:
+      - "0.28M"
+      - "2.8M"
+      - "7.2M"
+      - "10M"
+    answer: 2
+    right:
+      body: "28% x 10M = *2.8M*."
+      exam_answer: "RDS = 28% x qualifying spend (ingredient + dispensing - rebates)."
+    wrong:
+      body: "RDS is *28%* of qualifying spend: 2.8M."
+
+recap:
+  type: recap
+  heading: Recap - Subsidies
+  bullets:
+    - {level: list, text: "RDS, EGWPs, individual plans."}
+    - {level: compare, text: "EGWP saves 35-40%; RDS 28%."}
+    - {level: calc, text: "Penalty = 1% x base x months."}
+    - {level: trap, text: "Notify creditable coverage yearly."}

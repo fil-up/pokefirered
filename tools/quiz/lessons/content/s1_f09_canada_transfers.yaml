@@ -1,0 +1,122 @@
+# Lesson S1.F09: Canada: Transfers
+# Source: GH201-102 p. 9; SOA/CIA Sustainability of the Canadian Health Care System (2013), report pp. 2, 53-54. Syllabus LO 5d.
+id: S1_F09
+const: LESSON_CANADA_TRANSFERS
+name: "Canada: Transfers"
+section: 1
+lo: 5d
+source: GH201-102 p. 9; SOA/CIA report pp. 2, 53-54
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: "Canada: Transfers"
+    subtitle: GH201-102, SOA/CIA  -  LO 5d
+    goals:
+      - {level: list, text: Name the four federal transfers}
+      - {level: describe, text: Explain tax points and the escalator}
+      - {level: calc, text: Find the federal share of cost}
+      - {level: trap, text: Spot a stale 6% assumption}
+
+  - level: list
+    type: list
+    heading: Federal transfers, 2023-24
+    items:
+      - name: Canada Health Transfer
+        note: 49.4B, 52%
+      - name: Equalization
+        note: 24.0B, 25%
+        detail:
+          type: term
+          heading: Equalization
+          body: An *unconditional* payment to provinces with below-average fiscal capacity.
+          bullets:
+            - Fiscal capacity is the ability to raise revenue.
+            - Goal is comparable services at comparable tax levels.
+      - name: Canada Social Transfer
+        note: 16.4B, 17%
+      - name: Territorial financing
+        note: 4.8B, 5%
+
+  - level: describe
+    type: term
+    heading: Tax points
+    tag: tax room
+    body: Ottawa *lowers its tax rate* so a province can collect that room itself.
+    bullets:
+      - Part of the transfer from the late 1970s.
+      - The CHT is now *pure cash*, equal per capita.
+
+  - level: list
+    type: list
+    heading: The CHT escalator
+    items:
+      - name: Through 2016-17
+        note: 6% a year
+      - name: From 2017-18
+        note: 3-year GDP growth
+      - name: Floor
+        note: never under 3%
+      - name: Plus
+        note: about 0.5% targeted
+
+  - level: calc
+    type: calc
+    heading: Who funded what, 2012
+    table:
+      cols: [Source, Share]
+      widths: [3, 1]
+      rows:
+        - [CHT, 15]
+        - [Provincial tax for hospital and MD, 27]
+        - [Other provincial, 28]
+        - [Out of pocket, 30]
+    steps:
+      - "Of CHA benefits: 15 / 42 = *35%*"
+      - "Of public cost: 15 / 70 = *21%*"
+    result: "CHT pays *21%* of public cost"
+
+  - level: calc
+    type: calc
+    heading: Federal share over time
+    table:
+      cols: [Year, CHT cash, Spending]
+      rows:
+        - ["2012", 28.4B, 135.0B]
+        - ["2037", 45.0B, 315.2B]
+    steps:
+      - "2012: 28.4 / 135.0 = *21.0%*"
+      - "2037: 45.0 / 315.2 = *14.3%*"
+    result: "The federal share *shrinks*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: We assumed the transfer keeps growing 6% a year through 2037.
+    flaw: "The 6% escalator *ended in 2016-17*."
+    fix: Use 3-year GDP growth with a *3% floor*.
+
+  - level: quiz
+    type: check
+    question: "Nominal GDP growth has averaged *2.2%* over three years. The CHT grows by:"
+    options:
+      - "2.2%"
+      - "3%"
+      - "6%"
+      - "0%"
+    answer: 2
+    right:
+      body: "The *3% floor* applies, because 2.2% is below it."
+      exam_answer: "CHT growth = max(3%, 3-year moving average of nominal GDP growth) = 3%."
+    wrong:
+      body: "The rule is GDP growth with a *floor of 3%*. The flat 6% ended in 2016-17."
+
+recap:
+  type: recap
+  heading: "Recap - Canada: Transfers"
+  bullets:
+    - {level: list, text: "CHT, Equalization, CST, Territorial."}
+    - {level: describe, text: "CHT is cash, equal per capita."}
+    - {level: calc, text: "Federal share: 21% falling to 14.3%."}
+    - {level: trap, text: "Growth is GDP with a 3% floor, not 6%."}

@@ -1,0 +1,101 @@
+# Lesson S4.L06: Accounting vs Actuarial View
+# Source: GH201-400 Sec 4.1, 4.5 (printed pp.80-86, 95-96). Syllabus LO 2a, 2b.
+id: S4_L06
+const: LESSON_ACCOUNTING_VS_ACTUARIAL
+name: Accounting vs Actuarial View
+section: 4
+lo: 2a
+source: GH201-400 Sec 4.1, 4.5
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Two Views of Claims
+    subtitle: GH201-400  -  LO 2a, 2b
+    goals:
+      - {level: compare, text: Accounting vs actuarial view}
+      - {level: calc, text: Prior-period development}
+      - {level: calc, text: Run-rate with a margin}
+      - {level: trap, text: Reading trend from the ledger}
+
+  - level: describe
+    type: term
+    heading: Prior-period effects
+    body: "Current results include *development* on earlier periods."
+    bullets:
+      - "Opening UCL too low: unfavorable development."
+      - "A roll-forward splits current-year and *prior-year* pieces."
+
+  - level: calc
+    type: calc
+    heading: Development
+    table:
+      cols: [Prior months, Amount]
+      widths: [3, 1]
+      rows:
+        - [Opening UCL, "1,175"]
+        - [Paid this quarter, "1,215"]
+        - [Still unpaid, "85"]
+    steps:
+      - "1,175 - (1,215 + 85) = -125"
+    result: "*125* unfavorable"
+
+  - level: calc
+    type: calc
+    heading: Run-rate view
+    table:
+      cols: [Year-end, Amount]
+      widths: [3, 1]
+      rows:
+        - [Favorable development, "6,000"]
+        - [Margin set up again, "5,000"]
+    steps:
+      - "6,000 - 5,000"
+    result: "Remove only *1,000*"
+
+  - level: compare
+    type: compare
+    heading: Two views
+    left:
+      title: Accounting view
+      points:
+        - Recognized in the period
+        - "*Fixed* after close"
+    right:
+      title: Actuarial view
+      points:
+        - By date of service
+        - "Changes with *runout*"
+    key: "pricing and MLR settlements use the actuarial view."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Q2 claims jumped, so Q2 trend is up. (Q2 includes 125 of Q1 development.)"
+    flaw: "The ledger mixes in *prior-period* effects."
+    fix: "Read trend from *actuarial-view* Q2 claims."
+
+  - level: quiz
+    type: check
+    question: "Which view keeps changing as runout comes in?"
+    options:
+      - "Accounting view"
+      - "Actuarial view"
+      - "Both"
+      - "Neither"
+    answer: 2
+    right:
+      body: "The actuarial view updates *paid to date plus UCL* for each service period."
+      exam_answer: "Actuarial view = paid to date for the period + current UCL for the period."
+    wrong:
+      body: "The ledger is fixed at close. The *actuarial view* moves."
+
+recap:
+  type: recap
+  heading: Recap - Two Views
+  bullets:
+    - {level: compare, text: "Accounting: fixed. Actuarial: by service date."}
+    - {level: calc, text: "Development = opening - (paid + still unpaid)."}
+    - {level: calc, text: "Run-rate removes development net of margin."}
+    - {level: trap, text: "Read trend by date of service."}

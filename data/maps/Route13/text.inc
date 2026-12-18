@@ -126,3 +126,25 @@ Route13_Text_RouteSign::
     .string "ROUTE 13\n"
     .string "North to SILENCE BRIDGE$"
 
+
+Route13_Text_TrainerTips1Lesson::
+    .string "TRAINER TIPS\p"
+    .string "Look, look!\n"
+    .string "Look to the left of that post!\p"
+    .string "Also: know which part pays the\n"
+    .string "hospital and which the doctor.$"
+
+Route13_Text_TrainerTips1Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+Route13_Text_TrainerTips2Lesson::
+    .string "TRAINER TIPS\p"
+    .string "Use SELECT to switch items in the\n"
+    .string "ITEMS window.\p"
+    .string "Switch to MEDIGAP to fill gaps in\n"
+    .string "original MEDICARE!$"
+
+Route13_Text_TrainerTips2Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

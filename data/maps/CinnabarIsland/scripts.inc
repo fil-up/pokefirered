@@ -337,7 +337,18 @@ CinnabarIsland_EventScript_OldMan::
 	end
 
 CinnabarIsland_EventScript_IslandSign::
-	msgbox CinnabarIsland_Text_IslandSign, MSGBOX_SIGN
+	lockall
+	msgbox CinnabarIsland_Text_IslandSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_FMAP_FUNDING
+	goto_if_eq VAR_RESULT, FALSE, CinnabarIsland_EventScript_IslandSign_Done
+	goto_if_set FLAG_LESSON_REWARD_FMAP_FUNDING, CinnabarIsland_EventScript_IslandSign_Done
+	msgbox CinnabarIsland_Text_IslandSignReward
+	giveitem ITEM_MAX_REPEL
+	setflag FLAG_LESSON_REWARD_FMAP_FUNDING
+CinnabarIsland_EventScript_IslandSign_Done::
+	releaseall
 	end
 
 CinnabarIsland_EventScript_PokemonLabSign::

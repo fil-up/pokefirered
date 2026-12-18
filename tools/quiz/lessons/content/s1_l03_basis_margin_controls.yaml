@@ -1,0 +1,125 @@
+# Lesson S1.L03: Basis, Margin & Controls
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 664-665. Syllabus LO 1a.
+id: S1_L03
+const: LESSON_BASIS_MARGIN_CONTROLS
+name: Basis, Margin & Controls
+section: 1
+lo: 1a
+source: GI Ch. 39 pp. 664-665
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Basis & Margin
+    subtitle: GI Ch. 39  -  LO 1a
+    goals:
+      - {level: list, text: Name what sets the reserve level}
+      - {level: describe, text: Explain margin and discounting}
+      - {level: calc, text: Add a statutory margin}
+      - {level: trap, text: Spot pricing and reserving out of step}
+
+  - level: list
+    type: list
+    heading: What sets the reserve level
+    items:
+      - name: Incurral dating
+        detail:
+          type: term
+          heading: Incurral dating method
+          body: Some methods reserve for services *only as they occur* (pay as you go). Others reserve now for *future services* on the same loss.
+          bullets:
+            - Same claims, very different reserve.
+            - Once the contract makes the company responsible, the reserve must be set up.
+      - name: Reserve basis
+        detail:
+          type: term
+          heading: Reserve basis
+          body: "*Statutory*, *GAAP*, *tax* or another basis."
+          bullets:
+            - They can differ in margins, interest rates, morbidity tables and methods.
+      - name: Margin
+        note: 5% to 15%
+      - name: Discounting
+        note: long payouts
+      - name: Controls
+        note: tie to accounting
+        detail:
+          type: term
+          heading: Controls and reconciliation
+          body: Reserve data must *reconcile* with the *accounting* department's data and reporting.
+          bullets:
+            - Test inventory counts and admission reports.
+            - "Treat recoveries the same way each time: COB, subrogation, Rx rebates."
+            - Date definitions are a common mismatch.
+
+  - level: describe
+    type: term
+    heading: Statutory margin
+    tag: cushion
+    body: Standards require statutory claim reserves to hold *some margin* for unforeseen fluctuation or adverse experience.
+    bullets:
+      - "Medical: often *5% to 15%* of the best estimate."
+      - Periodic tests show how much is needed.
+      - A confidence interval approach can set it.
+
+  - level: compare
+    type: compare
+    heading: Discount or not?
+    left:
+      title: Discount
+      points:
+        - Payout runs past *6 to 12 months*
+        - Rate from regulation or company earnings
+    right:
+      title: No discount
+      points:
+        - Payout is *quick*
+        - Major medical
+        - Adds a touch of conservatism
+    key: the longer the payout, the more interest matters.
+
+  - level: calc
+    type: calc
+    heading: Book a statutory reserve
+    table:
+      cols: [Item, Amount]
+      widths: [3, 1]
+      rows:
+        - [Best estimate reserve, "4,000"]
+        - [Statutory margin, 10%]
+    steps:
+      - "Margin: 4,000 x 10% = *400*"
+      - "Booked: 4,000 + 400 = *4,400*"
+    result: "Booked reserve = *4,400*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Pricing dates claims by service date. Reserving uses the loss date. Both are valid, so we keep both.
+    flaw: "Revenue and claims *mismatch*. Results mislead."
+    fix: Use the *same principles* for premiums and reserves.
+
+  - level: quiz
+    type: check
+    question: "For statutory *medical* claim reserves, the margin over best estimate is often:"
+    options:
+      - 1% to 3%
+      - 5% to 15%
+      - 20% to 30%
+      - 35% to 70%
+    answer: 2
+    right:
+      body: Statutory medical claim reserves often carry *5% to 15%* over the best estimate.
+      exam_answer: "Statutory claim reserves include a margin for adverse experience, often 5% to 15% for medical."
+    wrong:
+      body: "The usual range is *5% to 15%*. 35% to 70% is the completion factor credibility threshold, a different idea."
+
+recap:
+  type: recap
+  heading: Recap - Basis & Margin
+  bullets:
+    - {level: list, text: "Dating, basis, margin, discounting, controls."}
+    - {level: describe, text: "Statutory medical margin: often *5% to 15%*."}
+    - {level: compare, text: "Discount long payouts, not major medical."}
+    - {level: trap, text: "Price and reserve on the *same* definitions."}

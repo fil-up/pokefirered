@@ -343,7 +343,18 @@ CeruleanCity_EventScript_CitySign::
 	end
 
 CeruleanCity_EventScript_TrainerTips::
-	msgbox CeruleanCity_Text_TrainerTipsHeldItems, MSGBOX_SIGN
+	lockall
+	msgbox CeruleanCity_Text_TrainerTipsLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_WHAT_BENDS_THE_PATTERN
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_TrainerTips_Done
+	goto_if_set FLAG_LESSON_REWARD_WHAT_BENDS_THE_PATTERN, CeruleanCity_EventScript_TrainerTips_Done
+	msgbox CeruleanCity_Text_LessonPrize
+	giveitem ITEM_PARALYZE_HEAL
+	setflag FLAG_LESSON_REWARD_WHAT_BENDS_THE_PATTERN
+CeruleanCity_EventScript_TrainerTips_Done::
+	releaseall
 	end
 
 CeruleanCity_EventScript_BikeShopSign::
@@ -354,5 +365,14 @@ CeruleanCity_EventScript_GymSign::
 	lockall
 	famechecker FAMECHECKER_MISTY, 0
 	msgbox CeruleanCity_Text_GymSign
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MARGIN_AND_RUN_OUT
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_GymSign_Done
+	goto_if_set FLAG_LESSON_REWARD_MARGIN_AND_RUN_OUT, CeruleanCity_EventScript_GymSign_Done
+	msgbox CeruleanCity_Text_LessonPrize
+	giveitem ITEM_GREAT_BALL
+	setflag FLAG_LESSON_REWARD_MARGIN_AND_RUN_OUT
+CeruleanCity_EventScript_GymSign_Done::
 	releaseall
 	end

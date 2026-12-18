@@ -1,0 +1,104 @@
+# Lesson S7.L08: Risk Adj., ASOP 49
+# Source: GH201-406 pp.24-26; ASOP 49. Syllabus LO 4b.
+id: S7_L08
+const: LESSON_RISK_ADJUSTMENT_ASOP49
+name: Risk Adj., ASOP 49
+section: 7
+lo: 4b
+source: GH201-406 pp.24-26; ASOP 49
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: Risk Adj., ASOP 49
+  subtitle: GH201-406, ASOP 49  -  LO 4b
+  goals:
+  - level: calc
+    text: Risk-adjusted rate
+  - level: describe
+    text: Budget neutral
+  - level: list
+    text: ASOP 49 duties
+  - level: trap
+    text: Negative gain
+- level: calc
+  type: calc
+  heading: Risk-adjusted rate
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Base rate
+      - '500'
+    - - MCO score
+      - '0.9'
+    - - All-MCO score
+      - '1.0'
+  steps:
+  - 500 x 0.9 / 1.0
+  result: Rate = *450*
+- level: describe
+  type: term
+  heading: Budget neutral
+  body: Risk adjustment *moves money between MCOs*; the total stays the same.
+  bullets:
+  - 'Model: CDPS+Rx (diagnoses, drugs).'
+  - Normalize to the all-MCO average.
+- level: list
+  type: list
+  heading: ASOP 49
+  items:
+  - name: Scope
+    note: the rates
+  - name: Base data
+    note: fit the program
+  - name: Trend
+    note: no double count
+  - name: Withholds
+    note: achievable only
+  - name: Disclose
+    note: reliance, deviations
+  footer: Document so another actuary can judge.
+- level: describe
+  type: term
+  heading: The opinion
+  body: Covers *the contracted rates*, not one MCO's own assumptions.
+  bullets:
+  - Qualify it if rates are not sound.
+  - Report later errors that matter.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: The MCO used a negative underwriting gain, so the rates are sound.
+  flaw: A negative gain must be *disclosed* and may qualify the opinion.
+  fix: Disclose, or qualify the opinion.
+- level: quiz
+  type: check
+  question: Base rate 300; MCO score 1.5; all-MCO score 1.25. Risk-adjusted rate?
+  options:
+  - '250'
+  - '300'
+  - '360'
+  - '450'
+  answer: 3
+  right:
+    body: 300 x 1.5 / 1.25 = *360*.
+    exam_answer: Rate = base x (MCO score / composite score).
+  wrong:
+    body: 'Normalize: 1.5 / 1.25 = 1.2, so *360*.'
+recap:
+  type: recap
+  heading: Recap - Risk Adj., ASOP 49
+  bullets:
+  - level: calc
+    text: Base x MCO / average score.
+  - level: describe
+    text: Budget neutral across MCOs.
+  - level: list
+    text: Scope, data, trend, withholds.
+  - level: trap
+    text: 'Negative gain: disclose.'

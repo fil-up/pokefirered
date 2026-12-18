@@ -92,3 +92,13 @@ SilphCo_11F_Text_FloorSign::
     .string "SILPH CO. HEAD OFFICE\n"
     .string "11F$"
 
+
+SilphCo_11F_Text_SecretaryLesson::
+    .string "SECRETARY: Thank you for rescuing\n"
+    .string "all of us.\p"
+    .string "Our new gene therapy costs millions.\n"
+    .string "Europe pays less. Why?$"
+
+SilphCo_11F_Text_SecretaryReward::
+    .string "SECRETARY: Brilliant. Please,\n"
+    .string "take this.$"

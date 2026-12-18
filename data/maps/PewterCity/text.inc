@@ -89,7 +89,9 @@ PewterCity_Text_MuseumOfScience::
 PewterCity_Text_GymSign::
     .string "PEWTER CITY POKéMON GYM\n"
     .string "LEADER: BROCK\l"
-    .string "The Rock-Solid POKéMON TRAINER!$"
+    .string "The Rock-Solid POKéMON TRAINER!\p"
+    .string "Posted below: PICKING A METHOD\n"
+    .string "Read it before you go in.$"
 
 PewterCity_Text_CitySign::
     .string "PEWTER CITY\n"
@@ -152,3 +154,12 @@ PewterCity_Text_RunningShoesLetterFromMom::
     .string "you! Don't ever give up!\p"
     .string "From Mom$"
 
+
+PewterCity_Text_TrainerTipsLesson::
+    .string "RESERVING TIPS\p"
+    .string "THE DEVELOPMENT METHOD\n"
+    .string "BROCK's favorite. Learn it first.$"
+
+PewterCity_Text_LessonPrize::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

@@ -1,0 +1,131 @@
+# Lesson S2.L05: Ultimate, IBNR & Tail
+# Source: GH201-100 Health Reserves, printed pp. 5, 34-35, 39-40 (Exhibit 6). Syllabus LO 1a, 1c.
+id: S2_L05
+const: LESSON_ULTIMATE_IBNR_TAIL
+name: Ultimate, IBNR & Tail
+section: 2
+lo: 1c
+source: Health Reserves pp. 34-35, 39-40
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Ultimate & Tail
+    subtitle: Health Reserves Exh. 6  -  LO 1a, 1c
+    goals:
+      - {level: list, text: Go from factors to a liability}
+      - {level: calc, text: Unpaid and incurred claims}
+      - {level: describe, text: What a tail below 1.000 does}
+      - {level: trap, text: Spot a missing tail}
+
+  - level: list
+    type: list
+    heading: Factors to liability
+    items:
+      - name: Pick the 1.000 lag
+        note: completion month
+      - name: Divide back
+        note: completion factors
+      - name: Adjust paid
+        note: incurred and paid
+      - name: Fully incurred
+        note: paid / factor
+      - name: Liability
+        note: minus paid
+
+  - level: calc
+    type: calc
+    heading: Exhibit 6, May
+    table:
+      cols: [May, Amount]
+      widths: [3, 1]
+      rows:
+        - [Incurred and paid, "22.2M"]
+        - [Completion factor, "0.3924"]
+    steps:
+      - "Fully incurred: 22.2 / 0.3924 = *56.6M*"
+      - "Unpaid: 56.6 - 22.2 = *34.4M*"
+    result: "May unpaid (IBNR) = *34.4M*"
+
+  - level: calc
+    type: calc
+    heading: Incurred claims
+    table:
+      cols: [This year, Amount]
+      widths: [3, 1]
+      rows:
+        - [Paid claims, "100"]
+        - [Liability at start, "30"]
+        - [Liability at end, "40"]
+    steps:
+      - "Paid + end - start"
+      - "100 + 40 - 30 = *110*"
+    result: "Incurred claims = *110*"
+
+  - level: describe
+    type: term
+    heading: Tail below 1.000
+    tag: "0.970"
+    body: If claims still trickle in, set the last lag *below 1.000*.
+    bullets:
+      - "0.970 = 3% still unpaid at the last lag."
+      - "Every earlier factor scales: 0.800 x 0.970 = *0.776*."
+      - Lower factors, bigger reserve.
+
+  - level: describe
+    type: term
+    heading: Above 1.000?
+    tag: recoveries
+    body: Late COB recoveries or provider settlements can push a factor *above 1.000*.
+    bullets:
+      - That lowers the reserve, so it is *unconservative*.
+      - Allow it only with history and unchanged practice.
+
+  - level: compare
+    type: compare
+    heading: Liability vs incurred
+    left:
+      title: Unpaid liability
+      points:
+        - Balance sheet
+        - Fully incurred - paid
+        - A point in time
+    right:
+      title: Incurred claims
+      points:
+        - Income statement
+        - Paid + change in liability
+        - A period
+    key: the change in liability links the two statements.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Our tail is 1.000 at lag 12, even though claims still arrive after a year.
+    flaw: "Every completion factor is too high, so *every open month* is understated."
+    fix: Set a tail *below 1.000* backed by run-out.
+
+  - level: quiz
+    type: check
+    question: "Paid to date *450*, completion factor *0.90*. Unpaid liability?"
+    options:
+      - "45"
+      - "50"
+      - "405"
+      - "500"
+    answer: 2
+    right:
+      body: "Fully incurred = 450 / 0.90 = *500*. Unpaid = 500 - 450 = *50*."
+      exam_answer: "Unpaid = paid / CF - paid = 50."
+    wrong:
+      body: "Divide for the fully incurred (500), then *subtract* paid: *50*."
+
+recap:
+  type: recap
+  heading: Recap - Ultimate & Tail
+  bullets:
+    - {level: calc, text: "Unpaid = paid / CF - paid."}
+    - {level: calc, text: "Incurred = paid + end - start liability."}
+    - {level: describe, text: "Tail 0.970 scales every factor down."}
+    - {level: trap, text: "Claims after lag 12? Tail below 1.000."}

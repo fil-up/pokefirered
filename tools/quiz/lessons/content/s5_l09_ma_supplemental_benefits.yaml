@@ -1,0 +1,99 @@
+# Lesson S5.L09: MA Supplemental Benefits
+# Source: MA Expanded Supplemental Benefits Over the Years (Health Watch, 2021). Syllabus LO 4a.
+id: S5_L09
+const: LESSON_MA_SUPPLEMENTAL_BENEFITS
+name: MA Supplemental Benefits
+section: 5
+lo: 4a
+source: Health Watch, Mar 2021
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Extra MA Benefits
+    subtitle: Health Watch 2021  -  LO 4a
+    goals:
+      - {level: describe, text: Primarily health related}
+      - {level: list, text: What changed by year}
+      - {level: calc, text: Rebate share used}
+      - {level: trap, text: Benefits to lure members}
+
+  - level: describe
+    type: term
+    heading: The 2019 rule
+    body: "Supplemental benefits must be *primarily health related*: medically appropriate, provider recommended."
+    bullets:
+      - "Not solely to induce enrollment."
+      - "Paid from rebates."
+
+  - level: list
+    type: list
+    heading: By year
+    items:
+      - name: CY2019
+        note: 20 new benefits
+      - name: CY2020
+        note: offering plans halved
+      - name: CY2021
+        note: COVID benefits lead
+    footer: "Insurer presence drove offerings."
+
+  - level: calc
+    type: calc
+    heading: Rebate use
+    table:
+      cols: [2020, PMPM]
+      widths: [3, 1]
+      rows:
+        - [Rebates, "122"]
+        - [To A/B supplemental, "22"]
+    steps:
+      - "22 / 122"
+    result: "Share = *18%*"
+
+  - level: compare
+    type: compare
+    heading: Plan response
+    left:
+      title: Grew fastest
+      points:
+        - "*Most* benefits"
+        - Urban counties
+    right:
+      title: Watch out
+      points:
+        - "Benefits *churn* yearly"
+        - MLR effects
+    key: "measure use, outcomes, cost and enrollment."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Let's add gift cards for joining; it's a great supplemental benefit."
+    flaw: "Must be *health related*, not just to induce enrollment."
+    fix: "Pick benefits with a clinical purpose and track outcomes."
+
+  - level: quiz
+    type: check
+    question: "Rebates rose from *107* to *122* PMPM. Growth?"
+    options:
+      - "12%"
+      - "14%"
+      - "15%"
+      - "18%"
+    answer: 2
+    right:
+      body: "122 / 107 - 1 = *14%*."
+      exam_answer: "Rebate growth = 122 / 107 - 1 = 14%."
+    wrong:
+      body: "Divide and subtract one: 122 / 107 - 1 = *14%*."
+
+recap:
+  type: recap
+  heading: Recap - Extra Benefits
+  bullets:
+    - {level: describe, text: "Primarily health related since 2019."}
+    - {level: list, text: "2020 offerings halved; 2021 COVID."}
+    - {level: calc, text: "18% of rebates to supplemental."}
+    - {level: trap, text: "No benefits just to lure members."}

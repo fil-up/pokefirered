@@ -6,5 +6,16 @@ OneIsland_KindleRoad_EventScript_RouteSign::
 	end
 
 OneIsland_KindleRoad_EventScript_EmberSpaSign::
-	msgbox OneIsland_KindleRoad_Text_EmberSpaSign, MSGBOX_SIGN
+	lockall
+	msgbox OneIsland_KindleRoad_Text_EmberSpaSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_EXCHANGES_METAL_LEVELS
+	goto_if_eq VAR_RESULT, FALSE, OneIsland_KindleRoad_EventScript_EmberSpaSign_Done
+	goto_if_set FLAG_LESSON_REWARD_EXCHANGES_METAL_LEVELS, OneIsland_KindleRoad_EventScript_EmberSpaSign_Done
+	msgbox OneIsland_KindleRoad_Text_EmberSpaSignReward
+	giveitem ITEM_MAX_REPEL
+	setflag FLAG_LESSON_REWARD_EXCHANGES_METAL_LEVELS
+OneIsland_KindleRoad_EventScript_EmberSpaSign_Done::
+	releaseall
 	end

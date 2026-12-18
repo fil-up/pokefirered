@@ -38,3 +38,23 @@ LavenderTown_Text_PokemonTowerSign::
     .string "POKéMON TOWER\n"
     .string "Becalm the Spirits of POKéMON$"
 
+
+LavenderTown_Text_TownSignLesson::
+    .string "LAVENDER TOWN\n"
+    .string "The Noble Purple Town\p"
+    .string "A town notice: EVERY PAYER FILES\n"
+    .string "ITS OWN KIND OF REPORT.$"
+
+LavenderTown_Text_TownSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+LavenderTown_Text_PokemonTowerSignLesson::
+    .string "POKéMON TOWER\n"
+    .string "Becalm the Spirits of POKéMON\p"
+    .string "A plaque below: SIGNED, STATED,\n"
+    .string "AND RESERVES FOUND REASONABLE.$"
+
+LavenderTown_Text_PokemonTowerSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

@@ -111,3 +111,13 @@ Route16_Text_LeaNotEnoughMons::
     .string "POKéMON with you?\p"
     .string "Doesn't it feel lonely for you or\n"
     .string "your POKéMON?$"
+
+Route16_Text_CyclingRoadSignLesson::
+    .string "Enjoy the slope!\n"
+    .string "CYCLING ROAD\p"
+    .string "Below, a poster: WHO CAN GET\n"
+    .string "MEDICAID? FIND OUT HERE.$"
+
+Route16_Text_CyclingRoadSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

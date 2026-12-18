@@ -6,7 +6,19 @@ FuchsiaCity_Mart_EventScript_CooltrainerF::
 	end
 
 FuchsiaCity_Mart_EventScript_Gentleman::
-	msgbox FuchsiaCity_Mart_Text_DontTheyHaveSafariZonePennants, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox FuchsiaCity_Mart_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MA_SUPPLEMENTAL_BENEFITS
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_Mart_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_MA_SUPPLEMENTAL_BENEFITS, FuchsiaCity_Mart_EventScript_Gentleman_Done
+	msgbox FuchsiaCity_Mart_Text_GentlemanReward
+	giveitem ITEM_ICE_HEAL
+	setflag FLAG_LESSON_REWARD_MA_SUPPLEMENTAL_BENEFITS
+FuchsiaCity_Mart_EventScript_Gentleman_Done::
+	release
 	end
 
 FuchsiaCity_Mart_EventScript_Clerk::

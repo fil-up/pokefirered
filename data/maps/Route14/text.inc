@@ -154,3 +154,13 @@ Route14_Text_JanPostBattle::
 Route14_Text_JanNotEnoughMons::
     .string "JAN: You want to battle?\n"
     .string "You don't have enough POKéMON.$"
+
+Route14_Text_RouteSignLesson::
+    .string "ROUTE 14\n"
+    .string "West to FUCHSIA CITY\p"
+    .string "Scrawled below: how does MEDICARE\n"
+    .string "pay the doctors out here?$"
+
+Route14_Text_RouteSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

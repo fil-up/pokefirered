@@ -45,7 +45,18 @@ CeladonCity_Condominiums_3F_EventScript_Computer1::
 	end
 
 CeladonCity_Condominiums_3F_EventScript_Computer2::
-	msgbox CeladonCity_Condominiums_3F_Text_SomeonesPlayingGame, MSGBOX_SIGN
+	lockall
+	msgbox CeladonCity_Condominiums_3F_Text_Computer2Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RISK_TRANSFER_ERD
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Condominiums_3F_EventScript_Computer2_Done
+	goto_if_set FLAG_LESSON_REWARD_RISK_TRANSFER_ERD, CeladonCity_Condominiums_3F_EventScript_Computer2_Done
+	msgbox CeladonCity_Condominiums_3F_Text_Computer2Reward
+	giveitem ITEM_ESCAPE_ROPE
+	setflag FLAG_LESSON_REWARD_RISK_TRANSFER_ERD
+CeladonCity_Condominiums_3F_EventScript_Computer2_Done::
+	releaseall
 	end
 
 CeladonCity_Condominiums_3F_EventScript_Computer3::

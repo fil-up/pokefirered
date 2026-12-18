@@ -193,99 +193,193 @@
 #define FLAG_0x0AF               0x0AF
 #define FLAG_LESSON_REWARD_DATES_AND_LAGS FLAG_0x0AF // Quiz hack: Viridian School lesson reward given
 #define FLAG_0x0B0               0x0B0
+#define FLAG_LESSON_REWARD_UNPAID_CLAIM_PIECES FLAG_0x0B0 // Quiz hack: lesson reward given
 #define FLAG_0x0B1               0x0B1
+#define FLAG_LESSON_REWARD_BASIS_MARGIN_CONTROLS FLAG_0x0B1 // Quiz hack: lesson reward given
 #define FLAG_0x0B2               0x0B2
+#define FLAG_LESSON_REWARD_WHAT_MOVES_THE_LAGS FLAG_0x0B2 // Quiz hack: lesson reward given
 #define FLAG_0x0B3               0x0B3
+#define FLAG_LESSON_REWARD_RESERVE_CELLS_AND_LAE FLAG_0x0B3 // Quiz hack: lesson reward given
 #define FLAG_0x0B4               0x0B4
+#define FLAG_LESSON_REWARD_RESERVE_METHODS FLAG_0x0B4 // Quiz hack: lesson reward given
 #define FLAG_0x0B5               0x0B5
+#define FLAG_LESSON_REWARD_DEVELOPMENT_METHOD FLAG_0x0B5 // Quiz hack: lesson reward given
 #define FLAG_0x0B6               0x0B6
+#define FLAG_LESSON_REWARD_STOCHASTIC_RESERVING FLAG_0x0B6 // Quiz hack: lesson reward given
 #define FLAG_0x0B7               0x0B7
+#define FLAG_LESSON_REWARD_PICKING_A_METHOD FLAG_0x0B7 // Quiz hack: lesson reward given
 #define FLAG_0x0B8               0x0B8
+#define FLAG_LESSON_REWARD_SUPPLY_DEMAND_PRICE FLAG_0x0B8 // Quiz hack: lesson reward given
 #define FLAG_0x0B9               0x0B9
+#define FLAG_LESSON_REWARD_WHO_PAYS_FOR_CARE FLAG_0x0B9 // Quiz hack: lesson reward given
 #define FLAG_0x0BA               0x0BA
+#define FLAG_LESSON_REWARD_INCOME_AND_SPENDING FLAG_0x0BA // Quiz hack: lesson reward given
 #define FLAG_0x0BB               0x0BB
+#define FLAG_LESSON_REWARD_AGENCY_AND_LICENSURE FLAG_0x0BB // Quiz hack: lesson reward given
 #define FLAG_0x0BC               0x0BC
+#define FLAG_LESSON_REWARD_PHYSICIAN_SUPPLY FLAG_0x0BC // Quiz hack: lesson reward given
 #define FLAG_0x0BD               0x0BD
+#define FLAG_LESSON_REWARD_HOSPITAL_MONEY_FLOW FLAG_0x0BD // Quiz hack: lesson reward given
 #define FLAG_0x0BE               0x0BE
+#define FLAG_LESSON_REWARD_HOSPITAL_COMPETITION FLAG_0x0BE // Quiz hack: lesson reward given
 #define FLAG_0x0BF               0x0BF
+#define FLAG_LESSON_REWARD_CANADA_THE_SYSTEM FLAG_0x0BF // Quiz hack: lesson reward given
 #define FLAG_0x0C0               0x0C0
+#define FLAG_LESSON_REWARD_CANADA_TRANSFERS FLAG_0x0C0 // Quiz hack: lesson reward given
 #define FLAG_0x0C1               0x0C1
+#define FLAG_LESSON_REWARD_CANADA_SUSTAINABILITY FLAG_0x0C1 // Quiz hack: lesson reward given
 #define FLAG_0x0C2               0x0C2
+#define FLAG_LESSON_REWARD_CLAIM_TRIANGLES FLAG_0x0C2 // Quiz hack: lesson reward given
 #define FLAG_0x0C3               0x0C3
+#define FLAG_LESSON_REWARD_AGE_TO_ULTIMATE FLAG_0x0C3 // Quiz hack: lesson reward given
 #define FLAG_0x0C4               0x0C4
+#define FLAG_LESSON_REWARD_COMPLETION_FACTORS FLAG_0x0C4 // Quiz hack: lesson reward given
 #define FLAG_0x0C5               0x0C5
+#define FLAG_LESSON_REWARD_AVERAGING_FACTORS FLAG_0x0C5 // Quiz hack: lesson reward given
 #define FLAG_0x0C6               0x0C6
+#define FLAG_LESSON_REWARD_ULTIMATE_IBNR_TAIL FLAG_0x0C6 // Quiz hack: lesson reward given
 #define FLAG_0x0C7               0x0C7
+#define FLAG_LESSON_REWARD_RECENT_MONTHS FLAG_0x0C7 // Quiz hack: lesson reward given
 #define FLAG_0x0C8               0x0C8
+#define FLAG_LESSON_REWARD_WHAT_BENDS_THE_PATTERN FLAG_0x0C8 // Quiz hack: lesson reward given
 #define FLAG_0x0C9               0x0C9
+#define FLAG_LESSON_REWARD_MARGIN_AND_RUN_OUT FLAG_0x0C9 // Quiz hack: lesson reward given
 #define FLAG_0x0CA               0x0CA
+#define FLAG_LESSON_REWARD_NON_IBNR_RESERVES_MAP FLAG_0x0CA // Quiz hack: lesson reward given
 #define FLAG_0x0CB               0x0CB
+#define FLAG_LESSON_REWARD_UPR_AND_CONTRACT_RESERVES FLAG_0x0CB // Quiz hack: lesson reward given
 #define FLAG_0x0CC               0x0CC
+#define FLAG_LESSON_REWARD_PROVIDER_LIABILITIES FLAG_0x0CC // Quiz hack: lesson reward given
 #define FLAG_0x0CD               0x0CD
+#define FLAG_LESSON_REWARD_PDR_WHAT_AND_WHEN FLAG_0x0CD // Quiz hack: lesson reward given
 #define FLAG_0x0CE               0x0CE
+#define FLAG_LESSON_REWARD_PDR_CALCULATING FLAG_0x0CE // Quiz hack: lesson reward given
 #define FLAG_0x0CF               0x0CF
+#define FLAG_LESSON_REWARD_PDR_ASSUMPTIONS FLAG_0x0CF // Quiz hack: lesson reward given
 #define FLAG_0x0D0               0x0D0
+#define FLAG_LESSON_REWARD_ASOP_5_INCURRED_CLAIMS FLAG_0x0D0 // Quiz hack: lesson reward given
 #define FLAG_0x0D1               0x0D1
+#define FLAG_LESSON_REWARD_ASOP_42_OTHER_LIABILITIES FLAG_0x0D1 // Quiz hack: lesson reward given
 #define FLAG_0x0D2               0x0D2
+#define FLAG_LESSON_REWARD_ASOP_7_CASH_FLOW FLAG_0x0D2 // Quiz hack: lesson reward given
 #define FLAG_0x0D3               0x0D3
+#define FLAG_LESSON_REWARD_ASOP_23_AND_41 FLAG_0x0D3 // Quiz hack: lesson reward given
 #define FLAG_0x0D4               0x0D4
+#define FLAG_LESSON_REWARD_PREMIUM_ACCOUNTING FLAG_0x0D4 // Quiz hack: lesson reward given
 #define FLAG_0x0D5               0x0D5
+#define FLAG_LESSON_REWARD_CLAIMS_EXPENSE_RESERVES FLAG_0x0D5 // Quiz hack: lesson reward given
 #define FLAG_0x0D6               0x0D6
+#define FLAG_LESSON_REWARD_EXPENSES_DAC_ASO FLAG_0x0D6 // Quiz hack: lesson reward given
 #define FLAG_0x0D7               0x0D7
+#define FLAG_LESSON_REWARD_REINSURANCE_CAPITATION FLAG_0x0D7 // Quiz hack: lesson reward given
 #define FLAG_0x0D8               0x0D8
+#define FLAG_LESSON_REWARD_REFUNDS_CORRIDORS_MLR FLAG_0x0D8 // Quiz hack: lesson reward given
 #define FLAG_0x0D9               0x0D9
+#define FLAG_LESSON_REWARD_ACCOUNTING_VS_ACTUARIAL FLAG_0x0D9 // Quiz hack: lesson reward given
 #define FLAG_0x0DA               0x0DA
+#define FLAG_LESSON_REWARD_WHO_REPORTS_WHAT FLAG_0x0DA // Quiz hack: lesson reward given
 #define FLAG_0x0DB               0x0DB
+#define FLAG_LESSON_REWARD_GAAP_FOR_INSURERS FLAG_0x0DB // Quiz hack: lesson reward given
 #define FLAG_0x0DC               0x0DC
+#define FLAG_LESSON_REWARD_STATUTORY_VS_GAAP FLAG_0x0DC // Quiz hack: lesson reward given
 #define FLAG_0x0DD               0x0DD
+#define FLAG_LESSON_REWARD_THE_ACTUARIAL_OPINION FLAG_0x0DD // Quiz hack: lesson reward given
 #define FLAG_0x0DE               0x0DE
+#define FLAG_LESSON_REWARD_ASOP_21_AUDITORS FLAG_0x0DE // Quiz hack: lesson reward given
 #define FLAG_0x0DF               0x0DF
+#define FLAG_LESSON_REWARD_RBC_PURPOSE_ACTION_LEVELS FLAG_0x0DF // Quiz hack: lesson reward given
 #define FLAG_0x0E0               0x0E0
+#define FLAG_LESSON_REWARD_THE_RBC_FORMULA FLAG_0x0E0 // Quiz hack: lesson reward given
 #define FLAG_0x0E1               0x0E1
+#define FLAG_LESSON_REWARD_H2_UNDERWRITING_RISK FLAG_0x0E1 // Quiz hack: lesson reward given
 #define FLAG_0x0E2               0x0E2
+#define FLAG_LESSON_REWARD_H0_H1_H3_H4_OP_RISK FLAG_0x0E2 // Quiz hack: lesson reward given
 #define FLAG_0x0E3               0x0E3
+#define FLAG_LESSON_REWARD_RBC_RATIO_SHORTCUTS FLAG_0x0E3 // Quiz hack: lesson reward given
 #define FLAG_0x0E4               0x0E4
+#define FLAG_LESSON_REWARD_REINSURANCE_TYPES FLAG_0x0E4 // Quiz hack: lesson reward given
 #define FLAG_0x0E5               0x0E5
+#define FLAG_LESSON_REWARD_RISK_TRANSFER_ERD FLAG_0x0E5 // Quiz hack: lesson reward given
 #define FLAG_0x0E6               0x0E6
+#define FLAG_LESSON_REWARD_STRUCTURED_REINSURANCE FLAG_0x0E6 // Quiz hack: lesson reward given
 #define FLAG_0x0E7               0x0E7
+#define FLAG_LESSON_REWARD_ROE_GROWTH_DUPONT FLAG_0x0E7 // Quiz hack: lesson reward given
 #define FLAG_0x0E8               0x0E8
+#define FLAG_LESSON_REWARD_PERFORMANCE_RATIOS FLAG_0x0E8 // Quiz hack: lesson reward given
 #define FLAG_0x0E9               0x0E9
+#define FLAG_LESSON_REWARD_MEDICARE_BASICS FLAG_0x0E9 // Quiz hack: lesson reward given
 #define FLAG_0x0EA               0x0EA
+#define FLAG_LESSON_REWARD_PARTS_A_AND_B FLAG_0x0EA // Quiz hack: lesson reward given
 #define FLAG_0x0EB               0x0EB
+#define FLAG_LESSON_REWARD_MEDIGAP_FINANCING FLAG_0x0EB // Quiz hack: lesson reward given
 #define FLAG_0x0EC               0x0EC
+#define FLAG_LESSON_REWARD_PAYING_PROVIDERS FLAG_0x0EC // Quiz hack: lesson reward given
 #define FLAG_0x0ED               0x0ED
+#define FLAG_LESSON_REWARD_MA_BIDS_REBATES FLAG_0x0ED // Quiz hack: lesson reward given
 #define FLAG_0x0EE               0x0EE
+#define FLAG_LESSON_REWARD_RISK_SCORES_STARS_MLR FLAG_0x0EE // Quiz hack: lesson reward given
 #define FLAG_0x0EF               0x0EF
+#define FLAG_LESSON_REWARD_PART_D_BENEFIT_DESIGN FLAG_0x0EF // Quiz hack: lesson reward given
 #define FLAG_0x0F0               0x0F0
+#define FLAG_LESSON_REWARD_PART_D_SUBSIDIES_EGWP FLAG_0x0F0 // Quiz hack: lesson reward given
 #define FLAG_0x0F1               0x0F1
+#define FLAG_LESSON_REWARD_MA_SUPPLEMENTAL_BENEFITS FLAG_0x0F1 // Quiz hack: lesson reward given
 #define FLAG_0x0F2               0x0F2
+#define FLAG_LESSON_REWARD_MA_BID_DATA_QUALITY FLAG_0x0F2 // Quiz hack: lesson reward given
 #define FLAG_0x0F3               0x0F3
+#define FLAG_LESSON_REWARD_ESRD_IN_MA FLAG_0x0F3 // Quiz hack: lesson reward given
 #define FLAG_0x0F4               0x0F4
+#define FLAG_LESSON_REWARD_HEALTH_POLICY FLAG_0x0F4 // Quiz hack: lesson reward given
 #define FLAG_0x0F5               0x0F5
+#define FLAG_LESSON_REWARD_WHY_REGULATE FLAG_0x0F5 // Quiz hack: lesson reward given
 #define FLAG_0x0F6               0x0F6
+#define FLAG_LESSON_REWARD_STATE_REGULATION FLAG_0x0F6 // Quiz hack: lesson reward given
 #define FLAG_0x0F7               0x0F7
+#define FLAG_LESSON_REWARD_GROUP_RULES_COB_HMO FLAG_0x0F7 // Quiz hack: lesson reward given
 #define FLAG_0x0F8               0x0F8
+#define FLAG_LESSON_REWARD_ERISA_COBRA FLAG_0x0F8 // Quiz hack: lesson reward given
 #define FLAG_0x0F9               0x0F9
+#define FLAG_LESSON_REWARD_HIPAA_FEDERAL_MANDATES FLAG_0x0F9 // Quiz hack: lesson reward given
 #define FLAG_0x0FA               0x0FA
+#define FLAG_LESSON_REWARD_TAXES_HSAS_FSAS FLAG_0x0FA // Quiz hack: lesson reward given
 #define FLAG_0x0FB               0x0FB
+#define FLAG_LESSON_REWARD_DRUG_PATENTS_ABUSES FLAG_0x0FB // Quiz hack: lesson reward given
 #define FLAG_0x0FC               0x0FC
+#define FLAG_LESSON_REWARD_FEDERAL_STATE_RX FLAG_0x0FC // Quiz hack: lesson reward given
 #define FLAG_0x0FD               0x0FD
+#define FLAG_LESSON_REWARD_GENE_THERAPY_PRICING FLAG_0x0FD // Quiz hack: lesson reward given
 #define FLAG_0x0FE               0x0FE
+#define FLAG_LESSON_REWARD_MEDICAID_BASICS FLAG_0x0FE // Quiz hack: lesson reward given
 #define FLAG_0x0FF               0x0FF
+#define FLAG_LESSON_REWARD_BENEFITS_WAIVERS FLAG_0x0FF // Quiz hack: lesson reward given
 #define FLAG_0x100               0x100
+#define FLAG_LESSON_REWARD_FMAP_FUNDING FLAG_0x100 // Quiz hack: lesson reward given
 #define FLAG_0x101               0x101
+#define FLAG_LESSON_REWARD_MANAGED_CARE_PAY FLAG_0x101 // Quiz hack: lesson reward given
 #define FLAG_0x102               0x102
+#define FLAG_LESSON_REWARD_RATE_RULES_COST_MODEL FLAG_0x102 // Quiz hack: lesson reward given
 #define FLAG_0x103               0x103
+#define FLAG_LESSON_REWARD_LOADS_WITHHOLDS_RANGES FLAG_0x103 // Quiz hack: lesson reward given
 #define FLAG_0x104               0x104
+#define FLAG_LESSON_REWARD_MLR_CORRIDORS_POOLS FLAG_0x104 // Quiz hack: lesson reward given
 #define FLAG_0x105               0x105
+#define FLAG_LESSON_REWARD_RISK_ADJUSTMENT_ASOP49 FLAG_0x105 // Quiz hack: lesson reward given
 #define FLAG_0x106               0x106
+#define FLAG_LESSON_REWARD_ACA_EARLY_REFORMS_MLR FLAG_0x106 // Quiz hack: lesson reward given
 #define FLAG_0x107               0x107
+#define FLAG_LESSON_REWARD_RATING_RULES_EHB FLAG_0x107 // Quiz hack: lesson reward given
 #define FLAG_0x108               0x108
+#define FLAG_LESSON_REWARD_EXCHANGES_METAL_LEVELS FLAG_0x108 // Quiz hack: lesson reward given
 #define FLAG_0x109               0x109
+#define FLAG_LESSON_REWARD_THREE_RS FLAG_0x109 // Quiz hack: lesson reward given
 #define FLAG_0x10A               0x10A
+#define FLAG_LESSON_REWARD_SUBSIDIES_MANDATES FLAG_0x10A // Quiz hack: lesson reward given
 #define FLAG_0x10B               0x10B
+#define FLAG_LESSON_REWARD_TAXES_WAIVERS_NON_ACA FLAG_0x10B // Quiz hack: lesson reward given
 #define FLAG_0x10C               0x10C
+#define FLAG_LESSON_REWARD_SUBSIDY_MATH FLAG_0x10C // Quiz hack: lesson reward given
 #define FLAG_0x10D               0x10D
+#define FLAG_LESSON_REWARD_SILVER_LOADING_RA FLAG_0x10D // Quiz hack: lesson reward given
 #define FLAG_0x10E               0x10E
 #define FLAG_0x10F               0x10F
 #define FLAG_0x110               0x110

@@ -85,7 +85,18 @@ SaffronCity_EventScript_Man::
 	end
 
 SaffronCity_EventScript_CitySign::
-	msgbox SaffronCity_Text_CitySign, MSGBOX_SIGN
+	lockall
+	msgbox SaffronCity_Text_CitySignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_HEALTH_POLICY
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_EventScript_CitySign_Done
+	goto_if_set FLAG_LESSON_REWARD_HEALTH_POLICY, SaffronCity_EventScript_CitySign_Done
+	msgbox SaffronCity_Text_CitySignReward
+	giveitem ITEM_SUPER_POTION
+	setflag FLAG_LESSON_REWARD_HEALTH_POLICY
+SaffronCity_EventScript_CitySign_Done::
+	releaseall
 	end
 
 SaffronCity_EventScript_DojoSign::
@@ -100,11 +111,33 @@ SaffronCity_EventScript_GymSign::
 	end
 
 SaffronCity_EventScript_TrainerTips1::
-	msgbox SaffronCity_Text_FullHealCuresStatus, MSGBOX_SIGN
+	lockall
+	msgbox SaffronCity_Text_TrainerTips1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_WHY_REGULATE
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_EventScript_TrainerTips1_Done
+	goto_if_set FLAG_LESSON_REWARD_WHY_REGULATE, SaffronCity_EventScript_TrainerTips1_Done
+	msgbox SaffronCity_Text_TrainerTips1Reward
+	giveitem ITEM_GREAT_BALL
+	setflag FLAG_LESSON_REWARD_WHY_REGULATE
+SaffronCity_EventScript_TrainerTips1_Done::
+	releaseall
 	end
 
 SaffronCity_EventScript_TrainerTips2::
-	msgbox SaffronCity_Text_GreatBallImprovedCatchRate, MSGBOX_SIGN
+	lockall
+	msgbox SaffronCity_Text_TrainerTips2Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_TAXES_HSAS_FSAS
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_EventScript_TrainerTips2_Done
+	goto_if_set FLAG_LESSON_REWARD_TAXES_HSAS_FSAS, SaffronCity_EventScript_TrainerTips2_Done
+	msgbox SaffronCity_Text_TrainerTips2Reward
+	giveitem ITEM_MAX_REPEL
+	setflag FLAG_LESSON_REWARD_TAXES_HSAS_FSAS
+SaffronCity_EventScript_TrainerTips2_Done::
+	releaseall
 	end
 
 SaffronCity_EventScript_SilphCoSign::

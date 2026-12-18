@@ -653,7 +653,7 @@ STATIC_ASSERT(sizeof(struct QuizSaveDataV2) <= 400, QuizSaveDataV2TooLarge);
 
 // Per-topic answer record (see include/quiz/quiz_stats.h). It sits at the very
 // end of SaveBlock1, so a save from before it existed reads as all zeros.
-#define QUIZ_STATS_MAX_TOPICS 64
+#define QUIZ_STATS_MAX_TOPICS 96
 
 // Plain byte arrays on purpose: this compiler pads every struct to 4 bytes,
 // so an array of {right, total} pairs would take twice the room.
@@ -663,7 +663,7 @@ struct QuizStatsSave
     u8 unused;
     u8 right[QUIZ_STATS_MAX_TOPICS];  // right answers per topic (recent window)
     u8 total[QUIZ_STATS_MAX_TOPICS];  // answers per topic (recent window)
-};  // 132 bytes
+};  // 194 bytes
 
 // Quiz save data V1 - DEPRECATED, kept for migration
 #define QUIZ_SAVE_SPECIES_COUNT 31

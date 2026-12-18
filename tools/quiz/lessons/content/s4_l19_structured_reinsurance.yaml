@@ -1,0 +1,102 @@
+# Lesson S4.L19: Structured Reinsurance
+# Source: GH201-401 Structured Reinsurance (Guy Carpenter, 2024). Syllabus LO 2d.
+id: S4_L19
+const: LESSON_STRUCTURED_REINSURANCE
+name: Structured Reinsurance
+section: 4
+lo: 2d
+source: GH201-401
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: Structured Re
+    subtitle: GH201-401  -  LO 2d
+    goals:
+      - {level: list, text: The capital stack}
+      - {level: calc, text: Capital released}
+      - {level: calc, text: Cost of capital}
+      - {level: trap, text: Ceding when RBC is high}
+
+  - level: list
+    type: list
+    heading: Why hold capital
+    items:
+      - name: Regulatory floor
+        note: 200% of ACL
+      - name: Stakeholders
+        note: Medicaid, Blues 300-400%
+      - name: Added risk
+        note: own view
+      - name: Growth
+        note: to fund new business
+    footer: "Structured re can fund at most *44%* of ACL."
+
+  - level: calc
+    type: calc
+    heading: Capital released
+    table:
+      cols: [1B premium at 300%, Capital]
+      widths: [3, 1]
+      rows:
+        - [No reinsurance, "93.9M"]
+        - [Cede 60%, "61.5M"]
+    steps:
+      - "93.9 - 61.5 = 32.5M released"
+      - "Cost 0.5% x 600M = 3.0M"
+    result: "Cost of capital = *9.2%*"
+
+  - level: compare
+    type: compare
+    heading: Worth it?
+    left:
+      title: Efficient
+      points:
+        - "Re cost under *own* cost"
+        - "9.2% vs 10%"
+    right:
+      title: Not efficient
+      points:
+        - "Re cost above own"
+        - Keep the risk
+    key: "the lower your RBC target, the dearer reinsurance capital."
+
+  - level: describe
+    type: term
+    heading: Pricing charges
+    body: "Profit charge = *capital / premium x cost of capital*; growth charge uses growth rate."
+    bullets:
+      - "9.39% x 15% = 1.41%; 9.39% x 10% = 0.94%."
+      - "Cede 60%: net saving 0.51% of premium."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We sit at 800% of ACL. Let's buy structured re to free capital."
+    flaw: "Capital is *not binding*; freed capital earns little."
+    fix: "Use it when RBC constrains, and compare costs of capital."
+
+  - level: quiz
+    type: check
+    question: "Reinsurance costs *2M* and releases *25M* of capital. Cost of capital?"
+    options:
+      - "2.0%"
+      - "8.0%"
+      - "12.5%"
+      - "25%"
+    answer: 2
+    right:
+      body: "2 / 25 = *8.0%*. Efficient if your own cost is higher."
+      exam_answer: "Reinsurance cost of capital = cost / capital released = 8.0%."
+    wrong:
+      body: "Divide cost by capital released: 2 / 25 = *8.0%*."
+
+recap:
+  type: recap
+  heading: Recap - Structured Re
+  bullets:
+    - {level: list, text: "Floor 200%; stakeholders 300-400%."}
+    - {level: calc, text: "Cost of capital = cost / capital released."}
+    - {level: describe, text: "Profit charge = capital/premium x CoC."}
+    - {level: trap, text: "Pays only when RBC binds."}

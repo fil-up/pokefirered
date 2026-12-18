@@ -84,3 +84,13 @@ TwoIsland_Text_HaveYouTriedJumpingGame::
     .string "Did you know that?\n"
     .string "Boing!$"
 
+
+TwoIsland_Text_IslandSignLesson::
+    .string "TWO ISLAND\n"
+    .string "Boon Island for Two\p"
+    .string "Below: WHO GETS HELP PAYING,\n"
+    .string "AND WHO MUST COVER WHOM?$"
+
+TwoIsland_Text_IslandSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

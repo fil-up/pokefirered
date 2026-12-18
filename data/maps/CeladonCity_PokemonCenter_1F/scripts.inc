@@ -23,5 +23,17 @@ CeladonCity_PokemonCenter_1F_EventScript_CooltrainerF::
 	end
 
 CeladonCity_PokemonCenter_1F_EventScript_Youngster::
-	msgbox CeladonCity_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox CeladonCity_PokemonCenter_1F_Text_YoungsterLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ROE_GROWTH_DUPONT
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_PokemonCenter_1F_EventScript_Youngster_Done
+	goto_if_set FLAG_LESSON_REWARD_ROE_GROWTH_DUPONT, CeladonCity_PokemonCenter_1F_EventScript_Youngster_Done
+	msgbox CeladonCity_PokemonCenter_1F_Text_YoungsterReward
+	giveitem ITEM_PARALYZE_HEAL
+	setflag FLAG_LESSON_REWARD_ROE_GROWTH_DUPONT
+CeladonCity_PokemonCenter_1F_EventScript_Youngster_Done::
+	release
 	end

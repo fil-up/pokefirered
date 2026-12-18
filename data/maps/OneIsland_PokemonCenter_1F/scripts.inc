@@ -376,7 +376,19 @@ OneIsland_PokemonCenter_1F_EventScript_LittleBoy::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_Hiker::
-	msgbox OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox OneIsland_PokemonCenter_1F_Text_HikerLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RATING_RULES_EHB
+	goto_if_eq VAR_RESULT, FALSE, OneIsland_PokemonCenter_1F_EventScript_Hiker_Done
+	goto_if_set FLAG_LESSON_REWARD_RATING_RULES_EHB, OneIsland_PokemonCenter_1F_EventScript_Hiker_Done
+	msgbox OneIsland_PokemonCenter_1F_Text_HikerReward
+	giveitem ITEM_ULTRA_BALL
+	setflag FLAG_LESSON_REWARD_RATING_RULES_EHB
+OneIsland_PokemonCenter_1F_EventScript_Hiker_Done::
+	release
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_CrushGirl::

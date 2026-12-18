@@ -2,7 +2,19 @@ OneIsland_KindleRoad_EmberSpa_MapScripts::
 	.byte 0
 
 OneIsland_KindleRoad_EmberSpa_EventScript_OldMan::
-	msgbox OneIsland_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox OneIsland_KindleRoad_EmberSpa_Text_OldManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_THREE_RS
+	goto_if_eq VAR_RESULT, FALSE, OneIsland_KindleRoad_EmberSpa_EventScript_OldMan_Done
+	goto_if_set FLAG_LESSON_REWARD_THREE_RS, OneIsland_KindleRoad_EmberSpa_EventScript_OldMan_Done
+	msgbox OneIsland_KindleRoad_EmberSpa_Text_OldManReward
+	giveitem ITEM_MAX_REVIVE
+	setflag FLAG_LESSON_REWARD_THREE_RS
+OneIsland_KindleRoad_EmberSpa_EventScript_OldMan_Done::
+	release
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_BaldingMan1::

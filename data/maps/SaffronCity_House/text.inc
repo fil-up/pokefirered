@@ -18,3 +18,12 @@ SaffronCity_House_Text_ExplainPPUp::
     .string "I should use it on a powerful move\n"
     .string "with only a few PP.$"
 
+
+SaffronCity_House_Text_YoungsterLesson::
+    .string "The COPYCAT is cute!\n"
+    .string "I'm getting her a POKé DOLL.\p"
+    .string "My mom's plan has to cover a lot\n"
+    .string "of things by law. Like what?$"
+
+SaffronCity_House_Text_YoungsterReward::
+    .string "Cool! Here, you can have this.$"

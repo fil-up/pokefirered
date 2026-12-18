@@ -1,0 +1,102 @@
+# Lesson S8.L06: Taxes, Waivers
+# Source: GI Ch. 19 pp.308-314. Syllabus LO 4c.
+id: S8_L06
+const: LESSON_TAXES_WAIVERS_NON_ACA
+name: Taxes, Waivers
+section: 8
+lo: 4c
+source: GI Ch. 19 pp.308-314
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: Taxes, Waivers
+  subtitle: GI Ch. 19  -  LO 4c
+  goals:
+  - level: list
+    text: ACA taxes
+  - level: calc
+    text: Cadillac tax
+  - level: describe
+    text: 1332 waivers
+  - level: trap
+    text: Non-ACA plans
+- level: list
+  type: list
+  heading: ACA taxes
+  items:
+  - name: Insurer fee
+    note: gone 2021
+  - name: Cadillac
+    note: never paid
+  - name: Device tax
+    note: repealed
+  - name: PCORI fee
+    note: to 2029
+  footer: All but PCORI are gone.
+- level: calc
+  type: calc
+  heading: Cadillac tax
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Family plan
+      - 30,000
+    - - Threshold
+      - 27,500
+    - - Rate
+      - 40%
+  steps:
+  - 40% x (30,000 - 27,500)
+  result: Tax = *1,000*
+- level: describe
+  type: term
+  heading: 1332 waivers
+  body: States can waive ACA rules if coverage stays *as broad, as affordable*, as wide, with no added deficit.
+  bullets:
+  - Mostly state reinsurance.
+  - Federal pass-through funding.
+- level: describe
+  type: term
+  heading: Medicare and Medicaid
+  body: ACA built *CMMI*, ACOs and value-based pay; expanded Medicaid to 138% FPL.
+  bullets:
+  - Part D gap closed by 2020.
+  - Expansion optional since 2012.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Short-term plans are a cheap ACA option for everyone.
+  flaw: They skip *EHB and rating rules* and pull healthy lives out.
+  fix: The ACA pool gets sicker and pricier.
+- level: quiz
+  type: check
+  question: A 1332 waiver must NOT do which?
+  options:
+  - Keep coverage affordable
+  - Add to the federal deficit
+  - Cover as many people
+  - Keep coverage comprehensive
+  answer: 2
+  right:
+    body: Waivers must be *deficit neutral*.
+    exam_answer: '1332 guardrails: comprehensive, affordable, comparable coverage, no added federal deficit.'
+  wrong:
+    body: 'No added deficit: the guardrails.'
+recap:
+  type: recap
+  heading: Recap - Taxes, Waivers
+  bullets:
+  - level: list
+    text: Insurer fee, Cadillac, device, PCORI.
+  - level: calc
+    text: Cadillac = 40% x excess.
+  - level: describe
+    text: '1332: four guardrails.'
+  - level: trap
+    text: STLDI and AHPs drain the pool.

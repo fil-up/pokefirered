@@ -77,3 +77,13 @@ Route4_Text_PeopleLikeAndRespectBrock::
     .string "People like and respect him.\p"
     .string "I want to become a GYM LEADER\n"
     .string "like him.$"
+
+Route4_Text_RouteSignLesson::
+    .string "ROUTE 4\n"
+    .string "MT. MOON - CERULEAN CITY\p"
+    .string "A note is pinned to the post:\n"
+    .string "FROM FACTORS TO A LIABILITY.$"
+
+Route4_Text_LessonPrize::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

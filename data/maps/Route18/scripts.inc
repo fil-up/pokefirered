@@ -20,7 +20,18 @@ Route18_OnWarpCyclingRoad::
 	end
 
 Route18_EventScript_RouteSign::
-	msgbox Route18_Text_RouteSign, MSGBOX_SIGN
+	lockall
+	msgbox Route18_Text_RouteSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_BENEFITS_WAIVERS
+	goto_if_eq VAR_RESULT, FALSE, Route18_EventScript_RouteSign_Done
+	goto_if_set FLAG_LESSON_REWARD_BENEFITS_WAIVERS, Route18_EventScript_RouteSign_Done
+	msgbox Route18_Text_RouteSignReward
+	giveitem ITEM_ULTRA_BALL
+	setflag FLAG_LESSON_REWARD_BENEFITS_WAIVERS
+Route18_EventScript_RouteSign_Done::
+	releaseall
 	end
 
 Route18_EventScript_CyclingRoadSign::

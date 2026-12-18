@@ -41,7 +41,18 @@ FuchsiaCity_EventScript_Lass::
 	end
 
 FuchsiaCity_EventScript_CitySign::
-	msgbox FuchsiaCity_Text_CitySign, MSGBOX_SIGN
+	lockall
+	msgbox FuchsiaCity_Text_CitySignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RISK_SCORES_STARS_MLR
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_EventScript_CitySign_Done
+	goto_if_set FLAG_LESSON_REWARD_RISK_SCORES_STARS_MLR, FuchsiaCity_EventScript_CitySign_Done
+	msgbox FuchsiaCity_Text_CitySignReward
+	giveitem ITEM_REPEL
+	setflag FLAG_LESSON_REWARD_RISK_SCORES_STARS_MLR
+FuchsiaCity_EventScript_CitySign_Done::
+	releaseall
 	end
 
 FuchsiaCity_EventScript_SafariZoneSign::

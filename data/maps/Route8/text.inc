@@ -160,3 +160,13 @@ Route8_Text_JarenDefeat::
 Route8_Text_JarenPostBattle::
     .string "Don't think you're all special and\n"
     .string "all just because of this.$"
+
+Route8_Text_UndergroundPathSignLesson::
+    .string "UNDERGROUND PATH\n"
+    .string "CELADON CITY - LAVENDER TOWN\p"
+    .string "A sticker on the post: THE\n"
+    .string "AUDITOR WILL CHECK YOUR WORK.$"
+
+Route8_Text_UndergroundPathSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

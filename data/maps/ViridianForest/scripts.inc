@@ -14,20 +14,56 @@ ViridianForest_EventScript_Boy::
 	msgbox ViridianForest_Text_RanOutOfPokeBalls, MSGBOX_NPC
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianForest_EventScript_TrainerTips1::
-	msgbox ViridianForest_Text_AvoidGrassyAreasWhenWeak, MSGBOX_SIGN
+	lockall
+	msgbox ViridianForest_Text_TrainerTips1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_WHAT_MOVES_THE_LAGS
+	goto_if_eq VAR_RESULT, FALSE, ViridianForest_EventScript_TrainerTips1_Done
+	goto_if_set FLAG_LESSON_REWARD_WHAT_MOVES_THE_LAGS, ViridianForest_EventScript_TrainerTips1_Done
+	msgbox ViridianForest_Text_LessonPrize
+	giveitem ITEM_POTION
+	setflag FLAG_LESSON_REWARD_WHAT_MOVES_THE_LAGS
+ViridianForest_EventScript_TrainerTips1_Done::
+	releaseall
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianForest_EventScript_TrainerTips2::
-	msgbox ViridianForest_Text_UseAntidoteForPoison, MSGBOX_SIGN
+	lockall
+	msgbox ViridianForest_Text_TrainerTips2Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RESERVE_CELLS_AND_LAE
+	goto_if_eq VAR_RESULT, FALSE, ViridianForest_EventScript_TrainerTips2_Done
+	goto_if_set FLAG_LESSON_REWARD_RESERVE_CELLS_AND_LAE, ViridianForest_EventScript_TrainerTips2_Done
+	msgbox ViridianForest_Text_LessonPrize
+	giveitem ITEM_POKE_BALL
+	setflag FLAG_LESSON_REWARD_RESERVE_CELLS_AND_LAE
+ViridianForest_EventScript_TrainerTips2_Done::
+	releaseall
 	end
 
 ViridianForest_EventScript_TrainerTips3::
 	msgbox ViridianForest_Text_ContactOakViaPCToRatePokedex, MSGBOX_SIGN
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianForest_EventScript_TrainerTips4::
-	msgbox ViridianForest_Text_CantCatchOwnedMons, MSGBOX_SIGN
+	lockall
+	msgbox ViridianForest_Text_TrainerTips4Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RESERVE_METHODS
+	goto_if_eq VAR_RESULT, FALSE, ViridianForest_EventScript_TrainerTips4_Done
+	goto_if_set FLAG_LESSON_REWARD_RESERVE_METHODS, ViridianForest_EventScript_TrainerTips4_Done
+	msgbox ViridianForest_Text_LessonPrize
+	giveitem ITEM_PARALYZE_HEAL
+	setflag FLAG_LESSON_REWARD_RESERVE_METHODS
+ViridianForest_EventScript_TrainerTips4_Done::
+	releaseall
 	end
 
 ViridianForest_EventScript_TrainerTips5::

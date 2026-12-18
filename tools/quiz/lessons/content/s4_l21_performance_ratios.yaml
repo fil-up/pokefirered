@@ -1,0 +1,108 @@
+# Lesson S4.L21: Performance Ratios
+# Source: GI Ch. 43 pp.762-777. Syllabus LO 2b, 2c.
+id: S4_L21
+const: LESSON_PERFORMANCE_RATIOS
+name: Performance Ratios
+section: 4
+lo: 2b
+source: GI Ch. 43 pp.762-777
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: Performance Ratios
+    subtitle: GI Ch. 43  -  LO 2b, 2c
+    goals:
+      - {level: list, text: Key ratios}
+      - {level: calc, text: Margin and days payable}
+      - {level: calc, text: Admin PMPM drill-down}
+      - {level: trap, text: Capitation comparisons}
+
+  - level: list
+    type: list
+    heading: Key ratios
+    items:
+      - name: Benefit ratio
+        note: benefits / premium
+      - name: Admin ratio
+        note: admin / premium
+      - name: Op margin
+        note: 100% - both
+      - name: Days payable
+        note: payable / claims x 365
+    footer: "Keep investment income *out* of revenue."
+
+  - level: calc
+    type: calc
+    heading: Same-size statement
+    table:
+      cols: [Erika Mutual, Amount]
+      widths: [3, 1]
+      rows:
+        - [Premium, "500M"]
+        - [Benefits, "425M"]
+        - [Admin, "55M"]
+    steps:
+      - "425 / 500 = 85%; 55 / 500 = 11%"
+      - "100% - 85% - 11%"
+    result: "Operating margin = *4%*"
+
+  - level: calc
+    type: calc
+    heading: Admin drill-down
+    table:
+      cols: [Service unit, Value]
+      widths: [3, 1]
+      rows:
+        - [Cost per FTE, "60K"]
+        - ["FTEs per 10,000", "12"]
+    steps:
+      - "60K x 12 / 120,000 member months"
+    result: "Admin = *6.00 PMPM*"
+
+  - level: compare
+    type: compare
+    heading: Fair comparisons
+    left:
+      title: Adjust
+      points:
+        - "Recoveries *offset* cost"
+        - "Commissions to admin"
+    right:
+      title: Normalize
+      points:
+        - "Drop *one-time* items"
+        - "Use 12-month periods"
+    key: "PMPM isolates cost from pricing."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our capitated plan has a 4% admin ratio, so it's the leanest in town."
+    flaw: "Capitation moves provider admin *into benefits*."
+    fix: "Adjust both plans to a common basis first."
+
+  - level: quiz
+    type: check
+    question: "Claims payable *60M*, annual claims *730M*. Days of claims payable?"
+    options:
+      - "20"
+      - "30"
+      - "45"
+      - "60"
+    answer: 2
+    right:
+      body: "60 / 730 x 365 = *30 days*."
+      exam_answer: "Days of claims payable = claims payable / annual claims x 365 = 30."
+    wrong:
+      body: "Payable over daily claims: 60 / 2 = *30 days*."
+
+recap:
+  type: recap
+  heading: Recap - Ratios
+  bullets:
+    - {level: list, text: "Margin = 100% - benefit - admin ratio."}
+    - {level: calc, text: "PMPM = cost/FTE x FTEs / 120,000."}
+    - {level: compare, text: "Adjust and normalize first."}
+    - {level: trap, text: "Capitation hides admin in benefits."}

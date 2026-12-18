@@ -6,7 +6,19 @@ CinnabarIsland_Mart_EventScript_Woman::
 	end
 
 CinnabarIsland_Mart_EventScript_Scientist::
-	msgbox CinnabarIsland_Mart_Text_ExtraItemsNeverHurt, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox CinnabarIsland_Mart_Text_ScientistLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MLR_CORRIDORS_POOLS
+	goto_if_eq VAR_RESULT, FALSE, CinnabarIsland_Mart_EventScript_Scientist_Done
+	goto_if_set FLAG_LESSON_REWARD_MLR_CORRIDORS_POOLS, CinnabarIsland_Mart_EventScript_Scientist_Done
+	msgbox CinnabarIsland_Mart_Text_ScientistReward
+	giveitem ITEM_MAX_REVIVE
+	setflag FLAG_LESSON_REWARD_MLR_CORRIDORS_POOLS
+CinnabarIsland_Mart_EventScript_Scientist_Done::
+	release
 	end
 
 CinnabarIsland_Mart_EventScript_Clerk::

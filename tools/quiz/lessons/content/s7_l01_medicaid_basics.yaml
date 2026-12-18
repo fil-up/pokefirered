@@ -1,0 +1,100 @@
+# Lesson S7.L01: Medicaid Basics
+# Source: GI Ch. 9 pp.143-144; GH201-406 pp.1-4. Syllabus LO 4b.
+id: S7_L01
+const: LESSON_MEDICAID_BASICS
+name: Medicaid Basics
+section: 7
+lo: 4b
+source: GI Ch. 9 pp.143-144; GH201-406 pp.1-4
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: Medicaid Basics
+  subtitle: GI Ch. 9, GH201-406  -  LO 4b
+  goals:
+  - level: list
+    text: Eligibility groups
+  - level: compare
+    text: Two ways to qualify
+  - level: describe
+    text: ACA expansion
+  - level: trap
+    text: Medicaid vs Medicare
+- level: list
+  type: list
+  heading: Who is covered
+  items:
+  - name: TANF families
+    note: low income
+  - name: Pregnant women
+    note: and infants
+  - name: CHIP
+    note: children
+  - name: Aged, disabled
+    note: blind, SSI
+  - name: Duals
+    note: also Medicare
+  - name: Expansion adults
+    note: ACA
+  footer: Eligibility tests use the FPL.
+- level: describe
+  type: term
+  heading: Who runs it
+  body: Title XIX (1965). *States* run it within federal rules; CMS approves the state plan.
+  bullets:
+  - 'Jointly funded: federal and state.'
+  - Rules differ a lot by state.
+- level: compare
+  type: compare
+  heading: Two ways in
+  left:
+    title: Categorically needy
+    points:
+    - Fits a group
+    - '*Income test*'
+  right:
+    title: Medically needy
+    points:
+    - Optional group
+    - '*Spend down*'
+  key: Medical bills can bring income under the limit.
+- level: describe
+  type: term
+  heading: ACA expansion
+  body: Adults under 65 up to *138%* FPL (133% plus a 5% disregard), no asset test.
+  bullets:
+  - '2012 Supreme Court: optional.'
+  - Federal match 90%.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Medicaid is the federal plan for everyone over 65.
+  flaw: That is *Medicare*. Medicaid is state-run and based on income.
+  fix: 'Medicare: age and disability. Medicaid: low income.'
+- level: quiz
+  type: check
+  question: ACA expansion adults qualify up to what share of the poverty level?
+  options:
+  - 100%
+  - 138%
+  - 200%
+  - 400%
+  answer: 2
+  right:
+    body: 133% plus a 5% disregard = *138%*.
+    exam_answer: 'Expansion: adults to 138% FPL; optional since the 2012 ruling.'
+  wrong:
+    body: Expansion reaches *138% FPL*.
+recap:
+  type: recap
+  heading: Recap - Medicaid Basics
+  bullets:
+  - level: list
+    text: TANF, pregnant, CHIP, ABD, duals, expansion.
+  - level: compare
+    text: Categorical vs spend down.
+  - level: describe
+    text: 'Expansion: 138% FPL, optional.'
+  - level: trap
+    text: Medicaid is not Medicare.

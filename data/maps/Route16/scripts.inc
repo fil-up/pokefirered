@@ -68,7 +68,18 @@ Route16_EventScript_SnorlaxNoPokeFlute::
 	end
 
 Route16_EventScript_CyclingRoadSign::
-	msgbox Route16_Text_CyclingRoadSign, MSGBOX_SIGN
+	lockall
+	msgbox Route16_Text_CyclingRoadSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MEDICAID_BASICS
+	goto_if_eq VAR_RESULT, FALSE, Route16_EventScript_CyclingRoadSign_Done
+	goto_if_set FLAG_LESSON_REWARD_MEDICAID_BASICS, Route16_EventScript_CyclingRoadSign_Done
+	msgbox Route16_Text_CyclingRoadSignReward
+	giveitem ITEM_HYPER_POTION
+	setflag FLAG_LESSON_REWARD_MEDICAID_BASICS
+Route16_EventScript_CyclingRoadSign_Done::
+	releaseall
 	end
 
 Route16_EventScript_RouteSign::

@@ -1,0 +1,106 @@
+# Lesson S3.L03: Provider Liabilities
+# Source: GH201-100 Health Reserves (provider liabilities) via the Study Map notes. Syllabus LO 1f.
+id: S3_L03
+const: LESSON_PROVIDER_LIABILITIES
+name: Provider Liabilities
+section: 3
+lo: 1f
+source: Health Reserves, provider liabilities
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: Provider Liabilities
+    subtitle: Health Reserves  -  LO 1f
+    goals:
+      - {level: list, text: Name the provider deals}
+      - {level: calc, text: Settle a risk pool}
+      - {level: compare, text: Two withhold conventions}
+      - {level: trap, text: Keep IBNR and pools in sync}
+
+  - level: list
+    type: list
+    heading: Provider arrangements
+    items:
+      - name: Capitation
+        note: PMPM x members
+      - name: Withhold
+        note: 5% to 20% held
+      - name: Risk pool
+        note: share the surplus
+      - name: Bonus
+        note: quality targets
+      - name: Insolvency
+        note: if provider fails
+    footer: "Each can create a *liability* at year-end."
+
+  - level: describe
+    type: term
+    heading: Provider insolvency reserve
+    body: "A capitated provider goes broke, but members still need care."
+    bullets:
+      - "The plan pays again, now *fee-for-service*."
+      - "Reserve for that exposure."
+
+  - level: calc
+    type: calc
+    heading: Risk pool settlement
+    table:
+      cols: [Pool, Amount]
+      widths: [3, 1]
+      rows:
+        - [Target PMPM, "350"]
+        - [Actual PMPM, "330"]
+        - [Member months, "8,000"]
+        - [Provider share, "50%"]
+    steps:
+      - "(350 - 330) x 8,000 = 160K"
+      - "160K x 50% = *80K*"
+    result: "Owed to provider = *80K*"
+
+  - level: compare
+    type: compare
+    heading: Booking a withhold
+    left:
+      title: Full withhold
+      points:
+        - "Book *all* of it"
+        - Until sure it is not paid
+    right:
+      title: Expected payout
+      points:
+        - Book the best estimate
+        - Needs credible data
+    key: "full is simpler and more *conservative*, best early in the year."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We raised IBNR in the provider pool. The bonus liability stays as booked."
+    flaw: "More claims in the pool mean a *smaller* provider payout."
+    fix: "Move the bonus with IBNR. Keep the two *consistent*."
+
+  - level: quiz
+    type: check
+    question: "Fund: 8,000 member months at *40 PMPM*. Claims charged 300K. Provider gets 50% of surplus. Liability?"
+    options:
+      - "10K"
+      - "20K"
+      - "160K"
+      - "320K"
+    answer: 1
+    right:
+      body: "Funding 320K - charges 300K = 20K surplus. 50% = *10K*."
+      exam_answer: "Liability = share x (funding - charges) = 50% x 20K = 10K."
+    wrong:
+      body: "Fund 8,000 x 40 = 320K. Surplus 20K. Half = *10K*."
+
+recap:
+  type: recap
+  heading: Recap - Provider Liabilities
+  bullets:
+    - {level: list, text: "Capitation, withhold, pool, bonus, insolvency."}
+    - {level: calc, text: "Pool = (target - actual) x MM x share."}
+    - {level: compare, text: "Full withhold: book it all until sure."}
+    - {level: trap, text: "IBNR up means provider payout down."}

@@ -31,7 +31,18 @@ LavenderTown_EventScript_Boy::
 	end
 
 LavenderTown_EventScript_TownSign::
-	msgbox LavenderTown_Text_TownSign, MSGBOX_SIGN
+	lockall
+	msgbox LavenderTown_Text_TownSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_WHO_REPORTS_WHAT
+	goto_if_eq VAR_RESULT, FALSE, LavenderTown_EventScript_TownSign_Done
+	goto_if_set FLAG_LESSON_REWARD_WHO_REPORTS_WHAT, LavenderTown_EventScript_TownSign_Done
+	msgbox LavenderTown_Text_TownSignReward
+	giveitem ITEM_GREAT_BALL
+	setflag FLAG_LESSON_REWARD_WHO_REPORTS_WHAT
+LavenderTown_EventScript_TownSign_Done::
+	releaseall
 	end
 
 LavenderTown_EventScript_SilphScopeNotice::
@@ -43,5 +54,16 @@ LavenderTown_EventScript_VolunteerHouseSign::
 	end
 
 LavenderTown_EventScript_PokemonTowerSign::
-	msgbox LavenderTown_Text_PokemonTowerSign, MSGBOX_SIGN
+	lockall
+	msgbox LavenderTown_Text_PokemonTowerSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_THE_ACTUARIAL_OPINION
+	goto_if_eq VAR_RESULT, FALSE, LavenderTown_EventScript_PokemonTowerSign_Done
+	goto_if_set FLAG_LESSON_REWARD_THE_ACTUARIAL_OPINION, LavenderTown_EventScript_PokemonTowerSign_Done
+	msgbox LavenderTown_Text_PokemonTowerSignReward
+	giveitem ITEM_ICE_HEAL
+	setflag FLAG_LESSON_REWARD_THE_ACTUARIAL_OPINION
+LavenderTown_EventScript_PokemonTowerSign_Done::
+	releaseall
 	end

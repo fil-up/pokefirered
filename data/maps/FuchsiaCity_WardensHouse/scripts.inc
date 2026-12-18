@@ -51,7 +51,18 @@ FuchsiaCity_WardensHouse_EventScript_ExplainStrength::
 	end
 
 FuchsiaCity_WardensHouse_EventScript_DisplaySign1::
-	msgbox FuchsiaCity_WardensHouse_Text_MonPhotosFossilsOnDisplay, MSGBOX_SIGN
+	lockall
+	msgbox FuchsiaCity_WardensHouse_Text_DisplaySign1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ESRD_IN_MA
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_WardensHouse_EventScript_DisplaySign1_Done
+	goto_if_set FLAG_LESSON_REWARD_ESRD_IN_MA, FuchsiaCity_WardensHouse_EventScript_DisplaySign1_Done
+	msgbox FuchsiaCity_WardensHouse_Text_DisplaySign1Reward
+	giveitem ITEM_ULTRA_BALL
+	setflag FLAG_LESSON_REWARD_ESRD_IN_MA
+FuchsiaCity_WardensHouse_EventScript_DisplaySign1_Done::
+	releaseall
 	end
 
 FuchsiaCity_WardensHouse_EventScript_DisplaySign2::

@@ -1,0 +1,98 @@
+# Lesson S4.L10: The Actuarial Opinion
+# Source: Read. Think. Write., Health Section News, Oct 2004. Syllabus LO 2e.
+id: S4_L10
+const: LESSON_THE_ACTUARIAL_OPINION
+name: The Actuarial Opinion
+section: 4
+lo: 2e
+source: Read. Think. Write. (2004)
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Actuarial Opinion
+    subtitle: Read. Think. Write.  -  LO 2e
+    goals:
+      - {level: list, text: Name the six assertions}
+      - {level: describe, text: Good and sufficient}
+      - {level: compare, text: Over vs under reserved}
+      - {level: trap, text: A margin standing in for CAE}
+
+  - level: list
+    type: list
+    heading: The opinion says reserves
+    items:
+      - name: Follow standards
+        note: applied consistently
+      - name: Fit assumptions
+        note: suit the purpose
+      - name: Meet state law
+        note: minimums
+      - name: Good, sufficient
+        note: margin, not excess
+      - name: Are consistent
+        note: with last year
+    footer: "Plus: all items that ought to be set up are."
+
+  - level: describe
+    type: term
+    heading: Good and sufficient
+    body: "*Sufficient*: adequate with margin. *Good*: not excessive."
+    bullets:
+      - "75/25 rule: about a 75% chance of being enough."
+      - "50/50 best estimate booked? Say *reasonable* instead."
+
+  - level: describe
+    type: term
+    heading: Read, think, write
+    body: "Read the wording and ASOPs; *think* whether the work supports it; write what you believe."
+    bullets:
+      - "List a zero item rather than omit it."
+      - "A scope limit means *changed* wording."
+
+  - level: compare
+    type: compare
+    heading: Two plans
+    left:
+      title: Deep Pockets
+      points:
+        - 20% over the high end
+        - "Not *good*"
+    right:
+      title: Shoestring
+      points:
+        - Below midpoint, 2%
+        - "Not *sufficient*"
+    key: "options: persuade, qualify, or inadequate opinion."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "No claim adjustment expense reserve: our 2% margin covers it."
+    flaw: "CAE needs its *own* provision."
+    fix: "Book CAE, or *qualify* the opinion."
+
+  - level: quiz
+    type: check
+    question: "Management books the actuary's *50/50* best estimate, no margin. The opinion may:"
+    options:
+      - "Use the usual wording"
+      - "Say reasonable"
+      - "Add a 25% margin"
+      - "Be refused"
+    answer: 2
+    right:
+      body: "A best estimate is not sufficient with margin: say *reasonable*."
+      exam_answer: "Change good and sufficient to reasonable for a best-estimate liability."
+    wrong:
+      body: "The wording can change to *reasonable* for a best estimate."
+
+recap:
+  type: recap
+  heading: Recap - Actuarial Opinion
+  bullets:
+    - {level: list, text: "Standards, assumptions, law, sufficient, consistent."}
+    - {level: describe, text: "Sufficient: margin. Good: not excessive."}
+    - {level: compare, text: "Over-reserved is also a problem."}
+    - {level: trap, text: "CAE needs its own provision."}

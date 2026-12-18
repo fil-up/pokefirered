@@ -1,0 +1,103 @@
+# Lesson S5.L04: Paying Providers
+# Source: GI Ch. 9 pp.139-141. Syllabus LO 4a.
+id: S5_L04
+const: LESSON_PAYING_PROVIDERS
+name: Paying Providers
+section: 5
+lo: 4a
+source: GI Ch. 9 pp.139-141
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Paying Providers
+    subtitle: GI Ch. 9  -  LO 4a
+    goals:
+      - {level: list, text: The payment systems}
+      - {level: calc, text: RBRVS fee}
+      - {level: describe, text: DRG incentives}
+      - {level: trap, text: Paying per day}
+
+  - level: list
+    type: list
+    heading: How Medicare pays
+    items:
+      - name: IPPS
+        note: per discharge, MS-DRG
+      - name: RBRVS
+        note: physician fees
+      - name: OPPS
+        note: outpatient, APCs
+      - name: New models
+        note: ACOs, bundles
+    footer: "Plus quality and readmission adjustments."
+
+  - level: calc
+    type: calc
+    heading: RBRVS fee
+    table:
+      cols: [Service, Value]
+      widths: [3, 1]
+      rows:
+        - [Work RVU, "1.2"]
+        - [Practice expense, "1.0"]
+        - [Malpractice, "0.1"]
+        - [Conversion factor, "36"]
+    steps:
+      - "(1.2 + 1.0 + 0.1) x 36"
+    result: "Payment = *82.80*"
+
+  - level: describe
+    type: term
+    heading: MS-DRG
+    body: "One payment *per discharge* by diagnosis group, adjusted for wages, outliers, teaching and DSH."
+    bullets:
+      - "Extra days add cost, not revenue."
+      - "Rewards efficiency once admitted."
+
+  - level: compare
+    type: compare
+    heading: Moving to value
+    left:
+      title: MSSP ACO
+      points:
+        - "Shared *savings*"
+        - Whole population
+    right:
+      title: BPCI bundle
+      points:
+        - "One price per *episode*"
+        - Around a procedure
+    key: "MACRA's Quality Payment Program ties fees to quality."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Keep the patient two more days; Medicare pays us for each day."
+    flaw: "IPPS pays *per discharge*; extra days only add cost."
+    fix: "Discharge when ready; only outliers get more."
+
+  - level: quiz
+    type: check
+    question: "Adjusted RVUs total *2.5*; conversion factor *36*. Payment?"
+    options:
+      - "14.40"
+      - "38.50"
+      - "90.00"
+      - "250.00"
+    answer: 3
+    right:
+      body: "2.5 x 36 = *90.00*."
+      exam_answer: "RBRVS: payment = sum of GPCI-adjusted RVUs x conversion factor."
+    wrong:
+      body: "Multiply RVUs by the conversion factor: *90.00*."
+
+recap:
+  type: recap
+  heading: Recap - Providers
+  bullets:
+    - {level: list, text: "IPPS DRG, RBRVS, OPPS APC, ACOs."}
+    - {level: calc, text: "Fee = RVUs x GPCI x CF."}
+    - {level: describe, text: "DRG pays per discharge."}
+    - {level: trap, text: "Longer stays earn nothing extra."}

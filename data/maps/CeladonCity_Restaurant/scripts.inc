@@ -36,5 +36,17 @@ CeladonCity_Restaurant_EventScript_WorkerM::
 	end
 
 CeladonCity_Restaurant_EventScript_FatMan::
-	msgbox CeladonCity_Restaurant_Text_ManLostItAllAtSlots, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox CeladonCity_Restaurant_Text_FatManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PERFORMANCE_RATIOS
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Restaurant_EventScript_FatMan_Done
+	goto_if_set FLAG_LESSON_REWARD_PERFORMANCE_RATIOS, CeladonCity_Restaurant_EventScript_FatMan_Done
+	msgbox CeladonCity_Restaurant_Text_FatManReward
+	giveitem ITEM_ICE_HEAL
+	setflag FLAG_LESSON_REWARD_PERFORMANCE_RATIOS
+CeladonCity_Restaurant_EventScript_FatMan_Done::
+	release
 	end

@@ -1,0 +1,128 @@
+# Lesson S1.L09: Picking a Method & the ASOPs
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 676-684. Syllabus LO 1b, 1d.
+id: S1_L09
+const: LESSON_PICKING_A_METHOD
+name: Picking a Method
+section: 1
+lo: 1d
+source: GI Ch. 39 pp. 676-684
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Picking a Method
+    subtitle: GI Ch. 39  -  LO 1b, 1d
+    goals:
+      - {level: list, text: Match a method to a situation}
+      - {level: list, text: Name the ASOPs that apply}
+      - {level: calc, text: Reserve a month that is not credible}
+      - {level: trap, text: Spot borrowed factors on a new plan}
+
+  - level: list
+    type: list
+    heading: Which method when
+    items:
+      - name: Factor
+        note: short, stable lag
+      - name: Development
+        note: mature months
+      - name: Loss ratio
+        note: new block, recent months
+      - name: Tabular
+        note: LTD claims
+      - name: Examiner's
+        note: lawsuits, large
+
+  - level: describe
+    type: term
+    heading: Test methods on the past
+    tag: retrospective
+    body: Apply several methods to *past valuation dates*, where actual incurred claims are now known.
+    bullets:
+      - Keep the method that was *most accurate over time*.
+      - An SOA study in 2009 compared common methods across health coverages.
+
+  - level: describe
+    type: term
+    heading: Always use a second opinion
+    body: Lags shift, so confirm a development result with *another method*.
+    bullets:
+      - Loss ratio and trended PMPM make good checks.
+      - Trends that come out of the reserve *test its reasonableness*.
+
+  - level: list
+    type: list
+    heading: ASOPs to know
+    items:
+      - name: ASOP 5
+        note: incurred health claims
+        detail:
+          type: term
+          heading: ASOP No. 5
+          tag: the main one
+          body: "*Incurred Health and Disability Claims*: the considerations, analysis and methods behind an incurred claim estimate."
+          bullets:
+            - GI Ch. 39 is written to be consistent with it.
+      - name: ASOP 23
+        note: data quality
+      - name: ASOP 25
+        note: credibility
+      - name: ASOP 41
+        note: communications
+      - name: ASOP 42
+        note: other liabilities
+        detail:
+          type: term
+          heading: ASOP No. 42
+          body: Health and disability liabilities *other than* incurred claims.
+          bullets:
+            - "Examples: contract reserves and premium deficiency reserves."
+    footer: "Also ASOPs 28 and 56, and SSAP 54 and 55."
+
+  - level: calc
+    type: calc
+    heading: A month that is not credible
+    table:
+      cols: [Latest month, Amount]
+      widths: [3, 1]
+      rows:
+        - [Earned premium, "1,200"]
+        - [Pricing loss ratio, 80%]
+        - [Paid to date, 90]
+        - [Completion factor, "0.10"]
+    steps:
+      - "Development: 90 / 0.10 - 90 = 810"
+      - "Loss ratio: 1,200 x 80% - 90 = *870*"
+    result: "Below the threshold: book *870*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: The new plan launched in October. We applied the old plan's completion factors.
+    flaw: "New plans start with *long lags*. Borrowed factors do not fit."
+    fix: Use a *loss ratio* from pricing until data is credible.
+
+  - level: quiz
+    type: check
+    question: "Which ASOP directly covers estimating *incurred health and disability claims*?"
+    options:
+      - ASOP No. 5
+      - ASOP No. 23
+      - ASOP No. 25
+      - ASOP No. 41
+    answer: 1
+    right:
+      body: "*ASOP 5* is Incurred Health and Disability Claims."
+      exam_answer: "ASOP No. 5, Incurred Health and Disability Claims."
+    wrong:
+      body: "ASOP 23 is data quality, 25 is credibility and 41 is communications. Incurred claims is *ASOP 5*."
+
+recap:
+  type: recap
+  heading: Recap - Picking a Method
+  bullets:
+    - {level: list, text: "Match the method to lag, maturity and benefit."}
+    - {level: describe, text: "Test on the past. Confirm with a second method."}
+    - {level: list, text: "ASOPs 5, 23, 25, 41, 42."}
+    - {level: trap, text: "New plan: loss ratio, not borrowed factors."}

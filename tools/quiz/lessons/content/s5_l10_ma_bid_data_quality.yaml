@@ -1,0 +1,96 @@
+# Lesson S5.L10: MA Bid Data Quality
+# Source: MA Experience Data: Pitfalls and Concerns Beyond ASOP 23 (Health Watch, 2019). Syllabus LO 4a.
+id: S5_L10
+const: LESSON_MA_BID_DATA_QUALITY
+name: MA Bid Data Quality
+section: 5
+lo: 4a
+source: Health Watch, Feb 2019
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: MA Bid Data
+    subtitle: Health Watch 2019  -  LO 4a
+    goals:
+      - {level: list, text: The four checks}
+      - {level: describe, text: Contracts and cost sharing}
+      - {level: compare, text: Internal vs external}
+      - {level: trap, text: Mixed data files}
+
+  - level: list
+    type: list
+    heading: The four checks
+    items:
+      - name: Complete?
+        note: required elements
+      - name: Consistent?
+        note: with PBP, contracts
+      - name: Reasonable?
+        note: vs internal A/E
+      - name: Benchmarked?
+        note: vs external data
+    footer: "Then prepare it to *CMS bid rules*."
+
+  - level: describe
+    type: term
+    heading: Benefit checks
+    body: "Audit capitation, *member cost sharing* and coverage against the PBP and contracts."
+    bullets:
+      - "Cost sharing over 50% of the rate: red flag."
+      - "Fix adjudication errors early."
+
+  - level: compare
+    type: compare
+    heading: Two views
+    left:
+      title: Internal
+      points:
+        - "*A/E* all year"
+        - Reconcile IBNR
+    right:
+      title: External
+      points:
+        - "*Benchmarks*"
+        - By area, risk, UM
+    key: "ASOP 23 is the floor, not the ceiling."
+
+  - level: describe
+    type: term
+    heading: CMS bid prep
+    body: "Classify non-benefit expense; price *capitation encounters*; allocate global payments."
+    bullets:
+      - "Expect desk review and audit."
+      - "Keep the support on file."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our bid file mixes Medicare and commercial claims; totals tie, so it's fine."
+    flaw: "Bid data must be *Medicare only* and tested in detail."
+    fix: "Split it out, then test against PBP and contracts."
+
+  - level: quiz
+    type: check
+    question: "Global capitation *300K* covers services with net cost 200K (A) and 100K (B). Allocate to A?"
+    options:
+      - "100K"
+      - "150K"
+      - "200K"
+      - "300K"
+    answer: 3
+    right:
+      body: "Pro rata by net cost: 300K x 2/3 = *200K*."
+      exam_answer: "Allocate a global payment in proportion to the net cost of covered services."
+    wrong:
+      body: "A is two thirds of the cost: 300K x 2/3 = *200K*."
+
+recap:
+  type: recap
+  heading: Recap - Bid Data
+  bullets:
+    - {level: list, text: "Complete, consistent, reasonable, benchmarked."}
+    - {level: describe, text: "Check cost sharing vs the 50% cap."}
+    - {level: compare, text: "Internal A/E plus external benchmarks."}
+    - {level: trap, text: "Medicare-only data, tested."}

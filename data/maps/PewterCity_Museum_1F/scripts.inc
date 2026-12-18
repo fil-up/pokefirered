@@ -135,8 +135,21 @@ PewterCity_Museum_1F_EventScript_Scientist2::
 	msgbox PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit, MSGBOX_NPC
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_Museum_1F_EventScript_OldMan::
-	msgbox PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox PewterCity_Museum_1F_Text_OldManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_INCOME_AND_SPENDING
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_OldMan_Done
+	goto_if_set FLAG_LESSON_REWARD_INCOME_AND_SPENDING, PewterCity_Museum_1F_EventScript_OldMan_Done
+	msgbox PewterCity_Museum_1F_Text_OldManReward
+	giveitem ITEM_REPEL
+	setflag FLAG_LESSON_REWARD_INCOME_AND_SPENDING
+PewterCity_Museum_1F_EventScript_OldMan_Done::
+	release
 	end
 
 PewterCity_Museum_1F_EventScript_OldAmberScientist::
@@ -166,24 +179,34 @@ PewterCity_Museum_1F_EventScript_OldAmber::
 	msgbox PewterCity_Museum_1F_Text_BeautifulPieceOfAmber, MSGBOX_NPC
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_Museum_1F_EventScript_AerodactylFossil::
 	lockall
-	setvar VAR_0x8004, SPECIES_AERODACTYL
-	setvar VAR_0x8005, 10
-	setvar VAR_0x8006, 3
-	special OpenMuseumFossilPic
-	msgbox PewterCity_Museum_1F_Text_AerodactylFossil
-	special CloseMuseumFossilPic
+	msgbox PewterCity_Museum_1F_Text_ExhibitSupplyDemand
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_SUPPLY_DEMAND_PRICE
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_AerodactylFossil_Done
+	goto_if_set FLAG_LESSON_REWARD_SUPPLY_DEMAND_PRICE, PewterCity_Museum_1F_EventScript_AerodactylFossil_Done
+	msgbox PewterCity_Museum_Text_ExhibitPrize
+	giveitem ITEM_POTION
+	setflag FLAG_LESSON_REWARD_SUPPLY_DEMAND_PRICE
+PewterCity_Museum_1F_EventScript_AerodactylFossil_Done::
 	releaseall
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_Museum_1F_EventScript_KabutopsFossil::
 	lockall
-	setvar VAR_0x8004, SPECIES_KABUTOPS
-	setvar VAR_0x8005, 10
-	setvar VAR_0x8006, 3
-	special OpenMuseumFossilPic
-	msgbox PewterCity_Museum_1F_Text_KabutopsFossil
-	special CloseMuseumFossilPic
+	msgbox PewterCity_Museum_1F_Text_ExhibitWhoPays
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_WHO_PAYS_FOR_CARE
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_KabutopsFossil_Done
+	goto_if_set FLAG_LESSON_REWARD_WHO_PAYS_FOR_CARE, PewterCity_Museum_1F_EventScript_KabutopsFossil_Done
+	msgbox PewterCity_Museum_Text_ExhibitPrize
+	giveitem ITEM_POKE_BALL
+	setflag FLAG_LESSON_REWARD_WHO_PAYS_FOR_CARE
+PewterCity_Museum_1F_EventScript_KabutopsFossil_Done::
 	releaseall
 	end

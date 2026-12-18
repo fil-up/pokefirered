@@ -1,0 +1,100 @@
+# Lesson S5.L01: Medicare Basics
+# Source: GI Ch. 9 pp.133-135. Syllabus LO 4a.
+id: S5_L01
+const: LESSON_MEDICARE_BASICS
+name: Medicare Basics
+section: 5
+lo: 4a
+source: GI Ch. 9 pp.133-135
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Medicare Basics
+    subtitle: GI Ch. 9  -  LO 4a
+    goals:
+      - {level: list, text: Who is eligible}
+      - {level: list, text: The four parts}
+      - {level: describe, text: Who runs it}
+      - {level: trap, text: Medicare vs Medicaid}
+
+  - level: list
+    type: list
+    heading: Who is eligible
+    items:
+      - name: Age 65+
+        note: most enrollees
+      - name: Disabled
+        note: after two years
+      - name: ESRD
+        note: kidney failure
+    footer: "Title XVIII, 1965. Run by *CMS*."
+
+  - level: list
+    type: list
+    heading: The four parts
+    items:
+      - name: Part A
+        note: hospital, SNF, hospice
+      - name: Part B
+        note: doctors, outpatient
+      - name: Part C
+        note: Medicare Advantage
+      - name: Part D
+        note: outpatient drugs
+    footer: "C replaces *A and B* with a private plan."
+
+  - level: compare
+    type: compare
+    heading: Two programs
+    left:
+      title: Medicare
+      points:
+        - "*Federal*, by age"
+        - Title XVIII
+    right:
+      title: Medicaid
+      points:
+        - "*State* run, by need"
+        - Title XIX
+    key: "both 1965; each about 18% of people in 2018."
+
+  - level: describe
+    type: term
+    heading: Pressure points
+    body: "Enrollment and cost grow *faster than GDP*, so the levers keep changing."
+    bullets:
+      - "Managed care, fee cuts, cost sharing."
+      - "Eligibility age, premiums."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Medicare is for low-income people, so states set the benefits."
+    flaw: "That is *Medicaid*. Medicare is federal, by age or disability."
+    fix: "Medicare: CMS, federal rules, same benefits everywhere."
+
+  - level: quiz
+    type: check
+    question: "A 50-year-old on dialysis for kidney failure. Medicare eligible?"
+    options:
+      - "No: under 65"
+      - "Yes: ESRD"
+      - "Only after age 65"
+      - "Only via Medicaid"
+    answer: 2
+    right:
+      body: "ESRD qualifies at any age."
+      exam_answer: "Medicare eligibility: age 65+, disability after 24 months, or ESRD."
+    wrong:
+      body: "*ESRD* is its own route into Medicare, at any age."
+
+recap:
+  type: recap
+  heading: Recap - Medicare Basics
+  bullets:
+    - {level: list, text: "Eligible: 65+, disabled 2 years, ESRD."}
+    - {level: list, text: "A hospital, B medical, C MA, D drugs."}
+    - {level: describe, text: "CMS runs it; costs outgrow GDP."}
+    - {level: trap, text: "Medicaid is the state, need-based one."}

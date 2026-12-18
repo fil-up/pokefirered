@@ -15,7 +15,19 @@ LavenderTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 LavenderTown_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox LavenderTown_PokemonCenter_1F_Text_RocketsDoAnythingForMoney, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox LavenderTown_PokemonCenter_1F_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ACCOUNTING_VS_ACTUARIAL
+	goto_if_eq VAR_RESULT, FALSE, LavenderTown_PokemonCenter_1F_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_ACCOUNTING_VS_ACTUARIAL, LavenderTown_PokemonCenter_1F_EventScript_Gentleman_Done
+	msgbox LavenderTown_PokemonCenter_1F_Text_GentlemanReward
+	giveitem ITEM_SUPER_POTION
+	setflag FLAG_LESSON_REWARD_ACCOUNTING_VS_ACTUARIAL
+LavenderTown_PokemonCenter_1F_EventScript_Gentleman_Done::
+	release
 	end
 
 LavenderTown_PokemonCenter_1F_EventScript_Lass::

@@ -1,0 +1,95 @@
+# Lesson S4.L07: Who Reports What
+# Source: GH201-400 Sec 4.2-4.5 (printed pp.86-96). Syllabus LO 2b.
+id: S4_L07
+const: LESSON_WHO_REPORTS_WHAT
+name: Who Reports What
+section: 4
+lo: 2b
+source: GH201-400 Sec 4.2-4.5
+
+cards:
+  - level: list
+    type: title
+    kicker: FINANCIAL STATEMENTS
+    title: Who Reports What
+    subtitle: GH201-400  -  LO 2b
+    goals:
+      - {level: list, text: Name the four kinds of reporting}
+      - {level: describe, text: The statutory blanks}
+      - {level: compare, text: GAAP vs statutory reports}
+      - {level: trap, text: Forgetting eliminations}
+
+  - level: list
+    type: list
+    heading: Four kinds of reporting
+    items:
+      - name: General purpose
+        note: GAAP, for investors
+      - name: Regulatory
+        note: statutory, solvency
+      - name: Tax
+        note: tax-basis reserves
+      - name: Management
+        note: internal, run-rate
+
+  - level: describe
+    type: term
+    heading: Statutory blanks
+    body: "NAIC forms: *Orange* health, Blue life and A&H, Yellow P&C."
+    bullets:
+      - "Annual due about 60 days after year-end."
+      - "Comes with the appointed actuary's *opinion*."
+
+  - level: describe
+    type: term
+    heading: SEC filings
+    body: "Public insurers file *consolidated* GAAP statements."
+    bullets:
+      - "10-K annual, with the audit report; 10-Q quarterly."
+      - "Free-form, not a template."
+
+  - level: compare
+    type: compare
+    heading: Whose statements?
+    left:
+      title: GAAP
+      points:
+        - "*Consolidated* group"
+        - Eliminations
+    right:
+      title: Statutory
+      points:
+        - "Each *licensed* entity"
+        - Standalone
+    key: "a big group may file dozens of statutory statements."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our consolidated statements show claims we paid to the hospital we own, and its revenue."
+    flaw: "Business with an *affiliate* stays in the group."
+    fix: "Eliminate both: Dr hospital revenue / Cr *claims expense*."
+
+  - level: quiz
+    type: check
+    question: "A public insurer's *annual* GAAP filing with the SEC is the:"
+    options:
+      - "Form 10-Q"
+      - "Orange Blank"
+      - "Form 10-K"
+      - "Form 5500"
+    answer: 3
+    right:
+      body: "*10-K* annual; 10-Q quarterly."
+      exam_answer: "SEC registrants file consolidated GAAP on Form 10-K (annual) and 10-Q (quarterly)."
+    wrong:
+      body: "The Orange Blank is statutory. The SEC annual is the *10-K*."
+
+recap:
+  type: recap
+  heading: Recap - Who Reports What
+  bullets:
+    - {level: list, text: "General purpose, regulatory, tax, management."}
+    - {level: describe, text: "Orange health, Blue life, Yellow P&C."}
+    - {level: compare, text: "GAAP consolidated; SAP per licensed entity."}
+    - {level: trap, text: "Eliminate affiliate business."}

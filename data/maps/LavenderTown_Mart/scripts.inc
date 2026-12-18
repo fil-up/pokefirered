@@ -2,7 +2,19 @@ LavenderTown_Mart_MapScripts::
 	.byte 0
 
 LavenderTown_Mart_EventScript_BaldingMan::
-	msgbox LavenderTown_Mart_Text_SearchingForStatRaiseItems, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox LavenderTown_Mart_Text_BaldingManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_GAAP_FOR_INSURERS
+	goto_if_eq VAR_RESULT, FALSE, LavenderTown_Mart_EventScript_BaldingMan_Done
+	goto_if_set FLAG_LESSON_REWARD_GAAP_FOR_INSURERS, LavenderTown_Mart_EventScript_BaldingMan_Done
+	msgbox LavenderTown_Mart_Text_BaldingManReward
+	giveitem ITEM_AWAKENING
+	setflag FLAG_LESSON_REWARD_GAAP_FOR_INSURERS
+LavenderTown_Mart_EventScript_BaldingMan_Done::
+	release
 	end
 
 LavenderTown_Mart_EventScript_Rocker::

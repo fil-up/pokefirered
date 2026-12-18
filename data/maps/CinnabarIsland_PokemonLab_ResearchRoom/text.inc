@@ -17,3 +17,12 @@ CinnabarIsland_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail::
 CinnabarIsland_PokemonLab_ResearchRoom_Text_AnAmberPipe::
     .string "An amber pipe!$"
 
+
+CinnabarIsland_PokemonLab_ResearchRoom_Text_ComputerLesson::
+    .string "There's a second e-mail message.\p"
+    .string "Subject: risk adjustment and the\n"
+    .string "rate certification.$"
+
+CinnabarIsland_PokemonLab_ResearchRoom_Text_ComputerReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

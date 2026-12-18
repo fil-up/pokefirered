@@ -25,3 +25,13 @@ CeruleanCity_PokemonCenter_1F_Text_TryTradingUpstairs::
     .string "The POKéMON you get in trades grow\n"
     .string "quickly, too.$"
 
+
+CeruleanCity_PokemonCenter_1F_Text_GentlemanLesson::
+    .string "December is barely paid. Divide a\n"
+    .string "tiny number by a tiny factor and\l"
+    .string "anything can happen!\p"
+    .string "Let me show you what I do instead.$"
+
+CeruleanCity_PokemonCenter_1F_Text_GentlemanReward::
+    .string "Trended PMPM to the rescue!\n"
+    .string "Here, for your trouble.$"

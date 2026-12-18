@@ -15,3 +15,17 @@ CeladonCity_DepartmentStore_1F_Text_FloorDescriptions::
 CeladonCity_DepartmentStore_1F_Text_ServiceCounter::
     .string "1F: SERVICE COUNTER$"
 
+
+CeladonCity_DepartmentStore_1F_Text_LayoutSignLesson::
+    .string "1F: SERVICE COUNTER\p"
+    .string "2F: TRAINER'S MARKET\p"
+    .string "3F: TV GAME SHOP\p"
+    .string "4F: WISE MAN GIFTS\p"
+    .string "5F: DRUGSTORE\p"
+    .string "ROOFTOP SQUARE: VENDING MACHINES\p"
+    .string "A notice from the store's insurer:\n"
+    .string "WHY WE HOLD CAPITAL.$"
+
+CeladonCity_DepartmentStore_1F_Text_LayoutSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

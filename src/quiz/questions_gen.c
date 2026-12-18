@@ -2,6 +2,7 @@
 
 #include "global.h"
 #include "quiz/questions_gen.h"
+#include "quiz/questions_201u_gen.h"
 #include "constants/species.h"
 #include "constants/map_groups.h"
 #include "random.h"
@@ -6213,7 +6214,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_001_Explain,
 };
 
@@ -6227,7 +6228,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_002 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_002_Explain,
 };
 
@@ -6241,7 +6242,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_003 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_003_Explain,
 };
 
@@ -6255,7 +6256,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_004 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_004_Explain,
 };
 
@@ -6269,7 +6270,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_005 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_005_Explain,
 };
 
@@ -6283,7 +6284,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_006 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_006_Explain,
 };
 
@@ -6297,7 +6298,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_007 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_007_Explain,
 };
 
@@ -6311,7 +6312,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_008_Explain,
 };
 
@@ -6325,7 +6326,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_009 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_009_Explain,
 };
 
@@ -6339,7 +6340,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_010 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_010_Explain,
 };
 
@@ -6353,7 +6354,7 @@ static const struct QuizQuestion sQuestion_ASOP12_RISK_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 3,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP12_RISK_011_Explain,
 };
 
@@ -6367,7 +6368,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_001 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_001_Explain,
 };
 
@@ -6381,7 +6382,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_003 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_003_Explain,
 };
 
@@ -6395,7 +6396,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_004_Explain,
 };
 
@@ -6409,7 +6410,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_005 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_005_Explain,
 };
 
@@ -6423,7 +6424,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_006 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_006_Explain,
 };
 
@@ -6437,7 +6438,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_007 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_007_Explain,
 };
 
@@ -6451,7 +6452,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_008 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_008_Explain,
 };
 
@@ -6465,7 +6466,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_009 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_009_Explain,
 };
 
@@ -6479,7 +6480,7 @@ static const struct QuizQuestion sQuestion_ASOP23_DATA_010 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 2,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP23_DATA_010_Explain,
 };
 
@@ -6493,7 +6494,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_001_Explain,
 };
 
@@ -6507,7 +6508,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_002 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_002_Explain,
 };
 
@@ -6521,7 +6522,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_003 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_003_Explain,
 };
 
@@ -6535,7 +6536,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_004 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_004_Explain,
 };
 
@@ -6549,7 +6550,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_005 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_005_Explain,
 };
 
@@ -6563,7 +6564,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_006 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_006_Explain,
 };
 
@@ -6577,7 +6578,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_007 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_007_Explain,
 };
 
@@ -6591,7 +6592,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_008 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_008_Explain,
 };
 
@@ -6605,7 +6606,7 @@ static const struct QuizQuestion sQuestion_ASOP25_CRED_009 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 1,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP25_CRED_009_Explain,
 };
 
@@ -6619,7 +6620,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_001_Explain,
 };
 
@@ -6633,7 +6634,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_002_Explain,
 };
 
@@ -6647,7 +6648,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_003 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_003_Explain,
 };
 
@@ -6661,7 +6662,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_004 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_004_Explain,
 };
 
@@ -6675,7 +6676,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_005 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_005_Explain,
 };
 
@@ -6689,7 +6690,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_006 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_006_Explain,
 };
 
@@ -6703,7 +6704,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_007 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_007_Explain,
 };
 
@@ -6717,7 +6718,7 @@ static const struct QuizQuestion sQuestion_ASOP41_COMM_008 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 0,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ASOP41_COMM_008_Explain,
 };
 
@@ -6731,7 +6732,7 @@ static const struct QuizQuestion sQuestion_CA07_Calc_004 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Calc_004_Explain,
 };
 
@@ -6745,7 +6746,7 @@ static const struct QuizQuestion sQuestion_CA07_Calc_005 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Calc_005_Explain,
 };
 
@@ -6759,7 +6760,7 @@ static const struct QuizQuestion sQuestion_CA07_Calc_011 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Calc_011_Explain,
 };
 
@@ -6773,7 +6774,7 @@ static const struct QuizQuestion sQuestion_CA07_Calc_024 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Calc_024_Explain,
 };
 
@@ -6787,7 +6788,7 @@ static const struct QuizQuestion sQuestion_CA07_Calc_027 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Calc_027_Explain,
 };
 
@@ -6801,7 +6802,7 @@ static const struct QuizQuestion sQuestion_CA07_Comm_030 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Comm_030_Explain,
 };
 
@@ -6815,7 +6816,7 @@ static const struct QuizQuestion sQuestion_CA07_Design_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Design_008_Explain,
 };
 
@@ -6829,7 +6830,7 @@ static const struct QuizQuestion sQuestion_CA07_Design_026 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Design_026_Explain,
 };
 
@@ -6843,7 +6844,7 @@ static const struct QuizQuestion sQuestion_CA07_Elig_017 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Elig_017_Explain,
 };
 
@@ -6857,7 +6858,7 @@ static const struct QuizQuestion sQuestion_CA07_Exec_010 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Exec_010_Explain,
 };
 
@@ -6871,7 +6872,7 @@ static const struct QuizQuestion sQuestion_CA07_Exec_019 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Exec_019_Explain,
 };
 
@@ -6885,7 +6886,7 @@ static const struct QuizQuestion sQuestion_CA07_Exec_020 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Exec_020_Explain,
 };
 
@@ -6899,7 +6900,7 @@ static const struct QuizQuestion sQuestion_CA07_Fund_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Fund_028_Explain,
 };
 
@@ -6913,7 +6914,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_001_Explain,
 };
 
@@ -6927,7 +6928,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_002 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_002_Explain,
 };
 
@@ -6941,7 +6942,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_003 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_003_Explain,
 };
 
@@ -6955,7 +6956,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_012 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_012_Explain,
 };
 
@@ -6969,7 +6970,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_013 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_013_Explain,
 };
 
@@ -6983,7 +6984,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_021 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_021_Explain,
 };
 
@@ -6997,7 +6998,7 @@ static const struct QuizQuestion sQuestion_CA07_HSA_023 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_HSA_023_Explain,
 };
 
@@ -7011,7 +7012,7 @@ static const struct QuizQuestion sQuestion_CA07_Pers_025 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Pers_025_Explain,
 };
 
@@ -7025,7 +7026,7 @@ static const struct QuizQuestion sQuestion_CA07_Personal_006 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Personal_006_Explain,
 };
 
@@ -7039,7 +7040,7 @@ static const struct QuizQuestion sQuestion_CA07_Personal_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Personal_016_Explain,
 };
 
@@ -7053,7 +7054,7 @@ static const struct QuizQuestion sQuestion_CA07_Retire_022 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Retire_022_Explain,
 };
 
@@ -7067,7 +7068,7 @@ static const struct QuizQuestion sQuestion_CA07_Strat_007 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Strat_007_Explain,
 };
 
@@ -7081,7 +7082,7 @@ static const struct QuizQuestion sQuestion_CA07_Strat_014 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Strat_014_Explain,
 };
 
@@ -7095,7 +7096,7 @@ static const struct QuizQuestion sQuestion_CA07_Strat_018 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Strat_018_Explain,
 };
 
@@ -7109,7 +7110,7 @@ static const struct QuizQuestion sQuestion_CA07_Tax_029 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Tax_029_Explain,
 };
 
@@ -7123,7 +7124,7 @@ static const struct QuizQuestion sQuestion_CA07_Term_015 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Term_015_Explain,
 };
 
@@ -7137,7 +7138,7 @@ static const struct QuizQuestion sQuestion_CA07_Theory_009 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CA07_Theory_009_Explain,
 };
 
@@ -7151,7 +7152,7 @@ static const struct QuizQuestion sQuestion_CH05_ACA_001 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_ACA_001_Explain,
 };
 
@@ -7165,7 +7166,7 @@ static const struct QuizQuestion sQuestion_CH05_ACA_003 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_ACA_003_Explain,
 };
 
@@ -7179,7 +7180,7 @@ static const struct QuizQuestion sQuestion_CH05_ACA_009 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_ACA_009_Explain,
 };
 
@@ -7193,7 +7194,7 @@ static const struct QuizQuestion sQuestion_CH05_ACA_015 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_ACA_015_Explain,
 };
 
@@ -7207,7 +7208,7 @@ static const struct QuizQuestion sQuestion_CH05_ACA_030 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_ACA_030_Explain,
 };
 
@@ -7221,7 +7222,7 @@ static const struct QuizQuestion sQuestion_CH05_APC_027 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_APC_027_Explain,
 };
 
@@ -7235,7 +7236,7 @@ static const struct QuizQuestion sQuestion_CH05_Bonus_006 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Bonus_006_Explain,
 };
 
@@ -7249,7 +7250,7 @@ static const struct QuizQuestion sQuestion_CH05_COE_021 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_COE_021_Explain,
 };
 
@@ -7263,7 +7264,7 @@ static const struct QuizQuestion sQuestion_CH05_Calc_010 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Calc_010_Explain,
 };
 
@@ -7277,7 +7278,7 @@ static const struct QuizQuestion sQuestion_CH05_Cap_007 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Cap_007_Explain,
 };
 
@@ -7291,7 +7292,7 @@ static const struct QuizQuestion sQuestion_CH05_Cont_026 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Cont_026_Explain,
 };
 
@@ -7305,7 +7306,7 @@ static const struct QuizQuestion sQuestion_CH05_Critique_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Critique_011_Explain,
 };
 
@@ -7319,7 +7320,7 @@ static const struct QuizQuestion sQuestion_CH05_Ethics_016 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Ethics_016_Explain,
 };
 
@@ -7333,7 +7334,7 @@ static const struct QuizQuestion sQuestion_CH05_Fee_022 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Fee_022_Explain,
 };
 
@@ -7347,7 +7348,7 @@ static const struct QuizQuestion sQuestion_CH05_IDS_017 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 16,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_IDS_017_Explain,
 };
 
@@ -7361,7 +7362,7 @@ static const struct QuizQuestion sQuestion_CH05_Ment_018 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Ment_018_Explain,
 };
 
@@ -7375,7 +7376,7 @@ static const struct QuizQuestion sQuestion_CH05_Net_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 16,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Net_008_Explain,
 };
 
@@ -7389,7 +7390,7 @@ static const struct QuizQuestion sQuestion_CH05_Net_024 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 16,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Net_024_Explain,
 };
 
@@ -7403,7 +7404,7 @@ static const struct QuizQuestion sQuestion_CH05_Net_029 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Net_029_Explain,
 };
 
@@ -7417,7 +7418,7 @@ static const struct QuizQuestion sQuestion_CH05_PreCert_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_PreCert_028_Explain,
 };
 
@@ -7431,7 +7432,7 @@ static const struct QuizQuestion sQuestion_CH05_Prev_025 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Prev_025_Explain,
 };
 
@@ -7445,7 +7446,7 @@ static const struct QuizQuestion sQuestion_CH05_Prov_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Prov_002_Explain,
 };
 
@@ -7459,7 +7460,7 @@ static const struct QuizQuestion sQuestion_CH05_Prov_005 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Prov_005_Explain,
 };
 
@@ -7473,7 +7474,7 @@ static const struct QuizQuestion sQuestion_CH05_Prov_012 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Prov_012_Explain,
 };
 
@@ -7487,7 +7488,7 @@ static const struct QuizQuestion sQuestion_CH05_Prov_023 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Prov_023_Explain,
 };
 
@@ -7501,7 +7502,7 @@ static const struct QuizQuestion sQuestion_CH05_RBP_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_RBP_004_Explain,
 };
 
@@ -7515,7 +7516,7 @@ static const struct QuizQuestion sQuestion_CH05_Spec_013 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 20,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Spec_013_Explain,
 };
 
@@ -7529,7 +7530,7 @@ static const struct QuizQuestion sQuestion_CH05_Stop_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Stop_020_Explain,
 };
 
@@ -7543,7 +7544,7 @@ static const struct QuizQuestion sQuestion_CH05_Tele_019 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Tele_019_Explain,
 };
 
@@ -7557,7 +7558,7 @@ static const struct QuizQuestion sQuestion_CH05_Tier_014 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 16,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH05_Tier_014_Explain,
 };
 
@@ -7571,7 +7572,7 @@ static const struct QuizQuestion sQuestion_CH07_Critique_003 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Critique_003_Explain,
 };
 
@@ -7585,7 +7586,7 @@ static const struct QuizQuestion sQuestion_CH07_Critique_016 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Critique_016_Explain,
 };
 
@@ -7599,7 +7600,7 @@ static const struct QuizQuestion sQuestion_CH07_Critique_026 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Critique_026_Explain,
 };
 
@@ -7613,7 +7614,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_002 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_002_Explain,
 };
 
@@ -7627,7 +7628,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_004 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_004_Explain,
 };
 
@@ -7641,7 +7642,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_008 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_008_Explain,
 };
 
@@ -7655,7 +7656,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_013 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_013_Explain,
 };
 
@@ -7669,7 +7670,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_018 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_018_Explain,
 };
 
@@ -7683,7 +7684,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_022 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_022_Explain,
 };
 
@@ -7697,7 +7698,7 @@ static const struct QuizQuestion sQuestion_CH07_Math_028 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Math_028_Explain,
 };
 
@@ -7711,7 +7712,7 @@ static const struct QuizQuestion sQuestion_CH07_Product_001 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Product_001_Explain,
 };
 
@@ -7725,7 +7726,7 @@ static const struct QuizQuestion sQuestion_CH07_Strategy_006 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Strategy_006_Explain,
 };
 
@@ -7739,7 +7740,7 @@ static const struct QuizQuestion sQuestion_CH07_Strategy_010 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Strategy_010_Explain,
 };
 
@@ -7753,7 +7754,7 @@ static const struct QuizQuestion sQuestion_CH07_Strategy_012 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Strategy_012_Explain,
 };
 
@@ -7767,7 +7768,7 @@ static const struct QuizQuestion sQuestion_CH07_Strategy_020 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Strategy_020_Explain,
 };
 
@@ -7781,7 +7782,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_005 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_005_Explain,
 };
 
@@ -7795,7 +7796,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_007 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_007_Explain,
 };
 
@@ -7809,7 +7810,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_009 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_009_Explain,
 };
 
@@ -7823,7 +7824,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_011 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_011_Explain,
 };
 
@@ -7837,7 +7838,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_014 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_014_Explain,
 };
 
@@ -7851,7 +7852,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_015 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_015_Explain,
 };
 
@@ -7865,7 +7866,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_017 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_017_Explain,
 };
 
@@ -7879,7 +7880,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_019_Explain,
 };
 
@@ -7893,7 +7894,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_021 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_021_Explain,
 };
 
@@ -7907,7 +7908,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_023_Explain,
 };
 
@@ -7921,7 +7922,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_024 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_024_Explain,
 };
 
@@ -7935,7 +7936,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_025_Explain,
 };
 
@@ -7949,7 +7950,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_027 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_027_Explain,
 };
 
@@ -7963,7 +7964,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_029 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_029_Explain,
 };
 
@@ -7977,7 +7978,7 @@ static const struct QuizQuestion sQuestion_CH07_Theory_030 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH07_Theory_030_Explain,
 };
 
@@ -7991,7 +7992,7 @@ static const struct QuizQuestion sQuestion_CH11_Critique_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Critique_008_Explain,
 };
 
@@ -8005,7 +8006,7 @@ static const struct QuizQuestion sQuestion_CH11_Math_002 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Math_002_Explain,
 };
 
@@ -8019,7 +8020,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_001 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_001_Explain,
 };
 
@@ -8033,7 +8034,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_005 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_005_Explain,
 };
 
@@ -8047,7 +8048,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_009 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_009_Explain,
 };
 
@@ -8061,7 +8062,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_012 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_012_Explain,
 };
 
@@ -8075,7 +8076,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_013 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_013_Explain,
 };
 
@@ -8089,7 +8090,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_015 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_015_Explain,
 };
 
@@ -8103,7 +8104,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_016_Explain,
 };
 
@@ -8117,7 +8118,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_017 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_017_Explain,
 };
 
@@ -8131,7 +8132,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_018 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_018_Explain,
 };
 
@@ -8145,7 +8146,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_019_Explain,
 };
 
@@ -8159,7 +8160,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_020_Explain,
 };
 
@@ -8173,7 +8174,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_021 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_021_Explain,
 };
 
@@ -8187,7 +8188,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_024_Explain,
 };
 
@@ -8201,7 +8202,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_025_Explain,
 };
 
@@ -8215,7 +8216,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_026 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_026_Explain,
 };
 
@@ -8229,7 +8230,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_027 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_027_Explain,
 };
 
@@ -8243,7 +8244,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_028 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_028_Explain,
 };
 
@@ -8257,7 +8258,7 @@ static const struct QuizQuestion sQuestion_CH11_Product_030 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Product_030_Explain,
 };
 
@@ -8271,7 +8272,7 @@ static const struct QuizQuestion sQuestion_CH11_Reg_014 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Reg_014_Explain,
 };
 
@@ -8285,7 +8286,7 @@ static const struct QuizQuestion sQuestion_CH11_Reg_022 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Reg_022_Explain,
 };
 
@@ -8299,7 +8300,7 @@ static const struct QuizQuestion sQuestion_CH11_Strategy_003 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Strategy_003_Explain,
 };
 
@@ -8313,7 +8314,7 @@ static const struct QuizQuestion sQuestion_CH11_Tax_006 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Tax_006_Explain,
 };
 
@@ -8327,7 +8328,7 @@ static const struct QuizQuestion sQuestion_CH11_Tax_007 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Tax_007_Explain,
 };
 
@@ -8341,7 +8342,7 @@ static const struct QuizQuestion sQuestion_CH11_Tax_010 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Tax_010_Explain,
 };
 
@@ -8355,7 +8356,7 @@ static const struct QuizQuestion sQuestion_CH11_Tax_011 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Tax_011_Explain,
 };
 
@@ -8369,7 +8370,7 @@ static const struct QuizQuestion sQuestion_CH11_Tax_023 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Tax_023_Explain,
 };
 
@@ -8383,7 +8384,7 @@ static const struct QuizQuestion sQuestion_CH11_Tax_029 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Tax_029_Explain,
 };
 
@@ -8397,7 +8398,7 @@ static const struct QuizQuestion sQuestion_CH11_Theory_004 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH11_Theory_004_Explain,
 };
 
@@ -8411,7 +8412,7 @@ static const struct QuizQuestion sQuestion_CH20_ACA_007 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_ACA_007_Explain,
 };
 
@@ -8425,7 +8426,7 @@ static const struct QuizQuestion sQuestion_CH20_Critique_003 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Critique_003_Explain,
 };
 
@@ -8439,7 +8440,7 @@ static const struct QuizQuestion sQuestion_CH20_Critique_017 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Critique_017_Explain,
 };
 
@@ -8453,7 +8454,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_001 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_001_Explain,
 };
 
@@ -8467,7 +8468,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_012 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_012_Explain,
 };
 
@@ -8481,7 +8482,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_019_Explain,
 };
 
@@ -8495,7 +8496,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_022 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_022_Explain,
 };
 
@@ -8509,7 +8510,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_024_Explain,
 };
 
@@ -8523,7 +8524,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_025_Explain,
 };
 
@@ -8537,7 +8538,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_027 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_027_Explain,
 };
 
@@ -8551,7 +8552,7 @@ static const struct QuizQuestion sQuestion_CH20_Exp_029 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Exp_029_Explain,
 };
 
@@ -8565,7 +8566,7 @@ static const struct QuizQuestion sQuestion_CH20_Ind_018 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Ind_018_Explain,
 };
 
@@ -8579,7 +8580,7 @@ static const struct QuizQuestion sQuestion_CH20_Inv_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Inv_011_Explain,
 };
 
@@ -8593,7 +8594,7 @@ static const struct QuizQuestion sQuestion_CH20_Jumbo_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Jumbo_023_Explain,
 };
 
@@ -8607,7 +8608,7 @@ static const struct QuizQuestion sQuestion_CH20_Math_002 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Math_002_Explain,
 };
 
@@ -8621,7 +8622,7 @@ static const struct QuizQuestion sQuestion_CH20_Math_008 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Math_008_Explain,
 };
 
@@ -8635,7 +8636,7 @@ static const struct QuizQuestion sQuestion_CH20_Math_014 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Math_014_Explain,
 };
 
@@ -8649,7 +8650,7 @@ static const struct QuizQuestion sQuestion_CH20_Math_028 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Math_028_Explain,
 };
 
@@ -8663,7 +8664,7 @@ static const struct QuizQuestion sQuestion_CH20_Rate_020 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Rate_020_Explain,
 };
 
@@ -8677,7 +8678,7 @@ static const struct QuizQuestion sQuestion_CH20_Rate_030 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Rate_030_Explain,
 };
 
@@ -8691,7 +8692,7 @@ static const struct QuizQuestion sQuestion_CH20_Risk_005 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Risk_005_Explain,
 };
 
@@ -8705,7 +8706,7 @@ static const struct QuizQuestion sQuestion_CH20_Risk_013 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Risk_013_Explain,
 };
 
@@ -8719,7 +8720,7 @@ static const struct QuizQuestion sQuestion_CH20_Risk_026 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Risk_026_Explain,
 };
 
@@ -8733,7 +8734,7 @@ static const struct QuizQuestion sQuestion_CH20_Sales_010 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Sales_010_Explain,
 };
 
@@ -8747,7 +8748,7 @@ static const struct QuizQuestion sQuestion_CH20_Strategy_009 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Strategy_009_Explain,
 };
 
@@ -8761,7 +8762,7 @@ static const struct QuizQuestion sQuestion_CH20_Strategy_015 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Strategy_015_Explain,
 };
 
@@ -8775,7 +8776,7 @@ static const struct QuizQuestion sQuestion_CH20_Tax_004 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Tax_004_Explain,
 };
 
@@ -8789,7 +8790,7 @@ static const struct QuizQuestion sQuestion_CH20_Tax_021 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Tax_021_Explain,
 };
 
@@ -8803,7 +8804,7 @@ static const struct QuizQuestion sQuestion_CH20_Tier_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Tier_016_Explain,
 };
 
@@ -8817,7 +8818,7 @@ static const struct QuizQuestion sQuestion_CH20_Trend_006 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH20_Trend_006_Explain,
 };
 
@@ -8831,7 +8832,7 @@ static const struct QuizQuestion sQuestion_CH21_ACA_001 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_ACA_001_Explain,
 };
 
@@ -8845,7 +8846,7 @@ static const struct QuizQuestion sQuestion_CH21_ACA_007 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_ACA_007_Explain,
 };
 
@@ -8859,7 +8860,7 @@ static const struct QuizQuestion sQuestion_CH21_ACA_019 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_ACA_019_Explain,
 };
 
@@ -8873,7 +8874,7 @@ static const struct QuizQuestion sQuestion_CH21_ACA_021 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_ACA_021_Explain,
 };
 
@@ -8887,7 +8888,7 @@ static const struct QuizQuestion sQuestion_CH21_ACA_029 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_ACA_029_Explain,
 };
 
@@ -8901,7 +8902,7 @@ static const struct QuizQuestion sQuestion_CH21_CPD_012 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_CPD_012_Explain,
 };
 
@@ -8915,7 +8916,7 @@ static const struct QuizQuestion sQuestion_CH21_Data_006 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Data_006_Explain,
 };
 
@@ -8929,7 +8930,7 @@ static const struct QuizQuestion sQuestion_CH21_Data_013 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Data_013_Explain,
 };
 
@@ -8943,7 +8944,7 @@ static const struct QuizQuestion sQuestion_CH21_Data_018 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Data_018_Explain,
 };
 
@@ -8957,7 +8958,7 @@ static const struct QuizQuestion sQuestion_CH21_Data_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Data_028_Explain,
 };
 
@@ -8971,7 +8972,7 @@ static const struct QuizQuestion sQuestion_CH21_Exp_023 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Exp_023_Explain,
 };
 
@@ -8985,7 +8986,7 @@ static const struct QuizQuestion sQuestion_CH21_Math_002 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Math_002_Explain,
 };
 
@@ -8999,7 +9000,7 @@ static const struct QuizQuestion sQuestion_CH21_Math_009 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Math_009_Explain,
 };
 
@@ -9013,7 +9014,7 @@ static const struct QuizQuestion sQuestion_CH21_Model_003 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Model_003_Explain,
 };
 
@@ -9027,7 +9028,7 @@ static const struct QuizQuestion sQuestion_CH21_Model_017 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Model_017_Explain,
 };
 
@@ -9041,7 +9042,7 @@ static const struct QuizQuestion sQuestion_CH21_Norm_010 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Norm_010_Explain,
 };
 
@@ -9055,7 +9056,7 @@ static const struct QuizQuestion sQuestion_CH21_Norm_022 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Norm_022_Explain,
 };
 
@@ -9069,7 +9070,7 @@ static const struct QuizQuestion sQuestion_CH21_Norm_024 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Norm_024_Explain,
 };
 
@@ -9083,7 +9084,7 @@ static const struct QuizQuestion sQuestion_CH21_Norm_025 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Norm_025_Explain,
 };
 
@@ -9097,7 +9098,7 @@ static const struct QuizQuestion sQuestion_CH21_Risk_016 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Risk_016_Explain,
 };
 
@@ -9111,7 +9112,7 @@ static const struct QuizQuestion sQuestion_CH21_SmallGr_005 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_SmallGr_005_Explain,
 };
 
@@ -9125,7 +9126,7 @@ static const struct QuizQuestion sQuestion_CH21_SmallGr_011 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_SmallGr_011_Explain,
 };
 
@@ -9139,7 +9140,7 @@ static const struct QuizQuestion sQuestion_CH21_SmallGr_015 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_SmallGr_015_Explain,
 };
 
@@ -9153,7 +9154,7 @@ static const struct QuizQuestion sQuestion_CH21_SmallGr_026 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_SmallGr_026_Explain,
 };
 
@@ -9167,7 +9168,7 @@ static const struct QuizQuestion sQuestion_CH21_Trend_004 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Trend_004_Explain,
 };
 
@@ -9181,7 +9182,7 @@ static const struct QuizQuestion sQuestion_CH21_Trend_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Trend_008_Explain,
 };
 
@@ -9195,7 +9196,7 @@ static const struct QuizQuestion sQuestion_CH21_Trend_014 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Trend_014_Explain,
 };
 
@@ -9209,7 +9210,7 @@ static const struct QuizQuestion sQuestion_CH21_Trend_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Trend_020_Explain,
 };
 
@@ -9223,7 +9224,7 @@ static const struct QuizQuestion sQuestion_CH21_Trend_027 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_Trend_027_Explain,
 };
 
@@ -9237,7 +9238,7 @@ static const struct QuizQuestion sQuestion_CH21_UM_030 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH21_UM_030_Explain,
 };
 
@@ -9251,7 +9252,7 @@ static const struct QuizQuestion sQuestion_CH22_ACA_011 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_ACA_011_Explain,
 };
 
@@ -9265,7 +9266,7 @@ static const struct QuizQuestion sQuestion_CH22_Critique_003 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Critique_003_Explain,
 };
 
@@ -9279,7 +9280,7 @@ static const struct QuizQuestion sQuestion_CH22_Critique_013 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Critique_013_Explain,
 };
 
@@ -9293,7 +9294,7 @@ static const struct QuizQuestion sQuestion_CH22_Critique_025 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Critique_025_Explain,
 };
 
@@ -9307,7 +9308,7 @@ static const struct QuizQuestion sQuestion_CH22_Data_006 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Data_006_Explain,
 };
 
@@ -9321,7 +9322,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_001 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_001_Explain,
 };
 
@@ -9335,7 +9336,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_004_Explain,
 };
 
@@ -9349,7 +9350,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_007 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_007_Explain,
 };
 
@@ -9363,7 +9364,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_015 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_015_Explain,
 };
 
@@ -9377,7 +9378,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_018 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_018_Explain,
 };
 
@@ -9391,7 +9392,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_023 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_023_Explain,
 };
 
@@ -9405,7 +9406,7 @@ static const struct QuizQuestion sQuestion_CH22_Math_029 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Math_029_Explain,
 };
 
@@ -9419,7 +9420,7 @@ static const struct QuizQuestion sQuestion_CH22_Strategy_012 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Strategy_012_Explain,
 };
 
@@ -9433,7 +9434,7 @@ static const struct QuizQuestion sQuestion_CH22_Strategy_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Strategy_020_Explain,
 };
 
@@ -9447,7 +9448,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_005 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_005_Explain,
 };
 
@@ -9461,7 +9462,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_008_Explain,
 };
 
@@ -9475,7 +9476,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_009 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_009_Explain,
 };
 
@@ -9489,7 +9490,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_014 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 11,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_014_Explain,
 };
 
@@ -9503,7 +9504,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_016_Explain,
 };
 
@@ -9517,7 +9518,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_017 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_017_Explain,
 };
 
@@ -9531,7 +9532,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_019_Explain,
 };
 
@@ -9545,7 +9546,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_024_Explain,
 };
 
@@ -9559,7 +9560,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_026 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_026_Explain,
 };
 
@@ -9573,7 +9574,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_027 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_027_Explain,
 };
 
@@ -9587,7 +9588,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_028 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_028_Explain,
 };
 
@@ -9601,7 +9602,7 @@ static const struct QuizQuestion sQuestion_CH22_Theory_030 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Theory_030_Explain,
 };
 
@@ -9615,7 +9616,7 @@ static const struct QuizQuestion sQuestion_CH22_Trend_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Trend_002_Explain,
 };
 
@@ -9629,7 +9630,7 @@ static const struct QuizQuestion sQuestion_CH22_Trend_021 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Trend_021_Explain,
 };
 
@@ -9643,7 +9644,7 @@ static const struct QuizQuestion sQuestion_CH22_Trend_022 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH22_Trend_022_Explain,
 };
 
@@ -9657,7 +9658,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_001_Explain,
 };
 
@@ -9671,7 +9672,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_002 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_002_Explain,
 };
 
@@ -9685,7 +9686,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_003 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_003_Explain,
 };
 
@@ -9699,7 +9700,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_004_Explain,
 };
 
@@ -9713,7 +9714,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_005 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_005_Explain,
 };
 
@@ -9727,7 +9728,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_006 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_006_Explain,
 };
 
@@ -9741,7 +9742,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_007 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_007_Explain,
 };
 
@@ -9755,7 +9756,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_008 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_008_Explain,
 };
 
@@ -9769,7 +9770,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_009 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_009_Explain,
 };
 
@@ -9783,7 +9784,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_010 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_010_Explain,
 };
 
@@ -9797,7 +9798,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_011 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_011_Explain,
 };
 
@@ -9811,7 +9812,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_012 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 7,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_012_Explain,
 };
 
@@ -9825,7 +9826,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_013 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_013_Explain,
 };
 
@@ -9839,7 +9840,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_014 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_014_Explain,
 };
 
@@ -9853,7 +9854,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_015 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_015_Explain,
 };
 
@@ -9867,7 +9868,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_016 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_016_Explain,
 };
 
@@ -9881,7 +9882,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_017 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_017_Explain,
 };
 
@@ -9895,7 +9896,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_018 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_018_Explain,
 };
 
@@ -9909,7 +9910,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_019_Explain,
 };
 
@@ -9923,7 +9924,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_020 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_020_Explain,
 };
 
@@ -9937,7 +9938,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_021 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_021_Explain,
 };
 
@@ -9951,7 +9952,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_022 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_022_Explain,
 };
 
@@ -9965,7 +9966,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_024 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_024_Explain,
 };
 
@@ -9979,7 +9980,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_025_Explain,
 };
 
@@ -9993,7 +9994,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_026 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_026_Explain,
 };
 
@@ -10007,7 +10008,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_027 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_027_Explain,
 };
 
@@ -10021,7 +10022,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_028 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_028_Explain,
 };
 
@@ -10035,7 +10036,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_029 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_029_Explain,
 };
 
@@ -10049,7 +10050,7 @@ static const struct QuizQuestion sQuestion_CH24_Life_030 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH24_Life_030_Explain,
 };
 
@@ -10063,7 +10064,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_001 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_001_Explain,
 };
 
@@ -10077,7 +10078,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_002 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_002_Explain,
 };
 
@@ -10091,7 +10092,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_003 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_003_Explain,
 };
 
@@ -10105,7 +10106,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_004 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_004_Explain,
 };
 
@@ -10119,7 +10120,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_005 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_005_Explain,
 };
 
@@ -10133,7 +10134,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_006 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_006_Explain,
 };
 
@@ -10147,7 +10148,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_007 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_007_Explain,
 };
 
@@ -10161,7 +10162,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_008 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_008_Explain,
 };
 
@@ -10175,7 +10176,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_009 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_009_Explain,
 };
 
@@ -10189,7 +10190,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_010 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_010_Explain,
 };
 
@@ -10203,7 +10204,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_011 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 34,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_011_Explain,
 };
 
@@ -10217,7 +10218,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_012 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_012_Explain,
 };
 
@@ -10231,7 +10232,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_013 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_013_Explain,
 };
 
@@ -10245,7 +10246,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_014 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 29,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_014_Explain,
 };
 
@@ -10259,7 +10260,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_015 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 28,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_015_Explain,
 };
 
@@ -10273,7 +10274,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_016 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 29,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_016_Explain,
 };
 
@@ -10287,7 +10288,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_017 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 34,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_017_Explain,
 };
 
@@ -10301,7 +10302,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_018 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_018_Explain,
 };
 
@@ -10315,7 +10316,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_019 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_019_Explain,
 };
 
@@ -10329,7 +10330,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_020 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_020_Explain,
 };
 
@@ -10343,7 +10344,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_021 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_021_Explain,
 };
 
@@ -10357,7 +10358,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_022 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_022_Explain,
 };
 
@@ -10371,7 +10372,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_023 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_023_Explain,
 };
 
@@ -10385,7 +10386,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_024 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_024_Explain,
 };
 
@@ -10399,7 +10400,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_025 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 34,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_025_Explain,
 };
 
@@ -10413,7 +10414,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_026 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_026_Explain,
 };
 
@@ -10427,7 +10428,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_027 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_027_Explain,
 };
 
@@ -10441,7 +10442,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_028 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 29,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_028_Explain,
 };
 
@@ -10455,7 +10456,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_029 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_029_Explain,
 };
 
@@ -10469,7 +10470,7 @@ static const struct QuizQuestion sQuestion_CH29_Underwriting_030 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH29_Underwriting_030_Explain,
 };
 
@@ -10483,7 +10484,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_001_Explain,
 };
 
@@ -10497,7 +10498,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_002 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_002_Explain,
 };
 
@@ -10511,7 +10512,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_003 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_003_Explain,
 };
 
@@ -10525,7 +10526,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_004 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_004_Explain,
 };
 
@@ -10539,7 +10540,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_005 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_005_Explain,
 };
 
@@ -10553,7 +10554,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_006 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_006_Explain,
 };
 
@@ -10567,7 +10568,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_007 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_007_Explain,
 };
 
@@ -10581,7 +10582,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_008_Explain,
 };
 
@@ -10595,7 +10596,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_009 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 27,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_009_Explain,
 };
 
@@ -10609,7 +10610,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_010 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_010_Explain,
 };
 
@@ -10623,7 +10624,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_011 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_011_Explain,
 };
 
@@ -10637,7 +10638,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_012 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_012_Explain,
 };
 
@@ -10651,7 +10652,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_013 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 27,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_013_Explain,
 };
 
@@ -10665,7 +10666,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_014 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 27,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_014_Explain,
 };
 
@@ -10679,7 +10680,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_015 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 27,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_015_Explain,
 };
 
@@ -10693,7 +10694,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_016_Explain,
 };
 
@@ -10707,7 +10708,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_017 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 27,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_017_Explain,
 };
 
@@ -10721,7 +10722,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_018 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_018_Explain,
 };
 
@@ -10735,7 +10736,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_019_Explain,
 };
 
@@ -10749,7 +10750,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_020_Explain,
 };
 
@@ -10763,7 +10764,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_021 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 27,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_021_Explain,
 };
 
@@ -10777,7 +10778,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_022 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_022_Explain,
 };
 
@@ -10791,7 +10792,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_023_Explain,
 };
 
@@ -10805,7 +10806,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 26,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_024_Explain,
 };
 
@@ -10819,7 +10820,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_025 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_025_Explain,
 };
 
@@ -10833,7 +10834,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_026 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_026_Explain,
 };
 
@@ -10847,7 +10848,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_027 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_027_Explain,
 };
 
@@ -10861,7 +10862,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_028_Explain,
 };
 
@@ -10875,7 +10876,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_029 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_029_Explain,
 };
 
@@ -10889,7 +10890,7 @@ static const struct QuizQuestion sQuestion_CH30_Select_030 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 26,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH30_Select_030_Explain,
 };
 
@@ -10903,7 +10904,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_001 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_001_Explain,
 };
 
@@ -10917,7 +10918,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_002 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_002_Explain,
 };
 
@@ -10931,7 +10932,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_003 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_003_Explain,
 };
 
@@ -10945,7 +10946,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_004 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_004_Explain,
 };
 
@@ -10959,7 +10960,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_005 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_005_Explain,
 };
 
@@ -10973,7 +10974,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_006 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_006_Explain,
 };
 
@@ -10987,7 +10988,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_007 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_007_Explain,
 };
 
@@ -11001,7 +11002,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_008_Explain,
 };
 
@@ -11015,7 +11016,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_009 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_009_Explain,
 };
 
@@ -11029,7 +11030,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_010 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_010_Explain,
 };
 
@@ -11043,7 +11044,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_011 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_011_Explain,
 };
 
@@ -11057,7 +11058,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_012 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_012_Explain,
 };
 
@@ -11071,7 +11072,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_013 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_013_Explain,
 };
 
@@ -11085,7 +11086,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_014 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_014_Explain,
 };
 
@@ -11099,7 +11100,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_015 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_015_Explain,
 };
 
@@ -11113,7 +11114,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_016 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_016_Explain,
 };
 
@@ -11127,7 +11128,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_017 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_017_Explain,
 };
 
@@ -11141,7 +11142,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_018 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_018_Explain,
 };
 
@@ -11155,7 +11156,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_019_Explain,
 };
 
@@ -11169,7 +11170,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_020 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_020_Explain,
 };
 
@@ -11183,7 +11184,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_021 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_021_Explain,
 };
 
@@ -11197,7 +11198,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_022 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_022_Explain,
 };
 
@@ -11211,7 +11212,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_023 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_023_Explain,
 };
 
@@ -11225,7 +11226,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_024_Explain,
 };
 
@@ -11239,7 +11240,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_025_Explain,
 };
 
@@ -11253,7 +11254,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_026 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_026_Explain,
 };
 
@@ -11267,7 +11268,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_027 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_027_Explain,
 };
 
@@ -11281,7 +11282,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_028 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_028_Explain,
 };
 
@@ -11295,7 +11296,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_029 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_029_Explain,
 };
 
@@ -11309,7 +11310,7 @@ static const struct QuizQuestion sQuestion_CH34_RA_030 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH34_RA_030_Explain,
 };
 
@@ -11323,7 +11324,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_001_Explain,
 };
 
@@ -11337,7 +11338,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_002 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_002_Explain,
 };
 
@@ -11351,7 +11352,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_003 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_003_Explain,
 };
 
@@ -11365,7 +11366,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_004_Explain,
 };
 
@@ -11379,7 +11380,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_005 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_005_Explain,
 };
 
@@ -11393,7 +11394,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_006 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_006_Explain,
 };
 
@@ -11407,7 +11408,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_007 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_007_Explain,
 };
 
@@ -11421,7 +11422,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_008 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_008_Explain,
 };
 
@@ -11435,7 +11436,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_009 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_009_Explain,
 };
 
@@ -11449,7 +11450,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_010 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_010_Explain,
 };
 
@@ -11463,7 +11464,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_011_Explain,
 };
 
@@ -11477,7 +11478,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_012 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_012_Explain,
 };
 
@@ -11491,7 +11492,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_013 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_013_Explain,
 };
 
@@ -11505,7 +11506,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_014 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_014_Explain,
 };
 
@@ -11519,7 +11520,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_015 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_015_Explain,
 };
 
@@ -11533,7 +11534,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_016 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_016_Explain,
 };
 
@@ -11547,7 +11548,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_017 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_017_Explain,
 };
 
@@ -11561,7 +11562,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_018 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_018_Explain,
 };
 
@@ -11575,7 +11576,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_019 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_019_Explain,
 };
 
@@ -11589,7 +11590,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_020 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_020_Explain,
 };
 
@@ -11603,7 +11604,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_021 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_021_Explain,
 };
 
@@ -11617,7 +11618,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_022 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_022_Explain,
 };
 
@@ -11631,7 +11632,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_023 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_023_Explain,
 };
 
@@ -11645,7 +11646,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_024 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_024_Explain,
 };
 
@@ -11659,7 +11660,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_025 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_025_Explain,
 };
 
@@ -11673,7 +11674,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_026 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_026_Explain,
 };
 
@@ -11687,7 +11688,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_027 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_027_Explain,
 };
 
@@ -11701,7 +11702,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_028 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_028_Explain,
 };
 
@@ -11715,7 +11716,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_029 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_029_Explain,
 };
 
@@ -11729,7 +11730,7 @@ static const struct QuizQuestion sQuestion_CH35_Trend_030 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_CH35_Trend_030_Explain,
 };
 
@@ -11743,7 +11744,7 @@ static const struct QuizQuestion sQuestion_COB_ADM_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_ADM_008_Explain,
 };
 
@@ -11757,7 +11758,7 @@ static const struct QuizQuestion sQuestion_COB_ADM_017 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_ADM_017_Explain,
 };
 
@@ -11771,7 +11772,7 @@ static const struct QuizQuestion sQuestion_COB_ADM_022 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_ADM_022_Explain,
 };
 
@@ -11785,7 +11786,7 @@ static const struct QuizQuestion sQuestion_COB_ADM_026 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_ADM_026_Explain,
 };
 
@@ -11799,7 +11800,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_009 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_009_Explain,
 };
 
@@ -11813,7 +11814,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_010 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_010_Explain,
 };
 
@@ -11827,7 +11828,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_011 = {
     },
     .correctIndex = 3,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_011_Explain,
 };
 
@@ -11841,7 +11842,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_014 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_014_Explain,
 };
 
@@ -11855,7 +11856,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_018 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_018_Explain,
 };
 
@@ -11869,7 +11870,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_019 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_019_Explain,
 };
 
@@ -11883,7 +11884,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_023 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_023_Explain,
 };
 
@@ -11897,7 +11898,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_024 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_024_Explain,
 };
 
@@ -11911,7 +11912,7 @@ static const struct QuizQuestion sQuestion_COB_CALC_027 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CALC_027_Explain,
 };
 
@@ -11925,7 +11926,7 @@ static const struct QuizQuestion sQuestion_COB_CRIT_015 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CRIT_015_Explain,
 };
 
@@ -11939,7 +11940,7 @@ static const struct QuizQuestion sQuestion_COB_CRIT_016 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CRIT_016_Explain,
 };
 
@@ -11953,7 +11954,7 @@ static const struct QuizQuestion sQuestion_COB_CRIT_028 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_CRIT_028_Explain,
 };
 
@@ -11967,7 +11968,7 @@ static const struct QuizQuestion sQuestion_COB_DEF_001 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_DEF_001_Explain,
 };
 
@@ -11981,7 +11982,7 @@ static const struct QuizQuestion sQuestion_COB_DEF_029 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_DEF_029_Explain,
 };
 
@@ -11995,7 +11996,7 @@ static const struct QuizQuestion sQuestion_COB_MED_006 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_MED_006_Explain,
 };
 
@@ -12009,7 +12010,7 @@ static const struct QuizQuestion sQuestion_COB_MED_007 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_MED_007_Explain,
 };
 
@@ -12023,7 +12024,7 @@ static const struct QuizQuestion sQuestion_COB_MED_021 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_MED_021_Explain,
 };
 
@@ -12037,7 +12038,7 @@ static const struct QuizQuestion sQuestion_COB_NAIC_003 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_NAIC_003_Explain,
 };
 
@@ -12051,7 +12052,7 @@ static const struct QuizQuestion sQuestion_COB_NAIC_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_NAIC_004_Explain,
 };
 
@@ -12065,7 +12066,7 @@ static const struct QuizQuestion sQuestion_COB_NAIC_005 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_NAIC_005_Explain,
 };
 
@@ -12079,7 +12080,7 @@ static const struct QuizQuestion sQuestion_COB_NAIC_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_NAIC_020_Explain,
 };
 
@@ -12093,7 +12094,7 @@ static const struct QuizQuestion sQuestion_COB_NAIC_030 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_NAIC_030_Explain,
 };
 
@@ -12107,7 +12108,7 @@ static const struct QuizQuestion sQuestion_COB_SUB_002 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_SUB_002_Explain,
 };
 
@@ -12121,7 +12122,7 @@ static const struct QuizQuestion sQuestion_COB_THEORY_012 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_THEORY_012_Explain,
 };
 
@@ -12135,7 +12136,7 @@ static const struct QuizQuestion sQuestion_COB_THEORY_013 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_THEORY_013_Explain,
 };
 
@@ -12149,7 +12150,7 @@ static const struct QuizQuestion sQuestion_COB_THEORY_025 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 5,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_COB_THEORY_025_Explain,
 };
 
@@ -12163,7 +12164,7 @@ static const struct QuizQuestion sQuestion_GH101_2_001 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_001_Explain,
 };
 
@@ -12177,7 +12178,7 @@ static const struct QuizQuestion sQuestion_GH101_2_002 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_002_Explain,
 };
 
@@ -12191,7 +12192,7 @@ static const struct QuizQuestion sQuestion_GH101_2_003 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_003_Explain,
 };
 
@@ -12205,7 +12206,7 @@ static const struct QuizQuestion sQuestion_GH101_2_004 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_004_Explain,
 };
 
@@ -12219,7 +12220,7 @@ static const struct QuizQuestion sQuestion_GH101_2_005 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_005_Explain,
 };
 
@@ -12233,7 +12234,7 @@ static const struct QuizQuestion sQuestion_GH101_2_006 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_006_Explain,
 };
 
@@ -12247,7 +12248,7 @@ static const struct QuizQuestion sQuestion_GH101_2_007 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_007_Explain,
 };
 
@@ -12261,7 +12262,7 @@ static const struct QuizQuestion sQuestion_GH101_2_018 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_018_Explain,
 };
 
@@ -12275,7 +12276,7 @@ static const struct QuizQuestion sQuestion_GH101_2_019 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_019_Explain,
 };
 
@@ -12289,7 +12290,7 @@ static const struct QuizQuestion sQuestion_GH101_2_031 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_2_031_Explain,
 };
 
@@ -12303,7 +12304,7 @@ static const struct QuizQuestion sQuestion_GH101_24_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_008_Explain,
 };
 
@@ -12317,7 +12318,7 @@ static const struct QuizQuestion sQuestion_GH101_24_009 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_009_Explain,
 };
 
@@ -12331,7 +12332,7 @@ static const struct QuizQuestion sQuestion_GH101_24_010 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_010_Explain,
 };
 
@@ -12345,7 +12346,7 @@ static const struct QuizQuestion sQuestion_GH101_24_011 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_011_Explain,
 };
 
@@ -12359,7 +12360,7 @@ static const struct QuizQuestion sQuestion_GH101_24_012 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_012_Explain,
 };
 
@@ -12373,7 +12374,7 @@ static const struct QuizQuestion sQuestion_GH101_24_013 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_013_Explain,
 };
 
@@ -12387,7 +12388,7 @@ static const struct QuizQuestion sQuestion_GH101_24_014 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_014_Explain,
 };
 
@@ -12401,7 +12402,7 @@ static const struct QuizQuestion sQuestion_GH101_24_015 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_015_Explain,
 };
 
@@ -12415,7 +12416,7 @@ static const struct QuizQuestion sQuestion_GH101_24_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_016_Explain,
 };
 
@@ -12429,7 +12430,7 @@ static const struct QuizQuestion sQuestion_GH101_24_017 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_017_Explain,
 };
 
@@ -12443,7 +12444,7 @@ static const struct QuizQuestion sQuestion_GH101_24_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_020_Explain,
 };
 
@@ -12457,7 +12458,7 @@ static const struct QuizQuestion sQuestion_GH101_24_021 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_021_Explain,
 };
 
@@ -12471,7 +12472,7 @@ static const struct QuizQuestion sQuestion_GH101_24_022 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_022_Explain,
 };
 
@@ -12485,7 +12486,7 @@ static const struct QuizQuestion sQuestion_GH101_24_023 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_023_Explain,
 };
 
@@ -12499,7 +12500,7 @@ static const struct QuizQuestion sQuestion_GH101_24_024 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_024_Explain,
 };
 
@@ -12513,7 +12514,7 @@ static const struct QuizQuestion sQuestion_GH101_24_025 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_025_Explain,
 };
 
@@ -12527,7 +12528,7 @@ static const struct QuizQuestion sQuestion_GH101_24_026 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_026_Explain,
 };
 
@@ -12541,7 +12542,7 @@ static const struct QuizQuestion sQuestion_GH101_24_027 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_027_Explain,
 };
 
@@ -12555,7 +12556,7 @@ static const struct QuizQuestion sQuestion_GH101_24_028 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_028_Explain,
 };
 
@@ -12569,7 +12570,7 @@ static const struct QuizQuestion sQuestion_GH101_24_029 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_029_Explain,
 };
 
@@ -12583,7 +12584,7 @@ static const struct QuizQuestion sQuestion_GH101_24_030 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_030_Explain,
 };
 
@@ -12597,7 +12598,7 @@ static const struct QuizQuestion sQuestion_GH101_24_032 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_032_Explain,
 };
 
@@ -12611,7 +12612,7 @@ static const struct QuizQuestion sQuestion_GH101_24_033 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_033_Explain,
 };
 
@@ -12625,7 +12626,7 @@ static const struct QuizQuestion sQuestion_GH101_24_034 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_034_Explain,
 };
 
@@ -12639,7 +12640,7 @@ static const struct QuizQuestion sQuestion_GH101_24_035 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_035_Explain,
 };
 
@@ -12653,7 +12654,7 @@ static const struct QuizQuestion sQuestion_GH101_24_036 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_036_Explain,
 };
 
@@ -12667,7 +12668,7 @@ static const struct QuizQuestion sQuestion_GH101_24_037 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GH101_24_037_Explain,
 };
 
@@ -12681,7 +12682,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_001_Explain,
 };
 
@@ -12695,7 +12696,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_002 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_002_Explain,
 };
 
@@ -12709,7 +12710,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_003 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_003_Explain,
 };
 
@@ -12723,7 +12724,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_004 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_004_Explain,
 };
 
@@ -12737,7 +12738,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_005 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_005_Explain,
 };
 
@@ -12751,7 +12752,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_006 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_006_Explain,
 };
 
@@ -12765,7 +12766,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_007 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_007_Explain,
 };
 
@@ -12779,7 +12780,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_008 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_008_Explain,
 };
 
@@ -12793,7 +12794,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_009 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_009_Explain,
 };
 
@@ -12807,7 +12808,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_010 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_010_Explain,
 };
 
@@ -12821,7 +12822,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_011 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_011_Explain,
 };
 
@@ -12835,7 +12836,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_012 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_012_Explain,
 };
 
@@ -12849,7 +12850,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_013 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_013_Explain,
 };
 
@@ -12863,7 +12864,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_014 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_014_Explain,
 };
 
@@ -12877,7 +12878,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_015 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_015_Explain,
 };
 
@@ -12891,7 +12892,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_016 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_016_Explain,
 };
 
@@ -12905,7 +12906,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_017 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_017_Explain,
 };
 
@@ -12919,7 +12920,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_018 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_018_Explain,
 };
 
@@ -12933,7 +12934,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_019_Explain,
 };
 
@@ -12947,7 +12948,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_020 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_020_Explain,
 };
 
@@ -12961,7 +12962,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_021 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_021_Explain,
 };
 
@@ -12975,7 +12976,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_022 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_022_Explain,
 };
 
@@ -12989,7 +12990,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_023_Explain,
 };
 
@@ -13003,7 +13004,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_024_Explain,
 };
 
@@ -13017,7 +13018,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_025_Explain,
 };
 
@@ -13031,7 +13032,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_026 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_026_Explain,
 };
 
@@ -13045,7 +13046,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_027 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_027_Explain,
 };
 
@@ -13059,7 +13060,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_028 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_028_Explain,
 };
 
@@ -13073,7 +13074,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_029 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_029_Explain,
 };
 
@@ -13087,7 +13088,7 @@ static const struct QuizQuestion sQuestion_GI_CH23_030 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_GI_CH23_030_Explain,
 };
 
@@ -13101,7 +13102,7 @@ static const struct QuizQuestion sQuestion_HDHP_ACA_016 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_ACA_016_Explain,
 };
 
@@ -13115,7 +13116,7 @@ static const struct QuizQuestion sQuestion_HDHP_Acct_004 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Acct_004_Explain,
 };
 
@@ -13129,7 +13130,7 @@ static const struct QuizQuestion sQuestion_HDHP_Advoc_015 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Advoc_015_Explain,
 };
 
@@ -13143,7 +13144,7 @@ static const struct QuizQuestion sQuestion_HDHP_Behav_007 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Behav_007_Explain,
 };
 
@@ -13157,7 +13158,7 @@ static const struct QuizQuestion sQuestion_HDHP_Burden_029 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Burden_029_Explain,
 };
 
@@ -13171,7 +13172,7 @@ static const struct QuizQuestion sQuestion_HDHP_Cost_024 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Cost_024_Explain,
 };
 
@@ -13185,7 +13186,7 @@ static const struct QuizQuestion sQuestion_HDHP_Crit_020 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Crit_020_Explain,
 };
 
@@ -13199,7 +13200,7 @@ static const struct QuizQuestion sQuestion_HDHP_DPC_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_DPC_011_Explain,
 };
 
@@ -13213,7 +13214,7 @@ static const struct QuizQuestion sQuestion_HDHP_Def_002 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Def_002_Explain,
 };
 
@@ -13227,7 +13228,7 @@ static const struct QuizQuestion sQuestion_HDHP_Drug_009 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Drug_009_Explain,
 };
 
@@ -13241,7 +13242,7 @@ static const struct QuizQuestion sQuestion_HDHP_Emb_023 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Emb_023_Explain,
 };
 
@@ -13255,7 +13256,7 @@ static const struct QuizQuestion sQuestion_HDHP_Ftr_022 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Ftr_022_Explain,
 };
 
@@ -13269,7 +13270,7 @@ static const struct QuizQuestion sQuestion_HDHP_Fund_019 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Fund_019_Explain,
 };
 
@@ -13283,7 +13284,7 @@ static const struct QuizQuestion sQuestion_HDHP_Fut_030 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Fut_030_Explain,
 };
 
@@ -13297,7 +13298,7 @@ static const struct QuizQuestion sQuestion_HDHP_Hist_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Hist_001_Explain,
 };
 
@@ -13311,7 +13312,7 @@ static const struct QuizQuestion sQuestion_HDHP_Indiv_025 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Indiv_025_Explain,
 };
 
@@ -13325,7 +13326,7 @@ static const struct QuizQuestion sQuestion_HDHP_Limit_010 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Limit_010_Explain,
 };
 
@@ -13339,7 +13340,7 @@ static const struct QuizQuestion sQuestion_HDHP_Math_006 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Math_006_Explain,
 };
 
@@ -13353,7 +13354,7 @@ static const struct QuizQuestion sQuestion_HDHP_Math_012 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Math_012_Explain,
 };
 
@@ -13367,7 +13368,7 @@ static const struct QuizQuestion sQuestion_HDHP_Mech_003 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Mech_003_Explain,
 };
 
@@ -13381,7 +13382,7 @@ static const struct QuizQuestion sQuestion_HDHP_Medi_026 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Medi_026_Explain,
 };
 
@@ -13395,7 +13396,7 @@ static const struct QuizQuestion sQuestion_HDHP_OTC_028 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_OTC_028_Explain,
 };
 
@@ -13409,7 +13410,7 @@ static const struct QuizQuestion sQuestion_HDHP_Port_017 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Port_017_Explain,
 };
 
@@ -13423,7 +13424,7 @@ static const struct QuizQuestion sQuestion_HDHP_Prob_018 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Prob_018_Explain,
 };
 
@@ -13437,7 +13438,7 @@ static const struct QuizQuestion sQuestion_HDHP_Ret_027 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Ret_027_Explain,
 };
 
@@ -13451,7 +13452,7 @@ static const struct QuizQuestion sQuestion_HDHP_Select_008 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Select_008_Explain,
 };
 
@@ -13465,7 +13466,7 @@ static const struct QuizQuestion sQuestion_HDHP_Stack_014 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Stack_014_Explain,
 };
 
@@ -13479,7 +13480,7 @@ static const struct QuizQuestion sQuestion_HDHP_Tax_005 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Tax_005_Explain,
 };
 
@@ -13493,7 +13494,7 @@ static const struct QuizQuestion sQuestion_HDHP_Trans_021 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Trans_021_Explain,
 };
 
@@ -13507,7 +13508,7 @@ static const struct QuizQuestion sQuestion_HDHP_Trend_013 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_HDHP_Trend_013_Explain,
 };
 
@@ -13521,7 +13522,7 @@ static const struct QuizQuestion sQuestion_IE_Und_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_001_Explain,
 };
 
@@ -13535,7 +13536,7 @@ static const struct QuizQuestion sQuestion_IE_Und_002 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_002_Explain,
 };
 
@@ -13549,7 +13550,7 @@ static const struct QuizQuestion sQuestion_IE_Und_003 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_003_Explain,
 };
 
@@ -13563,7 +13564,7 @@ static const struct QuizQuestion sQuestion_IE_Und_004 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_004_Explain,
 };
 
@@ -13577,7 +13578,7 @@ static const struct QuizQuestion sQuestion_IE_Und_005 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_005_Explain,
 };
 
@@ -13591,7 +13592,7 @@ static const struct QuizQuestion sQuestion_IE_Und_006 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_006_Explain,
 };
 
@@ -13605,7 +13606,7 @@ static const struct QuizQuestion sQuestion_IE_Und_007 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_007_Explain,
 };
 
@@ -13619,7 +13620,7 @@ static const struct QuizQuestion sQuestion_IE_Und_008 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_008_Explain,
 };
 
@@ -13633,7 +13634,7 @@ static const struct QuizQuestion sQuestion_IE_Und_009 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_009_Explain,
 };
 
@@ -13647,7 +13648,7 @@ static const struct QuizQuestion sQuestion_IE_Und_010 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_010_Explain,
 };
 
@@ -13661,7 +13662,7 @@ static const struct QuizQuestion sQuestion_IE_Und_011 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_011_Explain,
 };
 
@@ -13675,7 +13676,7 @@ static const struct QuizQuestion sQuestion_IE_Und_012 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_012_Explain,
 };
 
@@ -13689,7 +13690,7 @@ static const struct QuizQuestion sQuestion_IE_Und_013 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_013_Explain,
 };
 
@@ -13703,7 +13704,7 @@ static const struct QuizQuestion sQuestion_IE_Und_014 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_014_Explain,
 };
 
@@ -13717,7 +13718,7 @@ static const struct QuizQuestion sQuestion_IE_Und_015 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_015_Explain,
 };
 
@@ -13731,7 +13732,7 @@ static const struct QuizQuestion sQuestion_IE_Und_016 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_016_Explain,
 };
 
@@ -13745,7 +13746,7 @@ static const struct QuizQuestion sQuestion_IE_Und_017 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_017_Explain,
 };
 
@@ -13759,7 +13760,7 @@ static const struct QuizQuestion sQuestion_IE_Und_018 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_018_Explain,
 };
 
@@ -13773,7 +13774,7 @@ static const struct QuizQuestion sQuestion_IE_Und_019 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_019_Explain,
 };
 
@@ -13787,7 +13788,7 @@ static const struct QuizQuestion sQuestion_IE_Und_020 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_020_Explain,
 };
 
@@ -13801,7 +13802,7 @@ static const struct QuizQuestion sQuestion_IE_Und_021 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_021_Explain,
 };
 
@@ -13815,7 +13816,7 @@ static const struct QuizQuestion sQuestion_IE_Und_022 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_022_Explain,
 };
 
@@ -13829,7 +13830,7 @@ static const struct QuizQuestion sQuestion_IE_Und_023 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_023_Explain,
 };
 
@@ -13843,7 +13844,7 @@ static const struct QuizQuestion sQuestion_IE_Und_024 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_024_Explain,
 };
 
@@ -13857,7 +13858,7 @@ static const struct QuizQuestion sQuestion_IE_Und_025 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_025_Explain,
 };
 
@@ -13871,7 +13872,7 @@ static const struct QuizQuestion sQuestion_IE_Und_026 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_026_Explain,
 };
 
@@ -13885,7 +13886,7 @@ static const struct QuizQuestion sQuestion_IE_Und_027 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_027_Explain,
 };
 
@@ -13899,7 +13900,7 @@ static const struct QuizQuestion sQuestion_IE_Und_028 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_028_Explain,
 };
 
@@ -13913,7 +13914,7 @@ static const struct QuizQuestion sQuestion_IE_Und_029 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_029_Explain,
 };
 
@@ -13927,7 +13928,7 @@ static const struct QuizQuestion sQuestion_IE_Und_030 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_IE_Und_030_Explain,
 };
 
@@ -13941,7 +13942,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Disability_002 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 7,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Disability_002_Explain,
 };
 
@@ -13955,7 +13956,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Disability_004 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 7,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Disability_004_Explain,
 };
 
@@ -13969,7 +13970,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Disability_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 7,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Disability_011_Explain,
 };
 
@@ -13983,7 +13984,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Disability_018 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 7,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Disability_018_Explain,
 };
 
@@ -13997,7 +13998,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Disability_024 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 7,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Disability_024_Explain,
 };
 
@@ -14011,7 +14012,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_001 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_001_Explain,
 };
 
@@ -14025,7 +14026,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_005 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_005_Explain,
 };
 
@@ -14039,7 +14040,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_006 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_006_Explain,
 };
 
@@ -14053,7 +14054,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_008 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_008_Explain,
 };
 
@@ -14067,7 +14068,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_010 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_010_Explain,
 };
 
@@ -14081,7 +14082,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_012 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_012_Explain,
 };
 
@@ -14095,7 +14096,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_014 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_014_Explain,
 };
 
@@ -14109,7 +14110,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_015 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_015_Explain,
 };
 
@@ -14123,7 +14124,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_016 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_016_Explain,
 };
 
@@ -14137,7 +14138,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_019 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_019_Explain,
 };
 
@@ -14151,7 +14152,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_021 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_021_Explain,
 };
 
@@ -14165,7 +14166,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_023_Explain,
 };
 
@@ -14179,7 +14180,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_025 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_025_Explain,
 };
 
@@ -14193,7 +14194,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_026 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_026_Explain,
 };
 
@@ -14207,7 +14208,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_027 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_027_Explain,
 };
 
@@ -14221,7 +14222,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Medical_028 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Medical_028_Explain,
 };
 
@@ -14235,7 +14236,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_003 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_003_Explain,
 };
 
@@ -14249,7 +14250,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_007 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_007_Explain,
 };
 
@@ -14263,7 +14264,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_009 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_009_Explain,
 };
 
@@ -14277,7 +14278,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_013 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_013_Explain,
 };
 
@@ -14291,7 +14292,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_017 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_017_Explain,
 };
 
@@ -14305,7 +14306,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_020_Explain,
 };
 
@@ -14319,7 +14320,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_022 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_022_Explain,
 };
 
@@ -14333,7 +14334,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_029 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_029_Explain,
 };
 
@@ -14347,7 +14348,7 @@ static const struct QuizQuestion sQuestion_INDCH05_Trend_030 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 14,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_INDCH05_Trend_030_Explain,
 };
 
@@ -14361,7 +14362,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_001 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_001_Explain,
 };
 
@@ -14375,7 +14376,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_002 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_002_Explain,
 };
 
@@ -14389,7 +14390,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_003 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_003_Explain,
 };
 
@@ -14403,7 +14404,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_004 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_004_Explain,
 };
 
@@ -14417,7 +14418,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_005 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_005_Explain,
 };
 
@@ -14431,7 +14432,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_006 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_006_Explain,
 };
 
@@ -14445,7 +14446,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_007 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_007_Explain,
 };
 
@@ -14459,7 +14460,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_008_Explain,
 };
 
@@ -14473,7 +14474,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_009 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_009_Explain,
 };
 
@@ -14487,7 +14488,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_010 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_010_Explain,
 };
 
@@ -14501,7 +14502,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_011_Explain,
 };
 
@@ -14515,7 +14516,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_012 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_012_Explain,
 };
 
@@ -14529,7 +14530,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_013 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_013_Explain,
 };
 
@@ -14543,7 +14544,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_014 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_014_Explain,
 };
 
@@ -14557,7 +14558,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_015 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_015_Explain,
 };
 
@@ -14571,7 +14572,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_016 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_016_Explain,
 };
 
@@ -14585,7 +14586,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_017 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_017_Explain,
 };
 
@@ -14599,7 +14600,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_018 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_018_Explain,
 };
 
@@ -14613,7 +14614,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_019 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_019_Explain,
 };
 
@@ -14627,7 +14628,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_020_Explain,
 };
 
@@ -14641,7 +14642,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_021 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_021_Explain,
 };
 
@@ -14655,7 +14656,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_022 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_022_Explain,
 };
 
@@ -14669,7 +14670,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_023_Explain,
 };
 
@@ -14683,7 +14684,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_024 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_024_Explain,
 };
 
@@ -14697,7 +14698,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_025 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_025_Explain,
 };
 
@@ -14711,7 +14712,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_026 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_026_Explain,
 };
 
@@ -14725,7 +14726,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_027 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_027_Explain,
 };
 
@@ -14739,7 +14740,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_028_Explain,
 };
 
@@ -14753,7 +14754,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_029 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_029_Explain,
 };
 
@@ -14767,7 +14768,7 @@ static const struct QuizQuestion sQuestion_LO1d_ProdDev_030 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LO1d_ProdDev_030_Explain,
 };
 
@@ -14781,7 +14782,7 @@ static const struct QuizQuestion sQuestion_LVL_Admin_017 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Admin_017_Explain,
 };
 
@@ -14795,7 +14796,7 @@ static const struct QuizQuestion sQuestion_LVL_Adv_027 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Adv_027_Explain,
 };
 
@@ -14809,7 +14810,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_002 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_002_Explain,
 };
 
@@ -14823,7 +14824,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_004_Explain,
 };
 
@@ -14837,7 +14838,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_007 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_007_Explain,
 };
 
@@ -14851,7 +14852,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_009 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 33,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_009_Explain,
 };
 
@@ -14865,7 +14866,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_012 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 33,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_012_Explain,
 };
 
@@ -14879,7 +14880,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_016 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_016_Explain,
 };
 
@@ -14893,7 +14894,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_021 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_021_Explain,
 };
 
@@ -14907,7 +14908,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_025 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_025_Explain,
 };
 
@@ -14921,7 +14922,7 @@ static const struct QuizQuestion sQuestion_LVL_Calc_029 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Calc_029_Explain,
 };
 
@@ -14935,7 +14936,7 @@ static const struct QuizQuestion sQuestion_LVL_Comp_003 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Comp_003_Explain,
 };
 
@@ -14949,7 +14950,7 @@ static const struct QuizQuestion sQuestion_LVL_Comp_019 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Comp_019_Explain,
 };
 
@@ -14963,7 +14964,7 @@ static const struct QuizQuestion sQuestion_LVL_Comp_026 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Comp_026_Explain,
 };
 
@@ -14977,7 +14978,7 @@ static const struct QuizQuestion sQuestion_LVL_Fund_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Fund_001_Explain,
 };
 
@@ -14991,7 +14992,7 @@ static const struct QuizQuestion sQuestion_LVL_Fut_030 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Fut_030_Explain,
 };
 
@@ -15005,7 +15006,7 @@ static const struct QuizQuestion sQuestion_LVL_Gen_010 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Gen_010_Explain,
 };
 
@@ -15019,7 +15020,7 @@ static const struct QuizQuestion sQuestion_LVL_Princ_013 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Princ_013_Explain,
 };
 
@@ -15033,7 +15034,7 @@ static const struct QuizQuestion sQuestion_LVL_Reg_005 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Reg_005_Explain,
 };
 
@@ -15047,7 +15048,7 @@ static const struct QuizQuestion sQuestion_LVL_Reg_015 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Reg_015_Explain,
 };
 
@@ -15061,7 +15062,7 @@ static const struct QuizQuestion sQuestion_LVL_Reg_022 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Reg_022_Explain,
 };
 
@@ -15075,7 +15076,7 @@ static const struct QuizQuestion sQuestion_LVL_Risk_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Risk_008_Explain,
 };
 
@@ -15089,7 +15090,7 @@ static const struct QuizQuestion sQuestion_LVL_Risk_018 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Risk_018_Explain,
 };
 
@@ -15103,7 +15104,7 @@ static const struct QuizQuestion sQuestion_LVL_Sale_023 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Sale_023_Explain,
 };
 
@@ -15117,7 +15118,7 @@ static const struct QuizQuestion sQuestion_LVL_Sale_024 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Sale_024_Explain,
 };
 
@@ -15131,7 +15132,7 @@ static const struct QuizQuestion sQuestion_LVL_Strat_006 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Strat_006_Explain,
 };
 
@@ -15145,7 +15146,7 @@ static const struct QuizQuestion sQuestion_LVL_Strat_011 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Strat_011_Explain,
 };
 
@@ -15159,7 +15160,7 @@ static const struct QuizQuestion sQuestion_LVL_Strat_014 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Strat_014_Explain,
 };
 
@@ -15173,7 +15174,7 @@ static const struct QuizQuestion sQuestion_LVL_Strat_020 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 33,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Strat_020_Explain,
 };
 
@@ -15187,7 +15188,7 @@ static const struct QuizQuestion sQuestion_LVL_Strat_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_LVL_Strat_028_Explain,
 };
 
@@ -15201,7 +15202,7 @@ static const struct QuizQuestion sQuestion_NCH03_ProdDev_001 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH03_ProdDev_001_Explain,
 };
 
@@ -15215,7 +15216,7 @@ static const struct QuizQuestion sQuestion_NCH03_ProdDev_002 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH03_ProdDev_002_Explain,
 };
 
@@ -15229,7 +15230,7 @@ static const struct QuizQuestion sQuestion_NCH03_ProdDev_003 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH03_ProdDev_003_Explain,
 };
 
@@ -15243,7 +15244,7 @@ static const struct QuizQuestion sQuestion_NCH03_ProdDev_017 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH03_ProdDev_017_Explain,
 };
 
@@ -15257,7 +15258,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_004 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_004_Explain,
 };
 
@@ -15271,7 +15272,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_005 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_005_Explain,
 };
 
@@ -15285,7 +15286,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_006 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_006_Explain,
 };
 
@@ -15299,7 +15300,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_012 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 15,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_012_Explain,
 };
 
@@ -15313,7 +15314,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_014 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_014_Explain,
 };
 
@@ -15327,7 +15328,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_018 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_018_Explain,
 };
 
@@ -15341,7 +15342,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_023 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_023_Explain,
 };
 
@@ -15355,7 +15356,7 @@ static const struct QuizQuestion sQuestion_NCH05_MedBen_026 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH05_MedBen_026_Explain,
 };
 
@@ -15369,7 +15370,7 @@ static const struct QuizQuestion sQuestion_NCH06_Dental_007 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH06_Dental_007_Explain,
 };
 
@@ -15383,7 +15384,7 @@ static const struct QuizQuestion sQuestion_NCH06_Dental_008 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH06_Dental_008_Explain,
 };
 
@@ -15397,7 +15398,7 @@ static const struct QuizQuestion sQuestion_NCH06_Dental_009 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH06_Dental_009_Explain,
 };
 
@@ -15411,7 +15412,7 @@ static const struct QuizQuestion sQuestion_NCH06_Dental_019 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH06_Dental_019_Explain,
 };
 
@@ -15425,7 +15426,7 @@ static const struct QuizQuestion sQuestion_NCH06_Dental_021 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH06_Dental_021_Explain,
 };
 
@@ -15439,7 +15440,7 @@ static const struct QuizQuestion sQuestion_NCH06_Dental_028 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 17,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH06_Dental_028_Explain,
 };
 
@@ -15453,7 +15454,7 @@ static const struct QuizQuestion sQuestion_NCH07_Pharm_010 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH07_Pharm_010_Explain,
 };
 
@@ -15467,7 +15468,7 @@ static const struct QuizQuestion sQuestion_NCH07_Pharm_015 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH07_Pharm_015_Explain,
 };
 
@@ -15481,7 +15482,7 @@ static const struct QuizQuestion sQuestion_NCH07_Pharm_022 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH07_Pharm_022_Explain,
 };
 
@@ -15495,7 +15496,7 @@ static const struct QuizQuestion sQuestion_NCH07_Pharm_027 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH07_Pharm_027_Explain,
 };
 
@@ -15509,7 +15510,7 @@ static const struct QuizQuestion sQuestion_NCH07_Pharm_030 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 19,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH07_Pharm_030_Explain,
 };
 
@@ -15523,7 +15524,7 @@ static const struct QuizQuestion sQuestion_NCH11_Life_011 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH11_Life_011_Explain,
 };
 
@@ -15537,7 +15538,7 @@ static const struct QuizQuestion sQuestion_NCH11_Life_013 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH11_Life_013_Explain,
 };
 
@@ -15551,7 +15552,7 @@ static const struct QuizQuestion sQuestion_NCH11_Life_016 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH11_Life_016_Explain,
 };
 
@@ -15565,7 +15566,7 @@ static const struct QuizQuestion sQuestion_NCH11_Life_020 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH11_Life_020_Explain,
 };
 
@@ -15579,7 +15580,7 @@ static const struct QuizQuestion sQuestion_NCH11_Life_024 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH11_Life_024_Explain,
 };
 
@@ -15593,7 +15594,7 @@ static const struct QuizQuestion sQuestion_NCH11_Life_029 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 18,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH11_Life_029_Explain,
 };
 
@@ -15607,7 +15608,7 @@ static const struct QuizQuestion sQuestion_NCH20_Pricing_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 13,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH20_Pricing_001_Explain,
 };
 
@@ -15621,7 +15622,7 @@ static const struct QuizQuestion sQuestion_NCH20_Pricing_002 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 13,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH20_Pricing_002_Explain,
 };
 
@@ -15635,7 +15636,7 @@ static const struct QuizQuestion sQuestion_NCH20_Pricing_003 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 13,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH20_Pricing_003_Explain,
 };
 
@@ -15649,7 +15650,7 @@ static const struct QuizQuestion sQuestion_NCH20_Pricing_004 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 13,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH20_Pricing_004_Explain,
 };
 
@@ -15663,7 +15664,7 @@ static const struct QuizQuestion sQuestion_NCH20_Pricing_005 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 13,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH20_Pricing_005_Explain,
 };
 
@@ -15677,7 +15678,7 @@ static const struct QuizQuestion sQuestion_NCH20_Pricing_006 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 13,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH20_Pricing_006_Explain,
 };
 
@@ -15691,7 +15692,7 @@ static const struct QuizQuestion sQuestion_NCH21_Medical_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH21_Medical_001_Explain,
 };
 
@@ -15705,7 +15706,7 @@ static const struct QuizQuestion sQuestion_NCH21_Medical_002 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH21_Medical_002_Explain,
 };
 
@@ -15719,7 +15720,7 @@ static const struct QuizQuestion sQuestion_NCH21_Medical_003 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH21_Medical_003_Explain,
 };
 
@@ -15733,7 +15734,7 @@ static const struct QuizQuestion sQuestion_NCH21_Medical_004 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH21_Medical_004_Explain,
 };
 
@@ -15747,7 +15748,7 @@ static const struct QuizQuestion sQuestion_NCH21_Medical_005 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH21_Medical_005_Explain,
 };
 
@@ -15761,7 +15762,7 @@ static const struct QuizQuestion sQuestion_NCH21_Medical_006 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 9,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH21_Medical_006_Explain,
 };
 
@@ -15775,7 +15776,7 @@ static const struct QuizQuestion sQuestion_NCH22_Dental_001 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH22_Dental_001_Explain,
 };
 
@@ -15789,7 +15790,7 @@ static const struct QuizQuestion sQuestion_NCH22_Dental_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH22_Dental_002_Explain,
 };
 
@@ -15803,7 +15804,7 @@ static const struct QuizQuestion sQuestion_NCH22_Dental_003 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH22_Dental_003_Explain,
 };
 
@@ -15817,7 +15818,7 @@ static const struct QuizQuestion sQuestion_NCH22_Dental_004 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH22_Dental_004_Explain,
 };
 
@@ -15831,7 +15832,7 @@ static const struct QuizQuestion sQuestion_NCH22_Dental_005 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 6,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH22_Dental_005_Explain,
 };
 
@@ -15845,7 +15846,7 @@ static const struct QuizQuestion sQuestion_NCH23_Pharmacy_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH23_Pharmacy_001_Explain,
 };
 
@@ -15859,7 +15860,7 @@ static const struct QuizQuestion sQuestion_NCH23_Pharmacy_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH23_Pharmacy_002_Explain,
 };
 
@@ -15873,7 +15874,7 @@ static const struct QuizQuestion sQuestion_NCH23_Pharmacy_003 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH23_Pharmacy_003_Explain,
 };
 
@@ -15887,7 +15888,7 @@ static const struct QuizQuestion sQuestion_NCH23_Pharmacy_004 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 12,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH23_Pharmacy_004_Explain,
 };
 
@@ -15901,7 +15902,7 @@ static const struct QuizQuestion sQuestion_NCH24_Life_001 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH24_Life_001_Explain,
 };
 
@@ -15915,7 +15916,7 @@ static const struct QuizQuestion sQuestion_NCH24_Life_002 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH24_Life_002_Explain,
 };
 
@@ -15929,7 +15930,7 @@ static const struct QuizQuestion sQuestion_NCH24_Life_003 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH24_Life_003_Explain,
 };
 
@@ -15943,7 +15944,7 @@ static const struct QuizQuestion sQuestion_NCH24_Life_004 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH24_Life_004_Explain,
 };
 
@@ -15957,7 +15958,7 @@ static const struct QuizQuestion sQuestion_NCH24_Life_005 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH24_Life_005_Explain,
 };
 
@@ -15971,7 +15972,7 @@ static const struct QuizQuestion sQuestion_NCH24_Life_006 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 8,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH24_Life_006_Explain,
 };
 
@@ -15985,7 +15986,7 @@ static const struct QuizQuestion sQuestion_NCH26_Exp_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Exp_001_Explain,
 };
 
@@ -15999,7 +16000,7 @@ static const struct QuizQuestion sQuestion_NCH26_Exp_002 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Exp_002_Explain,
 };
 
@@ -16013,7 +16014,7 @@ static const struct QuizQuestion sQuestion_NCH26_Exp_003 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Exp_003_Explain,
 };
 
@@ -16027,7 +16028,7 @@ static const struct QuizQuestion sQuestion_NCH26_Fund_001 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Fund_001_Explain,
 };
 
@@ -16041,7 +16042,7 @@ static const struct QuizQuestion sQuestion_NCH26_Fund_002 = {
     },
     .correctIndex = 0,
     .difficulty = 5,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Fund_002_Explain,
 };
 
@@ -16055,7 +16056,7 @@ static const struct QuizQuestion sQuestion_NCH26_Retro_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Retro_001_Explain,
 };
 
@@ -16069,7 +16070,7 @@ static const struct QuizQuestion sQuestion_NCH26_Retro_002 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Retro_002_Explain,
 };
 
@@ -16083,7 +16084,7 @@ static const struct QuizQuestion sQuestion_NCH26_Retro_003 = {
     },
     .correctIndex = 3,
     .difficulty = 5,
-    .topicId = 22,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH26_Retro_003_Explain,
 };
 
@@ -16097,7 +16098,7 @@ static const struct QuizQuestion sQuestion_NCH29_Disab_001 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH29_Disab_001_Explain,
 };
 
@@ -16111,7 +16112,7 @@ static const struct QuizQuestion sQuestion_NCH29_LG_001 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH29_LG_001_Explain,
 };
 
@@ -16125,7 +16126,7 @@ static const struct QuizQuestion sQuestion_NCH29_Med_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH29_Med_001_Explain,
 };
 
@@ -16139,7 +16140,7 @@ static const struct QuizQuestion sQuestion_NCH29_Rate_001 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH29_Rate_001_Explain,
 };
 
@@ -16153,7 +16154,7 @@ static const struct QuizQuestion sQuestion_NCH29_Rate_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH29_Rate_002_Explain,
 };
 
@@ -16167,7 +16168,7 @@ static const struct QuizQuestion sQuestion_NCH29_Rate_003 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH29_Rate_003_Explain,
 };
 
@@ -16181,7 +16182,7 @@ static const struct QuizQuestion sQuestion_NCH30_Sel_001 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH30_Sel_001_Explain,
 };
 
@@ -16195,7 +16196,7 @@ static const struct QuizQuestion sQuestion_NCH30_Sel_002 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH30_Sel_002_Explain,
 };
 
@@ -16209,7 +16210,7 @@ static const struct QuizQuestion sQuestion_NCH30_Sel_003 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 32,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH30_Sel_003_Explain,
 };
 
@@ -16223,7 +16224,7 @@ static const struct QuizQuestion sQuestion_NCH34_RA_001 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH34_RA_001_Explain,
 };
 
@@ -16237,7 +16238,7 @@ static const struct QuizQuestion sQuestion_NCH34_RA_002 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 30,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH34_RA_002_Explain,
 };
 
@@ -16251,7 +16252,7 @@ static const struct QuizQuestion sQuestion_NCH34_RA_003 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH34_RA_003_Explain,
 };
 
@@ -16265,7 +16266,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_001 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_001_Explain,
 };
 
@@ -16279,7 +16280,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_002 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_002_Explain,
 };
 
@@ -16293,7 +16294,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_003 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_003_Explain,
 };
 
@@ -16307,7 +16308,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_004 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_004_Explain,
 };
 
@@ -16321,7 +16322,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_005 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_005_Explain,
 };
 
@@ -16335,7 +16336,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_006 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_006_Explain,
 };
 
@@ -16349,7 +16350,7 @@ static const struct QuizQuestion sQuestion_NCH35_Trend_007 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 10,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NCH35_Trend_007_Explain,
 };
 
@@ -16363,7 +16364,7 @@ static const struct QuizQuestion sQuestion_NLF_StopLoss_001 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NLF_StopLoss_001_Explain,
 };
 
@@ -16377,7 +16378,7 @@ static const struct QuizQuestion sQuestion_NRole_Actuary_001 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NRole_Actuary_001_Explain,
 };
 
@@ -16391,7 +16392,7 @@ static const struct QuizQuestion sQuestion_NRole_Reg_001 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NRole_Reg_001_Explain,
 };
 
@@ -16405,7 +16406,7 @@ static const struct QuizQuestion sQuestion_NRole_Res_001 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NRole_Res_001_Explain,
 };
 
@@ -16419,7 +16420,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Agg_001 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Agg_001_Explain,
 };
 
@@ -16433,7 +16434,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Basis_001 = {
     },
     .correctIndex = 2,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Basis_001_Explain,
 };
 
@@ -16447,7 +16448,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Calc_001 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Calc_001_Explain,
 };
 
@@ -16461,7 +16462,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Laser_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Laser_001_Explain,
 };
 
@@ -16475,7 +16476,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Lev_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Lev_001_Explain,
 };
 
@@ -16489,7 +16490,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Manual_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Manual_001_Explain,
 };
 
@@ -16503,7 +16504,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Res_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Res_001_Explain,
 };
 
@@ -16517,7 +16518,7 @@ static const struct QuizQuestion sQuestion_NStopLoss_Risk_001 = {
     },
     .correctIndex = 1,
     .difficulty = 5,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_NStopLoss_Risk_001_Explain,
 };
 
@@ -16531,7 +16532,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_001 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_001_Explain,
 };
 
@@ -16545,7 +16546,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_002 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_002_Explain,
 };
 
@@ -16559,7 +16560,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_003 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_003_Explain,
 };
 
@@ -16573,7 +16574,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_004 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_004_Explain,
 };
 
@@ -16587,7 +16588,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_005 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_005_Explain,
 };
 
@@ -16601,7 +16602,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_006 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_006_Explain,
 };
 
@@ -16615,7 +16616,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_007 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_007_Explain,
 };
 
@@ -16629,7 +16630,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_008 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_008_Explain,
 };
 
@@ -16643,7 +16644,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_009 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_009_Explain,
 };
 
@@ -16657,7 +16658,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_010 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_010_Explain,
 };
 
@@ -16671,7 +16672,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_011 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_011_Explain,
 };
 
@@ -16685,7 +16686,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_012 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_012_Explain,
 };
 
@@ -16699,7 +16700,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_013 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_013_Explain,
 };
 
@@ -16713,7 +16714,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_014 = {
     },
     .correctIndex = 0,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_014_Explain,
 };
 
@@ -16727,7 +16728,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_015 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_015_Explain,
 };
 
@@ -16741,7 +16742,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_016 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_016_Explain,
 };
 
@@ -16755,7 +16756,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_017 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_017_Explain,
 };
 
@@ -16769,7 +16770,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_018 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_018_Explain,
 };
 
@@ -16783,7 +16784,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_019 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_019_Explain,
 };
 
@@ -16797,7 +16798,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_020 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_020_Explain,
 };
 
@@ -16811,7 +16812,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_021 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_021_Explain,
 };
 
@@ -16825,7 +16826,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_022 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_022_Explain,
 };
 
@@ -16839,7 +16840,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_023 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_023_Explain,
 };
 
@@ -16853,7 +16854,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_024 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_024_Explain,
 };
 
@@ -16867,7 +16868,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_025 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_025_Explain,
 };
 
@@ -16881,7 +16882,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_026 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_026_Explain,
 };
 
@@ -16895,7 +16896,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_027 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_027_Explain,
 };
 
@@ -16909,7 +16910,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_028 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_028_Explain,
 };
 
@@ -16923,7 +16924,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_029 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_029_Explain,
 };
 
@@ -16937,7 +16938,7 @@ static const struct QuizQuestion sQuestion_PE_PrivateEx_030 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_PE_PrivateEx_030_Explain,
 };
 
@@ -16951,7 +16952,7 @@ static const struct QuizQuestion sQuestion_REC_Math_005 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_005_Explain,
 };
 
@@ -16965,7 +16966,7 @@ static const struct QuizQuestion sQuestion_REC_Math_009 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_009_Explain,
 };
 
@@ -16979,7 +16980,7 @@ static const struct QuizQuestion sQuestion_REC_Math_010 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_010_Explain,
 };
 
@@ -16993,7 +16994,7 @@ static const struct QuizQuestion sQuestion_REC_Math_011 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_011_Explain,
 };
 
@@ -17007,7 +17008,7 @@ static const struct QuizQuestion sQuestion_REC_Math_013 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_013_Explain,
 };
 
@@ -17021,7 +17022,7 @@ static const struct QuizQuestion sQuestion_REC_Math_015 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_015_Explain,
 };
 
@@ -17035,7 +17036,7 @@ static const struct QuizQuestion sQuestion_REC_Math_021 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_021_Explain,
 };
 
@@ -17049,7 +17050,7 @@ static const struct QuizQuestion sQuestion_REC_Math_022 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_022_Explain,
 };
 
@@ -17063,7 +17064,7 @@ static const struct QuizQuestion sQuestion_REC_Math_025 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_025_Explain,
 };
 
@@ -17077,7 +17078,7 @@ static const struct QuizQuestion sQuestion_REC_Math_029 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Math_029_Explain,
 };
 
@@ -17091,7 +17092,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_002 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_002_Explain,
 };
 
@@ -17105,7 +17106,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_004 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_004_Explain,
 };
 
@@ -17119,7 +17120,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_007 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_007_Explain,
 };
 
@@ -17133,7 +17134,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_017 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_017_Explain,
 };
 
@@ -17147,7 +17148,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_019 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_019_Explain,
 };
 
@@ -17161,7 +17162,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_023 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_023_Explain,
 };
 
@@ -17175,7 +17176,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_027 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_027_Explain,
 };
 
@@ -17189,7 +17190,7 @@ static const struct QuizQuestion sQuestion_REC_Regulatory_030 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Regulatory_030_Explain,
 };
 
@@ -17203,7 +17204,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_001 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_001_Explain,
 };
 
@@ -17217,7 +17218,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_003 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_003_Explain,
 };
 
@@ -17231,7 +17232,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_006 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_006_Explain,
 };
 
@@ -17245,7 +17246,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_008 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_008_Explain,
 };
 
@@ -17259,7 +17260,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_012 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_012_Explain,
 };
 
@@ -17273,7 +17274,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_014 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_014_Explain,
 };
 
@@ -17287,7 +17288,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_016 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_016_Explain,
 };
 
@@ -17301,7 +17302,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_018 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_018_Explain,
 };
 
@@ -17315,7 +17316,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_020 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_020_Explain,
 };
 
@@ -17329,7 +17330,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_024 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_024_Explain,
 };
 
@@ -17343,7 +17344,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_026 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_026_Explain,
 };
 
@@ -17357,7 +17358,7 @@ static const struct QuizQuestion sQuestion_REC_Strategy_028 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_REC_Strategy_028_Explain,
 };
 
@@ -17371,7 +17372,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_001_Explain,
 };
 
@@ -17385,7 +17386,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_002 = {
     },
     .correctIndex = 3,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_002_Explain,
 };
 
@@ -17399,7 +17400,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_003 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_003_Explain,
 };
 
@@ -17413,7 +17414,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_004 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_004_Explain,
 };
 
@@ -17427,7 +17428,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_006 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_006_Explain,
 };
 
@@ -17441,7 +17442,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_007 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_007_Explain,
 };
 
@@ -17455,7 +17456,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_008 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_008_Explain,
 };
 
@@ -17469,7 +17470,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_009 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_009_Explain,
 };
 
@@ -17483,7 +17484,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_011 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_011_Explain,
 };
 
@@ -17497,7 +17498,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_012 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_012_Explain,
 };
 
@@ -17511,7 +17512,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_013 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_013_Explain,
 };
 
@@ -17525,7 +17526,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_014 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_014_Explain,
 };
 
@@ -17539,7 +17540,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_015 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_015_Explain,
 };
 
@@ -17553,7 +17554,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_016 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_016_Explain,
 };
 
@@ -17567,7 +17568,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_017 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_017_Explain,
 };
 
@@ -17581,7 +17582,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_018 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_018_Explain,
 };
 
@@ -17595,7 +17596,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_019 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_019_Explain,
 };
 
@@ -17609,7 +17610,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_020 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_020_Explain,
 };
 
@@ -17623,7 +17624,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_021 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_021_Explain,
 };
 
@@ -17637,7 +17638,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_022 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_022_Explain,
 };
 
@@ -17651,7 +17652,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_023 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 25,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_023_Explain,
 };
 
@@ -17665,7 +17666,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_024 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_024_Explain,
 };
 
@@ -17679,7 +17680,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_025 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_025_Explain,
 };
 
@@ -17693,7 +17694,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_026 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_026_Explain,
 };
 
@@ -17707,7 +17708,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_027 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_027_Explain,
 };
 
@@ -17721,7 +17722,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_028 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_028_Explain,
 };
 
@@ -17735,7 +17736,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_029 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_029_Explain,
 };
 
@@ -17749,7 +17750,7 @@ static const struct QuizQuestion sQuestion_RISK_TRA_030 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_RISK_TRA_030_Explain,
 };
 
@@ -17763,7 +17764,7 @@ static const struct QuizQuestion sQuestion_ROLE_Fin_009 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Fin_009_Explain,
 };
 
@@ -17777,7 +17778,7 @@ static const struct QuizQuestion sQuestion_ROLE_Fin_028 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Fin_028_Explain,
 };
 
@@ -17791,7 +17792,7 @@ static const struct QuizQuestion sQuestion_ROLE_Fund_002 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 23,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Fund_002_Explain,
 };
 
@@ -17805,7 +17806,7 @@ static const struct QuizQuestion sQuestion_ROLE_Net_010 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Net_010_Explain,
 };
 
@@ -17819,7 +17820,7 @@ static const struct QuizQuestion sQuestion_ROLE_Reg_001 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Reg_001_Explain,
 };
 
@@ -17833,7 +17834,7 @@ static const struct QuizQuestion sQuestion_ROLE_Reg_008 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Reg_008_Explain,
 };
 
@@ -17847,7 +17848,7 @@ static const struct QuizQuestion sQuestion_ROLE_Reg_013 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Reg_013_Explain,
 };
 
@@ -17861,7 +17862,7 @@ static const struct QuizQuestion sQuestion_ROLE_Reg_019 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Reg_019_Explain,
 };
 
@@ -17875,7 +17876,7 @@ static const struct QuizQuestion sQuestion_ROLE_Reg_022 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 21,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Reg_022_Explain,
 };
 
@@ -17889,7 +17890,7 @@ static const struct QuizQuestion sQuestion_ROLE_Res_012 = {
     },
     .correctIndex = 2,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Res_012_Explain,
 };
 
@@ -17903,7 +17904,7 @@ static const struct QuizQuestion sQuestion_ROLE_Res_021 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Res_021_Explain,
 };
 
@@ -17917,7 +17918,7 @@ static const struct QuizQuestion sQuestion_ROLE_Risk_005 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Risk_005_Explain,
 };
 
@@ -17931,7 +17932,7 @@ static const struct QuizQuestion sQuestion_ROLE_Risk_016 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 31,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Risk_016_Explain,
 };
 
@@ -17945,7 +17946,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_003 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_003_Explain,
 };
 
@@ -17959,7 +17960,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_004 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_004_Explain,
 };
 
@@ -17973,7 +17974,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_006 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_006_Explain,
 };
 
@@ -17987,7 +17988,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_011 = {
     },
     .correctIndex = 3,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_011_Explain,
 };
 
@@ -18001,7 +18002,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_014 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_014_Explain,
 };
 
@@ -18015,7 +18016,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_018 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_018_Explain,
 };
 
@@ -18029,7 +18030,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_020 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_020_Explain,
 };
 
@@ -18043,7 +18044,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_023 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_023_Explain,
 };
 
@@ -18057,7 +18058,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_024 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_024_Explain,
 };
 
@@ -18071,7 +18072,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_025 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_025_Explain,
 };
 
@@ -18085,7 +18086,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_026 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_026_Explain,
 };
 
@@ -18099,7 +18100,7 @@ static const struct QuizQuestion sQuestion_ROLE_Stop_027 = {
     },
     .correctIndex = 1,
     .difficulty = 3,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Stop_027_Explain,
 };
 
@@ -18113,7 +18114,7 @@ static const struct QuizQuestion sQuestion_ROLE_TPA_015 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 24,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_TPA_015_Explain,
 };
 
@@ -18127,7 +18128,7 @@ static const struct QuizQuestion sQuestion_ROLE_Und_007 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Und_007_Explain,
 };
 
@@ -18141,7 +18142,7 @@ static const struct QuizQuestion sQuestion_ROLE_Und_017 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Und_017_Explain,
 };
 
@@ -18155,7 +18156,7 @@ static const struct QuizQuestion sQuestion_ROLE_Und_029 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 36,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Und_029_Explain,
 };
 
@@ -18169,7 +18170,7 @@ static const struct QuizQuestion sQuestion_ROLE_Und_030 = {
     },
     .correctIndex = 1,
     .difficulty = 4,
-    .topicId = 35,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_ROLE_Und_030_Explain,
 };
 
@@ -18183,7 +18184,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_001 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_001_Explain,
 };
 
@@ -18197,7 +18198,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_002 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_002_Explain,
 };
 
@@ -18211,7 +18212,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_003 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_003_Explain,
 };
 
@@ -18225,7 +18226,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_004 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_004_Explain,
 };
 
@@ -18239,7 +18240,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_005 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_005_Explain,
 };
 
@@ -18253,7 +18254,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_006 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_006_Explain,
 };
 
@@ -18267,7 +18268,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_007 = {
     },
     .correctIndex = 1,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_007_Explain,
 };
 
@@ -18281,7 +18282,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_008 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_008_Explain,
 };
 
@@ -18295,7 +18296,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_009 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_009_Explain,
 };
 
@@ -18309,7 +18310,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_010 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_010_Explain,
 };
 
@@ -18323,7 +18324,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_011 = {
     },
     .correctIndex = 2,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_011_Explain,
 };
 
@@ -18337,7 +18338,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_012 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_012_Explain,
 };
 
@@ -18351,7 +18352,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_013 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_013_Explain,
 };
 
@@ -18365,7 +18366,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_014 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_014_Explain,
 };
 
@@ -18379,7 +18380,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_015 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_015_Explain,
 };
 
@@ -18393,7 +18394,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_016 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_016_Explain,
 };
 
@@ -18407,7 +18408,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_017 = {
     },
     .correctIndex = 0,
     .difficulty = 3,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_017_Explain,
 };
 
@@ -18421,7 +18422,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_018 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_018_Explain,
 };
 
@@ -18435,7 +18436,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_019 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_019_Explain,
 };
 
@@ -18449,7 +18450,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_020 = {
     },
     .correctIndex = 0,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_020_Explain,
 };
 
@@ -18463,7 +18464,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_021 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_021_Explain,
 };
 
@@ -18477,7 +18478,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_022 = {
     },
     .correctIndex = 2,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_022_Explain,
 };
 
@@ -18491,7 +18492,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_023 = {
     },
     .correctIndex = 3,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_023_Explain,
 };
 
@@ -18505,7 +18506,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_024 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_024_Explain,
 };
 
@@ -18519,7 +18520,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_025 = {
     },
     .correctIndex = 0,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_025_Explain,
 };
 
@@ -18533,7 +18534,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_026 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_026_Explain,
 };
 
@@ -18547,7 +18548,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_027 = {
     },
     .correctIndex = 3,
     .difficulty = 1,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_027_Explain,
 };
 
@@ -18561,7 +18562,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_028 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_028_Explain,
 };
 
@@ -18575,7 +18576,7 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_029 = {
     },
     .correctIndex = 2,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_029_Explain,
 };
 
@@ -18589,140 +18590,8 @@ static const struct QuizQuestion sQuestion_STRAT_Ben_030 = {
     },
     .correctIndex = 1,
     .difficulty = 2,
-    .topicId = 4,
+    .topicId = QUIZ_TOPIC_NONE,
     .explanation = sQ_STRAT_Ben_030_Explain,
-};
-
-// Topics
-static const u8 sCategoryName_0[] = _("ASOPs");
-static const u8 sCategoryName_1[] = _("Employee Benefits");
-static const u8 sCategoryName_2[] = _("Manual Rates");
-static const u8 sCategoryName_3[] = _("Plan Provisions");
-static const u8 sCategoryName_4[] = _("Underwriting");
-static const u8 sTopicName_0[] = _("Actuarial Communications");
-static const u8 sTopicName_1[] = _("Credibility");
-static const u8 sTopicName_2[] = _("Data Quality");
-static const u8 sTopicName_3[] = _("Risk Classification");
-static const u8 sTopicName_4[] = _("Benefit Strategy");
-static const u8 sTopicName_5[] = _("COB");
-static const u8 sTopicName_6[] = _("Dental Claim Costs");
-static const u8 sTopicName_7[] = _("Disability Income");
-static const u8 sTopicName_8[] = _("Life Insurance");
-static const u8 sTopicName_9[] = _("Medical Claim Costs");
-static const u8 sTopicName_10[] = _("Medical Cost Trend");
-static const u8 sTopicName_11[] = _("Medical-Dental Integration");
-static const u8 sTopicName_12[] = _("Pharmacy Claim Costs");
-static const u8 sTopicName_13[] = _("Pricing of Group Insurance");
-static const u8 sTopicName_14[] = _("Trend Analysis");
-static const u8 sTopicName_15[] = _("ACA Regulations");
-static const u8 sTopicName_16[] = _("Actuarial Dimensions");
-static const u8 sTopicName_17[] = _("Dental Benefits");
-static const u8 sTopicName_18[] = _("Life Insurance");
-static const u8 sTopicName_19[] = _("Product Design");
-static const u8 sTopicName_20[] = _("Provider Reimbursement");
-static const u8 sTopicName_21[] = _("ACA Regulations");
-static const u8 sTopicName_22[] = _("Experience Rating");
-static const u8 sTopicName_23[] = _("Funding Methods");
-static const u8 sTopicName_24[] = _("General Principles");
-static const u8 sTopicName_25[] = _("Large Group Rating");
-static const u8 sTopicName_26[] = _("Monitoring");
-static const u8 sTopicName_27[] = _("Product Design");
-static const u8 sTopicName_28[] = _("Proposal Development");
-static const u8 sTopicName_29[] = _("Renewal Underwriting");
-static const u8 sTopicName_30[] = _("Risk Adjustment");
-static const u8 sTopicName_31[] = _("Risk Assessment");
-static const u8 sTopicName_32[] = _("Selection");
-static const u8 sTopicName_33[] = _("Small Group Rating");
-static const u8 sTopicName_34[] = _("Special Risks");
-static const u8 sTopicName_35[] = _("Stop Loss");
-static const u8 sTopicName_36[] = _("Total Risk Analysis");
-
-const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
-    sCategoryName_0,
-    sCategoryName_1,
-    sCategoryName_2,
-    sCategoryName_3,
-    sCategoryName_4,
-};
-
-const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
-    sTopicName_0,
-    sTopicName_1,
-    sTopicName_2,
-    sTopicName_3,
-    sTopicName_4,
-    sTopicName_5,
-    sTopicName_6,
-    sTopicName_7,
-    sTopicName_8,
-    sTopicName_9,
-    sTopicName_10,
-    sTopicName_11,
-    sTopicName_12,
-    sTopicName_13,
-    sTopicName_14,
-    sTopicName_15,
-    sTopicName_16,
-    sTopicName_17,
-    sTopicName_18,
-    sTopicName_19,
-    sTopicName_20,
-    sTopicName_21,
-    sTopicName_22,
-    sTopicName_23,
-    sTopicName_24,
-    sTopicName_25,
-    sTopicName_26,
-    sTopicName_27,
-    sTopicName_28,
-    sTopicName_29,
-    sTopicName_30,
-    sTopicName_31,
-    sTopicName_32,
-    sTopicName_33,
-    sTopicName_34,
-    sTopicName_35,
-    sTopicName_36,
-};
-
-const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
-    0,  // ASOPs / Actuarial Communications
-    0,  // ASOPs / Credibility
-    0,  // ASOPs / Data Quality
-    0,  // ASOPs / Risk Classification
-    1,  // Employee Benefits / Benefit Strategy
-    1,  // Employee Benefits / COB
-    2,  // Manual Rates / Dental Claim Costs
-    2,  // Manual Rates / Disability Income
-    2,  // Manual Rates / Life Insurance
-    2,  // Manual Rates / Medical Claim Costs
-    2,  // Manual Rates / Medical Cost Trend
-    2,  // Manual Rates / Medical-Dental Integration
-    2,  // Manual Rates / Pharmacy Claim Costs
-    2,  // Manual Rates / Pricing of Group Insurance
-    2,  // Manual Rates / Trend Analysis
-    3,  // Plan Provisions / ACA Regulations
-    3,  // Plan Provisions / Actuarial Dimensions
-    3,  // Plan Provisions / Dental Benefits
-    3,  // Plan Provisions / Life Insurance
-    3,  // Plan Provisions / Product Design
-    3,  // Plan Provisions / Provider Reimbursement
-    4,  // Underwriting / ACA Regulations
-    4,  // Underwriting / Experience Rating
-    4,  // Underwriting / Funding Methods
-    4,  // Underwriting / General Principles
-    4,  // Underwriting / Large Group Rating
-    4,  // Underwriting / Monitoring
-    4,  // Underwriting / Product Design
-    4,  // Underwriting / Proposal Development
-    4,  // Underwriting / Renewal Underwriting
-    4,  // Underwriting / Risk Adjustment
-    4,  // Underwriting / Risk Assessment
-    4,  // Underwriting / Selection
-    4,  // Underwriting / Small Group Rating
-    4,  // Underwriting / Special Risks
-    4,  // Underwriting / Stop Loss
-    4,  // Underwriting / Total Risk Analysis
 };
 
 // Species question banks
@@ -23111,8 +22980,14 @@ u16 Quiz_GetQuestionCountForMap(u16 mapId)
 }
 
 // Lookup function
+// A species whose section has GH 201-U content uses that bank instead
 const struct QuizBank *Quiz_GetBank(u16 species)
 {
+    const struct QuizBank *bank201U = Quiz201U_GetBank(species);
+
+    if (bank201U != NULL)
+        return bank201U;
+
     switch (species)
     {
     case SPECIES_ABRA:

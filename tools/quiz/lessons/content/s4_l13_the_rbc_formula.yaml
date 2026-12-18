@@ -1,0 +1,106 @@
+# Lesson S4.L13: The RBC Formula
+# Source: GI Ch. 41 pp.705-706, 714; GH201-402 p.1. Syllabus LO 2d.
+id: S4_L13
+const: LESSON_THE_RBC_FORMULA
+name: The RBC Formula
+section: 4
+lo: 2d
+source: GI Ch. 41 pp.705-706
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: The RBC Formula
+    subtitle: GI Ch. 41  -  LO 2d
+    goals:
+      - {level: list, text: Name H0 to H4}
+      - {level: calc, text: RBC after covariance}
+      - {level: describe, text: Marginal impact}
+      - {level: trap, text: Adding the H's straight}
+
+  - level: list
+    type: list
+    heading: The five H's
+    items:
+      - name: H0
+        note: affiliates
+      - name: H1
+        note: asset risk
+      - name: H2
+        note: underwriting risk
+      - name: H3
+        note: credit risk
+      - name: H4
+        note: business risk
+    footer: "Plus *3%* operational risk."
+
+  - level: calc
+    type: calc
+    heading: RBC after covariance
+    table:
+      cols: [Component, Millions]
+      widths: [3, 1]
+      rows:
+        - [H0, "2"]
+        - [H1, "3"]
+        - [H2, "12"]
+        - [H4, "4"]
+    steps:
+      - "Root of 9 + 144 + 16 = 13"
+      - "2 + 13 = 15, x 1.03 = 15.45"
+    result: "ACL = half = *7.7M*"
+
+  - level: describe
+    type: term
+    heading: Covariance
+    body: "Risks rarely hit at once, so H1 to H4 combine as a *root of squares*."
+    bullets:
+      - "H0 stays outside: no diversification credit."
+      - "Marginal impact of Hi = Hi / the root."
+
+  - level: compare
+    type: compare
+    heading: 1,000 more of
+    left:
+      title: H2
+      points:
+        - "Adds about *931*"
+        - The big risk
+    right:
+      title: H3
+      points:
+        - "Adds about *80*"
+        - Small, diversified
+    key: "trim the largest risk first; it drives RBC."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "RBC is just H0 + H1 + H2 + H3 + H4, halved."
+    flaw: "That ignores *covariance*: H1 to H4 go under a root."
+    fix: "H0 + root of sum of squares, + 3%, then halve."
+
+  - level: quiz
+    type: check
+    question: "H1 *6*, H2 *8*, others 0. RBC after covariance, before op risk?"
+    options:
+      - "7"
+      - "10"
+      - "14"
+      - "100"
+    answer: 2
+    right:
+      body: "Root of 36 + 64 = root of 100 = *10*."
+      exam_answer: "RBC = H0 + root(H1 sq + H2 sq + H3 sq + H4 sq) = 10."
+    wrong:
+      body: "Square, add, take the root: root of 100 = *10*."
+
+recap:
+  type: recap
+  heading: Recap - RBC Formula
+  bullets:
+    - {level: list, text: "H0 affiliates, H1 assets, H2 UW, H3 credit, H4 business."}
+    - {level: calc, text: "H0 + root of squares, + 3%; ACL = half."}
+    - {level: describe, text: "Marginal impact = Hi / root."}
+    - {level: trap, text: "Never add H1 to H4 straight."}

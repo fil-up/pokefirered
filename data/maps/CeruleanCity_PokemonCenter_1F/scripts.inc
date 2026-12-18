@@ -15,7 +15,19 @@ CeruleanCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox CeruleanCity_PokemonCenter_1F_Text_EveryoneCallsBillPokemaniac, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox CeruleanCity_PokemonCenter_1F_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RECENT_MONTHS
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_RECENT_MONTHS, CeruleanCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	msgbox CeruleanCity_PokemonCenter_1F_Text_GentlemanReward
+	giveitem ITEM_SUPER_POTION
+	setflag FLAG_LESSON_REWARD_RECENT_MONTHS
+CeruleanCity_PokemonCenter_1F_EventScript_Gentleman_Done::
+	release
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Rocker::

@@ -1,0 +1,123 @@
+# Lesson S1.F03: Agency & Licensure
+# Source: Getzen, Health Economics and Financing, sections 5.4-5.6 (book pp. 107-112); GH201-102 p. 4. Syllabus LO 5b.
+id: S1_F03
+const: LESSON_AGENCY_AND_LICENSURE
+name: Agency & Licensure
+section: 1
+lo: 5b
+source: Getzen pp. 107-112
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Agency & Licensure
+    subtitle: Getzen Ch. 5  -  LO 5b
+    goals:
+      - {level: describe, text: Explain why the doctor is the agent}
+      - {level: compare, text: Tell Arrow's two uncertainties apart}
+      - {level: compare, text: Contrast licensed and unlicensed work}
+      - {level: trap, text: Spot a one-sided view of licensure}
+
+  - level: describe
+    type: term
+    heading: Agency
+    tag: trust
+    body: The patient cannot judge *need, cost or benefit*, so the doctor decides for them.
+    bullets:
+      - "The doctor knows more: *information asymmetry*."
+      - Doctors order the tests, drugs and admissions.
+      - They are buyer and seller at once.
+
+  - level: compare
+    type: compare
+    heading: Arrow's two uncertainties
+    left:
+      title: When illness hits
+      points:
+        - Risk can be *pooled*
+        - "Answer: *insurance*"
+    right:
+      title: Will treatment work
+      points:
+        - Cannot be insured
+        - "Answer: *agency*, *licensure*, nonprofits"
+    key: trust stands in for a guarantee.
+
+  - level: describe
+    type: term
+    heading: Licensure
+    tag: an exchange
+    body: Society lets the profession decide *who may practice*.
+    bullets:
+      - The public gets *quality*.
+      - The profession gets *higher, steadier income*.
+      - Both must gain, or it would not last.
+
+  - level: compare
+    type: compare
+    heading: Demand rises. Who gains?
+    left:
+      title: Licensed
+      points:
+        - Supply is *fixed*
+        - Income rises
+        - Few new entrants
+    right:
+      title: Unlicensed
+      points:
+        - Supply *expands*
+        - Numbers rise
+        - Pay rises less
+    key: the extra physician income is a monopoly rent.
+
+  - level: list
+    type: list
+    heading: How licensure lifts quality
+    items:
+      - name: Selection
+        note: top students apply
+      - name: Training
+        note: long and costly
+      - name: Peer sanctions
+        note: the board can act
+      - name: Performance bond
+        note: too valuable to risk
+        detail:
+          type: term
+          heading: Performance bond
+          body: High rents make a license *too valuable to lose*.
+          bullets:
+            - So revocation is rarely needed.
+            - Restrictions and quality reinforce each other.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Licensure only protects doctors' incomes. It does nothing for patients.
+    flaw: "It is an *exchange*: rents for doctors, *quality* for the public."
+    fix: Weigh the higher price against selection and sanctions.
+
+  - level: quiz
+    type: check
+    question: Why does rising demand lift physician *incomes* more than physician *numbers*?
+    options:
+      - Licensure fixes supply
+      - Insurers set salaries
+      - Doctors work fewer hours
+      - Medical school is free
+    answer: 1
+    right:
+      body: "Licensure makes supply *fixed*, so more demand turns into higher income."
+      exam_answer: "With licensure the supply curve is vertical: demand increases flow into higher physician incomes, not more physicians."
+    wrong:
+      body: "Think supply. *Licensure* stops new entrants, so quantity cannot rise and *income* does."
+
+recap:
+  type: recap
+  heading: Recap - Agency & Licensure
+  bullets:
+    - {level: describe, text: "The doctor is the patient's agent."}
+    - {level: compare, text: "Incidence: insure it. Efficacy: trust."}
+    - {level: compare, text: "Licensed: income up. Unlicensed: numbers up."}
+    - {level: trap, text: "Licensure trades rents for quality."}

@@ -226,12 +226,17 @@ bool8 Quiz_IsSpecialTrainerEncounter(u32 battleTypeFlags)
     return FALSE;
 }
 
+bool8 Quiz_IsMidtermBoss(u16 trainerId)
+{
+    return trainerId == QUIZ_MIDTERM_TRAINER;
+}
+
 enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 battleTypeFlags)
 {
     if (Quiz_IsSpecialTrainerEncounter(battleTypeFlags))
         return QUIZ_TRAINER_TIER_SPECIAL;
 
-    if (trainerClass == TRAINER_CLASS_LEADER)
+    if (trainerClass == TRAINER_CLASS_LEADER || Quiz_IsMidtermBoss(trainerId))
         return QUIZ_TRAINER_TIER_GYM_LEADER;
 
     if (trainerClass == TRAINER_CLASS_RIVAL_EARLY

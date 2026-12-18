@@ -1,0 +1,98 @@
+# Lesson S7.L06: Loads, Withholds
+# Source: GH201-406 pp.14-16; ASOP 49 3.2.12-3.2.15. Syllabus LO 4b.
+id: S7_L06
+const: LESSON_LOADS_WITHHOLDS_RANGES
+name: Loads, Withholds
+section: 7
+lo: 4b
+source: GH201-406 pp.14-16; ASOP 49 3.2.12-3.2.15
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: Loads, Withholds
+  subtitle: GH201-406, ASOP 49  -  LO 4b
+  goals:
+  - level: calc
+    text: Gross up for load
+  - level: list
+    text: Non-benefit costs
+  - level: describe
+    text: Withholds and ranges
+  - level: trap
+    text: Incentives
+- level: calc
+  type: calc
+  heading: Gross up
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Medical PMPM
+      - '450'
+    - - Non-medical load
+      - 10%
+  steps:
+  - 450 / (1 - 0.10)
+  result: Rate = *500*
+- level: list
+  type: list
+  heading: Non-benefit load
+  items:
+  - name: Admin
+    note: and care mgmt
+  - name: Gain
+    note: capital, risk
+  - name: Taxes
+    note: fees, assessments
+  footer: 'At most 15%: 85% minimum MLR.'
+- level: describe
+  type: term
+  heading: Withholds
+  body: Capitation held back, earned on quality. Only the *achievable* part counts.
+  bullets:
+  - Incentives sit outside the rates.
+  - Incentives cap at 105%.
+- level: describe
+  type: term
+  heading: Rate ranges
+  body: Upper bound at most *5%* above the lower.
+  bullets:
+  - 'Mid-year: 1% in a range.'
+  - 'Point rates: 1.5% with no recert.'
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Our 5% incentive plan is what makes the rates sound.
+  flaw: Incentives are *not* part of the soundness test.
+  fix: Rates must be sound before any incentive.
+- level: quiz
+  type: check
+  question: Lower end of a rate range is 600. Highest allowed upper end?
+  options:
+  - '606'
+  - '612'
+  - '630'
+  - '660'
+  answer: 3
+  right:
+    body: 600 x 1.05 = *630*.
+    exam_answer: 'Rate range: upper bound <= 1.05 x lower bound.'
+  wrong:
+    body: 'Upper bound cap: *630*.'
+recap:
+  type: recap
+  heading: Recap - Loads, Withholds
+  bullets:
+  - level: calc
+    text: Rate = medical / (1 - load).
+  - level: list
+    text: 'Admin, gain, taxes: 15% max.'
+  - level: describe
+    text: Achievable withhold; 5% range.
+  - level: trap
+    text: Incentives sit outside.

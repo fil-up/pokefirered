@@ -1,0 +1,116 @@
+# Lesson S1.L05: Reserve Cells & LAE
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 667-669. Syllabus LO 1b.
+id: S1_L05
+const: LESSON_RESERVE_CELLS_AND_LAE
+name: Reserve Cells & LAE
+section: 1
+lo: 1b
+source: GI Ch. 39 pp. 667-669
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Reserve Cells & LAE
+    subtitle: GI Ch. 39  -  LO 1b
+    goals:
+      - {level: list, text: Name common ways to split a block}
+      - {level: describe, text: Rank lags by type of service}
+      - {level: compare, text: Weigh many cells against few}
+      - {level: calc, text: Set the claim expense liability}
+
+  - level: describe
+    type: term
+    heading: Reserve cell
+    tag: one bucket
+    body: A *homogeneous* category of business, or type of claim, that is reserved *on its own*.
+    bullets:
+      - Different claim types show different lags and trends.
+      - Many companies use the cells they price and track profit on.
+
+  - level: list
+    type: list
+    heading: Lag by type of service
+    items:
+      - name: Hospital
+        note: longest, complex and often large
+      - name: Physician
+        note: shorter than hospital
+      - name: Prescription drug
+        note: very short, processed in real time
+    footer: Electronic filing. *Adjudication* time differs.
+
+  - level: list
+    type: list
+    heading: Ways to split a block
+    items:
+      - name: Group size
+        note: individual, small, large
+      - name: Underwriting
+        note: underwritten or not
+      - name: Age
+        note: over or under 65
+      - name: Plan design
+        note: deductible size
+      - name: Network or region
+
+  - level: compare
+    type: compare
+    heading: Many cells or few?
+    left:
+      title: Many cells
+      points:
+        - Each one is *homogeneous*
+        - Shows emerging changes
+        - Matches pricing
+    right:
+      title: Few cells
+      points:
+        - Each one is *credible*
+        - Less data and time
+        - Less estimation error
+    key: cells that are too small raise estimation error.
+
+  - level: calc
+    type: calc
+    heading: Claim expense liability
+    intro: Accounting standards require a liability for the cost of paying incurred but unpaid claims.
+    table:
+      cols: [Item, Amount]
+      widths: [3, 1]
+      rows:
+        - [Claim reserve, "5,000"]
+        - [Expense factor, 3%]
+    steps:
+      - "5,000 x 3% = *150*"
+    result: "Commonly a *percent of the claim reserve*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: We split the block into 40 cells so that every cell is perfectly pure.
+    flaw: "Tiny cells are *not credible*. Estimation error goes up."
+    fix: Combine cells with *similar lags* until each is credible.
+
+  - level: quiz
+    type: check
+    question: "Which claim type usually has the *shortest* lag?"
+    options:
+      - Hospital
+      - Physician
+      - Prescription drug
+    answer: 3
+    right:
+      body: Drug claims are nearly always processed in *real time*, often by an outside vendor.
+      exam_answer: "Drug claims have very short lags; hospital lags are longer than professional lags."
+    wrong:
+      body: "*Hospital* claims are the most complex and lag the longest. *Drug* claims are processed in real time."
+
+recap:
+  type: recap
+  heading: Recap - Reserve Cells & LAE
+  bullets:
+    - {level: describe, text: "Lag: hospital > physician > drug."}
+    - {level: list, text: "Split by size, underwriting, age, plan, network."}
+    - {level: compare, text: "Homogeneous vs credible. Too small = error."}
+    - {level: calc, text: "Expense liability = % of claim reserve."}

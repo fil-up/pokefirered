@@ -40,3 +40,13 @@ CeladonCity_Condominiums_3F_Text_ItsScriptBetterNotLookAtEnding::
 CeladonCity_Condominiums_3F_Text_GameFreakDevelopmentRoom::
     .string "GAME FREAK Development Room$"
 
+
+CeladonCity_Condominiums_3F_Text_Computer2Lesson::
+    .string "Someone's playing a game instead of\n"
+    .string "working!\p"
+    .string "It's a reinsurance simulator. A\n"
+    .string "thousand scenarios, all losses!$"
+
+CeladonCity_Condominiums_3F_Text_Computer2Reward::
+    .string "A prize coupon pops out of the\n"
+    .string "printer!$"

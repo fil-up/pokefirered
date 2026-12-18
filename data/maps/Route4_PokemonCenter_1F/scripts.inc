@@ -16,7 +16,17 @@ Route4_PokemonCenter_1F_EventScript_Boy::
 
 Route4_PokemonCenter_1F_EventScript_Gentleman::
 	lock
-	msgbox Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean
+	faceplayer
+	msgbox Route4_PokemonCenter_1F_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_CLAIM_TRIANGLES
+	goto_if_eq VAR_RESULT, FALSE, Route4_PokemonCenter_1F_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_CLAIM_TRIANGLES, Route4_PokemonCenter_1F_EventScript_Gentleman_Done
+	msgbox Route4_PokemonCenter_1F_Text_GentlemanReward
+	giveitem ITEM_POTION
+	setflag FLAG_LESSON_REWARD_CLAIM_TRIANGLES
+Route4_PokemonCenter_1F_EventScript_Gentleman_Done::
 	release
 	end
 
@@ -144,6 +154,15 @@ Route4_PokemonCenter_1F_EventScript_Youngster::
 
 Route4_PokemonCenter_1F_EventScript_Newspaper::
 	lock
-	msgbox Route4_PokemonCenter_1F_Text_ItsANewspaper
+	msgbox Route4_PokemonCenter_1F_Text_NewspaperLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_AGE_TO_ULTIMATE
+	goto_if_eq VAR_RESULT, FALSE, Route4_PokemonCenter_1F_EventScript_Newspaper_Done
+	goto_if_set FLAG_LESSON_REWARD_AGE_TO_ULTIMATE, Route4_PokemonCenter_1F_EventScript_Newspaper_Done
+	msgbox Route4_PokemonCenter_1F_Text_NewspaperReward
+	giveitem ITEM_POKE_BALL
+	setflag FLAG_LESSON_REWARD_AGE_TO_ULTIMATE
+Route4_PokemonCenter_1F_EventScript_Newspaper_Done::
 	release
 	end

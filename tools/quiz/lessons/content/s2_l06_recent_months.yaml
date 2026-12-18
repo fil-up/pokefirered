@@ -1,0 +1,128 @@
+# Lesson S2.L06: Recent Months
+# Source: GH201-100 Health Reserves, printed pp. 23-24, 35-38. Syllabus LO 1b, 1c, 1d.
+id: S2_L06
+const: LESSON_RECENT_MONTHS
+name: Recent Months
+section: 2
+lo: 1c
+source: Health Reserves pp. 23-24, 35-38
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Recent Months
+    subtitle: Health Reserves  -  LO 1b, 1c, 1d
+    goals:
+      - {level: list, text: Name the overrides}
+      - {level: calc, text: "Projection, loss ratio, blend"}
+      - {level: compare, text: Completion vs PMPM}
+      - {level: trap, text: Catch loss ratio circularity}
+
+  - level: describe
+    type: term
+    heading: Why recent months are hard
+    tag: x7
+    body: A small paid amount over a *tiny* completion factor magnifies noise.
+    bullets:
+      - "At 0.15 complete, 1 of noise becomes about 7."
+      - With fast payment, half the liability sits in the *latest month*.
+
+  - level: list
+    type: list
+    heading: Overrides
+    items:
+      - name: Projection
+        note: trended PMPM x members
+      - name: Loss ratio
+        note: expected LR x premium
+      - name: Credibility blend
+        note: weight rises with CF
+      - name: Authorizations
+        note: MCO days x cost
+
+  - level: calc
+    type: calc
+    heading: Projection method
+    table:
+      cols: [December, Amount]
+      widths: [3, 1]
+      rows:
+        - [Members, "10,000"]
+        - [Trended PMPM, "300"]
+        - [Paid so far, "600K"]
+    steps:
+      - "10,000 x 300 = *3,000K*"
+      - "3,000K - 600K = *2,400K*"
+    result: "Reserve = *2,400K*"
+
+  - level: calc
+    type: calc
+    heading: Credibility blend
+    table:
+      cols: [Estimate, Incurred]
+      widths: [3, 1]
+      rows:
+        - [By completion, "2.5M"]
+        - [By PMPM, "3.0M"]
+        - [Z on completion, "0.40"]
+    steps:
+      - "0.4 x 2.5 + 0.6 x 3.0 = *2.8M*"
+      - "Then subtract paid for the reserve"
+    result: "Blended incurred = *2.8M*"
+
+  - level: compare
+    type: compare
+    heading: Completion vs PMPM
+    left:
+      title: Completion
+      points:
+        - Uses actual paid
+        - Noisy when CF is *low*
+        - Best for old months
+    right:
+      title: Trended PMPM
+      points:
+        - Uses exposure
+        - Needs good *trend*
+        - Best for new months
+    key: like Bornhuetter-Ferguson, Z rises as CF nears 1.000.
+
+  - level: describe
+    type: term
+    heading: Loss ratio circularity
+    body: If premium is *too low*, an assumed loss ratio understates claims.
+    bullets:
+      - Book 85%, report 85%, until completed months show the truth.
+      - Trend the PMPM from *completed* months instead.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: December uses our 85% pricing loss ratio. The block lost money all year.
+    flaw: "Circular: low premium x assumed ratio *understates* claims."
+    fix: Use *trended PMPM* from completed months, or blend.
+
+  - level: quiz
+    type: check
+    question: "Z = *0.25* on the completion estimate (4.0M). The PMPM estimate is *3.6M*. Blended incurred?"
+    options:
+      - "3.6M"
+      - "3.7M"
+      - "3.8M"
+      - "3.9M"
+    answer: 2
+    right:
+      body: "0.25 x 4.0 + 0.75 x 3.6 = 1.0 + 2.7 = *3.7M*."
+      exam_answer: "Blend = Z x completion + (1 - Z) x PMPM = 3.7M."
+    wrong:
+      body: "Z goes on the completion estimate: 0.25 x 4.0 + 0.75 x 3.6 = *3.7M*."
+
+recap:
+  type: recap
+  heading: Recap - Recent Months
+  bullets:
+    - {level: describe, text: "Tiny CF magnifies noise."}
+    - {level: calc, text: "Projection = PMPM x members - paid."}
+    - {level: calc, text: "Blend = Z x completion + (1 - Z) x PMPM."}
+    - {level: trap, text: "Pricing loss ratio on a losing block: circular."}

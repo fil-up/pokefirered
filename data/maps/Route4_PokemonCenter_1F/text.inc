@@ -52,3 +52,21 @@ Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC::
 Route4_PokemonCenter_1F_Text_ItsANewspaper::
     .string "It's a newspaper.$"
 
+
+Route4_PokemonCenter_1F_Text_GentlemanLesson::
+    .string "Before MT. MOON, I read my claim\n"
+    .string "triangle. Calms the nerves.\p"
+    .string "Rows are months, columns are lags.\n"
+    .string "Have a look!$"
+
+Route4_PokemonCenter_1F_Text_GentlemanReward::
+    .string "You can read a triangle! Take this\n"
+    .string "for the cave.$"
+
+Route4_PokemonCenter_1F_Text_NewspaperLesson::
+    .string "It's a newspaper.\p"
+    .string "HEALTH RESERVES WEEKLY:\n"
+    .string "AGE-TO-ULTIMATE, EXPLAINED!$"
+
+Route4_PokemonCenter_1F_Text_NewspaperReward::
+    .string "A coupon fell out of the paper!$"

@@ -19,6 +19,7 @@
 #include "quiz/quiz_timer.h"
 #include "quiz/quiz_stats.h"
 #include "quiz/questions_gen.h"
+#include "quiz/questions_201u_gen.h"
 #include "quiz/route_completion.h"
 #include "constants/maps.h"
 #include "constants/moves.h"
@@ -97,6 +98,9 @@ struct QuizState
     u8 wrongStreak;           // Wrong answers in a row in trainer multi-question mode
     u8 progressHalves;        // Trainer battles: damage dealt to the current foe, in half questions
     u8 lastHitFlags;          // QUIZ_HIT_* for the last right answer
+    u8 poolSection;           // GH 201-U pool this battle draws from (section 1-8 or an area), 0 = old banks
+    u8 scenarioPart;          // Gym leader scenario: the part being asked (0 = part a)
+    const struct Quiz201UScenario *scenario;  // Gym leader scenario for the current Pokemon, or NULL
 };
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
@@ -289,15 +293,187 @@ static u8 Quiz_GetTrainerQuestionSource(enum QuizTrainerTier trainerTier)
     }
 }
 
+// ============================================
+// GH 201-U section pools
+// ============================================
+// A section that has GH 201-U questions (gQuiz201UPools, from
+// data/questions/questions_201u.csv) asks them in every trainer battle on its
+// maps: route and city trainers from the trainer tier, gym trainers from the
+// gym tier first, and the gym leader works through one exam-style scenario
+// per Pokemon. Sections without 201-U questions yet keep the old species banks.
+
+extern u8 Quiz_GetSectionForMap(u16 mapId);  // section_config.c
+extern bool8 Quiz_IsReviewMap(u16 mapId);    // section_config.c
+
+// Pool for this map's trainers when it has GH 201-U questions, else 0.
+// An area (a few maps that carry one topic block) wins over the map's section.
+static u8 Quiz_Get201USection(u16 mapId)
+{
+    u8 section = Quiz201U_GetAreaForMap(mapId);
+
+    if (section != 0 && gQuiz201UPools[section][QUIZ_201U_TIER_TRAINER].count != 0)
+        return section;
+    section = Quiz_GetSectionForMap(mapId);
+    if (section == 0 || section > QUIZ_201U_NUM_SECTIONS)
+        return 0;
+    if (gQuiz201UPools[section][QUIZ_201U_TIER_TRAINER].count == 0)
+        return 0;
+    return section;
+}
+
+static u8 Quiz_Add201UPool(u8 section, u8 tier, u8 count)
+{
+    const struct Quiz201UPool *pool = &gQuiz201UPools[section][tier];
+    u16 i;
+
+    for (i = 0; i < pool->count && count < QUIZ_POOL_MAX_QUESTIONS; i++)
+        sQuizState.gymPool[count++] = pool->questions[i];
+    return count;
+}
+
+// Set up the pool once per battle. In a gym the gym-tier questions go first;
+// when a pool runs dry it is refilled from the section's trainer tier.
+static void Quiz_Start201UPool(u8 section, bool8 inGym)
+{
+    if (sQuizState.poolSection == section)
+        return;
+    sQuizState.poolSection = section;
+    sQuizState.gymPoolCount = 0;
+    if (inGym)
+        sQuizState.gymPoolCount = Quiz_Add201UPool(section, QUIZ_201U_TIER_GYM, 0);
+    if (sQuizState.gymPoolCount == 0)
+        sQuizState.gymPoolCount = Quiz_Add201UPool(section, QUIZ_201U_TIER_TRAINER, 0);
+}
+
+// ============================================
+// Elite Four mock exam
+// ============================================
+// The League is the mock exam. Each Elite Four member asks the gym-tier
+// questions of two sections (Lorelei 1-2, Bruno 3-4, Agatha 5-6, Lance 7-8)
+// and the Champion mixes all eight. The Champion's last Pokemon asks the
+// final (five-part) gym scenario of the player's weakest section on GRADES.
+// Weak topics hit "not very effective", so that Pokemon takes longer.
+
+#define QUIZ_MOCK_EXAM_CHAMPION 5
+#define QUIZ_MOCK_EXAM_REVIEW   6     // post-game Sevii 4-7 trainers: every section, trainer tier too
+#define QUIZ_POOL_MOCK_FLAG     0x80  // poolSection value: QUIZ_POOL_MOCK_FLAG | exam
+
+static u8 Quiz_GetMockExam(u16 mapId, u8 trainerClass)
+{
+    if (trainerClass == TRAINER_CLASS_CHAMPION)
+        return QUIZ_MOCK_EXAM_CHAMPION;
+    if (trainerClass != TRAINER_CLASS_ELITE_FOUR)
+        return 0;
+    switch (mapId)
+    {
+    case MAP_POKEMON_LEAGUE_LORELEIS_ROOM: return 1;
+    case MAP_POKEMON_LEAGUE_BRUNOS_ROOM:   return 2;
+    case MAP_POKEMON_LEAGUE_AGATHAS_ROOM:  return 3;
+    case MAP_POKEMON_LEAGUE_LANCES_ROOM:   return 4;
+    default:                               return QUIZ_MOCK_EXAM_CHAMPION;
+    }
+}
+
+static bool8 Quiz_MockExamHasSection(u8 exam, u8 section)
+{
+    if (exam >= QUIZ_MOCK_EXAM_CHAMPION)
+        return TRUE;
+    return section == exam * 2 - 1 || section == exam * 2;
+}
+
+// Adds a pool's questions, keeping a fair random sample once the battle pool
+// is full, so late sections are not crowded out by early ones.
+static u8 Quiz_AddMockPool(const struct Quiz201UPool *pool, u8 count, u16 *seen)
+{
+    u16 i, j;
+
+    for (i = 0; i < pool->count; i++)
+    {
+        (*seen)++;
+        if (count < QUIZ_POOL_MAX_QUESTIONS)
+        {
+            sQuizState.gymPool[count++] = pool->questions[i];
+        }
+        else
+        {
+            j = Random() % *seen;
+            if (j < QUIZ_POOL_MAX_QUESTIONS)
+                sQuizState.gymPool[j] = pool->questions[i];
+        }
+    }
+    return count;
+}
+
+static u8 Quiz_BuildMockExamPool(u8 exam, bool8 withTrainerTier)
+{
+    u8 count = 0;
+    u16 seen = 0;
+    u8 section;
+
+    for (section = 1; section <= QUIZ_201U_NUM_SECTIONS; section++)
+    {
+        if (!Quiz_MockExamHasSection(exam, section))
+            continue;
+        count = Quiz_AddMockPool(&gQuiz201UPools[section][QUIZ_201U_TIER_GYM], count, &seen);
+        if (withTrainerTier)
+            count = Quiz_AddMockPool(&gQuiz201UPools[section][QUIZ_201U_TIER_TRAINER], count, &seen);
+    }
+    return count;
+}
+
+static void Quiz_StartMockExamPool(u8 exam)
+{
+    if (sQuizState.poolSection == (QUIZ_POOL_MOCK_FLAG | exam))
+        return;
+    sQuizState.poolSection = QUIZ_POOL_MOCK_FLAG | exam;
+    // Gym-tier questions first; when they run out the pool refills with the
+    // trainer tier too (Quiz_SelectGymPoolQuestion)
+    sQuizState.gymPoolCount = Quiz_BuildMockExamPool(exam, exam == QUIZ_MOCK_EXAM_REVIEW);
+}
+
+// The section with the lowest percent right on GRADES (no answers counts as
+// 0%; a tie goes to the earlier section)
+static u8 Quiz_GetWeakestSection(void)
+{
+    u16 right[QUIZ_201U_NUM_SECTIONS + 1] = {0};
+    u16 total[QUIZ_201U_NUM_SECTIONS + 1] = {0};
+    u16 r, t;
+    u8 i, percent;
+    u8 weakest = 0, weakestPercent = 101;
+
+    for (i = 0; i < QUIZ_CATEGORY_COUNT; i++)
+    {
+        QuizStats_GetCategory(i, &r, &t);
+        right[gQuizCategorySections[i]] += r;
+        total[gQuizCategorySections[i]] += t;
+    }
+    for (i = 1; i <= QUIZ_201U_NUM_SECTIONS; i++)
+    {
+        if (gQuiz201UScenarios[i].count == 0)
+            continue;
+        percent = (total[i] == 0) ? 0 : QuizStats_Percent(right[i], total[i]);
+        if (percent < weakestPercent)
+        {
+            weakest = i;
+            weakestPercent = percent;
+        }
+    }
+    return weakest;
+}
+
 // Select a random question from the trainer pool and remove it to prevent repeats
 static const struct QuizQuestion *Quiz_SelectGymPoolQuestion(void)
 {
     u8 index;
     const struct QuizQuestion *selected;
     
-    // Refill from every bank when the pool is empty: either the gym pool has no
-    // content yet, or a long fight used every question. A fight must never run
-    // out of questions, because the player could not deal damage any more.
+    // Refill when the pool is empty: either the gym pool has no content yet,
+    // or a long fight used every question. A fight must never run out of
+    // questions, because the player could not deal damage any more.
+    if (sQuizState.gymPoolCount == 0 && (sQuizState.poolSection & QUIZ_POOL_MOCK_FLAG))
+        sQuizState.gymPoolCount = Quiz_BuildMockExamPool(sQuizState.poolSection & ~QUIZ_POOL_MOCK_FLAG, TRUE);
+    else if (sQuizState.gymPoolCount == 0 && sQuizState.poolSection != 0)
+        sQuizState.gymPoolCount = Quiz_Add201UPool(sQuizState.poolSection, QUIZ_201U_TIER_TRAINER, 0);
     if (sQuizState.gymPoolCount == 0)
         sQuizState.gymPoolCount = Quiz_BuildFullPool();
     if (sQuizState.gymPoolCount == 0)
@@ -317,6 +493,11 @@ static const struct QuizQuestion *Quiz_SelectGymPoolQuestion(void)
 
 static const struct QuizQuestion *Quiz_SelectTrainerQuestion(void)
 {
+    // Gym leader scenario: parts (a), (b), ... in order. The part only moves
+    // on with a right answer, so a miss brings the same part back.
+    if (sQuizState.scenario != NULL && sQuizState.scenarioPart < sQuizState.scenario->count)
+        return sQuizState.scenario->parts[sQuizState.scenarioPart];
+
     if (sQuizState.trainerQuestionSource == QUIZ_TRAINER_QUESTION_SOURCE_POOL)
         return Quiz_SelectGymPoolQuestion();
 
@@ -776,6 +957,11 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     
     // Detect if the opponent species changed (trainer sent out new Pokemon)
     speciesChanged = (sQuizState.currentSpecies != species) && (species != SPECIES_NONE);
+    // Two of the same species in a row (Lance's Dragonairs) are still two
+    // Pokemon: a new party slot means a new foe.
+    if (isTrainerBattle && species != SPECIES_NONE
+     && gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)] != sQuizState.currentEnemyPartyIndex)
+        speciesChanged = TRUE;
 
     // If already initialized this battle, don't re-initialize
     // Exception: In trainer battles, re-initialize when a new Pokemon is sent out
@@ -848,6 +1034,77 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
         sQuizState.gymQuestionsAnswered = 0;
         sQuizState.progressHalves = 0;
         sQuizState.lastHitFlags = 0;
+        sQuizState.scenario = NULL;
+        sQuizState.scenarioPart = 0;
+
+        // GH 201-U content for this section: questions come from the section's
+        // pools, whatever the foe's species. (Wild legendaries keep the old path.)
+        if (!sQuizState.legendaryCapture)
+        {
+            // Trainer battles are initialised without a map (0, 0), so read the
+            // player's real location.
+            u16 currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+            u8 section = Quiz_Get201USection(currentMapId);
+            u8 exam = Quiz_GetMockExam(currentMapId, trainerClass);
+
+            if (exam == 0 && Quiz_IsReviewMap(currentMapId))
+                exam = QUIZ_MOCK_EXAM_REVIEW;
+
+            if (exam != 0 && section != 0)
+            {
+                sQuizState.currentMapId = currentMapId;
+                sQuizState.currentSection = section;
+                sQuizState.isGymLeader = (sQuizState.gymQuestionsRequired > 1);
+                sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_POOL;
+                sQuizState.trainerPoolType = QUIZ_POOL_AREA;
+                Quiz_StartMockExamPool(exam);
+
+                if (exam == QUIZ_MOCK_EXAM_CHAMPION && isLastPokemon)
+                {
+                    u8 weakest = Quiz_GetWeakestSection();
+
+                    if (weakest != 0)
+                        sQuizState.scenario = &gQuiz201UScenarios[weakest].scenarios[gQuiz201UScenarios[weakest].count - 1];
+                }
+
+                sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
+                if (sQuizState.currentQuestion != NULL)
+                {
+                    Quiz_ShuffleAnswers();
+                    sQuizState.active = TRUE;
+                }
+                return;
+            }
+
+            if (section != 0)
+            {
+                sQuizState.currentMapId = currentMapId;
+                sQuizState.currentSection = section;
+                sQuizState.isGymLeader = (sQuizState.gymQuestionsRequired > 1);
+                sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_POOL;
+                sQuizState.trainerPoolType = QUIZ_POOL_AREA;
+                Quiz_Start201UPool(section, trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER
+                                         || trainerTier == QUIZ_TRAINER_TIER_GYM_TRAINER);
+
+                if (trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER && section <= QUIZ_201U_NUM_SECTIONS)
+                {
+                    const struct Quiz201UScenarioSet *set = Quiz_IsMidtermBoss(gTrainerBattleOpponent_A)
+                                                          ? &gQuiz201UMidterms[section]
+                                                          : &gQuiz201UScenarios[section];
+
+                    if (sQuizState.currentEnemyPartyIndex < set->count)
+                        sQuizState.scenario = &set->scenarios[sQuizState.currentEnemyPartyIndex];
+                }
+
+                sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
+                if (sQuizState.currentQuestion != NULL)
+                {
+                    Quiz_ShuffleAnswers();
+                    sQuizState.active = TRUE;
+                }
+                return;
+            }
+        }
 
         if (sQuizState.gymQuestionsRequired > 1)
         {
@@ -1033,6 +1290,9 @@ void Quiz_ResetBattleState(void)
     sQuizState.gymQuestionsRequired = 0;
     sQuizState.gymQuestionsAnswered = 0;
     sQuizState.gymPoolCount = 0;
+    sQuizState.poolSection = 0;
+    sQuizState.scenario = NULL;
+    sQuizState.scenarioPart = 0;
     sQuizState.currentEnemyPartyIndex = 0;
     sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_NONE;
     sQuizState.trainerPoolType = QUIZ_POOL_NONE;
@@ -1334,6 +1594,8 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             if (sQuizState.gymQuestionsAnswered > sQuizState.gymQuestionsRequired)
                 sQuizState.gymQuestionsAnswered = sQuizState.gymQuestionsRequired;
             sQuizState.wrongStreak = 0;
+            if (sQuizState.scenarioPart < 255)
+                sQuizState.scenarioPart++;  // gym leader scenario: on to the next part
             
             if (sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
             {
@@ -1537,6 +1799,15 @@ void Quiz_ResetCurrentPokemonProgress(void)
     sQuizState.gymQuestionsAnswered = 0;
     sQuizState.progressHalves = 0;
     sQuizState.wrongStreak = 0;
+
+    // A gym leader scenario starts over from part (a)
+    if (sQuizState.scenario != NULL && sQuizState.scenarioPart != 0)
+    {
+        sQuizState.scenarioPart = 0;
+        sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
+        sQuizState.lastHoverIndex = 0xFF;
+        Quiz_ShuffleAnswers();
+    }
 }
 
 // How far the current foe is toward its knockout. Trainer battles count in

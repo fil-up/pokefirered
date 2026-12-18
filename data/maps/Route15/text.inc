@@ -152,3 +152,13 @@ Route15_Text_RonNotEnoughMons::
     .string "RON: Did you want to battle with\n"
     .string "my sister and me?\p"
     .string "You need two POKéMON, then.$"
+
+Route15_Text_RouteSignLesson::
+    .string "ROUTE 15\n"
+    .string "West to FUCHSIA CITY\p"
+    .string "A flyer: BID UNDER THE BENCHMARK,\n"
+    .string "EARN A REBATE!$"
+
+Route15_Text_RouteSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

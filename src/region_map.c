@@ -16,6 +16,8 @@
 #include "constants/region_map_sections.h"
 #include "constants/heal_locations.h"
 #include "constants/maps.h"
+#include "quiz/grades_map.h"
+#include "quiz/questions_201u_gen.h"
 
 #define MAP_WIDTH 22
 #define MAP_HEIGHT 15
@@ -302,6 +304,7 @@ static void SetBgTilemapBuffers(void);
 static void ResetOamForRegionMap(void);
 static void SetBg0andBg3Hidden(bool8);
 static void UpdateMapsecNameBox(void);
+static u16 QuizGradesMapsecUnderCursor(void);
 static void DisplayCurrentMapName(void);
 static void DrawDungeonNameBox(void);
 static void DisplayCurrentDungeonName(void);
@@ -1431,12 +1434,73 @@ static void UpdateMapsecNameBox(void)
     SetGpuWindowDims(0, &sMapsecNameWindowDims[WIN_MAP_NAME]);
     SetGpuWindowDims(1, &sMapsecNameWindowDims[WIN_DUNGEON_NAME]);
     SetDispCnt(0, FALSE);
-    if (GetDungeonMapsecUnderCursor() != MAPSEC_NONE)
+    if (QuizGradesMap_IsActive())
+    {
+        if (QuizGradesMap_GetCategory(QuizGradesMapsecUnderCursor()) != QUIZ_GRADES_MAPSEC_NONE)
+            SetDispCnt(1, FALSE);
+    }
+    else if (GetDungeonMapsecUnderCursor() != MAPSEC_NONE)
         SetDispCnt(1, FALSE);
+}
+
+// GRADES town map: the place under the cursor, or MAPSEC_NONE. A dungeon
+// wins over its town or route only when its category differs (Pokemon Tower
+// over Lavender Town, but Fuchsia City over the Safari Zone).
+static u16 QuizGradesMapsecUnderCursor(void)
+{
+    u16 mapsec = GetMapsecUnderCursor();
+    u16 dungeon = GetDungeonMapsecUnderCursor();
+    u8 dungeonCategory = QuizGradesMap_GetCategory(dungeon);
+
+    if (dungeonCategory != QUIZ_GRADES_MAPSEC_NONE && dungeonCategory != QuizGradesMap_GetCategory(mapsec))
+        return dungeon;
+    return mapsec;
+}
+
+// GRADES town map: name and percent on the first line, category on the second
+static void DisplayQuizGradesNames(void)
+{
+    u8 text[32];
+    u16 mapsec = QuizGradesMapsecUnderCursor();
+    u8 category = QuizGradesMap_GetCategory(mapsec);
+    u8 font;
+
+    ClearWindowTilemap(WIN_MAP_NAME);
+    FillWindowPixelBuffer(WIN_MAP_NAME, PIXEL_FILL(0));
+    SetDispCnt(1, TRUE);
+    ClearWindowTilemap(WIN_DUNGEON_NAME);
+    if (mapsec == MAPSEC_NONE)
+    {
+        SetGpuWindowDims(0, &sMapsecNameWindowDims[CLEAR_NAME]);
+        return;
+    }
+    GetMapName(sRegionMap->mapName, mapsec, 0);
+    AddTextPrinterParameterized3(WIN_MAP_NAME, FONT_NORMAL, 2, 2, sTextColor_White, 0, sRegionMap->mapName);
+    if (category != QUIZ_GRADES_MAPSEC_NONE)
+    {
+        QuizGradesMap_BufferPercent(text, category);
+        AddTextPrinterParameterized3(WIN_MAP_NAME, FONT_SMALL, 119 - GetStringWidth(FONT_SMALL, text, 0), 3, sTextColor_White, 0, text);
+        font = FONT_NORMAL;
+        if (GetStringWidth(FONT_NORMAL, gQuizCategoryNames[category], 0) > 116)
+            font = FONT_SMALL;
+        FillWindowPixelBuffer(WIN_DUNGEON_NAME, PIXEL_FILL(0));
+        AddTextPrinterParameterized3(WIN_DUNGEON_NAME, font, 2, 2, sTextColor_White, 0, gQuizCategoryNames[category]);
+        PutWindowTilemap(WIN_DUNGEON_NAME);
+        CopyWindowToVram(WIN_DUNGEON_NAME, COPYWIN_FULL);
+        SetDispCnt(1, FALSE);
+    }
+    PutWindowTilemap(WIN_MAP_NAME);
+    CopyWindowToVram(WIN_MAP_NAME, COPYWIN_GFX);
+    SetGpuWindowDims(0, &sMapsecNameWindowDims[WIN_MAP_NAME]);
 }
 
 static void DisplayCurrentMapName(void)
 {
+    if (QuizGradesMap_IsActive())
+    {
+        DisplayQuizGradesNames();
+        return;
+    }
     ClearWindowTilemap(WIN_MAP_NAME);
     FillWindowPixelBuffer(WIN_MAP_NAME, PIXEL_FILL(0));
     if (GetMapsecUnderCursor() == MAPSEC_NONE)
@@ -1462,6 +1526,11 @@ static void DisplayCurrentDungeonName(void)
 {
     u16 mapsecId;
     u16 descOffset;
+    if (QuizGradesMap_IsActive())
+    {
+        DisplayQuizGradesNames();
+        return;
+    }
     sRegionMap->dungeonWinTop = FALSE;
     sRegionMap->dungeonWinRight = 24;
     sRegionMap->dungeonWinBottom = 32;

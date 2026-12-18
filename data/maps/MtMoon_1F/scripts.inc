@@ -7,7 +7,18 @@ MtMoon_1F_OnTransition::
 	end
 
 MtMoon_1F_EventScript_ZubatSign::
-	msgbox MtMoon_1F_Text_ZubatIsABloodsucker, MSGBOX_SIGN
+	lockall
+	msgbox MtMoon_1F_Text_ZubatSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_COMPLETION_FACTORS
+	goto_if_eq VAR_RESULT, FALSE, MtMoon_1F_EventScript_ZubatSign_Done
+	goto_if_set FLAG_LESSON_REWARD_COMPLETION_FACTORS, MtMoon_1F_EventScript_ZubatSign_Done
+	msgbox MtMoon_1F_Text_LessonPrize
+	giveitem ITEM_ESCAPE_ROPE
+	setflag FLAG_LESSON_REWARD_COMPLETION_FACTORS
+MtMoon_1F_EventScript_ZubatSign_Done::
+	releaseall
 	end
 
 MtMoon_1F_EventScript_Marcos::

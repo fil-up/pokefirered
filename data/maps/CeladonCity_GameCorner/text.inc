@@ -146,3 +146,14 @@ CeladonCity_GameCorner_Text_SomeonesKeys::
     .string "Someone's keys!\n"
     .string "They'll be back.$"
 
+
+CeladonCity_GameCorner_Text_BaldingManLesson::
+    .string "Keep this quiet.\p"
+    .string "It's rumored that this place is run\n"
+    .string "by TEAM ROCKET.\p"
+    .string "They free up capital with clever\n"
+    .string "reinsurance. Here's how.$"
+
+CeladonCity_GameCorner_Text_BaldingManReward::
+    .string "Sharp! Take this, and don't tell\n"
+    .string "anyone.$"

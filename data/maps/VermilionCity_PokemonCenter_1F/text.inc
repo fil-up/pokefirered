@@ -42,3 +42,13 @@ VermilionCity_PokemonCenter_1F_Text_ExplainVSSeeker::
     .string "it will let you know immediately.\p"
     .string "Charge its battery and use it\n"
     .string "while you're on a road.$"
+
+VermilionCity_PokemonCenter_1F_Text_HikerLesson::
+    .string "My doctor gets a fixed fee for me\n"
+    .string "every month, sick or not!\p"
+    .string "Capitation, they call it. The plan\n"
+    .string "still owes plenty. Look here.$"
+
+VermilionCity_PokemonCenter_1F_Text_HikerReward::
+    .string "You get it! Here, take this. My\n"
+    .string "doctor gave me a spare.$"

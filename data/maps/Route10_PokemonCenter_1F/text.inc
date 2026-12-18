@@ -46,3 +46,13 @@ Route10_PokemonCenter_1F_Text_ExplainEverstone::
     .string "It will prevent evolution according\n"
     .string "to the PROFESSOR.$"
 
+
+Route10_PokemonCenter_1F_Text_YoungsterLesson::
+    .string "I heard that ghosts haunt\n"
+    .string "LAVENDER TOWN.\p"
+    .string "Scarier still: claims that happened\n"
+    .string "but nobody has paid yet!$"
+
+Route10_PokemonCenter_1F_Text_YoungsterReward::
+    .string "Nice! Take this. I was saving it\n"
+    .string "for a ghost.$"

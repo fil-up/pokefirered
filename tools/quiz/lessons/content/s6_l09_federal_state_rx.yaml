@@ -1,0 +1,111 @@
+# Lesson S6.L09: Rx Regulation
+# Source: The Actuary, Feb 2021 (federal, state Rx). Syllabus LO 3b.
+id: S6_L09
+const: LESSON_FEDERAL_STATE_RX
+name: Rx Regulation
+section: 6
+lo: 3b
+source: The Actuary, Feb 2021 (federal, state Rx)
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Rx Regulation
+  subtitle: The Actuary 2021  -  LO 3b
+  goals:
+  - level: list
+    text: Federal players
+  - level: calc
+    text: Part D mix
+  - level: compare
+    text: Federal vs state
+  - level: trap
+    text: FDA and cost
+- level: list
+  type: list
+  heading: Federal players
+  items:
+  - name: FDA CDER
+    note: approves drugs
+  - name: FDA OPDP
+    note: ads, promotion
+  - name: CMS
+    note: Part D, Medicaid
+  - name: CMMI
+    note: payment models
+  footer: All under HHS.
+- level: calc
+  type: calc
+  heading: Part D mix, 2018
+  table:
+    cols:
+    - Share
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Generic scripts
+      - 88.6%
+    - - Generic cost
+      - 19.6%
+    - - Specialty scripts
+      - 1.1%
+    - - Specialty cost
+      - 42.5%
+  steps:
+  - 42.5 / 1.1
+  result: 'Specialty: *39x* its script share'
+- level: compare
+  type: compare
+  heading: Who acts
+  left:
+    title: Federal
+    points:
+    - Access, quality
+    - No price rules (2021)
+  right:
+    title: States
+    points:
+    - PBM transparency
+    - '*UM* rules, pools'
+  key: ERISA limits what states can reach.
+- level: describe
+  type: term
+  heading: State tools
+  body: PDLs, Medicaid carve-outs, direct contracts, *bulk pools*, importation, CalRx.
+  bullets:
+  - Any-willing-pharmacy laws.
+  - Minimum dispensing fees.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: FDA approved it, so the drug must be cost-effective.
+  flaw: The FDA weighs *safety and efficacy*, not cost.
+  fix: Payers judge value; actuaries price it.
+- level: quiz
+  type: check
+  question: Within the FDA, which office approves new drugs?
+  options:
+  - CMS
+  - OPDP
+  - CDER
+  - CMMI
+  answer: 3
+  right:
+    body: '*CDER* approves; OPDP polices promotion.'
+    exam_answer: FDA CDER approves drugs; OPDP oversees promotion; CMS runs Part D.
+  wrong:
+    body: Approval sits with *CDER*.
+recap:
+  type: recap
+  heading: Recap - Rx Regulation
+  bullets:
+  - level: list
+    text: CDER, OPDP, CMS, CMMI.
+  - level: calc
+    text: 'Specialty: 1% of scripts, 42% of cost.'
+  - level: compare
+    text: States act on PBMs and UM.
+  - level: trap
+    text: FDA ignores cost.

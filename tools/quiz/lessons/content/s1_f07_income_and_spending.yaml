@@ -1,0 +1,114 @@
+# Lesson S1.F07: Income & Spending
+# Source: Getzen, Health Economics and Financing, sections 13.2-13.3 (book pp. 256-267); GH201-102 p. 6. Syllabus LO 5a.
+id: S1_F07
+const: LESSON_INCOME_AND_SPENDING
+name: Income & Spending
+section: 1
+lo: 5a
+source: Getzen pp. 256-267
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Income & Spending
+    subtitle: Getzen Ch. 13  -  LO 5a
+    goals:
+      - {level: compare, text: Tell shared from permanent income}
+      - {level: list, text: Rank elasticity from person to nation}
+      - {level: calc, text: Deflate a budget after a price shock}
+      - {level: trap, text: Spot a same-year forecast}
+
+  - level: compare
+    type: compare
+    heading: Two income ideas
+    left:
+      title: Shared income
+      points:
+        - The *group's* income counts
+        - Insurance pools money
+    right:
+      title: Permanent income
+      points:
+        - "*Long-run* income counts"
+        - Not this year's swing
+    key: a nation spends by its expected, shared income.
+
+  - level: list
+    type: list
+    heading: Income elasticity by unit
+    items:
+      - name: One person
+        note: about 0
+      - name: Small area
+        note: about 0.4
+      - name: County or state
+        note: 0.6 to 0.9
+      - name: Nation
+        note: about 1.3
+
+  - level: describe
+    type: term
+    heading: Luxury or necessity
+    tag: elasticity 1.0
+    body: "Elasticity *above 1*: a luxury. Its share of the budget grows."
+    bullets:
+      - "Below 1: a necessity, like food."
+      - For nations, health is above 1.
+      - So the share of GDP keeps rising.
+
+  - level: describe
+    type: term
+    heading: Adjustment lag
+    tag: 1 to 5 years
+    body: Health spending follows GDP with an average lag of *2.7 years*.
+    bullets:
+      - Drugs 1.3 years. Physicians 2.5.
+      - It adjusts faster up than down.
+      - Same-year GDP tells you little.
+
+  - level: calc
+    type: calc
+    heading: A price shock
+    table:
+      cols: [Year, Budget]
+      widths: [3, 1]
+      rows:
+        - [Year 1, "100,000"]
+        - [Year 2, "105,000"]
+        - [Year 3, "110,250"]
+    steps:
+      - "Year 3 inflation is 12%, not 5%"
+      - "110,250 / (1.05 x 1.12) = *93,750*"
+    result: "Real budget falls to *93,750*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: GDP fell 3% this year, so we cut this year's health forecast by 3%.
+    flaw: "Spending follows GDP *3 to 5 years* later."
+    fix: Use the *lagged average* of income growth.
+
+  - level: quiz
+    type: check
+    question: "Income elasticity is *1.3*. National income grows *10%*. Health spending grows:"
+    options:
+      - "1.3%"
+      - "7.7%"
+      - "10%"
+      - "13%"
+    answer: 4
+    right:
+      body: "1.3 x 10% = *13%*. Above 1, so the share of income rises."
+      exam_answer: "% change in spending = income elasticity x % change in income = 1.3 x 10% = 13%."
+    wrong:
+      body: "*Multiply*: elasticity x income growth = 1.3 x 10% = *13%*."
+
+recap:
+  type: recap
+  heading: Recap - Income & Spending
+  bullets:
+    - {level: compare, text: "Shared, long-run income sets spending."}
+    - {level: list, text: "Elasticity: person 0, nation 1.3."}
+    - {level: calc, text: "Real = nominal / price index."}
+    - {level: trap, text: "Spending lags GDP by 1 to 5 years."}

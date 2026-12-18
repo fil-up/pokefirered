@@ -1,0 +1,98 @@
+# Lesson S6.L02: Why Regulate
+# Source: GI Ch. 15 pp.233-241. Syllabus LO 3a.
+id: S6_L02
+const: LESSON_WHY_REGULATE
+name: Why Regulate
+section: 6
+lo: 3a
+source: GI Ch. 15 pp.233-241
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Why Regulate
+  subtitle: GI Ch. 15  -  LO 3a
+  goals:
+  - level: list
+    text: The five means
+  - level: describe
+    text: Solvency tools
+  - level: compare
+    text: Two loss ratio tests
+  - level: trap
+    text: Unscreened sales
+- level: list
+  type: list
+  heading: Five means
+  items:
+  - name: Licensing
+    note: who is in
+  - name: Information
+    note: data, filings
+  - name: Prior approval
+    note: forms, rates
+  - name: Enforcement
+    note: exams, fines
+  - name: Receivership
+    note: take over
+  footer: 'Goal one: protect consumers.'
+- level: describe
+  type: term
+  heading: Solvency tools
+  body: Capital (*RBC*), reserves, guaranty funds, investment limits and exams.
+  bullets:
+  - 'Low RBC ratio: action escalates.'
+  - 'Runoff: no new sales; cheaper than liquidation.'
+- level: compare
+  type: compare
+  heading: Loss ratio tests
+  left:
+    title: State minimum
+    points:
+    - '*Prospective*'
+    - 65-72% small group
+  right:
+    title: ACA MLR
+    points:
+    - Retrospective
+    - '*80% / 85%*, rebates'
+  key: The ACA adjusts both sides and averages 3 years.
+- level: describe
+  type: term
+  heading: Fair rating
+  body: Insurers classify risk to compete, to *stop antiselection*, and because it is seen as fair.
+  bullets:
+  - ACA bans gender rating.
+  - Balance fairness and a working market.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Sell our cancer policy to anyone, even the diagnosed, at standard rates.
+  flaw: 'Known high risks buy, rates climb: an *antiselection spiral*.'
+  fix: Screen or classify risk, or pool it with a mandate.
+- level: quiz
+  type: check
+  question: Capital falls below the RBC trigger. A remedy short of liquidation?
+  options:
+  - 'Runoff: stop new sales'
+  - Pay bigger dividends
+  - Add new product lines
+  - Cut reserves
+  answer: 1
+  right:
+    body: Runoff lets *existing business* continue while capital recovers.
+    exam_answer: 'Runoff: no new business until capital recovers; cheaper than liquidation.'
+  wrong:
+    body: 'Runoff: *no new sales*, existing business continues.'
+recap:
+  type: recap
+  heading: Recap - Regulation
+  bullets:
+  - level: list
+    text: License, inform, approve, enforce, receive.
+  - level: describe
+    text: RBC, reserves, guaranty funds.
+  - level: compare
+    text: State MLR prospective; ACA retrospective.
+  - level: trap
+    text: 'No screening: antiselection spiral.'

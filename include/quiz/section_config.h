@@ -22,4 +22,7 @@ u8 Quiz_GetSectionForMap(u16 mapId);
 // Get the section number based on player's current map
 u8 Quiz_GetCurrentSection(void);
 
+// Post-game Sevii Islands 4 to 7: trainers ask a mixed review of all sections
+bool8 Quiz_IsReviewMap(u16 mapId);
+
 #endif // GUARD_SECTION_CONFIG_H

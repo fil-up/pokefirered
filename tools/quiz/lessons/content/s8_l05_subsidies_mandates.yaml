@@ -1,0 +1,103 @@
+# Lesson S8.L05: Subsidies, Mandates
+# Source: GI Ch. 19 pp.306-308. Syllabus LO 4c.
+id: S8_L05
+const: LESSON_SUBSIDIES_MANDATES
+name: Subsidies, Mandates
+section: 8
+lo: 4c
+source: GI Ch. 19 pp.306-308
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: Subsidies, Mandates
+  subtitle: GI Ch. 19  -  LO 4c
+  goals:
+  - level: compare
+    text: PTC vs CSR
+  - level: calc
+    text: Employer mandate
+  - level: describe
+    text: Individual mandate
+  - level: trap
+    text: Employer offers
+- level: compare
+  type: compare
+  heading: Subsidies
+  left:
+    title: Tax credit (PTC)
+    points:
+    - 100-400% FPL
+    - Any metal
+  right:
+    title: CSR
+    points:
+    - To 250% FPL
+    - '*Silver only*'
+  key: 'CSR AVs: 94%, 87%, 73%.'
+- level: calc
+  type: calc
+  heading: Employer mandate
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Full-time staff
+      - '150'
+    - - Coverage
+      - none
+    - - Penalty per FTE
+      - 2,000
+  steps:
+  - 2,000 x (150 - 30)
+  result: Penalty = *240K*
+- level: describe
+  type: term
+  heading: Individual mandate
+  body: Greater of *695* or *2.5%* of income; set to zero from 2019.
+  bullets:
+  - Upheld as a tax in 2012.
+  - Severability fight in 2020.
+- level: describe
+  type: term
+  heading: Small business credit
+  body: Up to *50%* of premium for 25 or fewer staff via SHOP.
+  bullets:
+  - 35% for tax-exempt employers.
+  - Two years only.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Our staff can take the tax credit even though we offer a good plan.
+  flaw: Affordable coverage with *60% AV* blocks the credit.
+  fix: Only unaffordable or low-value offers allow it.
+- level: quiz
+  type: check
+  question: Income 30,000. Individual mandate penalty (greater of 695 or 2.5%)?
+  options:
+  - '695'
+  - '750'
+  - 1,445
+  - '0'
+  answer: 2
+  right:
+    body: '2.5% x 30,000 = 750, more than 695: *750*.'
+    exam_answer: Penalty = max(695, 2.5% x income); zero from 2019.
+  wrong:
+    body: 'Take the greater: *750*.'
+recap:
+  type: recap
+  heading: Recap - Subsidies, Mandates
+  bullets:
+  - level: compare
+    text: PTC to 400%; CSR silver to 250%.
+  - level: calc
+    text: Penalty = 2,000 x (FTE - 30).
+  - level: describe
+    text: 695 or 2.5%; zero since 2019.
+  - level: trap
+    text: Good employer offer, no PTC.

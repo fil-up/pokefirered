@@ -15,7 +15,19 @@ SaffronCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SaffronCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox SaffronCity_PokemonCenter_1F_Text_SilphCoVictimOfFame, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox SaffronCity_PokemonCenter_1F_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_STATE_REGULATION
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_STATE_REGULATION, SaffronCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	msgbox SaffronCity_PokemonCenter_1F_Text_GentlemanReward
+	giveitem ITEM_HYPER_POTION
+	setflag FLAG_LESSON_REWARD_STATE_REGULATION
+SaffronCity_PokemonCenter_1F_EventScript_Gentleman_Done::
+	release
 	end
 
 SaffronCity_PokemonCenter_1F_EventScript_Woman::

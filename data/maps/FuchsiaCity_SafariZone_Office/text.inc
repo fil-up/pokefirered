@@ -23,3 +23,12 @@ FuchsiaCity_SafariZone_Office_Text_PrizeInSafariZone::
     .string "If you can make it, you'll win a\n"
     .string "very convenient prize.$"
 
+
+FuchsiaCity_SafariZone_Office_Text_Worker1Lesson::
+    .string "We nicknamed the WARDEN\n"
+    .string "“SLOWPOKE.”\p"
+    .string "I'm the one who checks our bid\n"
+    .string "data. Want to see the checklist?$"
+
+FuchsiaCity_SafariZone_Office_Text_Worker1Reward::
+    .string "Sharp eyes! Keep this.$"
