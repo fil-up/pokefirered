@@ -92,7 +92,7 @@ struct QuizState
     u8 explanationTotalPages; // Total pages of explanation text
     u8 displayMode;           // 0 = command menu (question), 1 = move selection (answers), 2 = explanation
     u8 shuffleMap[4];         // Maps display position to actual choice index for answer randomization
-    bool8 lastAnswerCorrect;  // Header for the explanation screen: "Correct!" or "Incorrect."
+    u8 lastVerdict;           // Header for the explanation screen (enum QuizVerdict)
     u8 wrongStreak;           // Wrong answers in a row in trainer multi-question mode
 };
 
@@ -108,6 +108,7 @@ static const u8 sQuizNoQuestionText[] = _("No questions available.");
 static u8 sQuizTextBuffer[256];      // Buffer for paginated output
 static u8 sQuizFullAnswerText[512];  // Buffer for full answer prompt before pagination
 static EWRAM_DATA const u8 *sPendingExplanation = NULL;  // Explanation to display after correct answer
+static EWRAM_DATA const u8 *sPendingRightAnswer = NULL;  // Text of the right answer, shown after a miss
 static EWRAM_DATA bool8 sShowingFaintExplanation = FALSE;  // TRUE when showing explanation during faint (uses B_WIN_QUIZ_EXPLANATION)
 
 // Forward declarations
@@ -490,18 +491,60 @@ static void Quiz_GetTextPage(const u8 *fullText, u8 page)
     Quiz_CopyTextLines(sQuizTextBuffer, fullText, page * QUIZ_LINES_PER_PAGE, QUIZ_LINES_PER_PAGE);
 }
 
-// The explanation screen starts with a verdict line ("Correct!" or
-// "Incorrect."), so its pages are counted with one extra line on top.
-static const u8 sText_AnswerCorrect[] = _("Correct!");
-static const u8 sText_AnswerIncorrect[] = _("Incorrect.");
+// The explanation screen is three pieces of text shown as one:
+//   the verdict ("Correct!", "Incorrect. ..." or "Time's up! ..."),
+//   the right answer (only after a miss or a time-out),
+//   the explanation from the question bank.
+enum QuizVerdict
+{
+    QUIZ_VERDICT_CORRECT,
+    QUIZ_VERDICT_INCORRECT,
+    QUIZ_VERDICT_TIMEOUT,
+};
+
+#define QUIZ_EXPLANATION_PARTS 3
+
 static const u8 sText_NoExplanation[] = _("");
+static const u8 sText_AnswerCorrect[] = _("Correct!");
+static const u8 sText_AnswerIncorrect[] = _("Incorrect. The answer was:");
+static const u8 sText_AnswerTimeUp[] = _("Time's up! The answer was:");
+
+static const u8 *Quiz_GetExplanationPart(u8 part)
+{
+    const u8 *text;
+
+    switch (part)
+    {
+    case 0:
+        if (sQuizState.lastVerdict == QUIZ_VERDICT_TIMEOUT)
+            return sText_AnswerTimeUp;
+        if (sQuizState.lastVerdict == QUIZ_VERDICT_INCORRECT)
+            return sText_AnswerIncorrect;
+        return sText_AnswerCorrect;
+    case 1:
+        text = sPendingRightAnswer;
+        break;
+    default:
+        text = sPendingExplanation;
+        break;
+    }
+    if (text != NULL && text[0] == EOS)
+        text = NULL;
+    return text;
+}
 
 static u8 Quiz_CountExplanationPages(void)
 {
-    u8 lines = 1;  // the verdict line
+    u8 lines = 0;
+    u8 part;
 
-    if (sPendingExplanation != NULL && sPendingExplanation[0] != EOS)
-        lines += Quiz_CountTextLines(sPendingExplanation);
+    for (part = 0; part < QUIZ_EXPLANATION_PARTS; part++)
+    {
+        const u8 *text = Quiz_GetExplanationPart(part);
+
+        if (text != NULL)
+            lines += Quiz_CountTextLines(text);
+    }
     return (lines + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
 }
 
@@ -509,31 +552,47 @@ static u8 Quiz_CountExplanationPages(void)
 static void Quiz_GetExplanationPage(u8 page)
 {
     u8 *dst = sQuizTextBuffer;
+    u16 skip = page * QUIZ_LINES_PER_PAGE;
+    u8 room = QUIZ_LINES_PER_PAGE;
+    u8 part;
 
-    if (page == 0)
+    *dst = EOS;
+    for (part = 0; part < QUIZ_EXPLANATION_PARTS && room > 0; part++)
     {
-        dst = StringCopy(dst, sQuizState.lastAnswerCorrect ? sText_AnswerCorrect : sText_AnswerIncorrect);
-        if (sPendingExplanation != NULL && sPendingExplanation[0] != EOS)
+        const u8 *text = Quiz_GetExplanationPart(part);
+        u8 lines, take;
+
+        if (text == NULL)
+            continue;
+        lines = Quiz_CountTextLines(text);
+        if (skip >= lines)
         {
-            *dst++ = CHAR_NEWLINE;
-            Quiz_CopyTextLines(dst, sPendingExplanation, 0, QUIZ_LINES_PER_PAGE - 1);
+            skip -= lines;
+            continue;
         }
-    }
-    else if (sPendingExplanation != NULL)
-    {
-        Quiz_CopyTextLines(dst, sPendingExplanation, page * QUIZ_LINES_PER_PAGE - 1, QUIZ_LINES_PER_PAGE);
+        take = lines - skip;
+        if (take > room)
+            take = room;
+        if (dst != sQuizTextBuffer)
+            *dst++ = CHAR_NEWLINE;
+        dst = Quiz_CopyTextLines(dst, text, skip, take);
+        room -= take;
+        skip = 0;
     }
 }
 
-// Queue the explanation screen for the question that was just answered.
-// It is shown before the turn plays out, and A dismisses it.
-static void Quiz_QueueExplanation(const struct QuizQuestion *question, bool8 correct)
+// Queue the explanation screen for the question that was just answered (or
+// timed out on). It is shown before the turn plays out, and A dismisses it.
+static void Quiz_QueueExplanation(const struct QuizQuestion *question, u8 verdict)
 {
-    sQuizState.lastAnswerCorrect = correct;
+    sQuizState.lastVerdict = verdict;
+    sPendingRightAnswer = NULL;
     if (question != NULL && question->explanation != NULL)
         sPendingExplanation = question->explanation;
     else
         sPendingExplanation = sText_NoExplanation;
+    if (question != NULL && verdict != QUIZ_VERDICT_CORRECT && question->correctIndex < QUIZ_ANSWER_COUNT)
+        sPendingRightAnswer = question->choices[question->correctIndex];
     sQuizState.waitingForExplanationAck = TRUE;
 }
 
@@ -1204,7 +1263,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                     sQuizState.turnResult = QUIZ_TURN_GYM_ALL_CORRECT;
                 }
                 
-                Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
+                Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
             }
             else
             {
@@ -1212,7 +1271,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                 sQuizState.turnResult = QUIZ_TURN_GYM_CORRECT;
                 
                 // Store explanation BEFORE selecting new question
-                Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
+                Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
                 
                 // Select a new question for the next round
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
@@ -1239,14 +1298,14 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         {
             // Trainer battle: correct answer, no mastery changes
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
-            Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
+            Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
         }
         else
         {
             // Learning mode: correct answer
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
             
-            Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
+            Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
             
             // Update seen count (incremented for both correct and wrong in learning mode)
             // This is done after the correct answer block so explanation is stored first
@@ -1264,7 +1323,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
     {
         // Wrong answer: the explanation is shown here too, headed "Incorrect."
         // (queued before any branch below swaps in a new question)
-        Quiz_QueueExplanation(sQuizState.currentQuestion, FALSE);
+        Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_INCORRECT);
 
         if (sQuizState.isGymLeader)
         {
@@ -1347,9 +1406,23 @@ u16 Quiz_GetCurrentQuestionLength(void)
     return length;
 }
 
+// The clock ran out. It counts as a miss: the "Time's up!" screen shows the
+// right answer, and in a multi-question fight it adds to the wrong-answer
+// streak and the next Pokemon gets a different question.
 void Quiz_SetTimedOut(void)
 {
+    if (sQuizState.currentQuestion != NULL)
+        Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_TIMEOUT);
     sQuizState.turnResult = QUIZ_TURN_TIMEOUT;
+
+    if (sQuizState.isGymLeader && !sQuizState.legendaryCapture)
+    {
+        if (sQuizState.wrongStreak < 255)
+            sQuizState.wrongStreak++;
+        sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
+        sQuizState.lastHoverIndex = 0xFF;
+        Quiz_ShuffleAnswers();
+    }
 }
 
 // Wrong answers in a row in trainer multi-question mode
@@ -1649,6 +1722,7 @@ void Quiz_AcknowledgeExplanation(void)
     sShowingFaintExplanation = FALSE;
     sQuizState.waitingForExplanationAck = FALSE;
     sPendingExplanation = NULL;
+    sPendingRightAnswer = NULL;
     sQuizState.displayMode = 0;  // Reset to question mode
 }
 

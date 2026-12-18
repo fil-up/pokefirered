@@ -518,8 +518,11 @@ void HandleInputChooseMove(void)
         gMultiUsePlayerCursor = GetBattlerAtPosition((GetBattlerPosition(gActiveBattler) & BIT_SIDE) ^ BIT_SIDE);
         ResetPaletteFadeControl();
         BeginNormalPaletteFade(0xF0000, 0, 0, 0, RGB_WHITE);
-        BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler] | (gMultiUsePlayerCursor << 8));
-        PlayerBufferExecCompleted();
+        // The "Time's up!" screen with the right answer comes first; A carries on to STRUGGLE.
+        sSavedMoveSelection = gMoveSelectionCursor[gActiveBattler];
+        sSavedTarget = gMultiUsePlayerCursor;
+        sExplanationDisplayed = FALSE;
+        gBattlerControllerFuncs[gActiveBattler] = HandleExplanationWait;
         return;
     }
 
@@ -2613,9 +2616,11 @@ static void PlayerHandleChooseMove(void)
     // choose. Answer for the player without opening the move menu.
     if (QuizHooks_IsTimedOut())
     {
-        BtlController_EmitTwoReturnValues(1, 10, gMoveSelectionCursor[gActiveBattler]
-            | (GetBattlerAtPosition((GetBattlerPosition(gActiveBattler) & BIT_SIDE) ^ BIT_SIDE) << 8));
-        PlayerBufferExecCompleted();
+        // The "Time's up!" screen with the right answer comes first; A carries on to STRUGGLE.
+        sSavedMoveSelection = gMoveSelectionCursor[gActiveBattler];
+        sSavedTarget = GetBattlerAtPosition((GetBattlerPosition(gActiveBattler) & BIT_SIDE) ^ BIT_SIDE);
+        sExplanationDisplayed = FALSE;
+        gBattlerControllerFuncs[gActiveBattler] = HandleExplanationWait;
         return;
     }
     InitMoveSelectionsVarsAndStrings();
