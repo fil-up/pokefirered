@@ -7,14 +7,17 @@
 // Topics (lessons) and categories (topic blocks) for the saved record and
 // the GRADES screen. Topic ids are positions in config_201u.json: add new
 // topics at the end, and raise "version" there if an existing one moves.
-#define QUIZ_TOPIC_COUNT 9
-#define QUIZ_CATEGORY_COUNT 1
+#define QUIZ_TOPIC_COUNT 19
+#define QUIZ_CATEGORY_COUNT 2
 #define QUIZ_TOPICS_VERSION 100
 extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
 extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];
 extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];
 
 #define QUIZ_201U_NUM_SECTIONS 8
+// Pools 1-8 are the gym sections. Higher numbers are areas: a few maps
+// inside a section whose trainers and wild species carry one topic block.
+#define QUIZ_201U_NUM_POOLS 9
 
 enum Quiz201UTier
 {
@@ -43,11 +46,15 @@ struct Quiz201UScenarioSet
     u8 count;
 };
 
-// Indexed by section 1-8 (0 is empty)
-extern const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_SECTIONS + 1][QUIZ_201U_TIER_COUNT];
+// Indexed by pool: section 1-8, then areas (0 is empty)
+extern const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT];
 extern const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1];
 
 // 201-U bank for a wild species, or NULL when its section has no 201-U content yet
 const struct QuizBank *Quiz201U_GetBank(u16 species);
+
+// Area pool (above QUIZ_201U_NUM_SECTIONS) for a map, or 0 when the map
+// just uses its section. mapId is (mapGroup << 8) | mapNum.
+u8 Quiz201U_GetAreaForMap(u16 mapId);
 
 #endif // GUARD_QUIZ_QUESTIONS_201U_GEN_H

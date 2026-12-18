@@ -1,8 +1,9 @@
 {
-  "_comment": "GH 201-U content map. blocks = GRADES categories, topics = lessons (GRADES rows and the key of the saved record). Topic ids are positions in this list: only ever add topics at the END. If an existing topic has to move or go, raise version (1-255); that clears every player's saved record once.",
+  "_comment": "GH 201-U content map. blocks = GRADES categories, topics = lessons (GRADES rows and the key of the saved record). Topic ids are positions in this list: only ever add topics at the END. If an existing topic has to move or go, raise version (1-255); that clears every player's saved record once. A block with an \"area\" is asked on that area's maps instead of everywhere in its section.",
   "version": 100,
   "blocks": [
-    { "id": "RES101", "section": 1, "name": "1 Reserving 101" }
+    { "id": "RES101", "section": 1, "name": "1 Reserving 101" },
+    { "id": "FOF", "section": 1, "name": "1 Flow of Funds", "area": "FOF" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -13,13 +14,31 @@
     { "id": "S1.L06", "block": "RES101", "name": "Reserve methods" },
     { "id": "S1.L07", "block": "RES101", "name": "Development method" },
     { "id": "S1.L08", "block": "RES101", "name": "Stochastic reserving" },
-    { "id": "S1.L09", "block": "RES101", "name": "Picking a method, ASOPs" }
+    { "id": "S1.L09", "block": "RES101", "name": "Picking a method, ASOPs" },
+    { "id": "S1.F01", "block": "FOF", "name": "Supply, demand, price" },
+    { "id": "S1.F02", "block": "FOF", "name": "Who pays for care" },
+    { "id": "S1.F03", "block": "FOF", "name": "Agency and licensure" },
+    { "id": "S1.F04", "block": "FOF", "name": "Physician supply, groups" },
+    { "id": "S1.F05", "block": "FOF", "name": "Hospital money flow" },
+    { "id": "S1.F06", "block": "FOF", "name": "Hospital competition" },
+    { "id": "S1.F07", "block": "FOF", "name": "Income and spending" },
+    { "id": "S1.F08", "block": "FOF", "name": "Canada: the system" },
+    { "id": "S1.F09", "block": "FOF", "name": "Canada: transfers" },
+    { "id": "S1.F10", "block": "FOF", "name": "Canada: sustainability" }
   ],
   "sections": {
     "1": {
       "_comment": "Wild species of Routes 1, 2, 22 and Viridian Forest, in the order the player meets them",
       "wild_species": ["SPECIES_PIDGEY", "SPECIES_RATTATA", "SPECIES_MANKEY", "SPECIES_CATERPIE", "SPECIES_WEEDLE", "SPECIES_METAPOD", "SPECIES_KAKUNA", "SPECIES_PIKACHU"],
       "bank_size": 4
+    }
+  },
+  "areas": {
+    "FOF": {
+      "_comment": "Flow of Funds rides on Route 3: its trainers ask the block's trainer questions and its three own wild species carry the wild ones (five each, in lesson order). Gym-tier rows of the block still go to the section's gym (Pewter Gym). An area's pool number is 8 + its position in this list.",
+      "maps": ["MAP_ROUTE3"],
+      "wild_species": ["SPECIES_JIGGLYPUFF", "SPECIES_SANDSHREW", "SPECIES_BULBASAUR"],
+      "bank_size": 5
     }
   }
 }

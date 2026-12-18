@@ -3,9 +3,11 @@
 #include "global.h"
 #include "quiz/questions_201u_gen.h"
 #include "constants/species.h"
+#include "constants/maps.h"
 
 // Category and topic names
 static const u8 sCategoryName_0[] = _("1 Reserving 101");
+static const u8 sCategoryName_1[] = _("1 Flow of Funds");
 static const u8 sTopicName_0[] = _("Dates and lags");
 static const u8 sTopicName_1[] = _("Unpaid claim pieces");
 static const u8 sTopicName_2[] = _("Basis, margin, controls");
@@ -15,9 +17,20 @@ static const u8 sTopicName_5[] = _("Reserve methods");
 static const u8 sTopicName_6[] = _("Development method");
 static const u8 sTopicName_7[] = _("Stochastic reserving");
 static const u8 sTopicName_8[] = _("Picking a method, ASOPs");
+static const u8 sTopicName_9[] = _("Supply, demand, price");
+static const u8 sTopicName_10[] = _("Who pays for care");
+static const u8 sTopicName_11[] = _("Agency and licensure");
+static const u8 sTopicName_12[] = _("Physician supply, groups");
+static const u8 sTopicName_13[] = _("Hospital money flow");
+static const u8 sTopicName_14[] = _("Hospital competition");
+static const u8 sTopicName_15[] = _("Income and spending");
+static const u8 sTopicName_16[] = _("Canada: the system");
+static const u8 sTopicName_17[] = _("Canada: transfers");
+static const u8 sTopicName_18[] = _("Canada: sustainability");
 
 const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_0,
+    sCategoryName_1,
 };
 
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
@@ -30,6 +43,16 @@ const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_6,
     sTopicName_7,
     sTopicName_8,
+    sTopicName_9,
+    sTopicName_10,
+    sTopicName_11,
+    sTopicName_12,
+    sTopicName_13,
+    sTopicName_14,
+    sTopicName_15,
+    sTopicName_16,
+    sTopicName_17,
+    sTopicName_18,
 };
 
 const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
@@ -42,6 +65,16 @@ const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
     0,  // S1.L07 Development method
     0,  // S1.L08 Stochastic reserving
     0,  // S1.L09 Picking a method, ASOPs
+    1,  // S1.F01 Supply, demand, price
+    1,  // S1.F02 Who pays for care
+    1,  // S1.F03 Agency and licensure
+    1,  // S1.F04 Physician supply, groups
+    1,  // S1.F05 Hospital money flow
+    1,  // S1.F06 Hospital competition
+    1,  // S1.F07 Income and spending
+    1,  // S1.F08 Canada: the system
+    1,  // S1.F09 Canada: transfers
+    1,  // S1.F10 Canada: sustainability
 };
 
 // Questions
@@ -990,6 +1023,831 @@ static const struct QuizQuestion sU_S1_GYM_B5 = {
     .explanation = sU_S1_GYM_B5_Explain,
 };
 
+static const u8 sU_S1_FOF_001_Prompt[] = _("The percent change in quantity demanded for\na 1% change in price is the:");
+static const u8 sU_S1_FOF_001_Choice0[] = _("Marginal revenue");
+static const u8 sU_S1_FOF_001_Choice1[] = _("Price elasticity of demand");
+static const u8 sU_S1_FOF_001_Choice2[] = _("Time price");
+static const u8 sU_S1_FOF_001_Choice3[] = _("Income elasticity");
+static const u8 sU_S1_FOF_001_Explain[] = _("Price elasticity of demand. Elastic demand\nreacts strongly to price; inelastic demand\nbarely moves.");
+static const struct QuizQuestion sU_S1_FOF_001 = {
+    .prompt = sU_S1_FOF_001_Prompt,
+    .choices = { sU_S1_FOF_001_Choice0, sU_S1_FOF_001_Choice1, sU_S1_FOF_001_Choice2, sU_S1_FOF_001_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 9,
+    .explanation = sU_S1_FOF_001_Explain,
+};
+
+static const u8 sU_S1_FOF_002_Prompt[] = _("The cost of pain and the risk of death from\ngoing without care is the:");
+static const u8 sU_S1_FOF_002_Choice0[] = _("Time price");
+static const u8 sU_S1_FOF_002_Choice1[] = _("Money price");
+static const u8 sU_S1_FOF_002_Choice2[] = _("Pain price");
+static const u8 sU_S1_FOF_002_Choice3[] = _("Marginal price");
+static const u8 sU_S1_FOF_002_Explain[] = _("The pain price. For urgent care it outweighs\nthe money price and the time price, so\npatients do not shop on cost.");
+static const struct QuizQuestion sU_S1_FOF_002 = {
+    .prompt = sU_S1_FOF_002_Prompt,
+    .choices = { sU_S1_FOF_002_Choice0, sU_S1_FOF_002_Choice1, sU_S1_FOF_002_Choice2, sU_S1_FOF_002_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 9,
+    .explanation = sU_S1_FOF_002_Explain,
+};
+
+static const u8 sU_S1_FOF_003_Prompt[] = _("About what share of US health spending do\npatients pay out of their own pocket?");
+static const u8 sU_S1_FOF_003_Choice0[] = _("About 10%");
+static const u8 sU_S1_FOF_003_Choice1[] = _("About 30%");
+static const u8 sU_S1_FOF_003_Choice2[] = _("About 50%");
+static const u8 sU_S1_FOF_003_Choice3[] = _("About 70%");
+static const u8 sU_S1_FOF_003_Explain[] = _("Only about 10% is self-paid. Government pays\nabout 48% and private insurance about 29%.");
+static const struct QuizQuestion sU_S1_FOF_003 = {
+    .prompt = sU_S1_FOF_003_Prompt,
+    .choices = { sU_S1_FOF_003_Choice0, sU_S1_FOF_003_Choice1, sU_S1_FOF_003_Choice2, sU_S1_FOF_003_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 10,
+    .explanation = sU_S1_FOF_003_Explain,
+};
+
+static const u8 sU_S1_FOF_004_Prompt[] = _("US health spending in 2022 was about what\nshare of GDP?");
+static const u8 sU_S1_FOF_004_Choice0[] = _("3.5%");
+static const u8 sU_S1_FOF_004_Choice1[] = _("11.2%");
+static const u8 sU_S1_FOF_004_Choice2[] = _("17.3%");
+static const u8 sU_S1_FOF_004_Choice3[] = _("25.0%");
+static const u8 sU_S1_FOF_004_Explain[] = _("17.3% in 2022, up from 3.5% in 1929, and\nprojected at 19.7% for 2032. 11.2% is\nCanada.");
+static const struct QuizQuestion sU_S1_FOF_004 = {
+    .prompt = sU_S1_FOF_004_Prompt,
+    .choices = { sU_S1_FOF_004_Choice0, sU_S1_FOF_004_Choice1, sU_S1_FOF_004_Choice2, sU_S1_FOF_004_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 10,
+    .explanation = sU_S1_FOF_004_Explain,
+};
+
+static const u8 sU_S1_FOF_005_Prompt[] = _("Health spending follows a change in GDP with\na lag of about:");
+static const u8 sU_S1_FOF_005_Choice0[] = _("One to five months");
+static const u8 sU_S1_FOF_005_Choice1[] = _("One to five years");
+static const u8 sU_S1_FOF_005_Choice2[] = _("Ten to fifteen years");
+static const u8 sU_S1_FOF_005_Choice3[] = _("No lag at all");
+static const u8 sU_S1_FOF_005_Explain[] = _("One to five years. Physician and hospital\nsupply is fixed in the short run and budgets\nare set ahead.");
+static const struct QuizQuestion sU_S1_FOF_005 = {
+    .prompt = sU_S1_FOF_005_Prompt,
+    .choices = { sU_S1_FOF_005_Choice0, sU_S1_FOF_005_Choice1, sU_S1_FOF_005_Choice2, sU_S1_FOF_005_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 15,
+    .explanation = sU_S1_FOF_005_Explain,
+};
+
+static const u8 sU_S1_FOF_006_Prompt[] = _("A patient relies on the doctor, who knows\nmore, to make choices for them. This is:");
+static const u8 sU_S1_FOF_006_Choice0[] = _("Moral hazard");
+static const u8 sU_S1_FOF_006_Choice1[] = _("Cost shifting");
+static const u8 sU_S1_FOF_006_Choice2[] = _("An agency relationship");
+static const u8 sU_S1_FOF_006_Choice3[] = _("A global budget");
+static const u8 sU_S1_FOF_006_Explain[] = _("Agency. The physician picks the tests,\ndrugs, referrals and admissions on the\npatient's behalf.");
+static const struct QuizQuestion sU_S1_FOF_006 = {
+    .prompt = sU_S1_FOF_006_Prompt,
+    .choices = { sU_S1_FOF_006_Choice0, sU_S1_FOF_006_Choice1, sU_S1_FOF_006_Choice2, sU_S1_FOF_006_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_006_Explain,
+};
+
+static const u8 sU_S1_FOF_007_Prompt[] = _("US physician payment rewards which kind of\nwork the most?");
+static const u8 sU_S1_FOF_007_Choice0[] = _("Procedures");
+static const u8 sU_S1_FOF_007_Choice1[] = _("Thinking and caring");
+static const u8 sU_S1_FOF_007_Choice2[] = _("Public health");
+static const u8 sU_S1_FOF_007_Choice3[] = _("Primary care visits");
+static const u8 sU_S1_FOF_007_Explain[] = _("Procedures pay more than cognitive care, so\nspecialists (about 382K) out-earn primary\ncare (about 265K).");
+static const struct QuizQuestion sU_S1_FOF_007 = {
+    .prompt = sU_S1_FOF_007_Prompt,
+    .choices = { sU_S1_FOF_007_Choice0, sU_S1_FOF_007_Choice1, sU_S1_FOF_007_Choice2, sU_S1_FOF_007_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_007_Explain,
+};
+
+static const u8 sU_S1_FOF_008_Prompt[] = _("With 33-year careers, about what share of\nphysicians is replaced each year?");
+static const u8 sU_S1_FOF_008_Choice0[] = _("1%");
+static const u8 sU_S1_FOF_008_Choice1[] = _("3%");
+static const u8 sU_S1_FOF_008_Choice2[] = _("10%");
+static const u8 sU_S1_FOF_008_Choice3[] = _("33%");
+static const u8 sU_S1_FOF_008_Explain[] = _("1 / 33 = 3% turnover a year. That is why\nthe stock of physicians changes slowly.");
+static const struct QuizQuestion sU_S1_FOF_008 = {
+    .prompt = sU_S1_FOF_008_Prompt,
+    .choices = { sU_S1_FOF_008_Choice0, sU_S1_FOF_008_Choice1, sU_S1_FOF_008_Choice2, sU_S1_FOF_008_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 12,
+    .explanation = sU_S1_FOF_008_Explain,
+};
+
+static const u8 sU_S1_FOF_009_Prompt[] = _("A hospital's database of list prices for\ntens of thousands of items is the:");
+static const u8 sU_S1_FOF_009_Choice0[] = _("Chargemaster");
+static const u8 sU_S1_FOF_009_Choice1[] = _("Cost report");
+static const u8 sU_S1_FOF_009_Choice2[] = _("Fee schedule");
+static const u8 sU_S1_FOF_009_Choice3[] = _("Global budget");
+static const u8 sU_S1_FOF_009_Explain[] = _("The chargemaster. Its list charges bear\nlittle relation to what each item costs.");
+static const struct QuizQuestion sU_S1_FOF_009 = {
+    .prompt = sU_S1_FOF_009_Prompt,
+    .choices = { sU_S1_FOF_009_Choice0, sU_S1_FOF_009_Choice1, sU_S1_FOF_009_Choice2, sU_S1_FOF_009_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_009_Explain,
+};
+
+static const u8 sU_S1_FOF_010_Prompt[] = _("Physicians control most admissions. So\nhospitals compete hardest for:");
+static const u8 sU_S1_FOF_010_Choice0[] = _("Patients");
+static const u8 sU_S1_FOF_010_Choice1[] = _("Physicians");
+static const u8 sU_S1_FOF_010_Choice2[] = _("Regulators");
+static const u8 sU_S1_FOF_010_Choice3[] = _("Suppliers");
+static const u8 sU_S1_FOF_010_Explain[] = _("Physicians. Revenue follows patients, but\nphysicians decide where most patients are\nadmitted.");
+static const struct QuizQuestion sU_S1_FOF_010 = {
+    .prompt = sU_S1_FOF_010_Prompt,
+    .choices = { sU_S1_FOF_010_Choice0, sU_S1_FOF_010_Choice1, sU_S1_FOF_010_Choice2, sU_S1_FOF_010_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 14,
+    .explanation = sU_S1_FOF_010_Explain,
+};
+
+static const u8 sU_S1_FOF_011_Prompt[] = _("Canadian Medicare is made up of how many\nprovincial and territorial plans?");
+static const u8 sU_S1_FOF_011_Choice0[] = _("1");
+static const u8 sU_S1_FOF_011_Choice1[] = _("10");
+static const u8 sU_S1_FOF_011_Choice2[] = _("13");
+static const u8 sU_S1_FOF_011_Choice3[] = _("50");
+static const u8 sU_S1_FOF_011_Explain[] = _("13 plans with much the same coverage, funded\nfrom general revenues under Canada Health\nAct standards.");
+static const struct QuizQuestion sU_S1_FOF_011 = {
+    .prompt = sU_S1_FOF_011_Prompt,
+    .choices = { sU_S1_FOF_011_Choice0, sU_S1_FOF_011_Choice1, sU_S1_FOF_011_Choice2, sU_S1_FOF_011_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 16,
+    .explanation = sU_S1_FOF_011_Explain,
+};
+
+static const u8 sU_S1_FOF_012_Prompt[] = _("Which is NOT one of the five Canada Health\nAct criteria?");
+static const u8 sU_S1_FOF_012_Choice0[] = _("Universality");
+static const u8 sU_S1_FOF_012_Choice1[] = _("Portability");
+static const u8 sU_S1_FOF_012_Choice2[] = _("Competitiveness");
+static const u8 sU_S1_FOF_012_Choice3[] = _("Accessibility");
+static const u8 sU_S1_FOF_012_Explain[] = _("The five: comprehensiveness, universality,\nportability, accessibility, public\nadministration.");
+static const struct QuizQuestion sU_S1_FOF_012 = {
+    .prompt = sU_S1_FOF_012_Prompt,
+    .choices = { sU_S1_FOF_012_Choice0, sU_S1_FOF_012_Choice1, sU_S1_FOF_012_Choice2, sU_S1_FOF_012_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 16,
+    .explanation = sU_S1_FOF_012_Explain,
+};
+
+static const u8 sU_S1_FOF_013_Prompt[] = _("The largest federal transfer to the\nprovinces is the:");
+static const u8 sU_S1_FOF_013_Choice0[] = _("Canada Social Transfer");
+static const u8 sU_S1_FOF_013_Choice1[] = _("Equalization");
+static const u8 sU_S1_FOF_013_Choice2[] = _("Canada Health Transfer");
+static const u8 sU_S1_FOF_013_Choice3[] = _("Territorial financing");
+static const u8 sU_S1_FOF_013_Explain[] = _("The Canada Health Transfer: 49.4B, 52% of\nthe major transfers in 2023-24.");
+static const struct QuizQuestion sU_S1_FOF_013 = {
+    .prompt = sU_S1_FOF_013_Prompt,
+    .choices = { sU_S1_FOF_013_Choice0, sU_S1_FOF_013_Choice1, sU_S1_FOF_013_Choice2, sU_S1_FOF_013_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 17,
+    .explanation = sU_S1_FOF_013_Explain,
+};
+
+static const u8 sU_S1_FOF_014_Prompt[] = _("Since 2017-18, the yearly growth of the\nCanada Health Transfer has a floor of:");
+static const u8 sU_S1_FOF_014_Choice0[] = _("0.5%");
+static const u8 sU_S1_FOF_014_Choice1[] = _("3%");
+static const u8 sU_S1_FOF_014_Choice2[] = _("6%");
+static const u8 sU_S1_FOF_014_Choice3[] = _("12.7%");
+static const u8 sU_S1_FOF_014_Explain[] = _("3%. Growth is the 3-year average of nominal\nGDP growth, but never under 3%. The old\nrule was a flat 6%.");
+static const struct QuizQuestion sU_S1_FOF_014 = {
+    .prompt = sU_S1_FOF_014_Prompt,
+    .choices = { sU_S1_FOF_014_Choice0, sU_S1_FOF_014_Choice1, sU_S1_FOF_014_Choice2, sU_S1_FOF_014_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 17,
+    .explanation = sU_S1_FOF_014_Explain,
+};
+
+static const u8 sU_S1_FOF_015_Prompt[] = _("In the base scenario, provincial health\nspending reaches what share of GDP by 2037?");
+static const u8 sU_S1_FOF_015_Choice0[] = _("8.2%");
+static const u8 sU_S1_FOF_015_Choice1[] = _("12.7%");
+static const u8 sU_S1_FOF_015_Choice2[] = _("18.9%");
+static const u8 sU_S1_FOF_015_Choice3[] = _("25.0%");
+static const u8 sU_S1_FOF_015_Explain[] = _("12.7%, up from 8.2% in 2012. 18.9% is the\npath if historical cost trends continue.");
+static const struct QuizQuestion sU_S1_FOF_015 = {
+    .prompt = sU_S1_FOF_015_Prompt,
+    .choices = { sU_S1_FOF_015_Choice0, sU_S1_FOF_015_Choice1, sU_S1_FOF_015_Choice2, sU_S1_FOF_015_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 18,
+    .explanation = sU_S1_FOF_015_Explain,
+};
+
+static const u8 sU_S1_FOF_101_Prompt[] = _("Why is one person's demand for urgent\nmedical care inelastic?");
+static const u8 sU_S1_FOF_101_Choice0[] = _("Insurers set every price");
+static const u8 sU_S1_FOF_101_Choice1[] = _("Need and the pain price outweigh the money\nprice");
+static const u8 sU_S1_FOF_101_Choice2[] = _("Doctors compete on price");
+static const u8 sU_S1_FOF_101_Choice3[] = _("Care is a luxury good");
+static const u8 sU_S1_FOF_101_Explain[] = _("Medical need drives the purchase, so a\nhigher price changes quantity very little.\nSociety as a whole is more price sensitive.\nExam answer: Individual demand is inelastic\nbecause need, not price, drives care;\nsocietal demand is elastic.");
+static const struct QuizQuestion sU_S1_FOF_101 = {
+    .prompt = sU_S1_FOF_101_Prompt,
+    .choices = { sU_S1_FOF_101_Choice0, sU_S1_FOF_101_Choice1, sU_S1_FOF_101_Choice2, sU_S1_FOF_101_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 9,
+    .explanation = sU_S1_FOF_101_Explain,
+};
+
+static const u8 sU_S1_FOF_102_Prompt[] = _("One box sells at 3.00. To sell two, the\nprice must drop to 1.50 each. Marginal\nrevenue of the second box?");
+static const u8 sU_S1_FOF_102_Choice0[] = _("0");
+static const u8 sU_S1_FOF_102_Choice1[] = _("1.50");
+static const u8 sU_S1_FOF_102_Choice2[] = _("3.00");
+static const u8 sU_S1_FOF_102_Choice3[] = _("-1.50");
+static const u8 sU_S1_FOF_102_Explain[] = _("Revenue is 1 x 3.00 = 3.00 before and 2 x\n1.50 = 3.00 after. Marginal revenue = 3.00\n- 3.00 = 0.");
+static const struct QuizQuestion sU_S1_FOF_102 = {
+    .prompt = sU_S1_FOF_102_Prompt,
+    .choices = { sU_S1_FOF_102_Choice0, sU_S1_FOF_102_Choice1, sU_S1_FOF_102_Choice2, sU_S1_FOF_102_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 9,
+    .explanation = sU_S1_FOF_102_Explain,
+};
+
+static const u8 sU_S1_FOF_103_Prompt[] = _("A far store costs you 100 of your time. It\nsaves 0.45 on cereal or 450 on a TV. Which\ntrip pays?");
+static const u8 sU_S1_FOF_103_Choice0[] = _("Both");
+static const u8 sU_S1_FOF_103_Choice1[] = _("Only the cereal");
+static const u8 sU_S1_FOF_103_Choice2[] = _("Only the TV");
+static const u8 sU_S1_FOF_103_Choice3[] = _("Neither");
+static const u8 sU_S1_FOF_103_Explain[] = _("Full price = money price + time price. The\ntime price is the same for both, so it only\npays when the saving is larger than 100.\nExam answer: Time price does not vary with\nthe item price, so it matters most for cheap\nitems.");
+static const struct QuizQuestion sU_S1_FOF_103 = {
+    .prompt = sU_S1_FOF_103_Prompt,
+    .choices = { sU_S1_FOF_103_Choice0, sU_S1_FOF_103_Choice1, sU_S1_FOF_103_Choice2, sU_S1_FOF_103_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 9,
+    .explanation = sU_S1_FOF_103_Explain,
+};
+
+static const u8 sU_S1_FOF_104_Prompt[] = _("How does third-party payment push health\nspending up?");
+static const u8 sU_S1_FOF_104_Choice0[] = _("It hides the cost from the patient");
+static const u8 sU_S1_FOF_104_Choice1[] = _("It lowers physician supply");
+static const u8 sU_S1_FOF_104_Choice2[] = _("It caps hospital budgets");
+static const u8 sU_S1_FOF_104_Choice3[] = _("It ends cost shifting");
+static const u8 sU_S1_FOF_104_Explain[] = _("Insurers pool risk and pay the provider,\nwhich breaks the money link between buyer\nand seller. Patients no longer see the cost.\nExam answer: Third-party financing breaks\nthe buyer-seller link and hides cost from\nthe patient.");
+static const struct QuizQuestion sU_S1_FOF_104 = {
+    .prompt = sU_S1_FOF_104_Prompt,
+    .choices = { sU_S1_FOF_104_Choice0, sU_S1_FOF_104_Choice1, sU_S1_FOF_104_Choice2, sU_S1_FOF_104_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 10,
+    .explanation = sU_S1_FOF_104_Explain,
+};
+
+static const u8 sU_S1_FOF_105_Prompt[] = _("Which is one of the five drivers of health\nspending growth?");
+static const u8 sU_S1_FOF_105_Choice0[] = _("Falling physician supply");
+static const u8 sU_S1_FOF_105_Choice1[] = _("Technology raises intensity and quality");
+static const u8 sU_S1_FOF_105_Choice2[] = _("Shrinking insurance coverage");
+static const u8 sU_S1_FOF_105_Choice3[] = _("Lower national income");
+static const u8 sU_S1_FOF_105_Explain[] = _("The five: insurance funds, hidden cost,\ntechnology, wealthier populations, and\nbenefits that are distant and hard to value.\nExam answer: Drivers: insurance,\nthird-party payment hiding cost, technology,\nwealth, benefits hard to value.");
+static const struct QuizQuestion sU_S1_FOF_105 = {
+    .prompt = sU_S1_FOF_105_Prompt,
+    .choices = { sU_S1_FOF_105_Choice0, sU_S1_FOF_105_Choice1, sU_S1_FOF_105_Choice2, sU_S1_FOF_105_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 10,
+    .explanation = sU_S1_FOF_105_Explain,
+};
+
+static const u8 sU_S1_FOF_106_Prompt[] = _("US health spending: 17.3% of GDP in 2022,\n19.7% projected for 2032. Average rise per\nyear?");
+static const u8 sU_S1_FOF_106_Choice0[] = _("0.024 points");
+static const u8 sU_S1_FOF_106_Choice1[] = _("0.24 points");
+static const u8 sU_S1_FOF_106_Choice2[] = _("1.4 points");
+static const u8 sU_S1_FOF_106_Choice3[] = _("2.4 points");
+static const u8 sU_S1_FOF_106_Explain[] = _("(19.7 - 17.3) / 10 years = 0.24 points of\nGDP per year. 2.4 points is the whole\nten-year rise.");
+static const struct QuizQuestion sU_S1_FOF_106 = {
+    .prompt = sU_S1_FOF_106_Prompt,
+    .choices = { sU_S1_FOF_106_Choice0, sU_S1_FOF_106_Choice1, sU_S1_FOF_106_Choice2, sU_S1_FOF_106_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 10,
+    .explanation = sU_S1_FOF_106_Explain,
+};
+
+static const u8 sU_S1_FOF_107_Prompt[] = _("Per Arrow, nobody can insure whether a\ntreatment will work. What handles that risk\ninstead?");
+static const u8 sU_S1_FOF_107_Choice0[] = _("Deductibles and copays");
+static const u8 sU_S1_FOF_107_Choice1[] = _("Agency, licensure and nonprofit ownership");
+static const u8 sU_S1_FOF_107_Choice2[] = _("Reinsurance");
+static const u8 sU_S1_FOF_107_Choice3[] = _("Global budgets");
+static const u8 sU_S1_FOF_107_Explain[] = _("Uncertainty about when illness strikes is\npooled by insurance. Uncertainty about\nwhether treatment works is handled by\ntrust: agency, licensure, nonprofits. Exam\nanswer: Incidence uncertainty leads to\ninsurance; efficacy uncertainty leads to\nagency, licensure and nonprofit ownership.");
+static const struct QuizQuestion sU_S1_FOF_107 = {
+    .prompt = sU_S1_FOF_107_Prompt,
+    .choices = { sU_S1_FOF_107_Choice0, sU_S1_FOF_107_Choice1, sU_S1_FOF_107_Choice2, sU_S1_FOF_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_107_Explain,
+};
+
+static const u8 sU_S1_FOF_108_Prompt[] = _("Demand for care rises. How do licensed\nphysicians and unlicensed administrators\ndiffer in response?");
+static const u8 sU_S1_FOF_108_Choice0[] = _("Both add people at the same pay");
+static const u8 sU_S1_FOF_108_Choice1[] = _("Physicians: pay rises. Administrators:\nnumbers rise");
+static const u8 sU_S1_FOF_108_Choice2[] = _("Physicians: numbers rise. Administrators:\npay rises");
+static const u8 sU_S1_FOF_108_Choice3[] = _("Neither changes");
+static const u8 sU_S1_FOF_108_Explain[] = _("Licensure fixes physician supply, so more\ndemand becomes higher income. Unlicensed\nfields attract entrants, so quantity rises\nand pay rises less. Exam answer: Licensed:\nfixed supply, higher income. Unlicensed:\nmore entrants, smaller pay gain.");
+static const struct QuizQuestion sU_S1_FOF_108 = {
+    .prompt = sU_S1_FOF_108_Prompt,
+    .choices = { sU_S1_FOF_108_Choice0, sU_S1_FOF_108_Choice1, sU_S1_FOF_108_Choice2, sU_S1_FOF_108_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_108_Explain,
+};
+
+static const u8 sU_S1_FOF_109_Prompt[] = _("How do the extra profits from licensure help\nquality?");
+static const u8 sU_S1_FOF_109_Choice0[] = _("They pay for patient refunds");
+static const u8 sU_S1_FOF_109_Choice1[] = _("They work as a performance bond");
+static const u8 sU_S1_FOF_109_Choice2[] = _("They fund insurer audits");
+static const u8 sU_S1_FOF_109_Choice3[] = _("They lower medical school costs");
+static const u8 sU_S1_FOF_109_Explain[] = _("High, steady income attracts top students\nand makes a license too valuable to risk, so\nit rarely has to be revoked. Exam answer:\nMonopoly rents act as a performance bond;\nselection, training and peer sanctions raise\nquality.");
+static const struct QuizQuestion sU_S1_FOF_109 = {
+    .prompt = sU_S1_FOF_109_Prompt,
+    .choices = { sU_S1_FOF_109_Choice0, sU_S1_FOF_109_Choice1, sU_S1_FOF_109_Choice2, sU_S1_FOF_109_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_109_Explain,
+};
+
+static const u8 sU_S1_FOF_110_Prompt[] = _("Why do physicians matter so much to the flow\nof funds?");
+static const u8 sU_S1_FOF_110_Choice0[] = _("They own most hospitals");
+static const u8 sU_S1_FOF_110_Choice1[] = _("They direct most spending as buyer and\nseller");
+static const u8 sU_S1_FOF_110_Choice2[] = _("They set insurance premiums");
+static const u8 sU_S1_FOF_110_Choice3[] = _("They are the largest use of funds");
+static const u8 sU_S1_FOF_110_Explain[] = _("Physicians order the tests, drugs, surgery,\nadmissions and referrals for the patient.\nHospitals, not physicians, are the largest\nuse of funds. Exam answer: Physicians direct\nmost spending on the patient's behalf,\nacting as both buyer and seller.");
+static const struct QuizQuestion sU_S1_FOF_110 = {
+    .prompt = sU_S1_FOF_110_Prompt,
+    .choices = { sU_S1_FOF_110_Choice0, sU_S1_FOF_110_Choice1, sU_S1_FOF_110_Choice2, sU_S1_FOF_110_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_110_Explain,
+};
+
+static const u8 sU_S1_FOF_111_Prompt[] = _("Physician stock 650,000. In: 17,000\ngraduates and 7,000 from abroad. Out:\n16,000. Net change?");
+static const u8 sU_S1_FOF_111_Choice0[] = _("+1,000 (0.2%)");
+static const u8 sU_S1_FOF_111_Choice1[] = _("+8,000 (1.2%)");
+static const u8 sU_S1_FOF_111_Choice2[] = _("+24,000 (3.7%)");
+static const u8 sU_S1_FOF_111_Choice3[] = _("+40,000 (6.2%)");
+static const u8 sU_S1_FOF_111_Explain[] = _("17,000 + 7,000 - 16,000 = +8,000, and\n8,000 / 650,000 = 1.2%. 24,000 forgets the\noutflow.");
+static const struct QuizQuestion sU_S1_FOF_111 = {
+    .prompt = sU_S1_FOF_111_Prompt,
+    .choices = { sU_S1_FOF_111_Choice0, sU_S1_FOF_111_Choice1, sU_S1_FOF_111_Choice2, sU_S1_FOF_111_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 12,
+    .explanation = sU_S1_FOF_111_Explain,
+};
+
+static const u8 sU_S1_FOF_112_Prompt[] = _("Medical graduates double overnight. Turnover\nis 3% a year. How fast does the stock grow\nin year one?");
+static const u8 sU_S1_FOF_112_Choice0[] = _("3%");
+static const u8 sU_S1_FOF_112_Choice1[] = _("6%");
+static const u8 sU_S1_FOF_112_Choice2[] = _("50%");
+static const u8 sU_S1_FOF_112_Choice3[] = _("100%");
+static const u8 sU_S1_FOF_112_Explain[] = _("Inflow doubles from 3% to 6% of the stock\nwhile 3% still leave: net 3%. And the new\nstudents take about eight years to train.\nExam answer: Doubling the inflow adds only\n3% a year to the stock (6% in, 3% out).");
+static const struct QuizQuestion sU_S1_FOF_112 = {
+    .prompt = sU_S1_FOF_112_Prompt,
+    .choices = { sU_S1_FOF_112_Choice0, sU_S1_FOF_112_Choice1, sU_S1_FOF_112_Choice2, sU_S1_FOF_112_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 12,
+    .explanation = sU_S1_FOF_112_Explain,
+};
+
+static const u8 sU_S1_FOF_113_Prompt[] = _("A PA can do 12 intakes (15 MD minutes each)\nor 16 follow-ups (5 MD minutes each). Which\nfrees more MD time?");
+static const u8 sU_S1_FOF_113_Choice0[] = _("Intakes: 3 hours against 1 hour 20");
+static const u8 sU_S1_FOF_113_Choice1[] = _("Follow-ups: 16 visits against 12");
+static const u8 sU_S1_FOF_113_Choice2[] = _("They are equal");
+static const u8 sU_S1_FOF_113_Choice3[] = _("Follow-ups: 3 hours against 1 hour 20");
+static const u8 sU_S1_FOF_113_Explain[] = _("12 x 15 = 180 minutes against 16 x 5 = 80\nminutes. Comparative advantage: give the PA\nthe task that frees the most physician time.");
+static const struct QuizQuestion sU_S1_FOF_113 = {
+    .prompt = sU_S1_FOF_113_Prompt,
+    .choices = { sU_S1_FOF_113_Choice0, sU_S1_FOF_113_Choice1, sU_S1_FOF_113_Choice2, sU_S1_FOF_113_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 12,
+    .explanation = sU_S1_FOF_113_Explain,
+};
+
+static const u8 sU_S1_FOF_114_Prompt[] = _("Why does income per physician rise with the\nsize of a group practice?");
+static const u8 sU_S1_FOF_114_Choice0[] = _("Scale, market power and risk sharing");
+static const u8 sU_S1_FOF_114_Choice1[] = _("Groups pay no rent");
+static const u8 sU_S1_FOF_114_Choice2[] = _("Groups are exempt from licensure");
+static const u8 sU_S1_FOF_114_Choice3[] = _("Bigger groups see fewer patients");
+static const u8 sU_S1_FOF_114_Explain[] = _("Shared staff and equipment cut cost per\nunit, size adds bargaining power, and\npartners share risk. Management cost limits\nhow big a group gets. Exam answer: Group\nincome rises with size through economies of\nscale, market power and risk sharing.");
+static const struct QuizQuestion sU_S1_FOF_114 = {
+    .prompt = sU_S1_FOF_114_Prompt,
+    .choices = { sU_S1_FOF_114_Choice0, sU_S1_FOF_114_Choice1, sU_S1_FOF_114_Choice2, sU_S1_FOF_114_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 12,
+    .explanation = sU_S1_FOF_114_Explain,
+};
+
+static const u8 sU_S1_FOF_115_Prompt[] = _("A department has costs of 20M and billed\ncharges of 40M. One payer's charges are 6M.\nRCCAC cost for that payer?");
+static const u8 sU_S1_FOF_115_Choice0[] = _("0.5M");
+static const u8 sU_S1_FOF_115_Choice1[] = _("3M");
+static const u8 sU_S1_FOF_115_Choice2[] = _("6M");
+static const u8 sU_S1_FOF_115_Choice3[] = _("12M");
+static const u8 sU_S1_FOF_115_Explain[] = _("RCCAC = 20M / 40M = 0.5. Payer cost = 0.5\nx 6M = 3M.");
+static const struct QuizQuestion sU_S1_FOF_115 = {
+    .prompt = sU_S1_FOF_115_Prompt,
+    .choices = { sU_S1_FOF_115_Choice0, sU_S1_FOF_115_Choice1, sU_S1_FOF_115_Choice2, sU_S1_FOF_115_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_115_Explain,
+};
+
+static const u8 sU_S1_FOF_116_Prompt[] = _("A hospital has total charges of 400M and\ntotal cost of 100M. Markup ratio and\ncost-to-charge ratio?");
+static const u8 sU_S1_FOF_116_Choice0[] = _("4.00 and 0.25");
+static const u8 sU_S1_FOF_116_Choice1[] = _("0.25 and 4.00");
+static const u8 sU_S1_FOF_116_Choice2[] = _("3.00 and 0.33");
+static const u8 sU_S1_FOF_116_Choice3[] = _("4.00 and 0.75");
+static const u8 sU_S1_FOF_116_Explain[] = _("Markup ratio = charges / cost = 4.00, a\n300% markup. Cost-to-charge is the\nreciprocal, 0.25.");
+static const struct QuizQuestion sU_S1_FOF_116 = {
+    .prompt = sU_S1_FOF_116_Prompt,
+    .choices = { sU_S1_FOF_116_Choice0, sU_S1_FOF_116_Choice1, sU_S1_FOF_116_Choice2, sU_S1_FOF_116_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_116_Explain,
+};
+
+static const u8 sU_S1_FOF_117_Prompt[] = _("What is cost shifting?");
+static const u8 sU_S1_FOF_117_Choice0[] = _("Moving costs to the next fiscal year");
+static const u8 sU_S1_FOF_117_Choice1[] = _("Charging one group more to cover losses on\nanother");
+static const u8 sU_S1_FOF_117_Choice2[] = _("Paying hospitals their incurred cost");
+static const u8 sU_S1_FOF_117_Choice3[] = _("Moving care to outpatient sites");
+static const u8 sU_S1_FOF_117_Explain[] = _("For example commercial rates that subsidize\nMedicaid, or simple cases that subsidize\ncomplex cases, teaching and research. Exam\nanswer: Cost shifting: charging one group\nmore to cover losses on another.");
+static const struct QuizQuestion sU_S1_FOF_117 = {
+    .prompt = sU_S1_FOF_117_Prompt,
+    .choices = { sU_S1_FOF_117_Choice0, sU_S1_FOF_117_Choice1, sU_S1_FOF_117_Choice2, sU_S1_FOF_117_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_117_Explain,
+};
+
+static const u8 sU_S1_FOF_118_Prompt[] = _("Why is cost reimbursement no longer used to\npay hospitals?");
+static const u8 sU_S1_FOF_118_Choice0[] = _("It was too hard to compute");
+static const u8 sU_S1_FOF_118_Choice1[] = _("It gave no control over cost");
+static const u8 sU_S1_FOF_118_Choice2[] = _("Hospitals refused it");
+static const u8 sU_S1_FOF_118_Choice3[] = _("It paid less than cost");
+static const u8 sU_S1_FOF_118_Explain[] = _("Paying whatever cost was incurred rewards\nspending. It is still used to estimate unit\ncosts, as in the RCCAC. Exam answer: Cost\nreimbursement gave no cost control; today it\nonly helps estimate unit cost.");
+static const struct QuizQuestion sU_S1_FOF_118 = {
+    .prompt = sU_S1_FOF_118_Prompt,
+    .choices = { sU_S1_FOF_118_Choice0, sU_S1_FOF_118_Choice1, sU_S1_FOF_118_Choice2, sU_S1_FOF_118_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_118_Explain,
+};
+
+static const u8 sU_S1_FOF_119_Prompt[] = _("What is the medical arms race?");
+static const u8 sU_S1_FOF_119_Choice0[] = _("Insurers racing to cut premiums");
+static const u8 sU_S1_FOF_119_Choice1[] = _("Hospitals each buying the newest equipment\nto attract physicians");
+static const u8 sU_S1_FOF_119_Choice2[] = _("Physicians racing to specialize");
+static const u8 sU_S1_FOF_119_Choice3[] = _("Drug makers racing for patents");
+static const u8 sU_S1_FOF_119_Explain[] = _("Nearby hospitals duplicate machines that\nthen sit idle. This kind of competition can\nraise cost instead of lowering it. Exam\nanswer: Medical arms race: hospitals\nduplicate costly technology to attract\nphysicians, raising cost.");
+static const struct QuizQuestion sU_S1_FOF_119 = {
+    .prompt = sU_S1_FOF_119_Prompt,
+    .choices = { sU_S1_FOF_119_Choice0, sU_S1_FOF_119_Choice1, sU_S1_FOF_119_Choice2, sU_S1_FOF_119_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 14,
+    .explanation = sU_S1_FOF_119_Explain,
+};
+
+static const u8 sU_S1_FOF_120_Prompt[] = _("Per survivor analysis, which hospital is best\nplaced to compete?");
+static const u8 sU_S1_FOF_120_Choice0[] = _("60 beds");
+static const u8 sU_S1_FOF_120_Choice1[] = _("250 beds");
+static const u8 sU_S1_FOF_120_Choice2[] = _("700 beds");
+static const u8 sU_S1_FOF_120_Choice3[] = _("Size makes no difference");
+static const u8 sU_S1_FOF_120_Explain[] = _("Under 100 beds is too small to spread fixed\ncosts. Over 500 beds runs into diseconomies\nof scale. Exam answer: Hospitals under 100\nor over 500 beds are less able to compete.");
+static const struct QuizQuestion sU_S1_FOF_120 = {
+    .prompt = sU_S1_FOF_120_Prompt,
+    .choices = { sU_S1_FOF_120_Choice0, sU_S1_FOF_120_Choice1, sU_S1_FOF_120_Choice2, sU_S1_FOF_120_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 14,
+    .explanation = sU_S1_FOF_120_Explain,
+};
+
+static const u8 sU_S1_FOF_121_Prompt[] = _("A 40-bed hospital keeps 10 beds free as a\nbuffer. A 400-bed one keeps 25. Occupancy of\neach?");
+static const u8 sU_S1_FOF_121_Choice0[] = _("75% and 94%");
+static const u8 sU_S1_FOF_121_Choice1[] = _("25% and 6%");
+static const u8 sU_S1_FOF_121_Choice2[] = _("90% and 75%");
+static const u8 sU_S1_FOF_121_Choice3[] = _("75% and 75%");
+static const u8 sU_S1_FOF_121_Explain[] = _("30 / 40 = 75% and 375 / 400 = 94%. A big\nhospital pools random swings, so its buffer\nis a smaller share.");
+static const struct QuizQuestion sU_S1_FOF_121 = {
+    .prompt = sU_S1_FOF_121_Prompt,
+    .choices = { sU_S1_FOF_121_Choice0, sU_S1_FOF_121_Choice1, sU_S1_FOF_121_Choice2, sU_S1_FOF_121_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 14,
+    .explanation = sU_S1_FOF_121_Explain,
+};
+
+static const u8 sU_S1_FOF_122_Prompt[] = _("Income elasticity of health spending: an\ninsured person against a whole nation?");
+static const u8 sU_S1_FOF_122_Choice0[] = _("About 0 against about 1.3");
+static const u8 sU_S1_FOF_122_Choice1[] = _("About 1.3 against about 0");
+static const u8 sU_S1_FOF_122_Choice2[] = _("Both about 1.0");
+static const u8 sU_S1_FOF_122_Choice3[] = _("Both about 0");
+static const u8 sU_S1_FOF_122_Explain[] = _("Shared income: insurance pools the money, so\none person's income hardly matters. A nation\nfaces a real budget constraint. Exam\nanswer: Elasticity rises with the unit\nobserved: individuals near 0, nations about\n1.3.");
+static const struct QuizQuestion sU_S1_FOF_122 = {
+    .prompt = sU_S1_FOF_122_Prompt,
+    .choices = { sU_S1_FOF_122_Choice0, sU_S1_FOF_122_Choice1, sU_S1_FOF_122_Choice2, sU_S1_FOF_122_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 15,
+    .explanation = sU_S1_FOF_122_Explain,
+};
+
+static const u8 sU_S1_FOF_123_Prompt[] = _("A nation's income elasticity of health\nspending is 1.3. Income grows 10%. Health\nspending grows:");
+static const u8 sU_S1_FOF_123_Choice0[] = _("1.3%");
+static const u8 sU_S1_FOF_123_Choice1[] = _("7.7%");
+static const u8 sU_S1_FOF_123_Choice2[] = _("10%");
+static const u8 sU_S1_FOF_123_Choice3[] = _("13%");
+static const u8 sU_S1_FOF_123_Explain[] = _("1.3 x 10% = 13%. An elasticity above 1\nmeans the share of income spent on health\nkeeps rising.");
+static const struct QuizQuestion sU_S1_FOF_123 = {
+    .prompt = sU_S1_FOF_123_Prompt,
+    .choices = { sU_S1_FOF_123_Choice0, sU_S1_FOF_123_Choice1, sU_S1_FOF_123_Choice2, sU_S1_FOF_123_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 4,
+    .topicId = 15,
+    .explanation = sU_S1_FOF_123_Explain,
+};
+
+static const u8 sU_S1_FOF_124_Prompt[] = _("In Canada, private insurance may NOT cover:");
+static const u8 sU_S1_FOF_124_Choice0[] = _("Outpatient drugs");
+static const u8 sU_S1_FOF_124_Choice1[] = _("Semi-private rooms");
+static const u8 sU_S1_FOF_124_Choice2[] = _("Services the provincial plan covers");
+static const u8 sU_S1_FOF_124_Choice3[] = _("Massage and chiropractic");
+static const u8 sU_S1_FOF_124_Explain[] = _("Duplicate private cover of insured hospital\nand physician services is banned.\nSupplementary plans cover what Medicare\nleaves out. Exam answer: Private insurance\nmay not cover hospital and medical services\nthe provincial plan covers.");
+static const struct QuizQuestion sU_S1_FOF_124 = {
+    .prompt = sU_S1_FOF_124_Prompt,
+    .choices = { sU_S1_FOF_124_Choice0, sU_S1_FOF_124_Choice1, sU_S1_FOF_124_Choice2, sU_S1_FOF_124_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 16,
+    .explanation = sU_S1_FOF_124_Explain,
+};
+
+static const u8 sU_S1_FOF_125_Prompt[] = _("2012 funding split: CHT 15, provincial tax\n27, other provincial 28, out of pocket 30.\nCHT share of public cost?");
+static const u8 sU_S1_FOF_125_Choice0[] = _("15%");
+static const u8 sU_S1_FOF_125_Choice1[] = _("21%");
+static const u8 sU_S1_FOF_125_Choice2[] = _("35%");
+static const u8 sU_S1_FOF_125_Choice3[] = _("50%");
+static const u8 sU_S1_FOF_125_Explain[] = _("Public cost = 15 + 27 + 28 = 70. CHT share\n= 15 / 70 = 21%. 35% is the share of\nCanada Health Act benefits only: 15 / 42.");
+static const struct QuizQuestion sU_S1_FOF_125 = {
+    .prompt = sU_S1_FOF_125_Prompt,
+    .choices = { sU_S1_FOF_125_Choice0, sU_S1_FOF_125_Choice1, sU_S1_FOF_125_Choice2, sU_S1_FOF_125_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 17,
+    .explanation = sU_S1_FOF_125_Explain,
+};
+
+static const u8 sU_S1_FOF_126_Prompt[] = _("Nominal GDP growth has averaged 2.2% over\nthree years. Next year the Canada Health\nTransfer grows by:");
+static const u8 sU_S1_FOF_126_Choice0[] = _("2.2%");
+static const u8 sU_S1_FOF_126_Choice1[] = _("3%");
+static const u8 sU_S1_FOF_126_Choice2[] = _("6%");
+static const u8 sU_S1_FOF_126_Choice3[] = _("0%");
+static const u8 sU_S1_FOF_126_Explain[] = _("Growth is the 3-year average of nominal GDP\ngrowth with a 3% floor, so the floor\napplies. 6% was the escalator up to\n2016-17. Exam answer: CHT growth = max(3%,\n3-year average nominal GDP growth) = 3%.");
+static const struct QuizQuestion sU_S1_FOF_126 = {
+    .prompt = sU_S1_FOF_126_Prompt,
+    .choices = { sU_S1_FOF_126_Choice0, sU_S1_FOF_126_Choice1, sU_S1_FOF_126_Choice2, sU_S1_FOF_126_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 17,
+    .explanation = sU_S1_FOF_126_Explain,
+};
+
+static const u8 sU_S1_FOF_127_Prompt[] = _("Aging and population add 1.9% a year. Real\ncost adds 1.6% (base) or 3.2% (historical).\nTotal real growth, each case?");
+static const u8 sU_S1_FOF_127_Choice0[] = _("3.5% and 5.1%");
+static const u8 sU_S1_FOF_127_Choice1[] = _("1.6% and 3.2%");
+static const u8 sU_S1_FOF_127_Choice2[] = _("0.3% and 1.3%");
+static const u8 sU_S1_FOF_127_Choice3[] = _("3.5% and 4.2%");
+static const u8 sU_S1_FOF_127_Explain[] = _("Base 1.9 + 1.6 = 3.5%. Historical cost\ntrend 1.9 + 3.2 = 5.1%. 4.2% is the past,\nwhen aging added only 1.0%.");
+static const struct QuizQuestion sU_S1_FOF_127 = {
+    .prompt = sU_S1_FOF_127_Prompt,
+    .choices = { sU_S1_FOF_127_Choice0, sU_S1_FOF_127_Choice1, sU_S1_FOF_127_Choice2, sU_S1_FOF_127_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 18,
+    .explanation = sU_S1_FOF_127_Explain,
+};
+
+static const u8 sU_S1_FOF_128_Prompt[] = _("Which is one of Getzen's four reasons the US\nspends more than Canada?");
+static const u8 sU_S1_FOF_128_Choice0[] = _("An older population");
+static const u8 sU_S1_FOF_128_Choice1[] = _("More hospital beds per person");
+static const u8 sU_S1_FOF_128_Choice2[] = _("Higher admin cost from many insurance plans");
+static const u8 sU_S1_FOF_128_Choice3[] = _("Longer hospital stays");
+static const u8 sU_S1_FOF_128_Explain[] = _("The four: heavy use of the latest\ntechnology, higher pay for doctors and\nstaff, admin cost of multiple plans, no\ncentral cost control. Exam answer: US\nspends more: latest technology, higher pay,\nadministrative cost of many plans, no\ncentralized cost control.");
+static const struct QuizQuestion sU_S1_FOF_128 = {
+    .prompt = sU_S1_FOF_128_Prompt,
+    .choices = { sU_S1_FOF_128_Choice0, sU_S1_FOF_128_Choice1, sU_S1_FOF_128_Choice2, sU_S1_FOF_128_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 18,
+    .explanation = sU_S1_FOF_128_Explain,
+};
+
+static const u8 sU_S1_FOF_129_Prompt[] = _("Canada controls cost on the supply side. The\nUS leans on the demand side. Supply-side\ncontrol means:");
+static const u8 sU_S1_FOF_129_Choice0[] = _("Higher deductibles and copays");
+static const u8 sU_S1_FOF_129_Choice1[] = _("Limits on budgets, equipment, facilities and\npay");
+static const u8 sU_S1_FOF_129_Choice2[] = _("Tax credits for premiums");
+static const u8 sU_S1_FOF_129_Choice3[] = _("Price lists posted for patients");
+static const u8 sU_S1_FOF_129_Explain[] = _("Canada constrains the provider system\nitself. Demand-side tools work poorly when\npatients are shielded from the cost. Exam\nanswer: Supply-side: constrain salaries,\nequipment, facilities, procedures.\nDemand-side: patient cost sharing.");
+static const struct QuizQuestion sU_S1_FOF_129 = {
+    .prompt = sU_S1_FOF_129_Prompt,
+    .choices = { sU_S1_FOF_129_Choice0, sU_S1_FOF_129_Choice1, sU_S1_FOF_129_Choice2, sU_S1_FOF_129_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 18,
+    .explanation = sU_S1_FOF_129_Explain,
+};
+
+static const u8 sU_S1_FOF_201_Prompt[] = _("A hospital's cost-to-charge ratio is 25%. It\ncollects 30% of charges. Operating margin?");
+static const u8 sU_S1_FOF_201_Choice0[] = _("5%");
+static const u8 sU_S1_FOF_201_Choice1[] = _("16.7%");
+static const u8 sU_S1_FOF_201_Choice2[] = _("20%");
+static const u8 sU_S1_FOF_201_Choice3[] = _("83.3%");
+static const u8 sU_S1_FOF_201_Explain[] = _("Margin = 1 - cost ratio / payment ratio = 1\n- 25 / 30 = 16.7%. A hospital at 50% and\n60% has the same margin.");
+static const struct QuizQuestion sU_S1_FOF_201 = {
+    .prompt = sU_S1_FOF_201_Prompt,
+    .choices = { sU_S1_FOF_201_Choice0, sU_S1_FOF_201_Choice1, sU_S1_FOF_201_Choice2, sU_S1_FOF_201_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_201_Explain,
+};
+
+static const u8 sU_S1_FOF_202_Prompt[] = _("An analyst uses a department RCCAC to state\nthe true cost of one service. Best critique?");
+static const u8 sU_S1_FOF_202_Choice0[] = _("Fine: the RCCAC is audited cost");
+static const u8 sU_S1_FOF_202_Choice1[] = _("Circular: it scales arbitrary list charges\nand blends many services");
+static const u8 sU_S1_FOF_202_Choice2[] = _("Wrong: the RCCAC only works for Medicaid");
+static const u8 sU_S1_FOF_202_Choice3[] = _("Wrong: it ignores labor");
+static const u8 sU_S1_FOF_202_Explain[] = _("Estimated cost = ratio x the item's list\ncharge, so it inherits whatever the\nchargemaster says. No source gives the true\ncost of one service. Exam answer: RCCAC\ncost finding is circular: the estimate\ndepends on arbitrary charges and a\ndepartment-wide average.");
+static const struct QuizQuestion sU_S1_FOF_202 = {
+    .prompt = sU_S1_FOF_202_Prompt,
+    .choices = { sU_S1_FOF_202_Choice0, sU_S1_FOF_202_Choice1, sU_S1_FOF_202_Choice2, sU_S1_FOF_202_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 13,
+    .explanation = sU_S1_FOF_202_Explain,
+};
+
+static const u8 sU_S1_FOF_203_Prompt[] = _("A state wants to end physician licensure to\ncut prices. Most likely result per Getzen?");
+static const u8 sU_S1_FOF_203_Choice0[] = _("Nothing: supply is already flexible");
+static const u8 sU_S1_FOF_203_Choice1[] = _("Supply responds and rents fall, but the\nquality bond weakens");
+static const u8 sU_S1_FOF_203_Choice2[] = _("Incomes rise as demand jumps");
+static const u8 sU_S1_FOF_203_Choice3[] = _("Quality rises as entry opens");
+static const u8 sU_S1_FOF_203_Explain[] = _("Licensure is an exchange: the public gets\nquality from selection, training and peer\nsanctions; the profession gets rents. Ending\nit removes both. Exam answer: Licensure\ntrades restricted supply (rents) for\nquality; removing it lowers rents and\nweakens the quality bond.");
+static const struct QuizQuestion sU_S1_FOF_203 = {
+    .prompt = sU_S1_FOF_203_Prompt,
+    .choices = { sU_S1_FOF_203_Choice0, sU_S1_FOF_203_Choice1, sU_S1_FOF_203_Choice2, sU_S1_FOF_203_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 11,
+    .explanation = sU_S1_FOF_203_Explain,
+};
+
+static const u8 sU_S1_FOF_204_Prompt[] = _("A planner says: double medical school\nplaces and the doctor shortage is gone in\ntwo years. Best critique?");
+static const u8 sU_S1_FOF_204_Choice0[] = _("Right: supply doubles at once");
+static const u8 sU_S1_FOF_204_Choice1[] = _("Too slow: about 3% a year, after an 8-year\ntraining lag");
+static const u8 sU_S1_FOF_204_Choice2[] = _("Wrong: licensure bans new schools");
+static const u8 sU_S1_FOF_204_Choice3[] = _("Right, if tuition is free");
+static const u8 sU_S1_FOF_204_Explain[] = _("Graduates are a small flow into a large\nstock. Faster levers are international\ngraduates and non-physician providers. Exam\nanswer: Stock and flow: doubling graduates\nadds 3% a year after the training lag; use\nIMGs and APRNs or PAs sooner.");
+static const struct QuizQuestion sU_S1_FOF_204 = {
+    .prompt = sU_S1_FOF_204_Prompt,
+    .choices = { sU_S1_FOF_204_Choice0, sU_S1_FOF_204_Choice1, sU_S1_FOF_204_Choice2, sU_S1_FOF_204_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 12,
+    .explanation = sU_S1_FOF_204_Explain,
+};
+
+static const u8 sU_S1_FOF_205_Prompt[] = _("New technology makes a heart procedure\ncheaper and much more effective. Total\nspending on it will most likely:");
+static const u8 sU_S1_FOF_205_Choice0[] = _("Fall in line with the unit cost");
+static const u8 sU_S1_FOF_205_Choice1[] = _("Rise, as better value draws many more\npatients");
+static const u8 sU_S1_FOF_205_Choice2[] = _("Stay flat");
+static const u8 sU_S1_FOF_205_Choice3[] = _("Fall, as competitors exit");
+static const u8 sU_S1_FOF_205_Explain[] = _("In 1980 a 25,000 surgery bought 2 points of\nsurvival, so few chose it. By 2020 a 15,000\nsurgery halved mortality, so most did. Exam\nanswer: Improved efficiency can raise total\nspending: cheaper, better quality induces\nmore use.");
+static const struct QuizQuestion sU_S1_FOF_205 = {
+    .prompt = sU_S1_FOF_205_Prompt,
+    .choices = { sU_S1_FOF_205_Choice0, sU_S1_FOF_205_Choice1, sU_S1_FOF_205_Choice2, sU_S1_FOF_205_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 14,
+    .explanation = sU_S1_FOF_205_Explain,
+};
+
+static const u8 sU_S1_FOF_206_Prompt[] = _("GDP falls sharply this year. What happens to\nhealth spending this year?");
+static const u8 sU_S1_FOF_206_Choice0[] = _("It falls by the same percent");
+static const u8 sU_S1_FOF_206_Choice1[] = _("Little changes now; it adjusts over the next\n1 to 5 years");
+static const u8 sU_S1_FOF_206_Choice2[] = _("It falls faster than GDP");
+static const u8 sU_S1_FOF_206_Choice3[] = _("It rises to offset the recession");
+static const u8 sU_S1_FOF_206_Explain[] = _("Budgets and commitments are set ahead, and\nMedicare and Medicaid keep paying. So the\nhealth share of GDP rises in a downturn.\nExam answer: Health spending tracks GDP\ngrowth averaged over the prior 3 to 5 years,\nnot the same year.");
+static const struct QuizQuestion sU_S1_FOF_206 = {
+    .prompt = sU_S1_FOF_206_Prompt,
+    .choices = { sU_S1_FOF_206_Choice0, sU_S1_FOF_206_Choice1, sU_S1_FOF_206_Choice2, sU_S1_FOF_206_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 15,
+    .explanation = sU_S1_FOF_206_Explain,
+};
+
+static const u8 sU_S1_FOF_207_Prompt[] = _("Budget grows 5% a year for expected\ninflation: 100,000, 105,000, 110,250. Year 3\ninflation is 12%. Real year 3 budget?");
+static const u8 sU_S1_FOF_207_Choice0[] = _("93,750");
+static const u8 sU_S1_FOF_207_Choice1[] = _("98,438");
+static const u8 sU_S1_FOF_207_Choice2[] = _("100,000");
+static const u8 sU_S1_FOF_207_Choice3[] = _("110,250");
+static const u8 sU_S1_FOF_207_Explain[] = _("110,250 / (1.05 x 1.12) = 93,750. Real\nspending drops until budgets catch up, about\nthree years later.");
+static const struct QuizQuestion sU_S1_FOF_207 = {
+    .prompt = sU_S1_FOF_207_Prompt,
+    .choices = { sU_S1_FOF_207_Choice0, sU_S1_FOF_207_Choice1, sU_S1_FOF_207_Choice2, sU_S1_FOF_207_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 15,
+    .explanation = sU_S1_FOF_207_Explain,
+};
+
+static const u8 sU_S1_FOF_208_Prompt[] = _("CHT cash is 28.4B on 135.0B of provincial\nhealth spending in 2012, and 45.0B on 315.2B\nin 2037. Federal share?");
+static const u8 sU_S1_FOF_208_Choice0[] = _("21.0% falling to 14.3%");
+static const u8 sU_S1_FOF_208_Choice1[] = _("21.0% rising to 22.9%");
+static const u8 sU_S1_FOF_208_Choice2[] = _("14.3% rising to 21.0%");
+static const u8 sU_S1_FOF_208_Choice3[] = _("4.8% falling to 2.3%");
+static const u8 sU_S1_FOF_208_Explain[] = _("28.4 / 135.0 = 21.0% and 45.0 / 315.2 =\n14.3%. Under the old formula it would have\nbeen 72.2 / 315.2 = 22.9%.");
+static const struct QuizQuestion sU_S1_FOF_208 = {
+    .prompt = sU_S1_FOF_208_Prompt,
+    .choices = { sU_S1_FOF_208_Choice0, sU_S1_FOF_208_Choice1, sU_S1_FOF_208_Choice2, sU_S1_FOF_208_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 17,
+    .explanation = sU_S1_FOF_208_Explain,
+};
+
+static const u8 sU_S1_FOF_209_Prompt[] = _("A minister says: the base scenario proves\nCanadian health care is sustainable. Best\ncritique?");
+static const u8 sU_S1_FOF_209_Choice0[] = _("Correct: spending stays flat in the base\ncase");
+static const u8 sU_S1_FOF_209_Choice1[] = _("The base case already assumes new cost\nlimits, and still takes 65% of revenue");
+static const u8 sU_S1_FOF_209_Choice2[] = _("Wrong: the base case ignores aging");
+static const u8 sU_S1_FOF_209_Choice3[] = _("Wrong: the base case is the historical trend");
+static const u8 sU_S1_FOF_209_Explain[] = _("Base assumes unnamed policies cut real cost\ngrowth to 1.6%. Even so health takes about\n65% of provincial revenue by 2037 and crowds\nout other programs. Exam answer: Not\nsustainable without intervention: even the\nbase scenario reaches 65% of revenues and\n12.7% of GDP.");
+static const struct QuizQuestion sU_S1_FOF_209 = {
+    .prompt = sU_S1_FOF_209_Prompt,
+    .choices = { sU_S1_FOF_209_Choice0, sU_S1_FOF_209_Choice1, sU_S1_FOF_209_Choice2, sU_S1_FOF_209_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 18,
+    .explanation = sU_S1_FOF_209_Explain,
+};
+
+static const u8 sU_S1_FOF_210_Prompt[] = _("Canada needs 46% more physician capacity by\n2037. Most workable recommendation?");
+static const u8 sU_S1_FOF_210_Choice0[] = _("Only add medical school places");
+static const u8 sU_S1_FOF_210_Choice1[] = _("Add international graduates and non-MD\nproviders now, and more graduates for later");
+static const u8 sU_S1_FOF_210_Choice2[] = _("Ban physician retirement");
+static const u8 sU_S1_FOF_210_Choice3[] = _("Cut the fee schedule");
+static const u8 sU_S1_FOF_210_Explain[] = _("Doubling graduates adds only 3% in year one.\nInternational graduates and non-physician\nproviders act sooner. Exam answer: Options:\nmore graduates (slow), more international\nmedical graduates, more non-MD providers.");
+static const struct QuizQuestion sU_S1_FOF_210 = {
+    .prompt = sU_S1_FOF_210_Prompt,
+    .choices = { sU_S1_FOF_210_Choice0, sU_S1_FOF_210_Choice1, sU_S1_FOF_210_Choice2, sU_S1_FOF_210_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 18,
+    .explanation = sU_S1_FOF_210_Explain,
+};
+
+static const u8 sU_S1_FOF_211_Prompt[] = _("Covered care is free to Canadian patients.\nOntario vitamin D testing grew from 1.7M to\n66M in six years. What control worked?");
+static const u8 sU_S1_FOF_211_Choice0[] = _("A patient copay");
+static const u8 sU_S1_FOF_211_Choice1[] = _("Limiting payment to certain diagnoses");
+static const u8 sU_S1_FOF_211_Choice2[] = _("A premium surcharge");
+static const u8 sU_S1_FOF_211_Choice3[] = _("Private duplicate insurance");
+static const u8 sU_S1_FOF_211_Explain[] = _("With no patient cost sharing allowed, demand\ncan only be curbed on the payment side:\nrestrict what gets reimbursed. Exam answer:\nWhere care is free, utilization is controlled\nby limiting reimbursement.");
+static const struct QuizQuestion sU_S1_FOF_211 = {
+    .prompt = sU_S1_FOF_211_Prompt,
+    .choices = { sU_S1_FOF_211_Choice0, sU_S1_FOF_211_Choice1, sU_S1_FOF_211_Choice2, sU_S1_FOF_211_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 16,
+    .explanation = sU_S1_FOF_211_Explain,
+};
+
 static const struct QuizQuestion *const sPool_S1_wild[] = {
     &sU_S1_RES_001,
     &sU_S1_RES_011,
@@ -1052,10 +1910,71 @@ static const struct QuizQuestion *const sPool_S1_gym[] = {
     &sU_S1_GYM_104,
     &sU_S1_GYM_105,
     &sU_S1_GYM_106,
+    &sU_S1_FOF_201,
+    &sU_S1_FOF_202,
+    &sU_S1_FOF_203,
+    &sU_S1_FOF_204,
+    &sU_S1_FOF_205,
+    &sU_S1_FOF_206,
+    &sU_S1_FOF_207,
+    &sU_S1_FOF_208,
+    &sU_S1_FOF_209,
+    &sU_S1_FOF_210,
+    &sU_S1_FOF_211,
 };
 
-const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_SECTIONS + 1][QUIZ_201U_TIER_COUNT] = {
-    [1] = { { sPool_S1_wild, 21 }, { sPool_S1_trainer, 28 }, { sPool_S1_gym, 6 } },
+static const struct QuizQuestion *const sPool_S9_wild[] = {
+    &sU_S1_FOF_001,
+    &sU_S1_FOF_002,
+    &sU_S1_FOF_003,
+    &sU_S1_FOF_004,
+    &sU_S1_FOF_005,
+    &sU_S1_FOF_006,
+    &sU_S1_FOF_007,
+    &sU_S1_FOF_008,
+    &sU_S1_FOF_009,
+    &sU_S1_FOF_010,
+    &sU_S1_FOF_011,
+    &sU_S1_FOF_012,
+    &sU_S1_FOF_013,
+    &sU_S1_FOF_014,
+    &sU_S1_FOF_015,
+};
+
+static const struct QuizQuestion *const sPool_S9_trainer[] = {
+    &sU_S1_FOF_101,
+    &sU_S1_FOF_102,
+    &sU_S1_FOF_103,
+    &sU_S1_FOF_104,
+    &sU_S1_FOF_105,
+    &sU_S1_FOF_106,
+    &sU_S1_FOF_107,
+    &sU_S1_FOF_108,
+    &sU_S1_FOF_109,
+    &sU_S1_FOF_110,
+    &sU_S1_FOF_111,
+    &sU_S1_FOF_112,
+    &sU_S1_FOF_113,
+    &sU_S1_FOF_114,
+    &sU_S1_FOF_115,
+    &sU_S1_FOF_116,
+    &sU_S1_FOF_117,
+    &sU_S1_FOF_118,
+    &sU_S1_FOF_119,
+    &sU_S1_FOF_120,
+    &sU_S1_FOF_121,
+    &sU_S1_FOF_122,
+    &sU_S1_FOF_123,
+    &sU_S1_FOF_124,
+    &sU_S1_FOF_125,
+    &sU_S1_FOF_126,
+    &sU_S1_FOF_127,
+    &sU_S1_FOF_128,
+    &sU_S1_FOF_129,
+};
+
+const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT] = {
+    [1] = { { sPool_S1_wild, 21 }, { sPool_S1_trainer, 28 }, { sPool_S1_gym, 17 } },
     [2] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [3] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [4] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
@@ -1063,6 +1982,7 @@ const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_SECTIONS + 1][QUIZ_201U_T
     [6] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [7] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [8] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
+    [9] = { { sPool_S9_wild, 15 }, { sPool_S9_trainer, 29 }, { NULL, 0 } },
 };
 
 static const struct QuizQuestion *const sScenario_S1_0[] = {  // S1.GYM.A
@@ -1152,6 +2072,33 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_PIKACHU[] = {
 };
 static const struct QuizBank sBank_SPECIES_PIKACHU = { sBankQuestions_SPECIES_PIKACHU, 4 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_JIGGLYPUFF[] = {
+    &sU_S1_FOF_001,
+    &sU_S1_FOF_002,
+    &sU_S1_FOF_003,
+    &sU_S1_FOF_004,
+    &sU_S1_FOF_005,
+};
+static const struct QuizBank sBank_SPECIES_JIGGLYPUFF = { sBankQuestions_SPECIES_JIGGLYPUFF, 5 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SANDSHREW[] = {
+    &sU_S1_FOF_006,
+    &sU_S1_FOF_007,
+    &sU_S1_FOF_008,
+    &sU_S1_FOF_009,
+    &sU_S1_FOF_010,
+};
+static const struct QuizBank sBank_SPECIES_SANDSHREW = { sBankQuestions_SPECIES_SANDSHREW, 5 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_BULBASAUR[] = {
+    &sU_S1_FOF_011,
+    &sU_S1_FOF_012,
+    &sU_S1_FOF_013,
+    &sU_S1_FOF_014,
+    &sU_S1_FOF_015,
+};
+static const struct QuizBank sBank_SPECIES_BULBASAUR = { sBankQuestions_SPECIES_BULBASAUR, 5 };
+
 const struct QuizBank *Quiz201U_GetBank(u16 species)
 {
     switch (species)
@@ -1172,7 +2119,24 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_KAKUNA;
     case SPECIES_PIKACHU:
         return &sBank_SPECIES_PIKACHU;
+    case SPECIES_JIGGLYPUFF:
+        return &sBank_SPECIES_JIGGLYPUFF;
+    case SPECIES_SANDSHREW:
+        return &sBank_SPECIES_SANDSHREW;
+    case SPECIES_BULBASAUR:
+        return &sBank_SPECIES_BULBASAUR;
     default:
         return NULL;
+    }
+}
+
+u8 Quiz201U_GetAreaForMap(u16 mapId)
+{
+    switch (mapId)
+    {
+    case (MAP_GROUP(MAP_ROUTE3) << 8) | MAP_NUM(MAP_ROUTE3):
+        return 9;  // FOF
+    default:
+        return 0;
     }
 }

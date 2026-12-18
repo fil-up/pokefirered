@@ -117,6 +117,7 @@ Text is wrapped by real pixel width using the small font's width table in `src/t
 - `blocks`: the GRADES categories (one per topic block).
 - `topics`: the lessons. A topic's id in the save is its position in this list, so **only add topics at the end**. If one has to move or go, raise `version` (1-255): that clears every player's saved record once.
 - `sections`: wild species and bank size per section.
+- `areas`: a few maps inside a section that carry one topic block of their own. A block with `"area": "FOF"` is asked on that area's `maps` (trainers) and by that area's `wild_species`, and nowhere else in the section. Its gym-tier rows still go to the section's gym. Example: Flow of Funds is a Section 1 block that lives on Route 3 (trainers plus Jigglypuff, Sandshrew and Bulbasaur), with its gym-tier questions in the Pewter Gym pool. In the game an area is a pool numbered after the eight sections (`Quiz201U_GetAreaForMap()`).
 
 The save has room for 96 topics (`QUIZ_STATS_MAX_TOPICS` in `include/global.h`); the generator stops if the config has more.
 

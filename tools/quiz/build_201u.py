@@ -117,6 +117,15 @@ def load(csv_path, config_path):
     for b in blocks:
         if len(b['name']) > MAX_NAME_CHARS:
             fail(f'block {b["id"]}: name longer than {MAX_NAME_CHARS} characters')
+    areas = config.get('areas', {})
+    for k, (area_id, area) in enumerate(areas.items()):
+        area['index'] = NUM_SECTIONS + 1 + k
+    topic_area = {}
+    for t in topics:
+        area_id = blocks[block_index[t['block']]].get('area')
+        if area_id is not None and area_id not in areas:
+            fail(f'block {t["block"]}: unknown area {area_id}')
+        topic_area[t['id']] = area_id
 
     questions = []
     seen = set()
@@ -167,8 +176,12 @@ def load(csv_path, config_path):
             for label, choice in zip('ABCD', choices):
                 check_text(qid, label, choice, MAX_ANSWER_CHARS)
             check_text(qid, 'Explanation', explanation, 1000)
+            # Wild and trainer questions of an area block live in the area's own
+            # pool. Gym-tier questions always belong to the section's gym.
+            area_id = topic_area[lesson]
+            pool = areas[area_id]['index'] if area_id and tier != 'gym' else section
             questions.append({
-                'id': qid, 'section': section, 'tier': tier, 'level': LEVELS[level],
+                'id': qid, 'section': section, 'pool': pool, 'tier': tier, 'level': LEVELS[level],
                 'topic': topic_index[lesson], 'scenario': scenario, 'prompt': prompt,
                 'choices': choices, 'correct': 'ABCD'.index(correct), 'explanation': explanation,
             })
@@ -179,14 +192,17 @@ def species_banks(config, questions):
     """Spread each section's wild questions over its wild species, in order,
     so early species carry early lessons. Banks overlap when questions are few."""
     banks = OrderedDict()
-    for section_key, info in sorted(config.get('sections', {}).items()):
-        section = int(section_key)
-        wild = [q for q in questions if q['section'] == section and q['tier'] == 'wild']
+    owners = [(int(key), info) for key, info in sorted(config.get('sections', {}).items())]
+    owners += [(info['index'], info) for info in config.get('areas', {}).values()]
+    for pool, info in owners:
+        wild = [q for q in questions if q['pool'] == pool and q['tier'] == 'wild']
         species = info.get('wild_species', [])
         size = min(info.get('bank_size', 4), len(wild))
         if not wild or not species:
             continue
         for k, name in enumerate(species):
+            if name in banks:
+                fail(f'{name} is a wild species of two sections or areas')
             start = k * len(wild) // len(species)
             banks[name] = [wild[(start + j) % len(wild)] for j in range(size)]
     return banks
@@ -217,6 +233,9 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         'extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];',
         '',
         f'#define QUIZ_201U_NUM_SECTIONS {NUM_SECTIONS}',
+        '// Pools 1-8 are the gym sections. Higher numbers are areas: a few maps',
+        '// inside a section whose trainers and wild species carry one topic block.',
+        f'#define QUIZ_201U_NUM_POOLS {NUM_SECTIONS + len(config.get("areas", {}))}',
         '',
         'enum Quiz201UTier',
         '{',
@@ -245,12 +264,16 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         '    u8 count;',
         '};',
         '',
-        '// Indexed by section 1-8 (0 is empty)',
-        'extern const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_SECTIONS + 1][QUIZ_201U_TIER_COUNT];',
+        '// Indexed by pool: section 1-8, then areas (0 is empty)',
+        'extern const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT];',
         'extern const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1];',
         '',
         '// 201-U bank for a wild species, or NULL when its section has no 201-U content yet',
         'const struct QuizBank *Quiz201U_GetBank(u16 species);',
+        '',
+        '// Area pool (above QUIZ_201U_NUM_SECTIONS) for a map, or 0 when the map',
+        '// just uses its section. mapId is (mapGroup << 8) | mapNum.',
+        'u8 Quiz201U_GetAreaForMap(u16 mapId);',
         '',
         '#endif // GUARD_QUIZ_QUESTIONS_201U_GEN_H',
         '',
@@ -262,6 +285,7 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         '#include "global.h"',
         '#include "quiz/questions_201u_gen.h"',
         '#include "constants/species.h"',
+        '#include "constants/maps.h"',
         '',
         '// Category and topic names',
     ]
@@ -300,10 +324,11 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
 
     # Section pools by tier
     pool_names = {}
-    for section in range(1, NUM_SECTIONS + 1):
+    num_pools = NUM_SECTIONS + len(config.get('areas', {}))
+    for section in range(1, num_pools + 1):
         for tier in TIERS:
             members = [q for q in questions
-                       if q['section'] == section and q['tier'] == tier and not q['scenario']]
+                       if q['pool'] == section and q['tier'] == tier and not q['scenario']]
             if not members:
                 continue
             name = f'sPool_S{section}_{tier}'
@@ -311,8 +336,8 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
             c.append(f'static const struct QuizQuestion *const {name}[] = {{')
             c += [f'    &sU_{sanitize_id(q["id"])},' for q in members]
             c += ['};', '']
-    c.append('const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_SECTIONS + 1][QUIZ_201U_TIER_COUNT] = {')
-    for section in range(1, NUM_SECTIONS + 1):
+    c.append('const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT] = {')
+    for section in range(1, num_pools + 1):
         entries = []
         for tier in TIERS:
             if (section, tier) in pool_names:
@@ -351,6 +376,16 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
         c += [f'    case {species}:', f'        return &sBank_{species};']
     c += ['    default:', '        return NULL;', '    }', '}', '']
 
+    # Area maps
+    c += ['u8 Quiz201U_GetAreaForMap(u16 mapId)', '{', '    switch (mapId)', '    {']
+    for area_id, area in config.get('areas', {}).items():
+        if area['index'] > 255 or not area.get('maps'):
+            fail(f'area {area_id}: needs a "maps" list')
+        for map_name in area['maps']:
+            c.append(f'    case (MAP_GROUP({map_name}) << 8) | MAP_NUM({map_name}):')
+        c.append(f'        return {area["index"]};  // {area_id}')
+    c += ['    default:', '        return 0;', '    }', '}', '']
+
     (out_dir / 'include' / 'quiz' / 'questions_201u_gen.h').write_text('\n'.join(h), encoding='utf-8')
     (out_dir / 'src' / 'quiz' / 'questions_201u_gen.c').write_text('\n'.join(c), encoding='utf-8')
 
@@ -358,9 +393,10 @@ def generate(config, blocks, topics, block_index, questions, out_dir):
           f'{len(banks)} species banks, {sum(len(s) for s in scenario_sets.values())} scenarios')
     by = defaultdict(int)
     for q in questions:
-        by[(q['section'], 'scenario' if q['scenario'] else q['tier'])] += 1
+        by[(q['pool'], 'scenario' if q['scenario'] else q['tier'])] += 1
     for key in sorted(by):
-        print(f'  section {key[0]} {key[1]}: {by[key]}')
+        kind = 'section' if key[0] <= NUM_SECTIONS else 'area pool'
+        print(f'  {kind} {key[0]} {key[1]}: {by[key]}')
 
 
 def main():

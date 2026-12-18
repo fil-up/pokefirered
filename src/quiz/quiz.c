@@ -98,7 +98,7 @@ struct QuizState
     u8 wrongStreak;           // Wrong answers in a row in trainer multi-question mode
     u8 progressHalves;        // Trainer battles: damage dealt to the current foe, in half questions
     u8 lastHitFlags;          // QUIZ_HIT_* for the last right answer
-    u8 poolSection;           // Section (1-8) whose GH 201-U pool this battle draws from, 0 = old banks
+    u8 poolSection;           // GH 201-U pool this battle draws from (section 1-8 or an area), 0 = old banks
     u8 scenarioPart;          // Gym leader scenario: the part being asked (0 = part a)
     const struct Quiz201UScenario *scenario;  // Gym leader scenario for the current Pokemon, or NULL
 };
@@ -304,11 +304,15 @@ static u8 Quiz_GetTrainerQuestionSource(enum QuizTrainerTier trainerTier)
 
 extern u8 Quiz_GetSectionForMap(u16 mapId);  // section_config.c
 
-// Section (1-8) for this map when it has GH 201-U questions, else 0
+// Pool for this map's trainers when it has GH 201-U questions, else 0.
+// An area (a few maps that carry one topic block) wins over the map's section.
 static u8 Quiz_Get201USection(u16 mapId)
 {
-    u8 section = Quiz_GetSectionForMap(mapId);
+    u8 section = Quiz201U_GetAreaForMap(mapId);
 
+    if (section != 0 && gQuiz201UPools[section][QUIZ_201U_TIER_TRAINER].count != 0)
+        return section;
+    section = Quiz_GetSectionForMap(mapId);
     if (section == 0 || section > QUIZ_201U_NUM_SECTIONS)
         return 0;
     if (gQuiz201UPools[section][QUIZ_201U_TIER_TRAINER].count == 0)
@@ -928,7 +932,7 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
                 Quiz_Start201UPool(section, trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER
                                          || trainerTier == QUIZ_TRAINER_TIER_GYM_TRAINER);
 
-                if (trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER)
+                if (trainerTier == QUIZ_TRAINER_TIER_GYM_LEADER && section <= QUIZ_201U_NUM_SECTIONS)
                 {
                     const struct Quiz201UScenarioSet *set = &gQuiz201UScenarios[section];
 
