@@ -2,7 +2,19 @@ FuchsiaCity_SafariZone_Office_MapScripts::
 	.byte 0
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker1::
-	msgbox FuchsiaCity_SafariZone_Office_Text_NicknamedWardenSlowpoke, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox FuchsiaCity_SafariZone_Office_Text_Worker1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MA_BID_DATA_QUALITY
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_SafariZone_Office_EventScript_Worker1_Done
+	goto_if_set FLAG_LESSON_REWARD_MA_BID_DATA_QUALITY, FuchsiaCity_SafariZone_Office_EventScript_Worker1_Done
+	msgbox FuchsiaCity_SafariZone_Office_Text_Worker1Reward
+	giveitem ITEM_FULL_HEAL
+	setflag FLAG_LESSON_REWARD_MA_BID_DATA_QUALITY
+FuchsiaCity_SafariZone_Office_EventScript_Worker1_Done::
+	release
 	end
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker2::

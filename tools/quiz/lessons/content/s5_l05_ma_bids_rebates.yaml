@@ -1,0 +1,100 @@
+# Lesson S5.L05: MA Bids and Rebates
+# Source: GI Ch. 9 pp.141-143. Syllabus LO 4a.
+id: S5_L05
+const: LESSON_MA_BIDS_REBATES
+name: MA Bids and Rebates
+section: 5
+lo: 4a
+source: GI Ch. 9 pp.141-143
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: MA Bids, Rebates
+    subtitle: GI Ch. 9  -  LO 4a
+    goals:
+      - {level: list, text: How MA pay evolved}
+      - {level: calc, text: Rebate}
+      - {level: calc, text: Member premium}
+      - {level: trap, text: Keeping the rebate}
+
+  - level: list
+    type: list
+    heading: How MA pay evolved
+    items:
+      - name: TEFRA 1982
+        note: 95% of county FFS
+      - name: BBA 1997
+        note: cuts, plan exits
+      - name: MMA 2003
+        note: bids vs benchmarks
+      - name: ACA 2010
+        note: FFS-based, stars
+    footer: "Medicare+Choice became *Medicare Advantage*."
+
+  - level: calc
+    type: calc
+    heading: Bid below benchmark
+    table:
+      cols: [Plan, PMPM]
+      widths: [3, 1]
+      rows:
+        - [Benchmark, "1,000"]
+        - [A/B bid, "900"]
+        - [Rebate share, "65%"]
+    steps:
+      - "65% x (1,000 - 900)"
+    result: "Rebate = *65 PMPM*"
+
+  - level: calc
+    type: calc
+    heading: Bid above benchmark
+    table:
+      cols: [Plan, PMPM]
+      widths: [3, 1]
+      rows:
+        - [Benchmark, "1,000"]
+        - [A/B bid, "1,050"]
+    steps:
+      - "1,050 - 1,000"
+    result: "Member premium = *50*"
+
+  - level: describe
+    type: term
+    heading: Using the rebate
+    body: "Rebates must go to *members*: extra benefits, lower cost sharing, lower B or D premiums."
+    bullets:
+      - "Rebate share rises with star rating."
+      - "CMS keeps the rest of the gap."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We bid 100 under the benchmark, so we pocket the 65 rebate as profit."
+    flaw: "Rebates must fund *member value*, not margin."
+    fix: "Spend it on benefits, cost sharing or premium buy-downs."
+
+  - level: quiz
+    type: check
+    question: "Benchmark *1,100*, bid *1,000*, rebate share *50%*. Rebate PMPM?"
+    options:
+      - "0"
+      - "50"
+      - "100"
+      - "550"
+    answer: 2
+    right:
+      body: "50% x 100 = *50*."
+      exam_answer: "Rebate = rebate % x (benchmark - bid) = 50 PMPM."
+    wrong:
+      body: "Take the share of the gap: 50% x 100 = *50*."
+
+recap:
+  type: recap
+  heading: Recap - MA Bids
+  bullets:
+    - {level: list, text: "TEFRA 95%, BBA cuts, MMA bids, ACA stars."}
+    - {level: calc, text: "Rebate = share x (benchmark - bid)."}
+    - {level: calc, text: "Bid over benchmark: member pays excess."}
+    - {level: trap, text: "Rebates go to members."}

@@ -1,0 +1,100 @@
+# Lesson S5.L07: Part D Benefit Design
+# Source: GH201-403 pp.3-7; GI Ch. 9 pp.137-138. Syllabus LO 4a.
+id: S5_L07
+const: LESSON_PART_D_BENEFIT_DESIGN
+name: Part D Benefit Design
+section: 5
+lo: 4a
+source: GH201-403 pp.3-7
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Part D Design
+    subtitle: GH201-403  -  LO 4a
+    goals:
+      - {level: compare, text: 2024 vs 2025 design}
+      - {level: calc, text: Spend at the OOP cap}
+      - {level: list, text: Who pays in each phase}
+      - {level: trap, text: Old TrOOP rules in 2025}
+
+  - level: compare
+    type: compare
+    heading: Standard benefit
+    left:
+      title: Through 2024
+      points:
+        - "*Four* phases"
+        - "Gap, TrOOP"
+    right:
+      title: From 2025
+      points:
+        - "*Three* phases"
+        - "*2,000* OOP cap"
+    key: "the IRA removed the coverage gap."
+
+  - level: list
+    type: list
+    heading: 2025 brand drugs
+    items:
+      - name: Deductible
+        note: member 100%
+      - name: Initial
+        note: member 25%, mfr 10%
+      - name: Catastrophic
+        note: plan 60%, mfr 20%
+    footer: "Reinsurance: 20% brand, *40%* generic."
+
+  - level: calc
+    type: calc
+    heading: Spend at the cap
+    table:
+      cols: [2025, Amount]
+      widths: [3, 1]
+      rows:
+        - [Deductible, "555"]
+        - [Member coinsurance, "25%"]
+        - [OOP cap, "2,000"]
+    steps:
+      - "555 + (2,000 - 555) / 25%"
+    result: "Gross spend = *6,335*"
+
+  - level: describe
+    type: term
+    heading: TrOOP before 2025
+    body: "Brand gap spend counted *95%* (member 25% + maker 70%); generics only 25%."
+    bullets:
+      - "Brand users hit catastrophic sooner."
+      - "2025: only member payments count."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "In 2025 the manufacturer discount still counts toward the member's cap."
+    flaw: "From 2025 only *member* payments count toward 2,000."
+    fix: "Track member cost sharing alone to reach the cap."
+
+  - level: quiz
+    type: check
+    question: "2025: deductible *555*, then 25%. Member has *1,000* of spend. Member pays?"
+    options:
+      - "250.00"
+      - "555.00"
+      - "666.25"
+      - "1,000.00"
+    answer: 3
+    right:
+      body: "555 + 25% x 445 = *666.25*."
+      exam_answer: "Member = deductible + 25% x spend above deductible (until the 2,000 cap)."
+    wrong:
+      body: "Full deductible, then 25% of the rest: *666.25*."
+
+recap:
+  type: recap
+  heading: Recap - Part D Design
+  bullets:
+    - {level: compare, text: "2025: three phases, 2,000 cap."}
+    - {level: calc, text: "Cap spend = ded + (cap - ded) / 25%."}
+    - {level: list, text: "2025 catastrophic: plan 60%."}
+    - {level: trap, text: "Only member dollars reach the cap."}

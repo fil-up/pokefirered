@@ -51,7 +51,18 @@ Route12_EventScript_SnorlaxNoPokeFlute::
 	end
 
 Route12_EventScript_RouteSign::
-	msgbox Route12_Text_RouteSign, MSGBOX_SIGN
+	lockall
+	msgbox Route12_Text_RouteSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MEDICARE_BASICS
+	goto_if_eq VAR_RESULT, FALSE, Route12_EventScript_RouteSign_Done
+	goto_if_set FLAG_LESSON_REWARD_MEDICARE_BASICS, Route12_EventScript_RouteSign_Done
+	msgbox Route12_Text_RouteSignReward
+	giveitem ITEM_POTION
+	setflag FLAG_LESSON_REWARD_MEDICARE_BASICS
+Route12_EventScript_RouteSign_Done::
+	releaseall
 	end
 
 Route12_EventScript_FishingSign::

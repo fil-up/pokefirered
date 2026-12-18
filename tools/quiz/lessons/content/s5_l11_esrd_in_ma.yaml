@@ -1,0 +1,104 @@
+# Lesson S5.L11: ESRD in MA
+# Source: GH201-404 MA: Eight Critical Considerations as ESRD Eligibility Expands in 2021. Syllabus LO 4a.
+id: S5_L11
+const: LESSON_ESRD_IN_MA
+name: ESRD in MA
+section: 5
+lo: 4a
+source: GH201-404
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: ESRD in MA
+    subtitle: GH201-404  -  LO 4a
+    goals:
+      - {level: describe, text: What changed in 2021}
+      - {level: calc, text: Blended loss ratio}
+      - {level: list, text: The eight considerations}
+      - {level: trap, text: Rich design, no plan}
+
+  - level: describe
+    type: term
+    heading: The Cures Act
+    body: "From 2021, ESRD beneficiaries may join *MA*. ESRD is 1% of Medicare but *7%* of FFS cost."
+    bullets:
+      - "MA had 0.5% ESRD prevalence vs 1% overall."
+      - "Prevalence varies by state, 0.3% to 1.4%."
+
+  - level: calc
+    type: calc
+    heading: Blended loss ratio
+    table:
+      cols: [1% ESRD, PMPM]
+      widths: [3, 1]
+      rows:
+        - [ESRD revenue at 105%, "7,000"]
+        - [Others at 85%, "950"]
+    steps:
+      - "Rev 70 + 940.5 = 1,010.5"
+      - "Claims 73.5 + 799.4 = 872.9"
+    result: "Loss ratio = *86.4%*"
+
+  - level: list
+    type: list
+    heading: Eight considerations
+    items:
+      - name: Finance
+        note: projected ESRD LR
+      - name: Dialysis deals
+        note: two firms, 70%+
+      - name: Care, benefits
+        note: home dialysis, MOOP
+      - name: Drugs, sales
+        note: formulary, tracking
+      - name: Admin, risk deals
+        note: costs, carve-outs
+    footer: "Act *before* January 1, 2021."
+
+  - level: compare
+    type: compare
+    heading: Benefit design
+    left:
+      title: Draws ESRD
+      points:
+        - "*Low* MOOP"
+        - Low dialysis copays
+    right:
+      title: Option
+      points:
+        - "*ESRD SNP*"
+        - Avoid cross-subsidy
+    key: "rich designs attract the costliest members."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We'll keep our low MOOP and see who enrolls in 2021."
+    flaw: "Low MOOP draws ESRD members *without* a plan for cost."
+    fix: "Project ESRD cost, contract dialysis, manage care first."
+
+  - level: quiz
+    type: check
+    question: "Which is NOT one of the eight ESRD considerations?"
+    options:
+      - "Dialysis contract terms"
+      - "Formulary coverage"
+      - "Part A payroll tax"
+      - "Risk-taking providers"
+    answer: 3
+    right:
+      body: "Payroll tax is *Medicare financing*, not an MA plan decision."
+      exam_answer: "Eight: finances, dialysis contracts, care management, benefits, formulary, marketing, admin, risk deals."
+    wrong:
+      body: "The *payroll tax* is not a plan lever; the others are."
+
+recap:
+  type: recap
+  heading: Recap - ESRD
+  bullets:
+    - {level: describe, text: "2021: ESRD may join MA."}
+    - {level: calc, text: "Blend LR by member share."}
+    - {level: list, text: "Finance, contracts, care, benefits..."}
+    - {level: trap, text: "Plan before rich benefits draw ESRD."}

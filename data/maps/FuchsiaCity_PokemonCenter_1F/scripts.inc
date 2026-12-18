@@ -15,11 +15,35 @@ FuchsiaCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_Man::
-	msgbox FuchsiaCity_PokemonCenter_1F_Text_CantBecomeGoodTrainerWithOneMon, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox FuchsiaCity_PokemonCenter_1F_Text_ManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PART_D_BENEFIT_DESIGN
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_PokemonCenter_1F_EventScript_Man_Done
+	goto_if_set FLAG_LESSON_REWARD_PART_D_BENEFIT_DESIGN, FuchsiaCity_PokemonCenter_1F_EventScript_Man_Done
+	msgbox FuchsiaCity_PokemonCenter_1F_Text_ManReward
+	giveitem ITEM_PARALYZE_HEAL
+	setflag FLAG_LESSON_REWARD_PART_D_BENEFIT_DESIGN
+FuchsiaCity_PokemonCenter_1F_EventScript_Man_Done::
+	release
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF::
-	msgbox FuchsiaCity_PokemonCenter_1F_Text_PokemonLeagueWestOfViridian, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox FuchsiaCity_PokemonCenter_1F_Text_CooltrainerFLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PART_D_SUBSIDIES_EGWP
+	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF_Done
+	goto_if_set FLAG_LESSON_REWARD_PART_D_SUBSIDIES_EGWP, FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF_Done
+	msgbox FuchsiaCity_PokemonCenter_1F_Text_CooltrainerFReward
+	giveitem ITEM_AWAKENING
+	setflag FLAG_LESSON_REWARD_PART_D_SUBSIDIES_EGWP
+FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF_Done::
+	release
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_Youngster::

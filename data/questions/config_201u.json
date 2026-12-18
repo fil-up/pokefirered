@@ -7,7 +7,8 @@
     { "id": "RESCALC", "section": 2, "name": "2 Reserving calc" },
     { "id": "BEYOND", "section": 3, "name": "3 Beyond IBNR" },
     { "id": "FINSTMT", "section": 4, "name": "4 Financial statements" },
-    { "id": "RBCRE", "section": 4, "name": "4 RBC and reinsurance", "area": "RBC" }
+    { "id": "RBCRE", "section": 4, "name": "4 RBC and reinsurance", "area": "RBC" },
+    { "id": "MEDICARE", "section": 5, "name": "5 Medicare" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -67,7 +68,18 @@
     { "id": "S4.L18", "block": "RBCRE", "name": "Risk transfer, ERD" },
     { "id": "S4.L19", "block": "RBCRE", "name": "Structured reinsurance" },
     { "id": "S4.L20", "block": "RBCRE", "name": "ROE, growth, DuPont" },
-    { "id": "S4.L21", "block": "RBCRE", "name": "Performance ratios" }
+    { "id": "S4.L21", "block": "RBCRE", "name": "Performance ratios" },
+    { "id": "S5.L01", "block": "MEDICARE", "name": "Medicare basics" },
+    { "id": "S5.L02", "block": "MEDICARE", "name": "Parts A and B" },
+    { "id": "S5.L03", "block": "MEDICARE", "name": "Medigap and financing" },
+    { "id": "S5.L04", "block": "MEDICARE", "name": "Paying providers" },
+    { "id": "S5.L05", "block": "MEDICARE", "name": "MA bids and rebates" },
+    { "id": "S5.L06", "block": "MEDICARE", "name": "Risk scores, stars, MLR" },
+    { "id": "S5.L07", "block": "MEDICARE", "name": "Part D benefit design" },
+    { "id": "S5.L08", "block": "MEDICARE", "name": "Part D subsidies, EGWP" },
+    { "id": "S5.L09", "block": "MEDICARE", "name": "MA supplemental benefits" },
+    { "id": "S5.L10", "block": "MEDICARE", "name": "MA bid data quality" },
+    { "id": "S5.L11", "block": "MEDICARE", "name": "ESRD in MA" }
   ],
   "sections": {
     "1": {
@@ -89,6 +101,11 @@
       "_comment": "Financial statements (4a): wild species of Routes 9 and 10, Rock Tunnel and Route 8, in the order the player meets them; three questions each, in lesson order.",
       "wild_species": ["SPECIES_NIDORAN_F", "SPECIES_NIDORAN_M", "SPECIES_FEAROW", "SPECIES_VOLTORB", "SPECIES_MACHOP", "SPECIES_ONIX", "SPECIES_KADABRA", "SPECIES_PERSIAN"],
       "bank_size": 3
+    },
+    "5": {
+      "_comment": "Koga, Medicare: Routes 12 to 15 grass. Venonat and Gloom (Route 12 on) carry the first lessons, Ditto the later ones.",
+      "wild_species": ["SPECIES_VENONAT", "SPECIES_GLOOM", "SPECIES_DITTO"],
+      "bank_size": 5
     }
   },
   "areas": {

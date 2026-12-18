@@ -63,3 +63,13 @@ FuchsiaCity_WardensHouse_Text_OldMonMerchandiseOnDisplay::
     .string "Old POKéMON merchandise is on\n"
     .string "display.$"
 
+
+FuchsiaCity_WardensHouse_Text_DisplaySign1Lesson::
+    .string "POKéMON photos and fossils are on\n"
+    .string "display.\p"
+    .string "A pamphlet sits by the fossils:\n"
+    .string "KIDNEY CARE IN MEDICARE PLANS.$"
+
+FuchsiaCity_WardensHouse_Text_DisplaySign1Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

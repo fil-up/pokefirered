@@ -62,6 +62,17 @@
 #define LESSON_STRUCTURED_REINSURANCE    55  // S4_L19: Structured Reinsurance (GH201-401)
 #define LESSON_ROE_GROWTH_DUPONT         56  // S4_L20: ROE, Growth and DuPont (GI Ch. 43 pp.753-761)
 #define LESSON_PERFORMANCE_RATIOS        57  // S4_L21: Performance Ratios (GI Ch. 43 pp.762-777)
-#define LESSON_COUNT                     58
+#define LESSON_MEDICARE_BASICS           58  // S5_L01: Medicare Basics (GI Ch. 9 pp.133-135)
+#define LESSON_PARTS_A_AND_B             59  // S5_L02: Parts A and B (GI Ch. 9 pp.135-136)
+#define LESSON_MEDIGAP_FINANCING         60  // S5_L03: Medigap and Financing (GI Ch. 9 pp.137-139)
+#define LESSON_PAYING_PROVIDERS          61  // S5_L04: Paying Providers (GI Ch. 9 pp.139-141)
+#define LESSON_MA_BIDS_REBATES           62  // S5_L05: MA Bids and Rebates (GI Ch. 9 pp.141-143)
+#define LESSON_RISK_SCORES_STARS_MLR     63  // S5_L06: Risk Scores, Stars and MLR (GI Ch. 9 pp.142-143)
+#define LESSON_PART_D_BENEFIT_DESIGN     64  // S5_L07: Part D Benefit Design (GH201-403 pp.3-7)
+#define LESSON_PART_D_SUBSIDIES_EGWP     65  // S5_L08: Part D Subsidies and EGWPs (GH201-403 pp.1-4)
+#define LESSON_MA_SUPPLEMENTAL_BENEFITS  66  // S5_L09: MA Supplemental Benefits (Health Watch, Mar 2021)
+#define LESSON_MA_BID_DATA_QUALITY       67  // S5_L10: MA Bid Data Quality (Health Watch, Feb 2019)
+#define LESSON_ESRD_IN_MA                68  // S5_L11: ESRD in MA (GH201-404)
+#define LESSON_COUNT                     69
 
 #endif // GUARD_CONSTANTS_LESSONS_H

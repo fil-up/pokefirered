@@ -110,3 +110,13 @@ FuchsiaCity_Text_MyFatherIsGymLeader::
     .string "I'm training to use POISON POKéMON\n"
     .string "as well as my father.$"
 
+
+FuchsiaCity_Text_CitySignLesson::
+    .string "FUCHSIA CITY\n"
+    .string "Behold! It's Passion Pink!\p"
+    .string "Home of FUCHSIA ADVANTAGE, a five\n"
+    .string "star plan. Ask us how!$"
+
+FuchsiaCity_Text_CitySignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

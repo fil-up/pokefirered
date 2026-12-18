@@ -142,3 +142,13 @@ Route12_Text_GiaNotEnoughMons::
     .string "GIA: I can't bear to battle\n"
     .string "without my JES!\p"
     .string "Don't you have one more POKéMON?$"
+
+Route12_Text_RouteSignLesson::
+    .string "ROUTE 12 \n"
+    .string "North to LAVENDER\p"
+    .string "A poster from the federal health\n"
+    .string "plan: WHO GETS MEDICARE?$"
+
+Route12_Text_RouteSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

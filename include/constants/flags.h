@@ -307,16 +307,27 @@
 #define FLAG_0x0E8               0x0E8
 #define FLAG_LESSON_REWARD_PERFORMANCE_RATIOS FLAG_0x0E8 // Quiz hack: lesson reward given
 #define FLAG_0x0E9               0x0E9
+#define FLAG_LESSON_REWARD_MEDICARE_BASICS FLAG_0x0E9 // Quiz hack: lesson reward given
 #define FLAG_0x0EA               0x0EA
+#define FLAG_LESSON_REWARD_PARTS_A_AND_B FLAG_0x0EA // Quiz hack: lesson reward given
 #define FLAG_0x0EB               0x0EB
+#define FLAG_LESSON_REWARD_MEDIGAP_FINANCING FLAG_0x0EB // Quiz hack: lesson reward given
 #define FLAG_0x0EC               0x0EC
+#define FLAG_LESSON_REWARD_PAYING_PROVIDERS FLAG_0x0EC // Quiz hack: lesson reward given
 #define FLAG_0x0ED               0x0ED
+#define FLAG_LESSON_REWARD_MA_BIDS_REBATES FLAG_0x0ED // Quiz hack: lesson reward given
 #define FLAG_0x0EE               0x0EE
+#define FLAG_LESSON_REWARD_RISK_SCORES_STARS_MLR FLAG_0x0EE // Quiz hack: lesson reward given
 #define FLAG_0x0EF               0x0EF
+#define FLAG_LESSON_REWARD_PART_D_BENEFIT_DESIGN FLAG_0x0EF // Quiz hack: lesson reward given
 #define FLAG_0x0F0               0x0F0
+#define FLAG_LESSON_REWARD_PART_D_SUBSIDIES_EGWP FLAG_0x0F0 // Quiz hack: lesson reward given
 #define FLAG_0x0F1               0x0F1
+#define FLAG_LESSON_REWARD_MA_SUPPLEMENTAL_BENEFITS FLAG_0x0F1 // Quiz hack: lesson reward given
 #define FLAG_0x0F2               0x0F2
+#define FLAG_LESSON_REWARD_MA_BID_DATA_QUALITY FLAG_0x0F2 // Quiz hack: lesson reward given
 #define FLAG_0x0F3               0x0F3
+#define FLAG_LESSON_REWARD_ESRD_IN_MA FLAG_0x0F3 // Quiz hack: lesson reward given
 #define FLAG_0x0F4               0x0F4
 #define FLAG_0x0F5               0x0F5
 #define FLAG_0x0F6               0x0F6

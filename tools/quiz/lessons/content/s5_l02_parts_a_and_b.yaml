@@ -1,0 +1,100 @@
+# Lesson S5.L02: Parts A and B
+# Source: GI Ch. 9 pp.135-136. Syllabus LO 4a.
+id: S5_L02
+const: LESSON_PARTS_A_AND_B
+name: Parts A and B
+section: 5
+lo: 4a
+source: GI Ch. 9 pp.135-136
+
+cards:
+  - level: list
+    type: title
+    kicker: MEDICARE
+    title: Parts A and B
+    subtitle: GI Ch. 9  -  LO 4a
+    goals:
+      - {level: list, text: What each part covers}
+      - {level: calc, text: Part A stay cost}
+      - {level: calc, text: Part B late penalty}
+      - {level: trap, text: A yearly deductible}
+
+  - level: compare
+    type: compare
+    heading: Two parts
+    left:
+      title: Part A
+      points:
+        - "Inpatient, SNF, hospice"
+        - "*Premium free*"
+    right:
+      title: Part B
+      points:
+        - "Doctors, outpatient"
+        - "*20%* coinsurance"
+    key: "neither has an out-of-pocket maximum."
+
+  - level: calc
+    type: calc
+    heading: A 70-day stay (2020)
+    table:
+      cols: [Part A, Amount]
+      widths: [3, 1]
+      rows:
+        - [Deductible, "1,408"]
+        - [Days 61-90 a day, "352"]
+    steps:
+      - "1,408 + 10 x 352"
+    result: "Member pays *4,928*"
+
+  - level: describe
+    type: term
+    heading: Benefit period
+    body: "Starts at admission, ends *60 days* after discharge. The deductible applies to each one."
+    bullets:
+      - "Days 91-150: lifetime reserve, 704 a day."
+      - "SNF: 100 days; 176 a day from day 21."
+
+  - level: calc
+    type: calc
+    heading: Part B late penalty
+    table:
+      cols: [Member, Value]
+      widths: [3, 1]
+      rows:
+        - [Standard premium, "144.60"]
+        - [Years delayed, "3"]
+    steps:
+      - "10% per year: 144.60 x 1.30"
+    result: "Premium = *187.98*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "She already paid the Part A deductible in March, so her October stay is free."
+    flaw: "The deductible is per *benefit period*, not per year."
+    fix: "A new period started 60 days after discharge: pay again."
+
+  - level: quiz
+    type: check
+    question: "Part B premium is set to cover what share of Part B cost?"
+    options:
+      - "10%"
+      - "25%"
+      - "50%"
+      - "75%"
+    answer: 2
+    right:
+      body: "Premiums cover *25%*; general revenue pays 75%."
+      exam_answer: "Part B premium = about 25% of cost; high earners pay 35% to 85%."
+    wrong:
+      body: "Members pay about *25%*; general revenue the other 75%."
+
+recap:
+  type: recap
+  heading: Recap - Parts A and B
+  bullets:
+    - {level: compare, text: "A facility care, free; B doctors, 20%."}
+    - {level: calc, text: "A: deductible + days 61-90 copays."}
+    - {level: calc, text: "B penalty: +10% per year delayed."}
+    - {level: trap, text: "Deductible is per benefit period."}

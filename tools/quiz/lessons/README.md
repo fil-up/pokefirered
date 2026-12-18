@@ -203,6 +203,26 @@ Haunter ask Section 4b questions.
 | S4.L20 ROE and DuPont | Celadon Pokemon Center, youngster | Paralyze Heal |
 | S4.L21 Performance Ratios | Restaurant, man at the counter | Ice Heal |
 
+## Where the Section 5 lessons are (Fuchsia, Medicare)
+
+Routes 12 to 15 and Fuchsia teach Medicare. Venonat, Gloom and Ditto ask
+Section 5 questions in the wild; Koga's four Pokemon each get a scenario.
+The Part D lesson uses the study note's 2025 deductible estimate (555).
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S5.L01 Medicare Basics | Route 12 sign (17,13) | Potion |
+| S5.L02 Parts A and B | Route 13 Trainer Tips (21,14) | Poke Ball |
+| S5.L03 Medigap, Funding | Route 13 Trainer Tips (37,6) | Antidote |
+| S5.L04 Paying Providers | Route 14 sign (17,12) | Super Potion |
+| S5.L05 MA Bids, Rebates | Route 15 sign (41,11) | Great Ball |
+| S5.L06 Risk, Stars, MLR | Fuchsia City sign (31,18) | Repel |
+| S5.L07 Part D Design | Fuchsia Pokemon Center, man | Paralyze Heal |
+| S5.L08 Part D Subsidies | Fuchsia Pokemon Center, cooltrainer | Awakening |
+| S5.L09 Extra MA Benefits | Fuchsia Mart, gentleman | Ice Heal |
+| S5.L10 MA Bid Data | Safari Zone office, worker | Full Heal |
+| S5.L11 ESRD in MA | Warden's House, fossil display (4,4)-(5,4) | Ultra Ball |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -218,10 +238,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 58 lessons
-of Sections 1 to 4 are 899 images and about 3.1 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 69 lessons
+of Sections 1 to 5 are 1,053 images and about 3.6 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 19.2 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 19.7 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`
