@@ -1,0 +1,97 @@
+# Lesson S6.L06: HIPAA, Mandates
+# Source: GI Ch. 17 pp.270-275. Syllabus LO 3b.
+id: S6_L06
+const: LESSON_HIPAA_FEDERAL_MANDATES
+name: HIPAA, Mandates
+section: 6
+lo: 3b
+source: GI Ch. 17 pp.270-275
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: HIPAA, Mandates
+  subtitle: GI Ch. 17  -  LO 3b
+  goals:
+  - level: list
+    text: Federal benefit mandates
+  - level: describe
+    text: What HIPAA did
+  - level: compare
+    text: Two parity laws
+  - level: trap
+    text: Rating sick members
+- level: list
+  type: list
+  heading: Federal mandates
+  items:
+  - name: Newborns
+    note: 48 / 96 hours
+  - name: Parity
+    note: mental health
+  - name: WHCRA
+    note: reconstruction
+  - name: GINA
+    note: genetic info
+  - name: FMLA
+    note: 12 weeks
+  footer: Plus Michelle's Law for students.
+- level: describe
+  type: term
+  heading: HIPAA
+  body: Portability, *no health-status rating* within a group, small group guaranteed issue, renewability.
+  bullets:
+  - 'Admin simplification: EDI codes.'
+  - Privacy rule for health data.
+- level: compare
+  type: compare
+  heading: Parity laws
+  left:
+    title: MHPA 1996
+    points:
+    - Dollar limits
+  right:
+    title: MHPAEA 2008
+    points:
+    - Cost sharing
+    - '*Visit limits*'
+  key: Mental health benefits match medical ones.
+- level: describe
+  type: term
+  heading: Newer rules
+  body: Cures Act *QSEHRA*, 2019 HRA rule, gag clause ban, Transparency in Coverage.
+  bullets:
+  - 'CARES: COVID tests, OTC via HSA.'
+  - Uniform SBC since 2012.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Charge members with bad lab results more than others in the group.
+  flaw: HIPAA bars *health-status rating* within a group.
+  fix: Rate the group as a whole.
+- level: quiz
+  type: check
+  question: 'A mother has a C-section. The Newborns and Mothers Act protects a stay of at least:'
+  options:
+  - 48 hours
+  - 96 hours
+  - 7 days
+  - 24 hours
+  answer: 2
+  right:
+    body: 48 after a normal birth, *96* after a C-section.
+    exam_answer: 'Newborns and Mothers Act: 48 hours vaginal, 96 hours cesarean.'
+  wrong:
+    body: 'C-section: *96 hours*.'
+recap:
+  type: recap
+  heading: Recap - HIPAA, Mandates
+  bullets:
+  - level: list
+    text: Newborns, parity, WHCRA, GINA, FMLA.
+  - level: describe
+    text: 'HIPAA: portability, no health rating.'
+  - level: compare
+    text: MHPAEA adds cost sharing parity.
+  - level: trap
+    text: No rating individuals by health.

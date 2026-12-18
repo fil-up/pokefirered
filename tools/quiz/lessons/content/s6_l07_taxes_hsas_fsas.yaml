@@ -1,0 +1,109 @@
+# Lesson S6.L07: Taxes, HSAs, FSAs
+# Source: GI Ch. 17 pp.275-280. Syllabus LO 3b.
+id: S6_L07
+const: LESSON_TAXES_HSAS_FSAS
+name: Taxes, HSAs, FSAs
+section: 6
+lo: 3b
+source: GI Ch. 17 pp.275-280
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Taxes, HSAs, FSAs
+  subtitle: GI Ch. 17  -  LO 3b
+  goals:
+  - level: list
+    text: Tax-favored accounts
+  - level: calc
+    text: Employer mandate
+  - level: compare
+    text: HRA vs HSA
+  - level: trap
+    text: FSA rollover
+- level: list
+  type: list
+  heading: Tax-favored tools
+  items:
+  - name: HRA
+    note: employer, notional
+  - name: HSA
+    note: portable, HDHP
+  - name: FSA
+    note: use it or lose it
+  - name: Cafeteria
+    note: Sec. 125 choice
+  footer: Employer health premiums are not taxed.
+- level: calc
+  type: calc
+  heading: Employer mandate
+  table:
+    cols:
+    - Employer
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Full-time staff
+      - '80'
+    - - Coverage offered
+      - None
+    - - Workers with PTC
+      - 1+
+  steps:
+  - 2,000 x (80 - 30)
+  result: Penalty = *100K*
+- level: compare
+  type: compare
+  heading: HRA vs HSA
+  left:
+    title: HRA
+    points:
+    - Employer funded
+    - Notional account
+  right:
+    title: HSA
+    points:
+    - '*Employee owned*'
+    - Needs an HDHP
+  key: Both pay medical costs tax free.
+- level: describe
+  type: term
+  heading: Life and disability
+  body: 'Group term life: first *50K* tax free; imputed income above.'
+  bullets:
+  - 'Disability: after-tax premium, tax-free benefit.'
+  - 'VEBA: prefund to incurred plus IBNR.'
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Unused health FSA money rolls over in full each year.
+  flaw: FSAs are *use it or lose it*, apart from a grace period or small carryover.
+  fix: Elect only what you expect to spend.
+- level: quiz
+  type: check
+  question: Health FSA election 1,300; claims 600; no grace or carryover. Forfeited?
+  options:
+  - '0'
+  - '600'
+  - '700'
+  - 1,300
+  answer: 3
+  right:
+    body: 1,300 - 600 = *700* is lost.
+    exam_answer: 'Health FSA: unused election is forfeited (use it or lose it).'
+  wrong:
+    body: 'Unused balance is lost: *700*.'
+recap:
+  type: recap
+  heading: Recap - Taxes, Accounts
+  bullets:
+  - level: list
+    text: HRA, HSA, FSA, cafeteria plans.
+  - level: calc
+    text: Mandate = 2,000 x (FT - 30).
+  - level: compare
+    text: HSA portable; HRA notional.
+  - level: trap
+    text: 'FSA: use it or lose it.'

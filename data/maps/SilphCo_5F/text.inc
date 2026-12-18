@@ -79,3 +79,12 @@ SilphCo_5F_Text_RocketBossLookingForStrongMons::
     .string "strong POKéMON.\p"
     .string "I hope our PRESIDENT managed to\n"
     .string "avoid trouble…$"
+
+SilphCo_5F_Text_PokemonReport1Lesson::
+    .string "It's a POKéMON REPORT!\p"
+    .string "Appendix: who regulates new\n"
+    .string "medicines, and how?$"
+
+SilphCo_5F_Text_PokemonReport1Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

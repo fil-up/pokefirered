@@ -6,7 +6,19 @@ SaffronCity_CopycatsHouse_1F_EventScript_CopycatsMom::
 	end
 
 SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad::
-	msgbox SaffronCity_CopycatsHouse_1F_Text_DaughterLikesToMimicPeople, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox SaffronCity_CopycatsHouse_1F_Text_CopycatsDadLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ERISA_COBRA
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad_Done
+	goto_if_set FLAG_LESSON_REWARD_ERISA_COBRA, SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad_Done
+	msgbox SaffronCity_CopycatsHouse_1F_Text_CopycatsDadReward
+	giveitem ITEM_REVIVE
+	setflag FLAG_LESSON_REWARD_ERISA_COBRA
+SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad_Done::
+	release
 	end
 
 SaffronCity_CopycatsHouse_1F_EventScript_Chansey::

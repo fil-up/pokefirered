@@ -40,7 +40,19 @@ SilphCo_11F_EventScript_AlreadyGotMasterBall::
 	end
 
 SilphCo_11F_EventScript_Secretary::
-	msgbox SilphCo_11F_Text_ThanksForRescuingUs, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox SilphCo_11F_Text_SecretaryLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_GENE_THERAPY_PRICING
+	goto_if_eq VAR_RESULT, FALSE, SilphCo_11F_EventScript_Secretary_Done
+	goto_if_set FLAG_LESSON_REWARD_GENE_THERAPY_PRICING, SilphCo_11F_EventScript_Secretary_Done
+	msgbox SilphCo_11F_Text_SecretaryReward
+	giveitem ITEM_FULL_RESTORE
+	setflag FLAG_LESSON_REWARD_GENE_THERAPY_PRICING
+SilphCo_11F_EventScript_Secretary_Done::
+	release
 	end
 
 SilphCo_11F_EventScript_GiovanniTriggerLeft::

@@ -73,6 +73,16 @@
 #define LESSON_MA_SUPPLEMENTAL_BENEFITS  66  // S5_L09: MA Supplemental Benefits (Health Watch, Mar 2021)
 #define LESSON_MA_BID_DATA_QUALITY       67  // S5_L10: MA Bid Data Quality (Health Watch, Feb 2019)
 #define LESSON_ESRD_IN_MA                68  // S5_L11: ESRD in MA (GH201-404)
-#define LESSON_COUNT                     69
+#define LESSON_HEALTH_POLICY             69  // S6_L01: Health Policy (GI Ch. 4 pp.39-49)
+#define LESSON_WHY_REGULATE              70  // S6_L02: Why Regulate (GI Ch. 15 pp.233-241)
+#define LESSON_STATE_REGULATION          71  // S6_L03: State Regulation (GI Ch. 16 pp.243-247)
+#define LESSON_GROUP_RULES_COB_HMO       72  // S6_L04: Group Rules, COB (GI Ch. 16 pp.248-263)
+#define LESSON_ERISA_COBRA               73  // S6_L05: ERISA and COBRA (GI Ch. 17 pp.265-270)
+#define LESSON_HIPAA_FEDERAL_MANDATES    74  // S6_L06: HIPAA, Mandates (GI Ch. 17 pp.270-275)
+#define LESSON_TAXES_HSAS_FSAS           75  // S6_L07: Taxes, HSAs, FSAs (GI Ch. 17 pp.275-280)
+#define LESSON_DRUG_PATENTS_ABUSES       76  // S6_L08: Drug Patents (The Actuary, Feb 2021 (patents, abuses))
+#define LESSON_FEDERAL_STATE_RX          77  // S6_L09: Rx Regulation (The Actuary, Feb 2021 (federal, state Rx))
+#define LESSON_GENE_THERAPY_PRICING      78  // S6_L10: Gene Therapy Prices (Stand-in for GH201-408 (public sources))
+#define LESSON_COUNT                     79
 
 #endif // GUARD_CONSTANTS_LESSONS_H

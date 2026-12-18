@@ -22,7 +22,18 @@ SilphCo_5F_EventScript_WorkerMRocketsGone::
 	end
 
 SilphCo_5F_EventScript_PokemonReport1::
-	msgbox SilphCo_5F_Text_PorygonFirstVRMon, MSGBOX_SIGN
+	lockall
+	msgbox SilphCo_5F_Text_PokemonReport1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_FEDERAL_STATE_RX
+	goto_if_eq VAR_RESULT, FALSE, SilphCo_5F_EventScript_PokemonReport1_Done
+	goto_if_set FLAG_LESSON_REWARD_FEDERAL_STATE_RX, SilphCo_5F_EventScript_PokemonReport1_Done
+	msgbox SilphCo_5F_Text_PokemonReport1Reward
+	giveitem ITEM_MAX_POTION
+	setflag FLAG_LESSON_REWARD_FEDERAL_STATE_RX
+SilphCo_5F_EventScript_PokemonReport1_Done::
+	releaseall
 	end
 
 SilphCo_5F_EventScript_PokemonReport2::

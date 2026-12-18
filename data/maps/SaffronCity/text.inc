@@ -113,3 +113,36 @@ SaffronCity_Text_HowCanClubNotRecognizeLance::
     .string "He's cool, and yet passionate!\l"
     .string "He's the greatest, LANCE!$"
 
+
+SaffronCity_Text_CitySignLesson::
+    .string "SAFFRON CITY\n"
+    .string "Shining, Golden Land of Commerce\p"
+    .string "Below, a city hall notice: BETTER\n"
+    .string "CARE, BETTER HEALTH, LOWER COST.$"
+
+SaffronCity_Text_CitySignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+SaffronCity_Text_TrainerTips1Lesson::
+    .string "TRAINER TIPS\p"
+    .string "FULL HEAL cures all ailments like\n"
+    .string "burns, paralysis, poisoning,\l"
+    .string "freezing, and sleep.\p"
+    .string "And insurance rules cure a market\n"
+    .string "of bad actors. Here's how.$"
+
+SaffronCity_Text_TrainerTips1Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+SaffronCity_Text_TrainerTips2Lesson::
+    .string "TRAINER TIPS\p"
+    .string "The new GREAT BALL offers improved\n"
+    .string "catching rates.\p"
+    .string "Tax-free benefits offer improved\n"
+    .string "take-home pay, too.$"
+
+SaffronCity_Text_TrainerTips2Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

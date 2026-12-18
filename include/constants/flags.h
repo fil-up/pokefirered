@@ -329,15 +329,25 @@
 #define FLAG_0x0F3               0x0F3
 #define FLAG_LESSON_REWARD_ESRD_IN_MA FLAG_0x0F3 // Quiz hack: lesson reward given
 #define FLAG_0x0F4               0x0F4
+#define FLAG_LESSON_REWARD_HEALTH_POLICY FLAG_0x0F4 // Quiz hack: lesson reward given
 #define FLAG_0x0F5               0x0F5
+#define FLAG_LESSON_REWARD_WHY_REGULATE FLAG_0x0F5 // Quiz hack: lesson reward given
 #define FLAG_0x0F6               0x0F6
+#define FLAG_LESSON_REWARD_STATE_REGULATION FLAG_0x0F6 // Quiz hack: lesson reward given
 #define FLAG_0x0F7               0x0F7
+#define FLAG_LESSON_REWARD_GROUP_RULES_COB_HMO FLAG_0x0F7 // Quiz hack: lesson reward given
 #define FLAG_0x0F8               0x0F8
+#define FLAG_LESSON_REWARD_ERISA_COBRA FLAG_0x0F8 // Quiz hack: lesson reward given
 #define FLAG_0x0F9               0x0F9
+#define FLAG_LESSON_REWARD_HIPAA_FEDERAL_MANDATES FLAG_0x0F9 // Quiz hack: lesson reward given
 #define FLAG_0x0FA               0x0FA
+#define FLAG_LESSON_REWARD_TAXES_HSAS_FSAS FLAG_0x0FA // Quiz hack: lesson reward given
 #define FLAG_0x0FB               0x0FB
+#define FLAG_LESSON_REWARD_DRUG_PATENTS_ABUSES FLAG_0x0FB // Quiz hack: lesson reward given
 #define FLAG_0x0FC               0x0FC
+#define FLAG_LESSON_REWARD_FEDERAL_STATE_RX FLAG_0x0FC // Quiz hack: lesson reward given
 #define FLAG_0x0FD               0x0FD
+#define FLAG_LESSON_REWARD_GENE_THERAPY_PRICING FLAG_0x0FD // Quiz hack: lesson reward given
 #define FLAG_0x0FE               0x0FE
 #define FLAG_0x0FF               0x0FF
 #define FLAG_0x100               0x100

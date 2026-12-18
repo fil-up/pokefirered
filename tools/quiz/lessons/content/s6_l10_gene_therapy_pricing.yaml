@@ -1,0 +1,110 @@
+# Lesson S6.L10: Gene Therapy Prices
+# Source: Unofficial stand-in for GH201-408-26 built from public sources (see 16-STANDIN-408 notes). Syllabus LO 3b.
+id: S6_L10
+const: LESSON_GENE_THERAPY_PRICING
+name: Gene Therapy Prices
+section: 6
+lo: 3b
+source: Stand-in for GH201-408 (public sources)
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Gene Therapy Prices
+  subtitle: Stand-in notes  -  LO 3b
+  goals:
+  - level: compare
+    text: US vs Europe
+  - level: calc
+    text: Outcomes-based price
+  - level: describe
+    text: Why churn matters
+  - level: trap
+    text: Stop-loss
+- level: compare
+  type: compare
+  heading: Two systems
+  left:
+    title: US
+    points:
+    - Maker sets price
+    - Many payers
+  right:
+    title: Europe
+    points:
+    - HTA, then a deal
+    - '*One buyer*'
+  key: 'Europe: lower net price, fewer approvals.'
+- level: calc
+  type: calc
+  heading: Outcomes deal
+  table:
+    cols:
+    - Term
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - List price
+      - 3.0M
+    - - Rebate if it fails
+      - 80%
+    - - Chance it fails
+      - 15%
+  steps:
+  - 3.0 x 0.80 x 0.15 = 0.36
+  - 3.0 - 0.36
+  result: Net = *2.64M*
+- level: describe
+  type: term
+  heading: Churn
+  body: A cure is paid once; benefits last decades. The next payer *free rides*.
+  bullets:
+  - Instalments shift timing only.
+  - A single payer keeps the savings.
+- level: list
+  type: list
+  heading: US rules
+  items:
+  - name: Best price
+    note: multiple allowed
+  - name: IRA
+    note: 13 yrs, biologics
+  - name: Orphans
+    note: excluded
+  - name: CGT Model
+    note: CMS for states
+  footer: No national value test.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Stop-loss fully protects us from a 3M gene therapy.
+  flaw: Known cases get *lasered*, excluded or capped.
+  fix: Check the contract; consider carve-outs.
+- level: quiz
+  type: check
+  question: List 3M; 80% rebate if it fails; 15% chance it fails. Expected net price?
+  options:
+  - 2.64M
+  - 2.40M
+  - 2.55M
+  - 0.60M
+  answer: 1
+  right:
+    body: 3.0 - 3.0 x 0.80 x 0.15 = *2.64M*.
+    exam_answer: Expected net = list - rebate % x P(fail) x list.
+  wrong:
+    body: Expected rebate is 0.36M, so net is *2.64M*.
+recap:
+  type: recap
+  heading: Recap - Gene Therapy
+  bullets:
+  - level: compare
+    text: 'Europe: HTA and one buyer.'
+  - level: calc
+    text: Net = list - expected rebate.
+  - level: describe
+    text: 'Churn: the next payer gains.'
+  - level: trap
+    text: Stop-loss lasers known cases.

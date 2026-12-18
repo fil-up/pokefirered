@@ -1,0 +1,117 @@
+# Lesson S6.L08: Drug Patents
+# Source: The Actuary, Feb 2021 (patents, abuses). Syllabus LO 3b.
+id: S6_L08
+const: LESSON_DRUG_PATENTS_ABUSES
+name: Drug Patents
+section: 6
+lo: 3b
+source: The Actuary, Feb 2021 (patents, abuses)
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Drug Patents
+  subtitle: The Actuary 2021  -  LO 3b
+  goals:
+  - level: list
+    text: Patents and exclusivity
+  - level: compare
+    text: Two routes for generics
+  - level: calc
+    text: Evergreening
+  - level: trap
+    text: Pay-for-delay
+- level: list
+  type: list
+  heading: Protection
+  items:
+  - name: Patent
+    note: 20 years
+  - name: FDA exclusivity
+    note: 180 days to 7 yrs
+  - name: Biologics
+    note: 12 years, BPCIA
+  - name: Orange Book
+    note: lists drug patents
+  footer: Purple Book lists biologics.
+- level: compare
+  type: compare
+  heading: Generic routes
+  left:
+    title: Hatch-Waxman 1984
+    points:
+    - 'ANDA: *bioequivalence*'
+    - 30-month stay
+  right:
+    title: AIA 2011
+    points:
+    - PTAB review
+    - About half fall
+  key: Both let generics challenge patents.
+- level: calc
+  type: calc
+  heading: Evergreening
+  table:
+    cols:
+    - Patent
+    - Year
+    widths:
+    - 3
+    - 1
+    rows:
+    - - First
+      - '2000'
+    - - Last
+      - '2015'
+    - - Term
+      - 20 years
+  steps:
+  - 2015 + 20 = 2035
+  result: Protection = *35 years*
+- level: list
+  type: list
+  heading: Abuses
+  items:
+  - name: Evergreening
+    note: serial patents
+  - name: Product hop
+    note: pull old form
+  - name: Samples
+    note: REMS excuse
+  - name: Thickets
+    note: patent walls
+  - name: Pay-for-delay
+    note: buy time
+  footer: CREATES Act now forces samples.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Paying the generic to wait two years is a free settlement.
+  flaw: Delay keeps prices high; FTC found *17 months*, about 35B.
+  fix: Count the lost generic savings.
+- level: quiz
+  type: check
+  question: 'Hatch-Waxman: what must a generic show for an ANDA?'
+  options:
+  - New clinical trials
+  - Bioequivalence
+  - A lower price
+  - Its own patent
+  answer: 2
+  right:
+    body: The ANDA rests on *bioequivalence*.
+    exam_answer: 'Hatch-Waxman: abbreviated approval by bioequivalence; Paragraph IV suit gives a 30-month stay.'
+  wrong:
+    body: Generics show *bioequivalence*, not new trials.
+recap:
+  type: recap
+  heading: Recap - Drug Patents
+  bullets:
+  - level: list
+    text: Patent 20 yrs; biologics 12 yrs.
+  - level: compare
+    text: ANDA vs PTAB review.
+  - level: calc
+    text: Last patent + 20 = end.
+  - level: trap
+    text: Pay-for-delay costs payers.

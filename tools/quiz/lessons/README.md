@@ -223,6 +223,26 @@ The Part D lesson uses the study note's 2025 deductible estimate (555).
 | S5.L10 MA Bid Data | Safari Zone office, worker | Full Heal |
 | S5.L11 ESRD in MA | Warden's House, fossil display (4,4)-(5,4) | Ultra Ball |
 
+## Where the Section 6 lessons are (Saffron, Regulation)
+
+Saffron has no grass, so Section 6 has no wild questions: Saffron, Silph Co,
+the Dojo and the gym trainers ask all 55 trainer questions. GI chapters are
+taught in town; the drug and gene therapy lessons sit inside Silph Co. The
+gene therapy deck is built from unofficial stand-in notes for GH201-408.
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S6.L01 Health Policy | Saffron City sign (29,14) | Super Potion |
+| S6.L02 Why Regulate | Saffron Trainer Tips (54,25) | Great Ball |
+| S6.L03 State Regulation | Saffron Pokemon Center, gentleman | Hyper Potion |
+| S6.L04 Group Rules, COB | Saffron Mart, youngster | Full Heal |
+| S6.L05 ERISA and COBRA | Copycat's house, her dad | Revive |
+| S6.L06 HIPAA, Mandates | Saffron house, youngster | Ultra Ball |
+| S6.L07 Taxes, HSAs, FSAs | Saffron Trainer Tips (18,30) | Max Repel |
+| S6.L08 Drug Patents | Silph Co 2F floor sign | Super Repel |
+| S6.L09 Rx Regulation | Silph Co 5F Pokemon report (25,15) | Max Potion |
+| S6.L10 Gene Therapy Prices | Silph Co 11F, secretary | Full Restore |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -238,10 +258,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 69 lessons
-of Sections 1 to 5 are 1,053 images and about 3.6 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 79 lessons
+of Sections 1 to 6 are 1,193 images and about 4.1 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 19.7 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 20.2 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`

@@ -72,3 +72,13 @@ SilphCo_2F_Text_FloorSign::
     .string "SILPH CO. HEAD OFFICE\n"
     .string "2F$"
 
+
+SilphCo_2F_Text_FloorSignLesson::
+    .string "SILPH CO. HEAD OFFICE\n"
+    .string "2F\p"
+    .string "PATENT OFFICE. Twenty years of\n"
+    .string "protection, and then some.$"
+
+SilphCo_2F_Text_FloorSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

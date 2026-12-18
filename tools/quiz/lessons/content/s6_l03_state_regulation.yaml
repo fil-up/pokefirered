@@ -1,0 +1,95 @@
+# Lesson S6.L03: State Regulation
+# Source: GI Ch. 16 pp.243-247. Syllabus LO 3a.
+id: S6_L03
+const: LESSON_STATE_REGULATION
+name: State Regulation
+section: 6
+lo: 3a
+source: GI Ch. 16 pp.243-247
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: State Regulation
+  subtitle: GI Ch. 16  -  LO 3a
+  goals:
+  - level: list
+    text: How states got control
+  - level: compare
+    text: Prior approval vs file and use
+  - level: describe
+    text: Watching solvency
+  - level: trap
+    text: MLR and commissions
+- level: list
+  type: list
+  heading: How states got control
+  items:
+  - name: '1944'
+    note: 'SEUA: it is commerce'
+  - name: '1945'
+    note: McCarran-Ferguson
+  - name: 1990s
+    note: federal floors
+  - name: '2010'
+    note: 'ACA: direct rules'
+  footer: States still lead day to day.
+- level: compare
+  type: compare
+  heading: Filing rules
+  left:
+    title: Prior approval
+    points:
+    - Approve *before* use
+  right:
+    title: File and use
+    points:
+    - Use once filed
+    - Can be disapproved
+  key: 'Rates: not excessive, inadequate, or unfairly discriminatory.'
+- level: list
+  type: term
+  heading: Insurer types
+  body: '*Domestic* (home state), *foreign* (other state), *alien* (outside the US).'
+  bullets:
+  - Licenses are by line, renewed yearly.
+  - Commissioner licenses, examines, fines.
+- level: describe
+  type: term
+  heading: Solvency watch
+  body: NAIC annual statement, audits, actuarial certification and *IRIS* ratio tests.
+  bullets:
+  - Guaranty associations pay for failures.
+  - HMOs joined after Penn Treaty.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: MLR rebates are just a cost; keep commissions as they are.
+  flaw: Commissions are admin cost; they pull the MLR *below 80% or 85%*.
+  fix: Many insurers cut or carved out commissions.
+- level: quiz
+  type: check
+  question: 'An insurer based in another US state is, to your state:'
+  options:
+  - Domestic
+  - Foreign
+  - Alien
+  - Captive
+  answer: 2
+  right:
+    body: '*Foreign* = another state; alien = outside the US.'
+    exam_answer: Domestic (home state), foreign (other US state), alien (outside the US).
+  wrong:
+    body: Another US state makes it *foreign*.
+recap:
+  type: recap
+  heading: Recap - State Regulation
+  bullets:
+  - level: list
+    text: SEUA 1944, McCarran-Ferguson 1945.
+  - level: compare
+    text: Prior approval waits; file and use does not.
+  - level: describe
+    text: Statements, IRIS, guaranty funds.
+  - level: trap
+    text: Commissions count against the MLR.

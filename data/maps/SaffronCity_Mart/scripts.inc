@@ -6,7 +6,19 @@ SaffronCity_Mart_EventScript_Lass::
 	end
 
 SaffronCity_Mart_EventScript_Youngster::
-	msgbox SaffronCity_Mart_Text_MaxRepelMoreEffectiveThanSuper, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox SaffronCity_Mart_Text_YoungsterLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_GROUP_RULES_COB_HMO
+	goto_if_eq VAR_RESULT, FALSE, SaffronCity_Mart_EventScript_Youngster_Done
+	goto_if_set FLAG_LESSON_REWARD_GROUP_RULES_COB_HMO, SaffronCity_Mart_EventScript_Youngster_Done
+	msgbox SaffronCity_Mart_Text_YoungsterReward
+	giveitem ITEM_FULL_HEAL
+	setflag FLAG_LESSON_REWARD_GROUP_RULES_COB_HMO
+SaffronCity_Mart_EventScript_Youngster_Done::
+	release
 	end
 
 SaffronCity_Mart_EventScript_Clerk::

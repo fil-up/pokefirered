@@ -1,0 +1,107 @@
+# Lesson S6.L05: ERISA and COBRA
+# Source: GI Ch. 17 pp.265-270. Syllabus LO 3b.
+id: S6_L05
+const: LESSON_ERISA_COBRA
+name: ERISA and COBRA
+section: 6
+lo: 3b
+source: GI Ch. 17 pp.265-270
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: ERISA and COBRA
+  subtitle: GI Ch. 17  -  LO 3b
+  goals:
+  - level: list
+    text: Plans ERISA skips
+  - level: compare
+    text: Insured vs self-funded
+  - level: calc
+    text: COBRA premium
+  - level: trap
+    text: State mandates
+- level: list
+  type: list
+  heading: ERISA skips
+  items:
+  - name: Government
+    note: plans
+  - name: Church
+    note: plans
+  - name: State-required
+    note: comp, disability
+  - name: Self-employed
+    note: no employees
+  footer: 'Fiduciaries: loyal and prudent.'
+- level: compare
+  type: compare
+  heading: Preemption
+  left:
+    title: Insured plan
+    points:
+    - State law applies
+    - '*Savings clause*'
+  right:
+    title: Self-funded
+    points:
+    - No state mandates
+    - '*Deemer clause*'
+  key: Section 514 pushes employers to self-fund.
+- level: calc
+  type: calc
+  heading: COBRA premium
+  table:
+    cols:
+    - Item
+    - Amount
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Plan cost a month
+      - '600'
+    - - Most allowed
+      - 102%
+  steps:
+  - 600 x 1.02
+  result: Premium = *612*
+- level: list
+  type: term
+  heading: COBRA periods
+  body: Employers of *20 or more*. 18 months after job loss or fewer hours.
+  bullets:
+  - 29 months if disabled.
+  - 36 months for dependent events.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Our self-funded plan must add the new state IVF mandate.
+  flaw: ERISA preempts; a self-funded plan is *not an insurer*.
+  fix: Only insured plans pick up state mandates.
+- level: quiz
+  type: check
+  question: 'An employee divorces. The ex-spouse can keep COBRA for up to:'
+  options:
+  - 12 months
+  - 18 months
+  - 29 months
+  - 36 months
+  answer: 4
+  right:
+    body: Dependent events get *36 months*.
+    exam_answer: 'COBRA: 18 months (job loss), 29 (disability), 36 (dependent events).'
+  wrong:
+    body: 'Divorce is a dependent event: *36 months*.'
+recap:
+  type: recap
+  heading: Recap - ERISA, COBRA
+  bullets:
+  - level: list
+    text: Government and church plans exempt.
+  - level: compare
+    text: Savings clause vs deemer clause.
+  - level: calc
+    text: COBRA up to 102% of cost.
+  - level: trap
+    text: Self-funded skips state mandates.

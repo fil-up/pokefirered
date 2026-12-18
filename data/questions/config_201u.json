@@ -8,7 +8,8 @@
     { "id": "BEYOND", "section": 3, "name": "3 Beyond IBNR" },
     { "id": "FINSTMT", "section": 4, "name": "4 Financial statements" },
     { "id": "RBCRE", "section": 4, "name": "4 RBC and reinsurance", "area": "RBC" },
-    { "id": "MEDICARE", "section": 5, "name": "5 Medicare" }
+    { "id": "MEDICARE", "section": 5, "name": "5 Medicare" },
+    { "id": "REGULATION", "section": 6, "name": "6 Regulation" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -79,7 +80,17 @@
     { "id": "S5.L08", "block": "MEDICARE", "name": "Part D subsidies, EGWP" },
     { "id": "S5.L09", "block": "MEDICARE", "name": "MA supplemental benefits" },
     { "id": "S5.L10", "block": "MEDICARE", "name": "MA bid data quality" },
-    { "id": "S5.L11", "block": "MEDICARE", "name": "ESRD in MA" }
+    { "id": "S5.L11", "block": "MEDICARE", "name": "ESRD in MA" },
+    { "id": "S6.L01", "block": "REGULATION", "name": "Health policy, triple aim" },
+    { "id": "S6.L02", "block": "REGULATION", "name": "Why and how we regulate" },
+    { "id": "S6.L03", "block": "REGULATION", "name": "State insurance regulation" },
+    { "id": "S6.L04", "block": "REGULATION", "name": "Group rules, COB, HMOs" },
+    { "id": "S6.L05", "block": "REGULATION", "name": "ERISA, preemption, COBRA" },
+    { "id": "S6.L06", "block": "REGULATION", "name": "HIPAA and federal mandates" },
+    { "id": "S6.L07", "block": "REGULATION", "name": "Taxes, HSAs, FSAs" },
+    { "id": "S6.L08", "block": "REGULATION", "name": "Drug patents and abuses" },
+    { "id": "S6.L09", "block": "REGULATION", "name": "Federal and state Rx rules" },
+    { "id": "S6.L10", "block": "REGULATION", "name": "Gene therapy pricing" }
   ],
   "sections": {
     "1": {

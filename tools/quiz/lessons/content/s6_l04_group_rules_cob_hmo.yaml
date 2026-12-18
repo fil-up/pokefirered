@@ -1,0 +1,103 @@
+# Lesson S6.L04: Group Rules, COB
+# Source: GI Ch. 16 pp.248-263. Syllabus LO 3b.
+id: S6_L04
+const: LESSON_GROUP_RULES_COB_HMO
+name: Group Rules, COB
+section: 6
+lo: 3b
+source: GI Ch. 16 pp.248-263
+cards:
+- level: list
+  type: title
+  kicker: REGULATION
+  title: Group Rules, COB
+  subtitle: GI Ch. 16  -  LO 3b
+  goals:
+  - level: list
+    text: Standard provisions
+  - level: calc
+    text: COB vs MOB
+  - level: describe
+    text: PPO and HMO laws
+  - level: trap
+    text: Free mandates
+- level: list
+  type: list
+  heading: Standard provisions
+  items:
+  - name: Grace period
+    note: 31 days
+  - name: Incontestable
+    note: after 2 years
+  - name: Conversion
+    note: 31 days to apply
+  - name: Legal action
+    note: time limits
+  footer: Life conversion capped at 10K.
+- level: calc
+  type: calc
+  heading: COB vs MOB
+  table:
+    cols:
+    - Claim
+    - Amount
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Allowed charge
+      - 1,000
+    - - Primary paid
+      - '700'
+    - - Secondary normal
+      - '800'
+  steps:
+  - 'COB: min(800, 1,000 - 700)'
+  - 'MOB: 800 - 700'
+  result: COB *300*, MOB *100*
+- level: describe
+  type: term
+  heading: PPO laws
+  body: About 30 states. *Any willing provider* and 20-30% benefit gap caps weaken steering.
+  bullets:
+  - Network adequacy model act.
+  - Freedom of choice, UR licensing.
+- level: describe
+  type: term
+  heading: HMO laws
+  body: 'NAIC HMO Model Act: *basic health services* on a prepaid basis.'
+  bullets:
+  - Net worth, deposit, reinsurance.
+  - Exams every 3 years; rates filed.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: The state added an autism mandate for small group; it is free to us.
+  flaw: Under the ACA, *the state pays* for mandates beyond the EHB.
+  fix: Track the mandate cost the state must defray.
+- level: quiz
+  type: check
+  question: Allowed 1,000; primary paid 700; secondary normally pays 800. Standard COB pays?
+  options:
+  - '0'
+  - '100'
+  - '300'
+  - '800'
+  answer: 3
+  right:
+    body: min(800, 1,000 - 700) = *300*.
+    exam_answer: 'Standard COB: secondary pays up to the allowed total, capped at its normal benefit.'
+  wrong:
+    body: 'Pay up to the allowed total: 1,000 - 700 = *300*.'
+recap:
+  type: recap
+  heading: Recap - Group Rules
+  bullets:
+  - level: list
+    text: 31-day grace, 2-year contest, conversion.
+  - level: calc
+    text: COB fills to allowed; MOB pays the gap.
+  - level: describe
+    text: AWP and benefit caps limit PPOs.
+  - level: trap
+    text: States pay for new mandates.
