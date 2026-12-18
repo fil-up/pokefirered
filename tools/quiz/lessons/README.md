@@ -108,9 +108,9 @@ one-time reward on a pass.
 | S1.L01 Dates & Lags | Viridian School blackboard | Potion |
 | S1.L02 Unpaid Claim Pieces | Viridian School notebook | Poke Ball |
 | S1.L03 Basis, Margin & Controls | Viridian Pokemon Center gentleman | Antidote |
-| S1.L04 What Moves the Lags | Viridian Forest, first Trainer Tips sign | Potion |
-| S1.L05 Reserve Cells & LAE | Viridian Forest, second Trainer Tips sign | Poke Ball |
-| S1.L06 Reserve Methods | Viridian Forest, last Trainer Tips sign | Paralyze Heal |
+| S1.L04 What Moves the Lags | Viridian Forest, sign on the path east of the entrance (39,59) | Potion |
+| S1.L05 Reserve Cells & LAE | Viridian Forest, sign in the middle (28,44) | Poke Ball |
+| S1.L06 Reserve Methods | Viridian Forest, sign on the west path before the exit (9,29) | Paralyze Heal |
 | S1.L07 Development Method | Pewter City Trainer Tips sign | Super Potion |
 | S1.L08 Stochastic Reserving | Pewter Pokemon Center gentleman | Awakening |
 | S1.L09 Picking a Method | Pewter Gym sign | Great Ball |
