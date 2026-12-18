@@ -15,14 +15,15 @@
 // that factor so it is always measured in the player's own seconds.
 
 // Seconds a full HP bar lasts on a question with no text at all.
-#define QUIZ_TIMER_BASE_SECONDS      105
+#define QUIZ_TIMER_BASE_SECONDS      70
 // Extra seconds per character of question + answer text (1 second per N chars).
-#define QUIZ_TIMER_CHARS_PER_SECOND  4
+#define QUIZ_TIMER_CHARS_PER_SECOND  6
 // Longest budget for any question.
-#define QUIZ_TIMER_MAX_SECONDS       300
+#define QUIZ_TIMER_MAX_SECONDS       200
 // Tuned on the 885 questions in the ROM (question + four answers: median 300
-// characters): the median question gets 180 seconds, the shortest about 130,
-// nine out of ten get under 225.
+// characters): the median question gets 120 seconds (Phil, 2026-12-18: about
+// half an exam point at 3.5 minutes a point, pushed a little), the shortest
+// about 85, nine out of ten get under 150.
 
 // Inside a locked gym HP never comes back, so the whole team's HP is one time
 // bank for every question in the building. The clock runs this many times
@@ -30,8 +31,10 @@
 // for the same clock everywhere.
 #define QUIZ_TIMER_GYM_MULTIPLIER    3
 
-// A wrong answer costs max HP / this.
-#define QUIZ_WRONG_ANSWER_HP_DIVISOR 4
+// A wrong answer costs max HP / this twice over: once when the Pokemon hurts
+// itself in confusion, once when the foe's move lands.
+#define QUIZ_WRONG_ANSWER_HP_DIVISOR 8
+#define QUIZ_FOE_HIT_HP_DIVISOR      8
 
 // Emulator speed is stored in tenths: 10 = 1.0x, 23 = 2.3x.
 #define QUIZ_EMU_SPEED_MIN  10
@@ -45,5 +48,11 @@ u16 QuizTimer_GetBudgetSeconds(void);
 
 u8 QuizTimer_GetEmuSpeed(void);
 void QuizTimer_SetEmuSpeed(u8 tenths);
+
+// Music at fast-forward (see src/quiz/music_speed.c). Set to FALSE to slow
+// the tempo only and leave the pitch alone.
+#define QUIZ_MUSIC_FIX_PITCH TRUE
+void QuizMusic_Update(void);
+bool8 QuizMusic_IsPitchShifted(void);
 
 #endif // GUARD_QUIZ_TIMER_H

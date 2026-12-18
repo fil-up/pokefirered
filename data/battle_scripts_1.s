@@ -4389,7 +4389,7 @@ BattleScript_FlushMessageBox::
 @ checks and the move's own effect on purpose.
 @ ============================================================
 
-@ Correct answer with a charge-then-strike move (Fly, Dig, Solar Beam...):
+@ A hit with a charge-then-strike move (Fly, Dig, Solar Beam...):
 @ both halves of the animation play back to back.
 BattleScript_QuizAttackTwoTurn::
 	attackstring
@@ -4398,7 +4398,8 @@ BattleScript_QuizAttackTwoTurn::
 	setbyte sB_ANIM_TARGETS_HIT, 0
 	goto BattleScript_QuizAttackAnim
 
-@ Correct answer: the chosen move plays and lands for gBattleMoveDamage.
+@ A hit: the move plays and lands for gBattleMoveDamage. Used for the
+@ player's move after a correct answer and for the foe's move after a wrong one.
 BattleScript_QuizAttack::
 	attackstring
 BattleScript_QuizAttackAnim:
@@ -4444,6 +4445,6 @@ BattleScript_QuizTimeUp::
 	tryfaintmon BS_ATTACKER
 	end
 
-@ The foe never attacks in a quiz battle: the clock is the opponent.
+@ The foe only attacks after a wrong answer. Otherwise its turn passes.
 BattleScript_QuizSkipTurn::
 	end

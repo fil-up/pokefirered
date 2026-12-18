@@ -16,6 +16,7 @@
 #include "save_failed_screen.h"
 #include "quest_log.h"
 #include "sloopsvc.h"
+#include "quiz/quiz_timer.h"
 
 extern u32 intr_main[];
 
@@ -240,6 +241,9 @@ static void InitMainCallbacks(void)
 
 static void CallCallbacks(void)
 {
+    // POKE-PALACE: keep the music sounding normal at the player's emulator speed
+    QuizMusic_Update();
+
     if (!RunSaveFailedScreen() && !RunHelpSystemCallback())
     {
         if (gMain.callback1)

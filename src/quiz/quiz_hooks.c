@@ -1,6 +1,8 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "util.h"
+#include "random.h"
 #include "pokemon.h"
 #include "characters.h"
 #include "quiz/quiz.h"
@@ -16,6 +18,9 @@
 #include "constants/pokemon.h"
 
 static EWRAM_DATA bool8 sShowExplanation = FALSE;
+// Party slot (+1) of the Pokemon that just answered wrong and is owed a hit
+// from the foe this turn. 0 = no hit owed.
+static EWRAM_DATA u8 sFoeHitOwedTo = 0;
 
 // Forward declarations
 static void QuizHooks_ForceOpponentTarget(u16 move, u8 attacker);
@@ -470,13 +475,77 @@ static u16 GetFoeHpAfterHit(u8 target, enum QuizTurnResult result)
     return remaining;
 }
 
+// The foe's turn. It only attacks after a wrong answer: its own move plays
+// with its real animation and takes an eighth of the player's max HP. If the
+// Pokemon that answered is gone (fainted from the confusion hit, or the wild
+// Pokemon is about to flee), the foe does nothing.
+// The foe's hit should look like an attack, so a status move (or a move that
+// would knock the foe itself out) is swapped for one of its damaging moves,
+// or for TACKLE when it knows none.
+static u16 PickFoeAttackMove(u16 move)
+{
+    u16 candidates[MAX_MON_MOVES];
+    u16 candidate;
+    u8 count = 0;
+    s32 i;
+
+    if (gBattleMoves[move].power != 0 && gBattleMoves[move].effect != EFFECT_EXPLOSION)
+        return move;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        candidate = gBattleMons[gBattlerAttacker].moves[i];
+        if (candidate != MOVE_NONE
+         && gBattleMoves[candidate].power != 0
+         && gBattleMoves[candidate].effect != EFFECT_EXPLOSION)
+            candidates[count++] = candidate;
+    }
+
+    if (count == 0)
+        return MOVE_TACKLE;
+    return candidates[Random() % count];
+}
+
+static void OverrideFoeMoveScript(void)
+{
+    u8 target = GetDefaultMoveTarget(gBattlerAttacker);
+    u8 owedTo = sFoeHitOwedTo;
+
+    sFoeHitOwedTo = 0;
+    gBattlescriptCurrInstr = BattleScript_QuizSkipTurn;
+
+    if (owedTo == 0 || gCurrentMove == MOVE_NONE)
+        return;
+    if (target >= gBattlersCount || GetBattlerSide(target) != B_SIDE_PLAYER)
+        return;
+    if ((gAbsentBattlerFlags & gBitTable[target]) || gBattleMons[target].hp == 0)
+        return;
+    if (gBattlerPartyIndexes[target] != owedTo - 1)
+        return;
+
+    gCurrentMove = gChosenMove = PickFoeAttackMove(gCurrentMove);
+    gBattlerTarget = target;
+    gMoveResultFlags = 0;
+    gCritMultiplier = 1;
+    gBattleScripting.animTurn = 0;
+    gBattleScripting.animTargetsHit = 0;
+    gBattleMoveDamage = gBattleMons[target].maxHP / QUIZ_FOE_HIT_HP_DIVISOR;
+    if (gBattleMoveDamage < 1)
+        gBattleMoveDamage = 1;
+    if (IsTwoTurnMove(gCurrentMove))
+        gBattlescriptCurrInstr = BattleScript_QuizAttackTwoTurn;
+    else
+        gBattlescriptCurrInstr = BattleScript_QuizAttack;
+}
+
 // Called at the end of HandleAction_UseMove, after the engine has picked the
 // script for the chosen move. In a quiz battle that script is swapped for one
 // of the quiz scripts, so no move ever runs its own effect:
 //   correct answer -> the chosen move's name and animation, quiz-sized hit
-//   wrong answer   -> "is confused!", hurts itself for a quarter of max HP
+//   wrong answer   -> "is confused!", hurts itself for an eighth of max HP,
+//                     then the foe's move lands for another eighth
 //   out of time    -> STRUGGLE, and the recoil takes the last HP
-//   the foe        -> does nothing; the clock is the opponent
+//   the foe        -> attacks only after a wrong answer (see above)
 void QuizHooks_OverrideMoveScript(void)
 {
     enum QuizTurnResult result;
@@ -487,10 +556,11 @@ void QuizHooks_OverrideMoveScript(void)
 
     if (GetBattlerSide(gBattlerAttacker) != B_SIDE_PLAYER)
     {
-        gBattlescriptCurrInstr = BattleScript_QuizSkipTurn;
+        OverrideFoeMoveScript();
         return;
     }
 
+    sFoeHitOwedTo = 0;
     gMoveResultFlags = 0;
     gCritMultiplier = 1;
     gBattleScripting.animTurn = 0;
@@ -508,6 +578,9 @@ void QuizHooks_OverrideMoveScript(void)
 
     case QUIZ_TURN_WRONG:
     case QUIZ_TURN_GYM_WRONG:
+        // The foe gets its hit in after the confusion damage
+        sFoeHitOwedTo = gBattlerPartyIndexes[gBattlerAttacker] + 1;
+        // fallthrough
     case QUIZ_TURN_CAPTURE_FAIL:
         gBattlerTarget = gBattlerAttacker;
         gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / QUIZ_WRONG_ANSWER_HP_DIVISOR;

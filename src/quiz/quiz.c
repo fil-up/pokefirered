@@ -92,6 +92,7 @@ struct QuizState
     u8 explanationTotalPages; // Total pages of explanation text
     u8 displayMode;           // 0 = command menu (question), 1 = move selection (answers), 2 = explanation
     u8 shuffleMap[4];         // Maps display position to actual choice index for answer randomization
+    bool8 lastAnswerCorrect;  // Header for the explanation screen: "Correct!" or "Incorrect."
 };
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
@@ -447,17 +448,14 @@ static u8 Quiz_CountTextLines(const u8 *text)
     return lines;
 }
 
-// Extract text for a specific page (0-indexed) into sQuizTextBuffer
-// Returns TRUE if there's more text after this page
-static bool8 Quiz_GetTextPage(const u8 *fullText, u8 page)
+// Copy up to maxLines lines of fullText, starting at line startLine, to dst.
+// Returns the end of the copied text (EOS written there).
+static u8 *Quiz_CopyTextLines(u8 *dst, const u8 *fullText, u8 startLine, u8 maxLines)
 {
     const u8 *src = fullText;
-    u8 *dst = sQuizTextBuffer;
-    u8 startLine = page * QUIZ_LINES_PER_PAGE;
     u8 currentLine = 0;
-    u8 linesOnPage = 0;
-    bool8 hasMoreText = FALSE;
-    
+    u8 linesCopied = 0;
+
     // Skip to start line
     while (*src != EOS && currentLine < startLine)
     {
@@ -465,17 +463,15 @@ static bool8 Quiz_GetTextPage(const u8 *fullText, u8 page)
             currentLine++;
         src++;
     }
-    
-    // Copy lines for this page
-    while (*src != EOS && linesOnPage < QUIZ_LINES_PER_PAGE)
+
+    // Copy the lines
+    while (*src != EOS && linesCopied < maxLines)
     {
         if (*src == CHAR_NEWLINE)
         {
-            linesOnPage++;
-            if (linesOnPage < QUIZ_LINES_PER_PAGE)
-            {
+            linesCopied++;
+            if (linesCopied < maxLines)
                 *dst++ = *src;  // Include newline between lines on same page
-            }
         }
         else
         {
@@ -484,11 +480,60 @@ static bool8 Quiz_GetTextPage(const u8 *fullText, u8 page)
         src++;
     }
     *dst = EOS;
-    
-    // Check if there's more text
-    hasMoreText = (*src != EOS);
-    
-    return hasMoreText;
+    return dst;
+}
+
+// Extract text for a specific page (0-indexed) into sQuizTextBuffer
+static void Quiz_GetTextPage(const u8 *fullText, u8 page)
+{
+    Quiz_CopyTextLines(sQuizTextBuffer, fullText, page * QUIZ_LINES_PER_PAGE, QUIZ_LINES_PER_PAGE);
+}
+
+// The explanation screen starts with a verdict line ("Correct!" or
+// "Incorrect."), so its pages are counted with one extra line on top.
+static const u8 sText_AnswerCorrect[] = _("Correct!");
+static const u8 sText_AnswerIncorrect[] = _("Incorrect.");
+static const u8 sText_NoExplanation[] = _("");
+
+static u8 Quiz_CountExplanationPages(void)
+{
+    u8 lines = 1;  // the verdict line
+
+    if (sPendingExplanation != NULL && sPendingExplanation[0] != EOS)
+        lines += Quiz_CountTextLines(sPendingExplanation);
+    return (lines + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
+}
+
+// Extract one page of the explanation screen into sQuizTextBuffer
+static void Quiz_GetExplanationPage(u8 page)
+{
+    u8 *dst = sQuizTextBuffer;
+
+    if (page == 0)
+    {
+        dst = StringCopy(dst, sQuizState.lastAnswerCorrect ? sText_AnswerCorrect : sText_AnswerIncorrect);
+        if (sPendingExplanation != NULL && sPendingExplanation[0] != EOS)
+        {
+            *dst++ = CHAR_NEWLINE;
+            Quiz_CopyTextLines(dst, sPendingExplanation, 0, QUIZ_LINES_PER_PAGE - 1);
+        }
+    }
+    else if (sPendingExplanation != NULL)
+    {
+        Quiz_CopyTextLines(dst, sPendingExplanation, page * QUIZ_LINES_PER_PAGE - 1, QUIZ_LINES_PER_PAGE);
+    }
+}
+
+// Queue the explanation screen for the question that was just answered.
+// It is shown before the turn plays out, and A dismisses it.
+static void Quiz_QueueExplanation(const struct QuizQuestion *question, bool8 correct)
+{
+    sQuizState.lastAnswerCorrect = correct;
+    if (question != NULL && question->explanation != NULL)
+        sPendingExplanation = question->explanation;
+    else
+        sPendingExplanation = sText_NoExplanation;
+    sQuizState.waitingForExplanationAck = TRUE;
 }
 
 // Enable semi-transparency for quiz window (BG0)
@@ -530,7 +575,7 @@ static void Quiz_DisplayExplanationPage(void)
     if (sPendingExplanation == NULL)
         return;
     
-    Quiz_GetTextPage(sPendingExplanation, sQuizState.explanationScrollPage);
+    Quiz_GetExplanationPage(sQuizState.explanationScrollPage);
     BattlePutTextOnWindow(sQuizTextBuffer, B_WIN_QUIZ);
     Quiz_EnableTransparency();
 }
@@ -554,7 +599,7 @@ bool8 Quiz_ScrollNextPage(void)
             sQuizState.explanationScrollPage = 0;
         
         // Display in B_WIN_QUIZ (visible at command menu, BG0_Y=160)
-        Quiz_GetTextPage(sPendingExplanation, sQuizState.explanationScrollPage);
+        Quiz_GetExplanationPage(sQuizState.explanationScrollPage);
         BattlePutTextOnWindow(sQuizTextBuffer, B_WIN_QUIZ);
         Quiz_EnableTransparency();
         return TRUE;
@@ -1072,7 +1117,7 @@ void Quiz_OnCommandMenuShown(void)
     {
         sQuizState.displayMode = 2;  // Explanation mode
         sQuizState.explanationScrollPage = 0;
-        sQuizState.explanationTotalPages = (Quiz_CountTextLines(sPendingExplanation) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
+        sQuizState.explanationTotalPages = Quiz_CountExplanationPages();
         Quiz_DisplayExplanationPage();
         return;
     }
@@ -1156,13 +1201,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                     sQuizState.turnResult = QUIZ_TURN_GYM_ALL_CORRECT;
                 }
                 
-                // Store explanation for display when command menu appears
-                if (sQuizState.currentQuestion->explanation != NULL
-                    && sQuizState.currentQuestion->explanation[0] != EOS)
-                {
-                    sPendingExplanation = sQuizState.currentQuestion->explanation;
-                    sQuizState.waitingForExplanationAck = TRUE;
-                }
+                Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
             }
             else
             {
@@ -1170,12 +1209,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
                 sQuizState.turnResult = QUIZ_TURN_GYM_CORRECT;
                 
                 // Store explanation BEFORE selecting new question
-                if (sQuizState.currentQuestion->explanation != NULL
-                    && sQuizState.currentQuestion->explanation[0] != EOS)
-                {
-                    sPendingExplanation = sQuizState.currentQuestion->explanation;
-                    sQuizState.waitingForExplanationAck = TRUE;
-                }
+                Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
                 
                 // Select a new question for the next round
                 sQuizState.currentQuestion = Quiz_SelectTrainerQuestion();
@@ -1202,27 +1236,14 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         {
             // Trainer battle: correct answer, no mastery changes
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
-            
-            // Store explanation for display when command menu appears
-            if (sQuizState.currentQuestion->explanation != NULL
-                && sQuizState.currentQuestion->explanation[0] != EOS)
-            {
-                sPendingExplanation = sQuizState.currentQuestion->explanation;
-                sQuizState.waitingForExplanationAck = TRUE;
-            }
+            Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
         }
         else
         {
             // Learning mode: correct answer
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
             
-            // Store explanation for display when command menu appears
-            if (sQuizState.currentQuestion->explanation != NULL 
-                && sQuizState.currentQuestion->explanation[0] != EOS)
-            {
-                sPendingExplanation = sQuizState.currentQuestion->explanation;
-                sQuizState.waitingForExplanationAck = TRUE;
-            }
+            Quiz_QueueExplanation(sQuizState.currentQuestion, TRUE);
             
             // Update seen count (incremented for both correct and wrong in learning mode)
             // This is done after the correct answer block so explanation is stored first
@@ -1238,11 +1259,15 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
     }
     else
     {
-        // Wrong answer
+        // Wrong answer: the explanation is shown here too, headed "Incorrect."
+        // (queued before any branch below swaps in a new question)
+        Quiz_QueueExplanation(sQuizState.currentQuestion, FALSE);
+
         if (sQuizState.isGymLeader)
         {
             // Trainer multi-question mode: wrong answer - the Pokemon hurts itself
-            // "in confusion". Progress on this Pokemon is kept unless the tunable says otherwise.
+            // "in confusion" and the foe lands a hit. Progress on this Pokemon is
+            // kept unless the tunable says otherwise.
             if (QUIZ_WRONG_ANSWER_RESETS_PROGRESS || sQuizState.legendaryCapture)
                 sQuizState.gymQuestionsAnswered = 0;
             if (sQuizState.legendaryCapture)
@@ -1267,7 +1292,7 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else if (sQuizState.isTrainerBattle)
         {
-            // Trainer battle (one question per Pokemon): the Pokemon hurts itself and the
+            // Trainer battle (one question per Pokemon): the Pokemon hurts itself, the foe hits, and the
             // same question comes round again. Wild mastery is not touched.
             sQuizState.turnResult = QUIZ_TURN_WRONG;
         }
@@ -1616,11 +1641,11 @@ void Quiz_ShowPendingExplanation(void)
     
     sQuizState.displayMode = 2;  // Explanation mode
     sQuizState.explanationScrollPage = 0;
-    sQuizState.explanationTotalPages = (Quiz_CountTextLines(sPendingExplanation) + QUIZ_LINES_PER_PAGE - 1) / QUIZ_LINES_PER_PAGE;
+    sQuizState.explanationTotalPages = Quiz_CountExplanationPages();
     sShowingFaintExplanation = TRUE;
     
     // Display explanation text to B_WIN_QUIZ (visible at command menu, BG0_Y=160)
-    Quiz_GetTextPage(sPendingExplanation, sQuizState.explanationScrollPage);
+    Quiz_GetExplanationPage(sQuizState.explanationScrollPage);
     BattlePutTextOnWindow(sQuizTextBuffer, B_WIN_QUIZ);
     Quiz_EnableTransparency();
 }

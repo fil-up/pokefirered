@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
+#include "quiz/quiz_timer.h"
 
 extern const u8 gCgb3Vol[];
 
@@ -828,6 +829,15 @@ u32 MidiKeyToCgbFreq(u8 chanNum, u8 key, u8 fineAdjust)
     {
         s32 val1;
         s32 val2;
+
+        // QuizHack: when the music is pitched down for fast-forward play,
+        // notes below the lowest Game Boy note move up an octave instead of
+        // all collapsing onto that one lowest note.
+        if (key <= 35 && QuizMusic_IsPitchShifted())
+        {
+            while (key <= 35)
+                key += 12;
+        }
 
         if (key <= 35)
         {
