@@ -48,6 +48,16 @@ bool8 QuizGym_IsPlayerLockedIn(void)
     return QuizGym_IsMapLocked(GetPlayerMapId());
 }
 
+// Gym number (1 to 8) the player is locked into, or 0
+u8 QuizGym_GetLockedGymId(void)
+{
+    u16 mapId = GetPlayerMapId();
+
+    if (!QuizGym_IsMapLocked(mapId))
+        return 0;
+    return QuizGym_GetGymIdForMap(mapId);
+}
+
 bool8 QuizGym_TryBlockExitWarp(const struct WarpEvent *warp)
 {
     u16 destMapId = MAP_ID(warp->mapGroup, warp->mapNum);

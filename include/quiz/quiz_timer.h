@@ -26,10 +26,15 @@
 // about 85, nine out of ten get under 150.
 
 // Inside a locked gym HP never comes back, so the whole team's HP is one time
-// bank for every question in the building. The clock runs this many times
-// slower there (3 = a full bar lasts about 9 minutes instead of 3). Set to 1
-// for the same clock everywhere.
-#define QUIZ_TIMER_GYM_MULTIPLIER    3
+// bank for every question in the building. The clock is stretched per gym so
+// that a full team of this many Pokemon gets one normal question clock for
+// every question the gym asks (its trainers' and leader's Pokemon times the
+// questions each takes): stretch = questions in the gym / team size.
+// Pewter asks 12 questions, so its clock runs 2x slower; Viridian asks 65,
+// so 10.8x. Phil, 2026-12-18: 2x felt right at Pewter, scale it per gym.
+#define QUIZ_TIMER_GYM_TEAM_SIZE     6
+// The stretch never goes below this (in tenths: 20 = 2.0x).
+#define QUIZ_TIMER_GYM_MIN_STRETCH   20
 
 // A wrong answer costs max HP / this twice over: once when the Pokemon hurts
 // itself in confusion, once when the foe's move lands.
@@ -50,6 +55,7 @@ void QuizTimer_Arm(void);
 void QuizTimer_Stop(void);
 bool8 QuizTimer_Tick(u8 battler);
 u16 QuizTimer_GetBudgetSeconds(void);
+u16 QuizTimer_GetGymStretch(void);
 
 u8 QuizTimer_GetEmuSpeed(void);
 void QuizTimer_SetEmuSpeed(u8 tenths);

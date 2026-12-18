@@ -20,6 +20,7 @@ bool8 QuizGym_IsMapLocked(u16 mapId);
 
 // TRUE while the player is standing inside a gym that is still locked.
 bool8 QuizGym_IsPlayerLockedIn(void);
+u8 QuizGym_GetLockedGymId(void);
 
 // Warp checks, called before the engine starts a warp from the current map.
 // Each returns TRUE if it started a script and the engine must not warp.

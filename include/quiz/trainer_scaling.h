@@ -40,6 +40,7 @@ enum QuizTrainerTier Quiz_GetTrainerTier(u16 trainerId, u8 trainerClass, u32 bat
 // inside gyms, HP is already the price, so progress is kept.
 #define QUIZ_WRONG_ANSWER_RESETS_PROGRESS FALSE
 
+u16 Quiz_GetGymTotalQuestions(u8 gymId);
 u8 Quiz_GetQuestionsPerPokemon(enum QuizTrainerTier trainerTier, u8 trainerClass, bool8 isLastPokemon);
 
 u8 Quiz_GetEvolutionStage(u16 species);

@@ -7,6 +7,7 @@
 #include "quiz/quiz.h"
 #include "quiz/quiz_timer.h"
 #include "quiz/gym_lock.h"
+#include "quiz/trainer_scaling.h"
 
 // GBA refresh rate is 59.7275 Hz
 #define FRAMES_PER_100_SECONDS 5973
@@ -14,7 +15,7 @@
 struct QuizTimer
 {
     u32 lastFrame;   // gMain.vblankCounter2 at the last tick
-    u32 acc;         // HP owed, 16.16 fixed point (only the fraction is kept between ticks)
+    u32 acc;         // max HP x frames not yet turned into lost HP (always below the budget between ticks)
     bool8 armed;     // TRUE while a question is waiting for an answer
 };
 
@@ -62,6 +63,22 @@ void QuizTimer_Stop(void)
     sTimer.acc = 0;
 }
 
+// How much slower the clock runs here, in tenths (10 = normal speed).
+// Outside a locked gym it is 10. Inside, it depends on how many questions
+// the gym asks in total (see quiz_timer.h).
+u16 QuizTimer_GetGymStretch(void)
+{
+    u8 gymId = QuizGym_GetLockedGymId();
+    u16 stretch;
+
+    if (gymId == 0)
+        return 10;
+    stretch = Quiz_GetGymTotalQuestions(gymId) * 10 / QUIZ_TIMER_GYM_TEAM_SIZE;
+    if (stretch < QUIZ_TIMER_GYM_MIN_STRETCH)
+        stretch = QUIZ_TIMER_GYM_MIN_STRETCH;
+    return stretch;
+}
+
 // Seconds (in the player's time) that a full HP bar lasts on this question.
 u16 QuizTimer_GetBudgetSeconds(void)
 {
@@ -69,8 +86,7 @@ u16 QuizTimer_GetBudgetSeconds(void)
 
     if (seconds > QUIZ_TIMER_MAX_SECONDS)
         seconds = QUIZ_TIMER_MAX_SECONDS;
-    if (QuizGym_IsPlayerLockedIn())
-        seconds *= QUIZ_TIMER_GYM_MULTIPLIER;
+    seconds = seconds * QuizTimer_GetGymStretch() / 10;
     return seconds;
 }
 
@@ -114,11 +130,13 @@ bool8 QuizTimer_Tick(u8 battler)
     if (delta > budget)
         delta = budget;
 
-    sTimer.acc += (((u32)maxHP << 16) / budget) * delta;
-    loss = sTimer.acc >> 16;
+    // Exact: the HP bar loses maxHP over `budget` frames. (A fixed-point
+    // rate per frame rounds badly on the long gym clocks.)
+    sTimer.acc += (u32)maxHP * delta;
+    loss = sTimer.acc / budget;
     if (loss == 0)
         return FALSE;
-    sTimer.acc &= 0xFFFF;
+    sTimer.acc -= loss * budget;
 
     if (loss >= hp)
     {
