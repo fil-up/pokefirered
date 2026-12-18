@@ -121,6 +121,16 @@ Text is wrapped by real pixel width using the small font's width table in `src/t
 
 The save has room for 96 topics (`QUIZ_STATS_MAX_TOPICS` in `include/global.h`); the generator stops if the config has more.
 
+### Town map view (build_grades_map.py)
+
+On the GRADES screen, SELECT opens the town map. Each place shows its name, the percent right in its GRADES category, and the category name; B goes back to GRADES. The table of which category each map section belongs to is generated:
+
+```
+python3 tools/quiz/build_grades_map.py
+```
+
+It reads `src/quiz/section_config.c` (map to section), each map's `region_map_section` in `data/maps/*/map.json`, and the `areas` in `config_201u.json`, and writes `src/quiz/grades_map_gen.h`. A map section takes the category most of its maps are asked from; a route's Pokemon Center follows its route. Re-run it after changing `section_config.c`, the blocks, or the areas. Route 22's badge rule is coded by hand in `src/quiz/grades_map.c`. When a dungeon and its town or route have different categories (Pokemon Tower in Lavender Town), the map shows the dungeon.
+
 ---
 
 ## Species Mapping JSON Format
