@@ -16,3 +16,13 @@ CeladonCity_DepartmentStore_4F_Text_FloorSign::
     .string "4F: WISE MAN GIFTS\p"
     .string "Evolution Special!\n"
     .string "Element STONES on sale now!$"
+
+CeladonCity_DepartmentStore_4F_Text_ManLesson::
+    .string "I'm getting a present for my\n"
+    .string "girlfriend.\p"
+    .string "She prices insurance risk. Claims\n"
+    .string "bounce around, she says. Look!$"
+
+CeladonCity_DepartmentStore_4F_Text_ManReward::
+    .string "You get it! Take this. She gave me\n"
+    .string "a spare.$"

@@ -10,7 +10,18 @@ CeladonCity_DepartmentStore_2F_EventScript_Lass::
 	end
 
 CeladonCity_DepartmentStore_2F_EventScript_FloorSign::
-	msgbox CeladonCity_DepartmentStore_2F_Text_FloorSign, MSGBOX_SIGN
+	lockall
+	msgbox CeladonCity_DepartmentStore_2F_Text_FloorSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_THE_RBC_FORMULA
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_2F_EventScript_FloorSign_Done
+	goto_if_set FLAG_LESSON_REWARD_THE_RBC_FORMULA, CeladonCity_DepartmentStore_2F_EventScript_FloorSign_Done
+	msgbox CeladonCity_DepartmentStore_2F_Text_FloorSignReward
+	giveitem ITEM_POKE_BALL
+	setflag FLAG_LESSON_REWARD_THE_RBC_FORMULA
+CeladonCity_DepartmentStore_2F_EventScript_FloorSign_Done::
+	releaseall
 	end
 
 CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::

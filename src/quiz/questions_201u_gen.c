@@ -11,6 +11,7 @@ static const u8 sCategoryName_1[] = _("1 Flow of Funds");
 static const u8 sCategoryName_2[] = _("2 Reserving calc");
 static const u8 sCategoryName_3[] = _("3 Beyond IBNR");
 static const u8 sCategoryName_4[] = _("4 Financial statements");
+static const u8 sCategoryName_5[] = _("4 RBC and reinsurance");
 static const u8 sTopicName_0[] = _("Dates and lags");
 static const u8 sTopicName_1[] = _("Unpaid claim pieces");
 static const u8 sTopicName_2[] = _("Basis, margin, controls");
@@ -59,6 +60,16 @@ static const u8 sTopicName_44[] = _("GAAP for insurers");
 static const u8 sTopicName_45[] = _("Statutory vs GAAP");
 static const u8 sTopicName_46[] = _("The actuarial opinion");
 static const u8 sTopicName_47[] = _("ASOP 21 and auditors");
+static const u8 sTopicName_48[] = _("RBC purpose, action levels");
+static const u8 sTopicName_49[] = _("The RBC formula");
+static const u8 sTopicName_50[] = _("H2 underwriting risk");
+static const u8 sTopicName_51[] = _("H0, H1, H3, H4, op risk");
+static const u8 sTopicName_52[] = _("RBC ratio shortcuts");
+static const u8 sTopicName_53[] = _("Reinsurance types");
+static const u8 sTopicName_54[] = _("Risk transfer, ERD");
+static const u8 sTopicName_55[] = _("Structured reinsurance");
+static const u8 sTopicName_56[] = _("ROE, growth, DuPont");
+static const u8 sTopicName_57[] = _("Performance ratios");
 
 const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_0,
@@ -66,6 +77,7 @@ const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_2,
     sCategoryName_3,
     sCategoryName_4,
+    sCategoryName_5,
 };
 
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
@@ -117,6 +129,16 @@ const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_45,
     sTopicName_46,
     sTopicName_47,
+    sTopicName_48,
+    sTopicName_49,
+    sTopicName_50,
+    sTopicName_51,
+    sTopicName_52,
+    sTopicName_53,
+    sTopicName_54,
+    sTopicName_55,
+    sTopicName_56,
+    sTopicName_57,
 };
 
 const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
@@ -168,6 +190,16 @@ const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
     4,  // S4.L09 Statutory vs GAAP
     4,  // S4.L10 The actuarial opinion
     4,  // S4.L11 ASOP 21 and auditors
+    5,  // S4.L12 RBC purpose, action levels
+    5,  // S4.L13 The RBC formula
+    5,  // S4.L14 H2 underwriting risk
+    5,  // S4.L15 H0, H1, H3, H4, op risk
+    5,  // S4.L16 RBC ratio shortcuts
+    5,  // S4.L17 Reinsurance types
+    5,  // S4.L18 Risk transfer, ERD
+    5,  // S4.L19 Structured reinsurance
+    5,  // S4.L20 ROE, growth, DuPont
+    5,  // S4.L21 Performance ratios
 };
 
 // Questions
@@ -5241,6 +5273,1356 @@ static const struct QuizQuestion sU_S4_MID_C5 = {
     .explanation = sU_S4_MID_C5_Explain,
 };
 
+static const u8 sU_S4_RB_001_Prompt[] = _("Health RBC compares an insurer total\nadjusted capital (TAC) with its:");
+static const u8 sU_S4_RB_001_Choice0[] = _("Authorized control level RBC");
+static const u8 sU_S4_RB_001_Choice1[] = _("Annual premium");
+static const u8 sU_S4_RB_001_Choice2[] = _("Claim reserves");
+static const u8 sU_S4_RB_001_Choice3[] = _("Prior-year surplus");
+static const u8 sU_S4_RB_001_Explain[] = _("RBC ratio = TAC / ACL. The action levels are\nset as percents of ACL.");
+static const struct QuizQuestion sU_S4_RB_001 = {
+    .prompt = sU_S4_RB_001_Prompt,
+    .choices = { sU_S4_RB_001_Choice0, sU_S4_RB_001_Choice1, sU_S4_RB_001_Choice2, sU_S4_RB_001_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 48,
+    .explanation = sU_S4_RB_001_Explain,
+};
+
+static const u8 sU_S4_RB_002_Prompt[] = _("Which RBC action level is the most severe?");
+static const u8 sU_S4_RB_002_Choice0[] = _("Regulatory action level");
+static const u8 sU_S4_RB_002_Choice1[] = _("Authorized control level");
+static const u8 sU_S4_RB_002_Choice2[] = _("Mandatory control level");
+static const u8 sU_S4_RB_002_Choice3[] = _("Company action level");
+static const u8 sU_S4_RB_002_Explain[] = _("Below 70% of ACL the regulator must take\ncontrol: mandatory control level.");
+static const struct QuizQuestion sU_S4_RB_002 = {
+    .prompt = sU_S4_RB_002_Prompt,
+    .choices = { sU_S4_RB_002_Choice0, sU_S4_RB_002_Choice1, sU_S4_RB_002_Choice2, sU_S4_RB_002_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 48,
+    .explanation = sU_S4_RB_002_Explain,
+};
+
+static const u8 sU_S4_RB_003_Prompt[] = _("The company action level starts when TAC\nfalls below what percent of ACL?");
+static const u8 sU_S4_RB_003_Choice0[] = _("100%");
+static const u8 sU_S4_RB_003_Choice1[] = _("150%");
+static const u8 sU_S4_RB_003_Choice2[] = _("200%");
+static const u8 sU_S4_RB_003_Choice3[] = _("300%");
+static const u8 sU_S4_RB_003_Explain[] = _("Under 200% of ACL the company must file a\nplan: company action level.");
+static const struct QuizQuestion sU_S4_RB_003 = {
+    .prompt = sU_S4_RB_003_Prompt,
+    .choices = { sU_S4_RB_003_Choice0, sU_S4_RB_003_Choice1, sU_S4_RB_003_Choice2, sU_S4_RB_003_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 48,
+    .explanation = sU_S4_RB_003_Explain,
+};
+
+static const u8 sU_S4_RB_004_Prompt[] = _("In the Health RBC formula, which component\nsits outside the square root?");
+static const u8 sU_S4_RB_004_Choice0[] = _("H2, underwriting risk");
+static const u8 sU_S4_RB_004_Choice1[] = _("H4, business risk");
+static const u8 sU_S4_RB_004_Choice2[] = _("H0, insurance affiliates");
+static const u8 sU_S4_RB_004_Choice3[] = _("H1, asset risk");
+static const u8 sU_S4_RB_004_Explain[] = _("RBC = H0 + root of (H1 sq + H2 sq + H3 sq\n+ H4 sq). H0 gets no covariance credit.");
+static const struct QuizQuestion sU_S4_RB_004 = {
+    .prompt = sU_S4_RB_004_Prompt,
+    .choices = { sU_S4_RB_004_Choice0, sU_S4_RB_004_Choice1, sU_S4_RB_004_Choice2, sU_S4_RB_004_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 49,
+    .explanation = sU_S4_RB_004_Explain,
+};
+
+static const u8 sU_S4_RB_005_Prompt[] = _("Which RBC component usually dominates for a\nhealth insurer?");
+static const u8 sU_S4_RB_005_Choice0[] = _("H2, underwriting risk");
+static const u8 sU_S4_RB_005_Choice1[] = _("H1, asset risk");
+static const u8 sU_S4_RB_005_Choice2[] = _("H3, credit risk");
+static const u8 sU_S4_RB_005_Choice3[] = _("H4, business risk");
+static const u8 sU_S4_RB_005_Explain[] = _("Claim fluctuation (H2) is most of health\nRBC, about two thirds of industry ACL.");
+static const struct QuizQuestion sU_S4_RB_005 = {
+    .prompt = sU_S4_RB_005_Prompt,
+    .choices = { sU_S4_RB_005_Choice0, sU_S4_RB_005_Choice1, sU_S4_RB_005_Choice2, sU_S4_RB_005_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 49,
+    .explanation = sU_S4_RB_005_Explain,
+};
+
+static const u8 sU_S4_RB_006_Prompt[] = _("Authorized control level RBC is what share\nof total RBC after covariance?");
+static const u8 sU_S4_RB_006_Choice0[] = _("25%");
+static const u8 sU_S4_RB_006_Choice1[] = _("50%");
+static const u8 sU_S4_RB_006_Choice2[] = _("100%");
+static const u8 sU_S4_RB_006_Choice3[] = _("200%");
+static const u8 sU_S4_RB_006_Explain[] = _("ACL is half of RBC after covariance\n(including the operational risk add-on).");
+static const struct QuizQuestion sU_S4_RB_006 = {
+    .prompt = sU_S4_RB_006_Prompt,
+    .choices = { sU_S4_RB_006_Choice0, sU_S4_RB_006_Choice1, sU_S4_RB_006_Choice2, sU_S4_RB_006_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 49,
+    .explanation = sU_S4_RB_006_Explain,
+};
+
+static const u8 sU_S4_RB_007_Prompt[] = _("The H2 claim fluctuation charge is built\nfrom:");
+static const u8 sU_S4_RB_007_Choice0[] = _("Invested assets x factor");
+static const u8 sU_S4_RB_007_Choice1[] = _("Admin expense x 2%");
+static const u8 sU_S4_RB_007_Choice2[] = _("Reinsurance receivables x 0.5%");
+static const u8 sU_S4_RB_007_Choice3[] = _("Premium x loss ratio x tiered factor");
+static const u8 sU_S4_RB_007_Explain[] = _("Premium x loss ratio x tiered factor x\nmanaged care factor, with a floor.");
+static const struct QuizQuestion sU_S4_RB_007 = {
+    .prompt = sU_S4_RB_007_Prompt,
+    .choices = { sU_S4_RB_007_Choice0, sU_S4_RB_007_Choice1, sU_S4_RB_007_Choice2, sU_S4_RB_007_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 50,
+    .explanation = sU_S4_RB_007_Explain,
+};
+
+static const u8 sU_S4_RB_008_Prompt[] = _("The H2 managed care discount is largest for\nclaims paid to:");
+static const u8 sU_S4_RB_008_Choice0[] = _("Capitated providers");
+static const u8 sU_S4_RB_008_Choice1[] = _("Providers on fee schedules");
+static const u8 sU_S4_RB_008_Choice2[] = _("Providers with no contract");
+static const u8 sU_S4_RB_008_Choice3[] = _("Salaried providers, not contingent");
+static const u8 sU_S4_RB_008_Explain[] = _("Discounts: no contract 0%, fee schedules\n15%, bonus up to 25%, capitation 60%,\nsalaried 75%.");
+static const struct QuizQuestion sU_S4_RB_008 = {
+    .prompt = sU_S4_RB_008_Prompt,
+    .choices = { sU_S4_RB_008_Choice0, sU_S4_RB_008_Choice1, sU_S4_RB_008_Choice2, sU_S4_RB_008_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 50,
+    .explanation = sU_S4_RB_008_Explain,
+};
+
+static const u8 sU_S4_RB_009_Prompt[] = _("H3 credit risk charges are applied to:");
+static const u8 sU_S4_RB_009_Choice0[] = _("Receivables and capitation prepaid");
+static const u8 sU_S4_RB_009_Choice1[] = _("Bonds and stocks");
+static const u8 sU_S4_RB_009_Choice2[] = _("Claim reserves");
+static const u8 sU_S4_RB_009_Choice3[] = _("Admin expenses");
+static const u8 sU_S4_RB_009_Explain[] = _("H3 covers money owed to the plan:\ncapitation, reinsurance, health care\nreceivables.");
+static const struct QuizQuestion sU_S4_RB_009 = {
+    .prompt = sU_S4_RB_009_Prompt,
+    .choices = { sU_S4_RB_009_Choice0, sU_S4_RB_009_Choice1, sU_S4_RB_009_Choice2, sU_S4_RB_009_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 51,
+    .explanation = sU_S4_RB_009_Explain,
+};
+
+static const u8 sU_S4_RB_010_Prompt[] = _("Operational risk adds what percent to RBC\nafter covariance?");
+static const u8 sU_S4_RB_010_Choice0[] = _("1%");
+static const u8 sU_S4_RB_010_Choice1[] = _("3%");
+static const u8 sU_S4_RB_010_Choice2[] = _("5%");
+static const u8 sU_S4_RB_010_Choice3[] = _("10%");
+static const u8 sU_S4_RB_010_Explain[] = _("Added in 2018: a 3% add-on, less offsets.");
+static const struct QuizQuestion sU_S4_RB_010 = {
+    .prompt = sU_S4_RB_010_Prompt,
+    .choices = { sU_S4_RB_010_Choice0, sU_S4_RB_010_Choice1, sU_S4_RB_010_Choice2, sU_S4_RB_010_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 51,
+    .explanation = sU_S4_RB_010_Explain,
+};
+
+static const u8 sU_S4_RB_011_Prompt[] = _("If H2 is the only material risk, ACL is\nroughly:");
+static const u8 sU_S4_RB_011_Choice0[] = _("Equal to H2");
+static const u8 sU_S4_RB_011_Choice1[] = _("Twice H2");
+static const u8 sU_S4_RB_011_Choice2[] = _("H2 squared");
+static const u8 sU_S4_RB_011_Choice3[] = _("Half of H2");
+static const u8 sU_S4_RB_011_Explain[] = _("With others near zero, root of H2 squared is\nH2, and ACL is half of that.");
+static const struct QuizQuestion sU_S4_RB_011 = {
+    .prompt = sU_S4_RB_011_Prompt,
+    .choices = { sU_S4_RB_011_Choice0, sU_S4_RB_011_Choice1, sU_S4_RB_011_Choice2, sU_S4_RB_011_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 52,
+    .explanation = sU_S4_RB_011_Explain,
+};
+
+static const u8 sU_S4_RB_012_Prompt[] = _("H2 doubles while capital stays the same. The\nRBC ratio:");
+static const u8 sU_S4_RB_012_Choice0[] = _("Falls by a quarter");
+static const u8 sU_S4_RB_012_Choice1[] = _("Halves");
+static const u8 sU_S4_RB_012_Choice2[] = _("Doubles");
+static const u8 sU_S4_RB_012_Choice3[] = _("Stays the same");
+static const u8 sU_S4_RB_012_Explain[] = _("New ratio = old ratio x old H2 / new H2 =\nold / 2.");
+static const struct QuizQuestion sU_S4_RB_012 = {
+    .prompt = sU_S4_RB_012_Prompt,
+    .choices = { sU_S4_RB_012_Choice0, sU_S4_RB_012_Choice1, sU_S4_RB_012_Choice2, sU_S4_RB_012_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 52,
+    .explanation = sU_S4_RB_012_Explain,
+};
+
+static const u8 sU_S4_RB_013_Prompt[] = _("Reinsurance that pays claims above a\nper-person deductible is:");
+static const u8 sU_S4_RB_013_Choice0[] = _("Aggregate");
+static const u8 sU_S4_RB_013_Choice1[] = _("Retrocession");
+static const u8 sU_S4_RB_013_Choice2[] = _("Excess of loss (specific)");
+static const u8 sU_S4_RB_013_Choice3[] = _("Quota share");
+static const u8 sU_S4_RB_013_Explain[] = _("Specific excess of loss pays the part of\neach claimant above the attachment.");
+static const struct QuizQuestion sU_S4_RB_013 = {
+    .prompt = sU_S4_RB_013_Prompt,
+    .choices = { sU_S4_RB_013_Choice0, sU_S4_RB_013_Choice1, sU_S4_RB_013_Choice2, sU_S4_RB_013_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 53,
+    .explanation = sU_S4_RB_013_Explain,
+};
+
+static const u8 sU_S4_RB_014_Prompt[] = _("A reinsurer ceding part of its own risk to\nanother reinsurer is:");
+static const u8 sU_S4_RB_014_Choice0[] = _("Retrocession");
+static const u8 sU_S4_RB_014_Choice1[] = _("Syndication");
+static const u8 sU_S4_RB_014_Choice2[] = _("Fronting");
+static const u8 sU_S4_RB_014_Choice3[] = _("A laser");
+static const u8 sU_S4_RB_014_Explain[] = _("The second reinsurer is the retrocessionaire.");
+static const struct QuizQuestion sU_S4_RB_014 = {
+    .prompt = sU_S4_RB_014_Prompt,
+    .choices = { sU_S4_RB_014_Choice0, sU_S4_RB_014_Choice1, sU_S4_RB_014_Choice2, sU_S4_RB_014_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 53,
+    .explanation = sU_S4_RB_014_Explain,
+};
+
+static const u8 sU_S4_RB_015_Prompt[] = _("A known high-cost member given a higher\ndeductible in a stop loss quote is:");
+static const u8 sU_S4_RB_015_Choice0[] = _("Lasered");
+static const u8 sU_S4_RB_015_Choice1[] = _("Pooled");
+static const u8 sU_S4_RB_015_Choice2[] = _("Retroceded");
+static const u8 sU_S4_RB_015_Choice3[] = _("Facultative");
+static const u8 sU_S4_RB_015_Explain[] = _("A laser sets a special deductible on a known\nclaimant rather than loading everyone.");
+static const struct QuizQuestion sU_S4_RB_015 = {
+    .prompt = sU_S4_RB_015_Prompt,
+    .choices = { sU_S4_RB_015_Choice0, sU_S4_RB_015_Choice1, sU_S4_RB_015_Choice2, sU_S4_RB_015_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 53,
+    .explanation = sU_S4_RB_015_Explain,
+};
+
+static const u8 sU_S4_RB_016_Prompt[] = _("A treaty without meaningful risk transfer is\naccounted for as:");
+static const u8 sU_S4_RB_016_Choice0[] = _("A deposit");
+static const u8 sU_S4_RB_016_Choice1[] = _("Reinsurance");
+static const u8 sU_S4_RB_016_Choice2[] = _("Capitation");
+static const u8 sU_S4_RB_016_Choice3[] = _("Earned premium");
+static const u8 sU_S4_RB_016_Explain[] = _("No risk transfer: deposit accounting, and no\nreserve or RBC credit.");
+static const struct QuizQuestion sU_S4_RB_016 = {
+    .prompt = sU_S4_RB_016_Prompt,
+    .choices = { sU_S4_RB_016_Choice0, sU_S4_RB_016_Choice1, sU_S4_RB_016_Choice2, sU_S4_RB_016_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 54,
+    .explanation = sU_S4_RB_016_Explain,
+};
+
+static const u8 sU_S4_RB_017_Prompt[] = _("The 10-10 rule asks for at least a 10%\nchance of:");
+static const u8 sU_S4_RB_017_Choice0[] = _("A 10% loss to the reinsurer");
+static const u8 sU_S4_RB_017_Choice1[] = _("A 10% gain to the cedent");
+static const u8 sU_S4_RB_017_Choice2[] = _("10% claim trend");
+static const u8 sU_S4_RB_017_Choice3[] = _("A 10% lapse rate");
+static const u8 sU_S4_RB_017_Explain[] = _("Ten percent chance of a ten percent loss (as\na share of premium).");
+static const struct QuizQuestion sU_S4_RB_017 = {
+    .prompt = sU_S4_RB_017_Prompt,
+    .choices = { sU_S4_RB_017_Choice0, sU_S4_RB_017_Choice1, sU_S4_RB_017_Choice2, sU_S4_RB_017_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 54,
+    .explanation = sU_S4_RB_017_Explain,
+};
+
+static const u8 sU_S4_RB_018_Prompt[] = _("Expected reinsurer deficit (ERD) should be\nat least:");
+static const u8 sU_S4_RB_018_Choice0[] = _("0.1%");
+static const u8 sU_S4_RB_018_Choice1[] = _("1%");
+static const u8 sU_S4_RB_018_Choice2[] = _("5%");
+static const u8 sU_S4_RB_018_Choice3[] = _("10%");
+static const u8 sU_S4_RB_018_Explain[] = _("An ERD of 1% or more shows meaningful risk\ntransfer.");
+static const struct QuizQuestion sU_S4_RB_018 = {
+    .prompt = sU_S4_RB_018_Prompt,
+    .choices = { sU_S4_RB_018_Choice0, sU_S4_RB_018_Choice1, sU_S4_RB_018_Choice2, sU_S4_RB_018_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 54,
+    .explanation = sU_S4_RB_018_Explain,
+};
+
+static const u8 sU_S4_RB_019_Prompt[] = _("Structured reinsurance mainly helps an\nestablished carrier to:");
+static const u8 sU_S4_RB_019_Choice0[] = _("Skip statutory filing");
+static const u8 sU_S4_RB_019_Choice1[] = _("Cut admin expense");
+static const u8 sU_S4_RB_019_Choice2[] = _("Free up required capital");
+static const u8 sU_S4_RB_019_Choice3[] = _("Lower its claim costs");
+static const u8 sU_S4_RB_019_Explain[] = _("It cedes tail risk at a low charge, cutting\nACL and the capital the plan must hold.");
+static const struct QuizQuestion sU_S4_RB_019 = {
+    .prompt = sU_S4_RB_019_Prompt,
+    .choices = { sU_S4_RB_019_Choice0, sU_S4_RB_019_Choice1, sU_S4_RB_019_Choice2, sU_S4_RB_019_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 55,
+    .explanation = sU_S4_RB_019_Explain,
+};
+
+static const u8 sU_S4_RB_020_Prompt[] = _("Which risk was the largest share of 2022\nindustry health ACL?");
+static const u8 sU_S4_RB_020_Choice0[] = _("H2, about 66%");
+static const u8 sU_S4_RB_020_Choice1[] = _("H1, about 66%");
+static const u8 sU_S4_RB_020_Choice2[] = _("H4, about 66%");
+static const u8 sU_S4_RB_020_Choice3[] = _("H0, about 66%");
+static const u8 sU_S4_RB_020_Explain[] = _("2022 mix: H2 66%, H1 23%, H4 6%, H3 4%, H0\n1%.");
+static const struct QuizQuestion sU_S4_RB_020 = {
+    .prompt = sU_S4_RB_020_Prompt,
+    .choices = { sU_S4_RB_020_Choice0, sU_S4_RB_020_Choice1, sU_S4_RB_020_Choice2, sU_S4_RB_020_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 55,
+    .explanation = sU_S4_RB_020_Explain,
+};
+
+static const u8 sU_S4_RB_021_Prompt[] = _("DuPont splits ROE into total asset turnover,\nnet profit margin and:");
+static const u8 sU_S4_RB_021_Choice0[] = _("Days of claims payable");
+static const u8 sU_S4_RB_021_Choice1[] = _("Loss ratio");
+static const u8 sU_S4_RB_021_Choice2[] = _("Growth rate");
+static const u8 sU_S4_RB_021_Choice3[] = _("Total leverage");
+static const u8 sU_S4_RB_021_Explain[] = _("ROE = turnover x net margin x leverage\n(assets / equity).");
+static const struct QuizQuestion sU_S4_RB_021 = {
+    .prompt = sU_S4_RB_021_Prompt,
+    .choices = { sU_S4_RB_021_Choice0, sU_S4_RB_021_Choice1, sU_S4_RB_021_Choice2, sU_S4_RB_021_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 56,
+    .explanation = sU_S4_RB_021_Explain,
+};
+
+static const u8 sU_S4_RB_022_Prompt[] = _("Equity 100, net income 15, all retained.\nROE?");
+static const u8 sU_S4_RB_022_Choice0[] = _("1.5%");
+static const u8 sU_S4_RB_022_Choice1[] = _("10%");
+static const u8 sU_S4_RB_022_Choice2[] = _("15%");
+static const u8 sU_S4_RB_022_Choice3[] = _("85%");
+static const u8 sU_S4_RB_022_Explain[] = _("15 / 100 = 15%. Retained, equity grows to\n115 next year.");
+static const struct QuizQuestion sU_S4_RB_022 = {
+    .prompt = sU_S4_RB_022_Prompt,
+    .choices = { sU_S4_RB_022_Choice0, sU_S4_RB_022_Choice1, sU_S4_RB_022_Choice2, sU_S4_RB_022_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 56,
+    .explanation = sU_S4_RB_022_Explain,
+};
+
+static const u8 sU_S4_RB_023_Prompt[] = _("In the Gordon growth model, price equals\nnext dividend divided by:");
+static const u8 sU_S4_RB_023_Choice0[] = _("k - G");
+static const u8 sU_S4_RB_023_Choice1[] = _("k + G");
+static const u8 sU_S4_RB_023_Choice2[] = _("G - k");
+static const u8 sU_S4_RB_023_Choice3[] = _("k x G");
+static const u8 sU_S4_RB_023_Explain[] = _("P = D / (k - G), with k the required return\nand G the growth rate.");
+static const struct QuizQuestion sU_S4_RB_023 = {
+    .prompt = sU_S4_RB_023_Prompt,
+    .choices = { sU_S4_RB_023_Choice0, sU_S4_RB_023_Choice1, sU_S4_RB_023_Choice2, sU_S4_RB_023_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 56,
+    .explanation = sU_S4_RB_023_Explain,
+};
+
+static const u8 sU_S4_RB_024_Prompt[] = _("Health benefit ratio is health benefits\ndivided by:");
+static const u8 sU_S4_RB_024_Choice0[] = _("Admin expense");
+static const u8 sU_S4_RB_024_Choice1[] = _("Premium revenue");
+static const u8 sU_S4_RB_024_Choice2[] = _("Total assets");
+static const u8 sU_S4_RB_024_Choice3[] = _("Equity");
+static const u8 sU_S4_RB_024_Explain[] = _("HBR = health benefits / premium. Operating\nmargin = 100% - HBR - admin ratio.");
+static const struct QuizQuestion sU_S4_RB_024 = {
+    .prompt = sU_S4_RB_024_Prompt,
+    .choices = { sU_S4_RB_024_Choice0, sU_S4_RB_024_Choice1, sU_S4_RB_024_Choice2, sU_S4_RB_024_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 57,
+    .explanation = sU_S4_RB_024_Explain,
+};
+
+static const u8 sU_S4_RB_025_Prompt[] = _("Showing costs per member per month mainly\nseparates:");
+static const u8 sU_S4_RB_025_Choice0[] = _("Taxes from profit");
+static const u8 sU_S4_RB_025_Choice1[] = _("Ceded from direct");
+static const u8 sU_S4_RB_025_Choice2[] = _("Cost management from pricing");
+static const u8 sU_S4_RB_025_Choice3[] = _("Investments from claims");
+static const u8 sU_S4_RB_025_Explain[] = _("Percent-of-premium ratios move with pricing;\nPMPM shows the cost itself.");
+static const struct QuizQuestion sU_S4_RB_025 = {
+    .prompt = sU_S4_RB_025_Prompt,
+    .choices = { sU_S4_RB_025_Choice0, sU_S4_RB_025_Choice1, sU_S4_RB_025_Choice2, sU_S4_RB_025_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 57,
+    .explanation = sU_S4_RB_025_Explain,
+};
+
+static const u8 sU_S4_RB_101_Prompt[] = _("TAC is 45M and ACL is 20M. RBC ratio?");
+static const u8 sU_S4_RB_101_Choice0[] = _("44%");
+static const u8 sU_S4_RB_101_Choice1[] = _("180%");
+static const u8 sU_S4_RB_101_Choice2[] = _("225%");
+static const u8 sU_S4_RB_101_Choice3[] = _("250%");
+static const u8 sU_S4_RB_101_Explain[] = _("45 / 20 = 225%. Above 200%, so no action\nlevel unless the trend test fails.");
+static const struct QuizQuestion sU_S4_RB_101 = {
+    .prompt = sU_S4_RB_101_Prompt,
+    .choices = { sU_S4_RB_101_Choice0, sU_S4_RB_101_Choice1, sU_S4_RB_101_Choice2, sU_S4_RB_101_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 48,
+    .explanation = sU_S4_RB_101_Explain,
+};
+
+static const u8 sU_S4_RB_102_Prompt[] = _("TAC is 180% of ACL. Which level applies?");
+static const u8 sU_S4_RB_102_Choice0[] = _("Authorized control level");
+static const u8 sU_S4_RB_102_Choice1[] = _("No action");
+static const u8 sU_S4_RB_102_Choice2[] = _("Company action level");
+static const u8 sU_S4_RB_102_Choice3[] = _("Regulatory action level");
+static const u8 sU_S4_RB_102_Explain[] = _("150-200% company action, 100-150%\nregulatory action, 70-100% authorized\ncontrol, under 70% mandatory. Exam answer:\nCompany action level: 150% to 200% of ACL;\nthe insurer files an RBC plan.");
+static const struct QuizQuestion sU_S4_RB_102 = {
+    .prompt = sU_S4_RB_102_Prompt,
+    .choices = { sU_S4_RB_102_Choice0, sU_S4_RB_102_Choice1, sU_S4_RB_102_Choice2, sU_S4_RB_102_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 48,
+    .explanation = sU_S4_RB_102_Explain,
+};
+
+static const u8 sU_S4_RB_103_Prompt[] = _("RBC ratio 260% and combined ratio 108%.\nUnder the trend test:");
+static const u8 sU_S4_RB_103_Choice0[] = _("No action is needed");
+static const u8 sU_S4_RB_103_Choice1[] = _("Regulatory action level");
+static const u8 sU_S4_RB_103_Choice2[] = _("Mandatory control level");
+static const u8 sU_S4_RB_103_Choice3[] = _("Company action level is triggered");
+static const u8 sU_S4_RB_103_Explain[] = _("Between 200% and 300%, a combined ratio\nover 105% triggers company action. Exam\nanswer: Trend test: 200-300% of ACL with\ncombined ratio above 105% triggers company\naction level.");
+static const struct QuizQuestion sU_S4_RB_103 = {
+    .prompt = sU_S4_RB_103_Prompt,
+    .choices = { sU_S4_RB_103_Choice0, sU_S4_RB_103_Choice1, sU_S4_RB_103_Choice2, sU_S4_RB_103_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 48,
+    .explanation = sU_S4_RB_103_Explain,
+};
+
+static const u8 sU_S4_RB_104_Prompt[] = _("Many health plans hold 500% or more of ACL.\nWhy?");
+static const u8 sU_S4_RB_104_Choice0[] = _("The model act requires 500%");
+static const u8 sU_S4_RB_104_Choice1[] = _("Capital is tax-free");
+static const u8 sU_S4_RB_104_Choice2[] = _("ACL rises by law each year");
+static const u8 sU_S4_RB_104_Choice3[] = _("Rating agencies, Blues and disclosure push\nup");
+static const u8 sU_S4_RB_104_Explain[] = _("RBC is disclosed in the five-year exhibit and\nused by rating agencies and the BCBSA. Exam\nanswer: RBC is a floor; rating agencies,\nBCBSA and public disclosure drive targets\nwell above it.");
+static const struct QuizQuestion sU_S4_RB_104 = {
+    .prompt = sU_S4_RB_104_Prompt,
+    .choices = { sU_S4_RB_104_Choice0, sU_S4_RB_104_Choice1, sU_S4_RB_104_Choice2, sU_S4_RB_104_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 48,
+    .explanation = sU_S4_RB_104_Explain,
+};
+
+static const u8 sU_S4_RB_105_Prompt[] = _("H0 2, H1 3, H2 12, H3 0, H4 4 (millions).\nRBC after covariance, before op risk?");
+static const u8 sU_S4_RB_105_Choice0[] = _("13M");
+static const u8 sU_S4_RB_105_Choice1[] = _("15M");
+static const u8 sU_S4_RB_105_Choice2[] = _("17M");
+static const u8 sU_S4_RB_105_Choice3[] = _("21M");
+static const u8 sU_S4_RB_105_Explain[] = _("Root of (9 + 144 + 0 + 16) = 13; plus H0\nof 2 = 15M.");
+static const struct QuizQuestion sU_S4_RB_105 = {
+    .prompt = sU_S4_RB_105_Prompt,
+    .choices = { sU_S4_RB_105_Choice0, sU_S4_RB_105_Choice1, sU_S4_RB_105_Choice2, sU_S4_RB_105_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 49,
+    .explanation = sU_S4_RB_105_Explain,
+};
+
+static const u8 sU_S4_RB_106_Prompt[] = _("RBC after covariance is 15M. Add 3%\noperational risk. ACL?");
+static const u8 sU_S4_RB_106_Choice0[] = _("3.9M");
+static const u8 sU_S4_RB_106_Choice1[] = _("7.5M");
+static const u8 sU_S4_RB_106_Choice2[] = _("7.7M");
+static const u8 sU_S4_RB_106_Choice3[] = _("15.5M");
+static const u8 sU_S4_RB_106_Explain[] = _("15 x 1.03 = 15.45; half is 7.7M.");
+static const struct QuizQuestion sU_S4_RB_106 = {
+    .prompt = sU_S4_RB_106_Prompt,
+    .choices = { sU_S4_RB_106_Choice0, sU_S4_RB_106_Choice1, sU_S4_RB_106_Choice2, sU_S4_RB_106_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 49,
+    .explanation = sU_S4_RB_106_Explain,
+};
+
+static const u8 sU_S4_RB_107_Prompt[] = _("Why does 1,000 more H2 raise RBC more than\n1,000 more H3?");
+static const u8 sU_S4_RB_107_Choice0[] = _("H3 is tax-deductible");
+static const u8 sU_S4_RB_107_Choice1[] = _("Covariance: the biggest risk counts most");
+static const u8 sU_S4_RB_107_Choice2[] = _("H3 sits outside the root");
+static const u8 sU_S4_RB_107_Choice3[] = _("H2 factors are doubled");
+static const u8 sU_S4_RB_107_Explain[] = _("Marginal RBC of each Hi = Hi / root of sum\nof squares, so big H2 gets the most. Exam\nanswer: Marginal impact = Hi / root(sum of\nsquares): about 931 per 1,000 of H2 vs 80\nfor H3.");
+static const struct QuizQuestion sU_S4_RB_107 = {
+    .prompt = sU_S4_RB_107_Prompt,
+    .choices = { sU_S4_RB_107_Choice0, sU_S4_RB_107_Choice1, sU_S4_RB_107_Choice2, sU_S4_RB_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 49,
+    .explanation = sU_S4_RB_107_Explain,
+};
+
+static const u8 sU_S4_RB_108_Prompt[] = _("H1 3, H2 4, others 0. Extra RBC from 1 more\nunit of H2 is about:");
+static const u8 sU_S4_RB_108_Choice0[] = _("0.5");
+static const u8 sU_S4_RB_108_Choice1[] = _("0.6");
+static const u8 sU_S4_RB_108_Choice2[] = _("0.8");
+static const u8 sU_S4_RB_108_Choice3[] = _("1.0");
+static const u8 sU_S4_RB_108_Explain[] = _("Hi / root of sum of squares = 4 / 5 = 0.8\n(H1 would add 0.6).");
+static const struct QuizQuestion sU_S4_RB_108 = {
+    .prompt = sU_S4_RB_108_Prompt,
+    .choices = { sU_S4_RB_108_Choice0, sU_S4_RB_108_Choice1, sU_S4_RB_108_Choice2, sU_S4_RB_108_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 49,
+    .explanation = sU_S4_RB_108_Explain,
+};
+
+static const u8 sU_S4_RB_109_Prompt[] = _("Comprehensive premium 250M. Factor 15% on\nthe first 25M, 9% above. Weighted factor?");
+static const u8 sU_S4_RB_109_Choice0[] = _("9.0%");
+static const u8 sU_S4_RB_109_Choice1[] = _("9.6%");
+static const u8 sU_S4_RB_109_Choice2[] = _("12.0%");
+static const u8 sU_S4_RB_109_Choice3[] = _("15.0%");
+static const u8 sU_S4_RB_109_Explain[] = _("15% x 25/250 + 9% x 225/250 = 1.5% +\n8.1% = 9.6%.");
+static const struct QuizQuestion sU_S4_RB_109 = {
+    .prompt = sU_S4_RB_109_Prompt,
+    .choices = { sU_S4_RB_109_Choice0, sU_S4_RB_109_Choice1, sU_S4_RB_109_Choice2, sU_S4_RB_109_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 50,
+    .explanation = sU_S4_RB_109_Explain,
+};
+
+static const u8 sU_S4_RB_110_Prompt[] = _("Half of paid claims are capitated (60%\ndiscount), half have no contract (0%).\nWeighted discount?");
+static const u8 sU_S4_RB_110_Choice0[] = _("30%");
+static const u8 sU_S4_RB_110_Choice1[] = _("35%");
+static const u8 sU_S4_RB_110_Choice2[] = _("60%");
+static const u8 sU_S4_RB_110_Choice3[] = _("70%");
+static const u8 sU_S4_RB_110_Explain[] = _("50% x 60% + 50% x 0% = 30%, so the\nmanaged care factor is 0.70.");
+static const struct QuizQuestion sU_S4_RB_110 = {
+    .prompt = sU_S4_RB_110_Prompt,
+    .choices = { sU_S4_RB_110_Choice0, sU_S4_RB_110_Choice1, sU_S4_RB_110_Choice2, sU_S4_RB_110_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 50,
+    .explanation = sU_S4_RB_110_Explain,
+};
+
+static const u8 sU_S4_RB_111_Prompt[] = _("STD premium 40M: 5% on the first 10M, 3%\nabove. Average factor?");
+static const u8 sU_S4_RB_111_Choice0[] = _("3.0%");
+static const u8 sU_S4_RB_111_Choice1[] = _("3.5%");
+static const u8 sU_S4_RB_111_Choice2[] = _("4.0%");
+static const u8 sU_S4_RB_111_Choice3[] = _("5.0%");
+static const u8 sU_S4_RB_111_Explain[] = _("(0.5M + 0.9M) / 40M = 3.5%.");
+static const struct QuizQuestion sU_S4_RB_111 = {
+    .prompt = sU_S4_RB_111_Prompt,
+    .choices = { sU_S4_RB_111_Choice0, sU_S4_RB_111_Choice1, sU_S4_RB_111_Choice2, sU_S4_RB_111_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 50,
+    .explanation = sU_S4_RB_111_Explain,
+};
+
+static const u8 sU_S4_RB_112_Prompt[] = _("Stop loss gets a 35% H2 factor on its first\n25M, far above medical. Why?");
+static const u8 sU_S4_RB_112_Choice0[] = _("It is not regulated");
+static const u8 sU_S4_RB_112_Choice1[] = _("Its claims are far more volatile");
+static const u8 sU_S4_RB_112_Choice2[] = _("It has no claims");
+static const u8 sU_S4_RB_112_Choice3[] = _("It is always ceded");
+static const u8 sU_S4_RB_112_Explain[] = _("Few, large, random claims per premium\ndollar: much more fluctuation risk. Exam\nanswer: Stop loss: 35% of first 25M\npremium, 25% above, reflecting high\nvolatility.");
+static const struct QuizQuestion sU_S4_RB_112 = {
+    .prompt = sU_S4_RB_112_Prompt,
+    .choices = { sU_S4_RB_112_Choice0, sU_S4_RB_112_Choice1, sU_S4_RB_112_Choice2, sU_S4_RB_112_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 50,
+    .explanation = sU_S4_RB_112_Explain,
+};
+
+static const u8 sU_S4_RB_113_Prompt[] = _("Common stock 20M at 15%, real estate 10M at\n10%. H1 charge?");
+static const u8 sU_S4_RB_113_Choice0[] = _("2M");
+static const u8 sU_S4_RB_113_Choice1[] = _("3M");
+static const u8 sU_S4_RB_113_Choice2[] = _("4M");
+static const u8 sU_S4_RB_113_Choice3[] = _("5M");
+static const u8 sU_S4_RB_113_Explain[] = _("3M + 1M = 4M.");
+static const struct QuizQuestion sU_S4_RB_113 = {
+    .prompt = sU_S4_RB_113_Prompt,
+    .choices = { sU_S4_RB_113_Choice0, sU_S4_RB_113_Choice1, sU_S4_RB_113_Choice2, sU_S4_RB_113_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 51,
+    .explanation = sU_S4_RB_113_Explain,
+};
+
+static const u8 sU_S4_RB_114_Prompt[] = _("Capitation prepaid to providers 50M at 2%,\nreinsurance recoverable 40M at 0.5%. H3?");
+static const u8 sU_S4_RB_114_Choice0[] = _("0.9M");
+static const u8 sU_S4_RB_114_Choice1[] = _("1.2M");
+static const u8 sU_S4_RB_114_Choice2[] = _("2.0M");
+static const u8 sU_S4_RB_114_Choice3[] = _("4.5M");
+static const u8 sU_S4_RB_114_Explain[] = _("1.0M + 0.2M = 1.2M.");
+static const struct QuizQuestion sU_S4_RB_114 = {
+    .prompt = sU_S4_RB_114_Prompt,
+    .choices = { sU_S4_RB_114_Choice0, sU_S4_RB_114_Choice1, sU_S4_RB_114_Choice2, sU_S4_RB_114_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 51,
+    .explanation = sU_S4_RB_114_Explain,
+};
+
+static const u8 sU_S4_RB_115_Prompt[] = _("Which item is part of H4 business risk?");
+static const u8 sU_S4_RB_115_Choice0[] = _("Bond default risk");
+static const u8 sU_S4_RB_115_Choice1[] = _("Capitation receivable");
+static const u8 sU_S4_RB_115_Choice2[] = _("Claim fluctuation");
+static const u8 sU_S4_RB_115_Choice3[] = _("Administrative expense risk");
+static const u8 sU_S4_RB_115_Explain[] = _("H4: admin expense risk, ASC/ASO charges,\nguaranty fund assessments, excessive growth.\nExam answer: H4 business risk: admin\nexpense, ASO/ASC, guaranty fund, excessive\ngrowth.");
+static const struct QuizQuestion sU_S4_RB_115 = {
+    .prompt = sU_S4_RB_115_Prompt,
+    .choices = { sU_S4_RB_115_Choice0, sU_S4_RB_115_Choice1, sU_S4_RB_115_Choice2, sU_S4_RB_115_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 51,
+    .explanation = sU_S4_RB_115_Explain,
+};
+
+static const u8 sU_S4_RB_116_Prompt[] = _("Health RBC has no reserving-risk charge for\nmedical. Why?");
+static const u8 sU_S4_RB_116_Choice0[] = _("Regulators ignore reserves");
+static const u8 sU_S4_RB_116_Choice1[] = _("It relies on the reserve opinion");
+static const u8 sU_S4_RB_116_Choice2[] = _("Reserves are never wrong");
+static const u8 sU_S4_RB_116_Choice3[] = _("Reserves are in H1");
+static const u8 sU_S4_RB_116_Explain[] = _("Reserves must be good and sufficient per the\nactuarial opinion; only LTC and disability\nget a charge. Exam answer: No reserving-risk\ncharge except LTC and disability: relies on\nthe good and sufficient opinion.");
+static const struct QuizQuestion sU_S4_RB_116 = {
+    .prompt = sU_S4_RB_116_Prompt,
+    .choices = { sU_S4_RB_116_Choice0, sU_S4_RB_116_Choice1, sU_S4_RB_116_Choice2, sU_S4_RB_116_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 51,
+    .explanation = sU_S4_RB_116_Explain,
+};
+
+static const u8 sU_S4_RB_117_Prompt[] = _("RBC ratio 300%. Insured business doubles, so\nH2 doubles; capital is flat. New ratio?");
+static const u8 sU_S4_RB_117_Choice0[] = _("100%");
+static const u8 sU_S4_RB_117_Choice1[] = _("150%");
+static const u8 sU_S4_RB_117_Choice2[] = _("200%");
+static const u8 sU_S4_RB_117_Choice3[] = _("300%");
+static const u8 sU_S4_RB_117_Explain[] = _("300% x 1/2 = 150%.");
+static const struct QuizQuestion sU_S4_RB_117 = {
+    .prompt = sU_S4_RB_117_Prompt,
+    .choices = { sU_S4_RB_117_Choice0, sU_S4_RB_117_Choice1, sU_S4_RB_117_Choice2, sU_S4_RB_117_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 52,
+    .explanation = sU_S4_RB_117_Explain,
+};
+
+static const u8 sU_S4_RB_118_Prompt[] = _("RBC ratio 300%. A plan loses half its\nbusiness; capital is unchanged. Upper limit\nof new ratio?");
+static const u8 sU_S4_RB_118_Choice0[] = _("150%");
+static const u8 sU_S4_RB_118_Choice1[] = _("300%");
+static const u8 sU_S4_RB_118_Choice2[] = _("450%");
+static const u8 sU_S4_RB_118_Choice3[] = _("600%");
+static const u8 sU_S4_RB_118_Explain[] = _("H2 at most halves: 300% / 50% = 600%.");
+static const struct QuizQuestion sU_S4_RB_118 = {
+    .prompt = sU_S4_RB_118_Prompt,
+    .choices = { sU_S4_RB_118_Choice0, sU_S4_RB_118_Choice1, sU_S4_RB_118_Choice2, sU_S4_RB_118_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 52,
+    .explanation = sU_S4_RB_118_Explain,
+};
+
+static const u8 sU_S4_RB_119_Prompt[] = _("Raise RBC from 175% to 225% with surplus of\n100M and ACL fixed. Capital needed?");
+static const u8 sU_S4_RB_119_Choice0[] = _("12.9M");
+static const u8 sU_S4_RB_119_Choice1[] = _("22.2M");
+static const u8 sU_S4_RB_119_Choice2[] = _("28.6M");
+static const u8 sU_S4_RB_119_Choice3[] = _("50.0M");
+static const u8 sU_S4_RB_119_Explain[] = _("(225/175 - 1) x 100M = 28.6M. Round up for\nsafety.");
+static const struct QuizQuestion sU_S4_RB_119 = {
+    .prompt = sU_S4_RB_119_Prompt,
+    .choices = { sU_S4_RB_119_Choice0, sU_S4_RB_119_Choice1, sU_S4_RB_119_Choice2, sU_S4_RB_119_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 52,
+    .explanation = sU_S4_RB_119_Explain,
+};
+
+static const u8 sU_S4_RB_120_Prompt[] = _("RBC 250%. Selling stop loss lifts H2 from\n12.75% to 17.75% of premium. New ratio?");
+static const u8 sU_S4_RB_120_Choice0[] = _("179.6%");
+static const u8 sU_S4_RB_120_Choice1[] = _("200.0%");
+static const u8 sU_S4_RB_120_Choice2[] = _("250.0%");
+static const u8 sU_S4_RB_120_Choice3[] = _("348.0%");
+static const u8 sU_S4_RB_120_Explain[] = _("250% x 12.75 / 17.75 = 179.6%.");
+static const struct QuizQuestion sU_S4_RB_120 = {
+    .prompt = sU_S4_RB_120_Prompt,
+    .choices = { sU_S4_RB_120_Choice0, sU_S4_RB_120_Choice1, sU_S4_RB_120_Choice2, sU_S4_RB_120_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 52,
+    .explanation = sU_S4_RB_120_Explain,
+};
+
+static const u8 sU_S4_RB_121_Prompt[] = _("Compared with excess of loss, quota share:");
+static const u8 sU_S4_RB_121_Choice0[] = _("Shares a fixed % of all premium and claims");
+static const u8 sU_S4_RB_121_Choice1[] = _("Pays only above a deductible");
+static const u8 sU_S4_RB_121_Choice2[] = _("Covers only total losses");
+static const u8 sU_S4_RB_121_Choice3[] = _("Is never used for medical");
+static const u8 sU_S4_RB_121_Explain[] = _("Quota share is proportional; excess of loss\npays only above an attachment. Exam answer:\nQuota share: proportional cession of premium\nand claims; XOL: non-proportional above a\nretention.");
+static const struct QuizQuestion sU_S4_RB_121 = {
+    .prompt = sU_S4_RB_121_Prompt,
+    .choices = { sU_S4_RB_121_Choice0, sU_S4_RB_121_Choice1, sU_S4_RB_121_Choice2, sU_S4_RB_121_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 53,
+    .explanation = sU_S4_RB_121_Explain,
+};
+
+static const u8 sU_S4_RB_122_Prompt[] = _("Who most often buys quota share medical\nreinsurance?");
+static const u8 sU_S4_RB_122_Choice0[] = _("Large well-capitalized carriers");
+static const u8 sU_S4_RB_122_Choice1[] = _("Self-funded employers");
+static const u8 sU_S4_RB_122_Choice2[] = _("Medicare itself");
+static const u8 sU_S4_RB_122_Choice3[] = _("Start-ups and fast-growing carriers");
+static const u8 sU_S4_RB_122_Explain[] = _("Quota share lends the reinsurer balance\nsheet to new or growing writers. Exam\nanswer: Quota share supports start-ups and\ngrowth; capital-motivated deals use the\nreinsurer balance sheet.");
+static const struct QuizQuestion sU_S4_RB_122 = {
+    .prompt = sU_S4_RB_122_Prompt,
+    .choices = { sU_S4_RB_122_Choice0, sU_S4_RB_122_Choice1, sU_S4_RB_122_Choice2, sU_S4_RB_122_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 53,
+    .explanation = sU_S4_RB_122_Explain,
+};
+
+static const u8 sU_S4_RB_123_Prompt[] = _("A 700K claim from 4 years ago is trended at\n10% a year for a quote. Trended amount?");
+static const u8 sU_S4_RB_123_Choice0[] = _("0.77M");
+static const u8 sU_S4_RB_123_Choice1[] = _("0.98M");
+static const u8 sU_S4_RB_123_Choice2[] = _("1.02M");
+static const u8 sU_S4_RB_123_Choice3[] = _("1.13M");
+static const u8 sU_S4_RB_123_Explain[] = _("700K x 1.1 to the 4th = 700K x 1.4641 =\nabout 1.02M.");
+static const struct QuizQuestion sU_S4_RB_123 = {
+    .prompt = sU_S4_RB_123_Prompt,
+    .choices = { sU_S4_RB_123_Choice0, sU_S4_RB_123_Choice1, sU_S4_RB_123_Choice2, sU_S4_RB_123_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 53,
+    .explanation = sU_S4_RB_123_Explain,
+};
+
+static const u8 sU_S4_RB_124_Prompt[] = _("Why is the health reinsurance market small?");
+static const u8 sU_S4_RB_124_Choice0[] = _("States ban medical reinsurance");
+static const u8 sU_S4_RB_124_Choice1[] = _("It gets no RBC credit");
+static const u8 sU_S4_RB_124_Choice2[] = _("Reinsurers avoid all medical");
+static const u8 sU_S4_RB_124_Choice3[] = _("Big insurers absorb risk themselves");
+static const u8 sU_S4_RB_124_Explain[] = _("Large carriers diversify internally; about\n75% of health reinsurance is between\naffiliates. Exam answer: Large,\nwell-capitalized insurers share risk\ninternally; most health reinsurance is\naffiliated.");
+static const struct QuizQuestion sU_S4_RB_124 = {
+    .prompt = sU_S4_RB_124_Prompt,
+    .choices = { sU_S4_RB_124_Choice0, sU_S4_RB_124_Choice1, sU_S4_RB_124_Choice2, sU_S4_RB_124_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 53,
+    .explanation = sU_S4_RB_124_Explain,
+};
+
+static const u8 sU_S4_RB_125_Prompt[] = _("Lookback over 10 years: losses of 10%, 5%,\n15% and 10% in four years, none in the\nrest. ERD?");
+static const u8 sU_S4_RB_125_Choice0[] = _("1%");
+static const u8 sU_S4_RB_125_Choice1[] = _("4%");
+static const u8 sU_S4_RB_125_Choice2[] = _("10%");
+static const u8 sU_S4_RB_125_Choice3[] = _("40%");
+static const u8 sU_S4_RB_125_Explain[] = _("Each year has 10% weight: 10% x (10 + 5 +\n15 + 10)% = 4%.");
+static const struct QuizQuestion sU_S4_RB_125 = {
+    .prompt = sU_S4_RB_125_Prompt,
+    .choices = { sU_S4_RB_125_Choice0, sU_S4_RB_125_Choice1, sU_S4_RB_125_Choice2, sU_S4_RB_125_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 54,
+    .explanation = sU_S4_RB_125_Explain,
+};
+
+static const u8 sU_S4_RB_126_Prompt[] = _("1,000 scenarios: 2% lose 10%, 2% lose 50%,\n4% lose 75%. ERD?");
+static const u8 sU_S4_RB_126_Choice0[] = _("1.4%");
+static const u8 sU_S4_RB_126_Choice1[] = _("4.2%");
+static const u8 sU_S4_RB_126_Choice2[] = _("8.0%");
+static const u8 sU_S4_RB_126_Choice3[] = _("45.0%");
+static const u8 sU_S4_RB_126_Explain[] = _("0.2% + 1.0% + 3.0% = 4.2%.");
+static const struct QuizQuestion sU_S4_RB_126 = {
+    .prompt = sU_S4_RB_126_Prompt,
+    .choices = { sU_S4_RB_126_Choice0, sU_S4_RB_126_Choice1, sU_S4_RB_126_Choice2, sU_S4_RB_126_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 54,
+    .explanation = sU_S4_RB_126_Explain,
+};
+
+static const u8 sU_S4_RB_127_Prompt[] = _("Experience refund: 35% of (65% - actual\nloss ratio). Actual LR 55%. Refund, % of\npremium?");
+static const u8 sU_S4_RB_127_Choice0[] = _("3.5%");
+static const u8 sU_S4_RB_127_Choice1[] = _("6.5%");
+static const u8 sU_S4_RB_127_Choice2[] = _("10.0%");
+static const u8 sU_S4_RB_127_Choice3[] = _("19.3%");
+static const u8 sU_S4_RB_127_Explain[] = _("35% x 10% = 3.5% of premium.");
+static const struct QuizQuestion sU_S4_RB_127 = {
+    .prompt = sU_S4_RB_127_Prompt,
+    .choices = { sU_S4_RB_127_Choice0, sU_S4_RB_127_Choice1, sU_S4_RB_127_Choice2, sU_S4_RB_127_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 54,
+    .explanation = sU_S4_RB_127_Explain,
+};
+
+static const u8 sU_S4_RB_128_Prompt[] = _("Why must a treaty transfer real risk to earn\nreserve and RBC credit?");
+static const u8 sU_S4_RB_128_Choice0[] = _("Brokers require it");
+static const u8 sU_S4_RB_128_Choice1[] = _("It makes claims smaller");
+static const u8 sU_S4_RB_128_Choice2[] = _("Otherwise it is financing, not insurance");
+static const u8 sU_S4_RB_128_Choice3[] = _("Risk transfer lowers taxes");
+static const u8 sU_S4_RB_128_Explain[] = _("A deal with no real chance of loss just\nmoves money; it is a deposit. Exam answer:\nWithout meaningful risk transfer: deposit\naccounting, no reserve or RBC credit.");
+static const struct QuizQuestion sU_S4_RB_128 = {
+    .prompt = sU_S4_RB_128_Prompt,
+    .choices = { sU_S4_RB_128_Choice0, sU_S4_RB_128_Choice1, sU_S4_RB_128_Choice2, sU_S4_RB_128_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 54,
+    .explanation = sU_S4_RB_128_Explain,
+};
+
+static const u8 sU_S4_RB_129_Prompt[] = _("ACL 31.3M, target 300% RBC, premium 1B.\nCapital as % of premium?");
+static const u8 sU_S4_RB_129_Choice0[] = _("3.13%");
+static const u8 sU_S4_RB_129_Choice1[] = _("6.26%");
+static const u8 sU_S4_RB_129_Choice2[] = _("9.39%");
+static const u8 sU_S4_RB_129_Choice3[] = _("12.52%");
+static const u8 sU_S4_RB_129_Explain[] = _("31.3 x 3 = 93.9M; 93.9 / 1,000 = 9.39%.");
+static const struct QuizQuestion sU_S4_RB_129 = {
+    .prompt = sU_S4_RB_129_Prompt,
+    .choices = { sU_S4_RB_129_Choice0, sU_S4_RB_129_Choice1, sU_S4_RB_129_Choice2, sU_S4_RB_129_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 55,
+    .explanation = sU_S4_RB_129_Explain,
+};
+
+static const u8 sU_S4_RB_130_Prompt[] = _("Reinsurance costs 3.0M and releases 32.5M of\ncapital. Cost of capital?");
+static const u8 sU_S4_RB_130_Choice0[] = _("3.0%");
+static const u8 sU_S4_RB_130_Choice1[] = _("9.2%");
+static const u8 sU_S4_RB_130_Choice2[] = _("10.8%");
+static const u8 sU_S4_RB_130_Choice3[] = _("15.0%");
+static const u8 sU_S4_RB_130_Explain[] = _("3.0 / 32.5 = 9.2%.");
+static const struct QuizQuestion sU_S4_RB_130 = {
+    .prompt = sU_S4_RB_130_Prompt,
+    .choices = { sU_S4_RB_130_Choice0, sU_S4_RB_130_Choice1, sU_S4_RB_130_Choice2, sU_S4_RB_130_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 55,
+    .explanation = sU_S4_RB_130_Explain,
+};
+
+static const u8 sU_S4_RB_131_Prompt[] = _("Reinsurance cost of capital 9.2%; the\ncompany own cost of capital is 10%. Verdict?");
+static const u8 sU_S4_RB_131_Choice0[] = _("Cannot tell without H1");
+static const u8 sU_S4_RB_131_Choice1[] = _("Efficient: reinsurance is cheaper");
+static const u8 sU_S4_RB_131_Choice2[] = _("Not efficient");
+static const u8 sU_S4_RB_131_Choice3[] = _("Only if RBC under 200%");
+static const u8 sU_S4_RB_131_Explain[] = _("Reinsurance capital below own cost of\ncapital is an arbitrage worth using. Exam\nanswer: Capital efficient when reinsurance\ncost of capital < company cost of capital.");
+static const struct QuizQuestion sU_S4_RB_131 = {
+    .prompt = sU_S4_RB_131_Prompt,
+    .choices = { sU_S4_RB_131_Choice0, sU_S4_RB_131_Choice1, sU_S4_RB_131_Choice2, sU_S4_RB_131_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 55,
+    .explanation = sU_S4_RB_131_Explain,
+};
+
+static const u8 sU_S4_RB_132_Prompt[] = _("Capital is 9.39% of premium and the cost of\ncapital is 15%. Profit charge?");
+static const u8 sU_S4_RB_132_Choice0[] = _("0.94%");
+static const u8 sU_S4_RB_132_Choice1[] = _("1.41%");
+static const u8 sU_S4_RB_132_Choice2[] = _("2.35%");
+static const u8 sU_S4_RB_132_Choice3[] = _("15.0%");
+static const u8 sU_S4_RB_132_Explain[] = _("9.39% x 15% = 1.41% of premium.");
+static const struct QuizQuestion sU_S4_RB_132 = {
+    .prompt = sU_S4_RB_132_Prompt,
+    .choices = { sU_S4_RB_132_Choice0, sU_S4_RB_132_Choice1, sU_S4_RB_132_Choice2, sU_S4_RB_132_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 55,
+    .explanation = sU_S4_RB_132_Explain,
+};
+
+static const u8 sU_S4_RB_133_Prompt[] = _("Required return 13%, growth 3%. P/E from\nthe Gordon model?");
+static const u8 sU_S4_RB_133_Choice0[] = _("7.7x");
+static const u8 sU_S4_RB_133_Choice1[] = _("10.0x");
+static const u8 sU_S4_RB_133_Choice2[] = _("14.3x");
+static const u8 sU_S4_RB_133_Choice3[] = _("33.3x");
+static const u8 sU_S4_RB_133_Explain[] = _("P/E = 1 / (k - G) = 1 / 10% = 10.0x.");
+static const struct QuizQuestion sU_S4_RB_133 = {
+    .prompt = sU_S4_RB_133_Prompt,
+    .choices = { sU_S4_RB_133_Choice0, sU_S4_RB_133_Choice1, sU_S4_RB_133_Choice2, sU_S4_RB_133_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 56,
+    .explanation = sU_S4_RB_133_Explain,
+};
+
+static const u8 sU_S4_RB_134_Prompt[] = _("Asset turnover 2.0, net margin 3.5%,\nleverage 2.1. ROE?");
+static const u8 sU_S4_RB_134_Choice0[] = _("4.2%");
+static const u8 sU_S4_RB_134_Choice1[] = _("7.0%");
+static const u8 sU_S4_RB_134_Choice2[] = _("7.6%");
+static const u8 sU_S4_RB_134_Choice3[] = _("14.7%");
+static const u8 sU_S4_RB_134_Explain[] = _("ROA = 2.0 x 3.5% = 7.0%; ROE = 7.0% x\n2.1 = 14.7%.");
+static const struct QuizQuestion sU_S4_RB_134 = {
+    .prompt = sU_S4_RB_134_Prompt,
+    .choices = { sU_S4_RB_134_Choice0, sU_S4_RB_134_Choice1, sU_S4_RB_134_Choice2, sU_S4_RB_134_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 56,
+    .explanation = sU_S4_RB_134_Explain,
+};
+
+static const u8 sU_S4_RB_135_Prompt[] = _("ROE is 15%, all earnings retained, no new\nequity. Fastest growth equity can fund?");
+static const u8 sU_S4_RB_135_Choice0[] = _("7.5%");
+static const u8 sU_S4_RB_135_Choice1[] = _("15%");
+static const u8 sU_S4_RB_135_Choice2[] = _("30%");
+static const u8 sU_S4_RB_135_Choice3[] = _("85%");
+static const u8 sU_S4_RB_135_Explain[] = _("Retained earnings grow equity at the ROE,\nwhich caps internally funded growth. Exam\nanswer: Growth funded internally is limited\nto ROE; faster needs dilutive new equity.");
+static const struct QuizQuestion sU_S4_RB_135 = {
+    .prompt = sU_S4_RB_135_Prompt,
+    .choices = { sU_S4_RB_135_Choice0, sU_S4_RB_135_Choice1, sU_S4_RB_135_Choice2, sU_S4_RB_135_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 56,
+    .explanation = sU_S4_RB_135_Explain,
+};
+
+static const u8 sU_S4_RB_136_Prompt[] = _("An asset gains 5%, funded 75% by\ninterest-free debt. Return on equity?");
+static const u8 sU_S4_RB_136_Choice0[] = _("5%");
+static const u8 sU_S4_RB_136_Choice1[] = _("6.7%");
+static const u8 sU_S4_RB_136_Choice2[] = _("15%");
+static const u8 sU_S4_RB_136_Choice3[] = _("20%");
+static const u8 sU_S4_RB_136_Explain[] = _("5% / (1 - 75%) = 20%. Leverage magnifies\nreturns.");
+static const struct QuizQuestion sU_S4_RB_136 = {
+    .prompt = sU_S4_RB_136_Prompt,
+    .choices = { sU_S4_RB_136_Choice0, sU_S4_RB_136_Choice1, sU_S4_RB_136_Choice2, sU_S4_RB_136_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 56,
+    .explanation = sU_S4_RB_136_Explain,
+};
+
+static const u8 sU_S4_RB_137_Prompt[] = _("Claims payable 60M, annual claims 730M. Days\nof claims payable?");
+static const u8 sU_S4_RB_137_Choice0[] = _("20");
+static const u8 sU_S4_RB_137_Choice1[] = _("30");
+static const u8 sU_S4_RB_137_Choice2[] = _("45");
+static const u8 sU_S4_RB_137_Choice3[] = _("60");
+static const u8 sU_S4_RB_137_Explain[] = _("60 / 730 x 365 = 30 days.");
+static const struct QuizQuestion sU_S4_RB_137 = {
+    .prompt = sU_S4_RB_137_Prompt,
+    .choices = { sU_S4_RB_137_Choice0, sU_S4_RB_137_Choice1, sU_S4_RB_137_Choice2, sU_S4_RB_137_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 57,
+    .explanation = sU_S4_RB_137_Explain,
+};
+
+static const u8 sU_S4_RB_138_Prompt[] = _("Health benefit ratio 85%, admin ratio 11%.\nOperating margin?");
+static const u8 sU_S4_RB_138_Choice0[] = _("4%");
+static const u8 sU_S4_RB_138_Choice1[] = _("11%");
+static const u8 sU_S4_RB_138_Choice2[] = _("15%");
+static const u8 sU_S4_RB_138_Choice3[] = _("96%");
+static const u8 sU_S4_RB_138_Explain[] = _("100% - 85% - 11% = 4%.");
+static const struct QuizQuestion sU_S4_RB_138 = {
+    .prompt = sU_S4_RB_138_Prompt,
+    .choices = { sU_S4_RB_138_Choice0, sU_S4_RB_138_Choice1, sU_S4_RB_138_Choice2, sU_S4_RB_138_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 57,
+    .explanation = sU_S4_RB_138_Explain,
+};
+
+static const u8 sU_S4_RB_139_Prompt[] = _("Cost per FTE 60K a year, 12 FTEs per 10,000\nmembers. Admin cost PMPM?");
+static const u8 sU_S4_RB_139_Choice0[] = _("0.50");
+static const u8 sU_S4_RB_139_Choice1[] = _("6.00");
+static const u8 sU_S4_RB_139_Choice2[] = _("7.20");
+static const u8 sU_S4_RB_139_Choice3[] = _("72.00");
+static const u8 sU_S4_RB_139_Explain[] = _("60K x 12 / 120,000 member months = 6.00\nPMPM.");
+static const struct QuizQuestion sU_S4_RB_139 = {
+    .prompt = sU_S4_RB_139_Prompt,
+    .choices = { sU_S4_RB_139_Choice0, sU_S4_RB_139_Choice1, sU_S4_RB_139_Choice2, sU_S4_RB_139_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 57,
+    .explanation = sU_S4_RB_139_Explain,
+};
+
+static const u8 sU_S4_RB_140_Prompt[] = _("A capitated plan shows a higher benefit\nratio and lower admin ratio than an FFS\npeer. Fair?");
+static const u8 sU_S4_RB_140_Choice0[] = _("No: capitation is not revenue");
+static const u8 sU_S4_RB_140_Choice1[] = _("No: capitation moves admin into benefits");
+static const u8 sU_S4_RB_140_Choice2[] = _("Yes: it is more efficient");
+static const u8 sU_S4_RB_140_Choice3[] = _("Yes: ratios are standard");
+static const u8 sU_S4_RB_140_Explain[] = _("Capitation hides provider admin and solvency\nrisk inside benefits; adjust before\ncomparing. Exam answer: Capitation shifts\nadmin cost into health benefits; adjust for\ncomparability.");
+static const struct QuizQuestion sU_S4_RB_140 = {
+    .prompt = sU_S4_RB_140_Prompt,
+    .choices = { sU_S4_RB_140_Choice0, sU_S4_RB_140_Choice1, sU_S4_RB_140_Choice2, sU_S4_RB_140_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 57,
+    .explanation = sU_S4_RB_140_Explain,
+};
+
+static const u8 sU_S4_GYM_105_Prompt[] = _("A CFO says: our RBC ratio is 900%, so we\nare the strongest plan in the state.\nCritique.");
+static const u8 sU_S4_GYM_105_Choice0[] = _("Wrong: over 500% is illegal");
+static const u8 sU_S4_GYM_105_Choice1[] = _("Wrong: RBC ignores claims");
+static const u8 sU_S4_GYM_105_Choice2[] = _("RBC finds weak plans; it does not rank");
+static const u8 sU_S4_GYM_105_Choice3[] = _("Right: higher RBC means stronger");
+static const u8 sU_S4_GYM_105_Explain[] = _("Fixed factors flag undercapitalized\ninsurers; they are not a relative strength\nmeasure. Exam answer: Health RBC identifies\nweak insurers, not relative strength; high\nratios are criticized too.");
+static const struct QuizQuestion sU_S4_GYM_105 = {
+    .prompt = sU_S4_GYM_105_Prompt,
+    .choices = { sU_S4_GYM_105_Choice0, sU_S4_GYM_105_Choice1, sU_S4_GYM_105_Choice2, sU_S4_GYM_105_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 48,
+    .explanation = sU_S4_GYM_105_Explain,
+};
+
+static const u8 sU_S4_GYM_106_Prompt[] = _("H0 1, H1 6, H2 8, H3 0, H4 0 (millions),\nplus 3% operational risk. ACL?");
+static const u8 sU_S4_GYM_106_Choice0[] = _("5.5M");
+static const u8 sU_S4_GYM_106_Choice1[] = _("5.7M");
+static const u8 sU_S4_GYM_106_Choice2[] = _("7.7M");
+static const u8 sU_S4_GYM_106_Choice3[] = _("11.3M");
+static const u8 sU_S4_GYM_106_Explain[] = _("Root of (36 + 64) = 10; + 1 = 11; x 1.03\n= 11.33; half = 5.7M.");
+static const struct QuizQuestion sU_S4_GYM_106 = {
+    .prompt = sU_S4_GYM_106_Prompt,
+    .choices = { sU_S4_GYM_106_Choice0, sU_S4_GYM_106_Choice1, sU_S4_GYM_106_Choice2, sU_S4_GYM_106_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 49,
+    .explanation = sU_S4_GYM_106_Explain,
+};
+
+static const u8 sU_S4_GYM_107_Prompt[] = _("Why is H0 kept outside the square root?");
+static const u8 sU_S4_GYM_107_Choice0[] = _("It is always zero");
+static const u8 sU_S4_GYM_107_Choice1[] = _("It is tax-deductible");
+static const u8 sU_S4_GYM_107_Choice2[] = _("It is set after ACL");
+static const u8 sU_S4_GYM_107_Choice3[] = _("Affiliate risk gets no diversification credit");
+static const u8 sU_S4_GYM_107_Explain[] = _("H0 looks through to affiliates own RBC,\nadded in full with no covariance benefit.\nExam answer: H0 (affiliates,\noff-balance-sheet) is added outside the\ncovariance root.");
+static const struct QuizQuestion sU_S4_GYM_107 = {
+    .prompt = sU_S4_GYM_107_Prompt,
+    .choices = { sU_S4_GYM_107_Choice0, sU_S4_GYM_107_Choice1, sU_S4_GYM_107_Choice2, sU_S4_GYM_107_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 49,
+    .explanation = sU_S4_GYM_107_Explain,
+};
+
+static const u8 sU_S4_GYM_108_Prompt[] = _("Premium 100M, loss ratio 85%, factor 10%,\nmanaged care discount 15%. H2 claim\nfluctuation charge?");
+static const u8 sU_S4_GYM_108_Choice0[] = _("6.1M");
+static const u8 sU_S4_GYM_108_Choice1[] = _("7.2M");
+static const u8 sU_S4_GYM_108_Choice2[] = _("8.5M");
+static const u8 sU_S4_GYM_108_Choice3[] = _("10.0M");
+static const u8 sU_S4_GYM_108_Explain[] = _("100 x 85% x 10% x (1 - 15%) = 7.2M.");
+static const struct QuizQuestion sU_S4_GYM_108 = {
+    .prompt = sU_S4_GYM_108_Prompt,
+    .choices = { sU_S4_GYM_108_Choice0, sU_S4_GYM_108_Choice1, sU_S4_GYM_108_Choice2, sU_S4_GYM_108_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 50,
+    .explanation = sU_S4_GYM_108_Explain,
+};
+
+static const u8 sU_S4_GYM_109_Prompt[] = _("LTC premium 80M: 10% on the first 50M, 3%\non the excess. Premium charge?");
+static const u8 sU_S4_GYM_109_Choice0[] = _("2.4M");
+static const u8 sU_S4_GYM_109_Choice1[] = _("5.9M");
+static const u8 sU_S4_GYM_109_Choice2[] = _("6.5M");
+static const u8 sU_S4_GYM_109_Choice3[] = _("8.0M");
+static const u8 sU_S4_GYM_109_Explain[] = _("50 x 10% + 30 x 3% = 5.0 + 0.9 = 5.9M.");
+static const struct QuizQuestion sU_S4_GYM_109 = {
+    .prompt = sU_S4_GYM_109_Prompt,
+    .choices = { sU_S4_GYM_109_Choice0, sU_S4_GYM_109_Choice1, sU_S4_GYM_109_Choice2, sU_S4_GYM_109_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 50,
+    .explanation = sU_S4_GYM_109_Explain,
+};
+
+static const u8 sU_S4_GYM_110_Prompt[] = _("Underwriting RBC of 50M grew 30%; safe\nharbor is 22%. Charge is 50% of growth\nbeyond it. Charge?");
+static const u8 sU_S4_GYM_110_Choice0[] = _("1.0M");
+static const u8 sU_S4_GYM_110_Choice1[] = _("2.0M");
+static const u8 sU_S4_GYM_110_Choice2[] = _("4.0M");
+static const u8 sU_S4_GYM_110_Choice3[] = _("15.0M");
+static const u8 sU_S4_GYM_110_Explain[] = _("50% x (30% - 22%) x 50M = 2.0M\n(simplified).");
+static const struct QuizQuestion sU_S4_GYM_110 = {
+    .prompt = sU_S4_GYM_110_Prompt,
+    .choices = { sU_S4_GYM_110_Choice0, sU_S4_GYM_110_Choice1, sU_S4_GYM_110_Choice2, sU_S4_GYM_110_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 51,
+    .explanation = sU_S4_GYM_110_Explain,
+};
+
+static const u8 sU_S4_GYM_111_Prompt[] = _("RBC 175%, no new sales: ACL falls by a\nfactor 0.945 a year (10% lapse, 5% trend).\nYears to 225%?");
+static const u8 sU_S4_GYM_111_Choice0[] = _("2.2");
+static const u8 sU_S4_GYM_111_Choice1[] = _("4.4");
+static const u8 sU_S4_GYM_111_Choice2[] = _("5.0");
+static const u8 sU_S4_GYM_111_Choice3[] = _("9.1");
+static const u8 sU_S4_GYM_111_Explain[] = _("ln(175/225) / ln(0.945) = 4.4 years.");
+static const struct QuizQuestion sU_S4_GYM_111 = {
+    .prompt = sU_S4_GYM_111_Prompt,
+    .choices = { sU_S4_GYM_111_Choice0, sU_S4_GYM_111_Choice1, sU_S4_GYM_111_Choice2, sU_S4_GYM_111_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 52,
+    .explanation = sU_S4_GYM_111_Explain,
+};
+
+static const u8 sU_S4_GYM_112_Prompt[] = _("RBC 300%. Medicaid members double and cost\n2x commercial, so H2 rises 40%. New ratio?");
+static const u8 sU_S4_GYM_112_Choice0[] = _("180.0%");
+static const u8 sU_S4_GYM_112_Choice1[] = _("214.3%");
+static const u8 sU_S4_GYM_112_Choice2[] = _("260.0%");
+static const u8 sU_S4_GYM_112_Choice3[] = _("420.0%");
+static const u8 sU_S4_GYM_112_Explain[] = _("300% / 1.4 = 214.3%.");
+static const struct QuizQuestion sU_S4_GYM_112 = {
+    .prompt = sU_S4_GYM_112_Prompt,
+    .choices = { sU_S4_GYM_112_Choice0, sU_S4_GYM_112_Choice1, sU_S4_GYM_112_Choice2, sU_S4_GYM_112_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 52,
+    .explanation = sU_S4_GYM_112_Explain,
+};
+
+static const u8 sU_S4_GYM_113_Prompt[] = _("A Medicaid HMO with 1.5M of capital may face\na 2.1M gene therapy claim. Best protection?");
+static const u8 sU_S4_GYM_113_Choice0[] = _("Higher admin fees");
+static const u8 sU_S4_GYM_113_Choice1[] = _("Retrocession");
+static const u8 sU_S4_GYM_113_Choice2[] = _("Specific excess of loss");
+static const u8 sU_S4_GYM_113_Choice3[] = _("10% quota share");
+static const u8 sU_S4_GYM_113_Explain[] = _("One claim could wipe out capital: specific\nXOL caps each claimant. Exam answer:\nSpecific XOL protects small plans from\ninsolvency on outlier claims.");
+static const struct QuizQuestion sU_S4_GYM_113 = {
+    .prompt = sU_S4_GYM_113_Prompt,
+    .choices = { sU_S4_GYM_113_Choice0, sU_S4_GYM_113_Choice1, sU_S4_GYM_113_Choice2, sU_S4_GYM_113_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 53,
+    .explanation = sU_S4_GYM_113_Explain,
+};
+
+static const u8 sU_S4_GYM_114_Prompt[] = _("The reinsurer can lose at most 0.5% of\npremium in its worst case. The cedent takes\nreserve credit. Critique.");
+static const u8 sU_S4_GYM_114_Choice0[] = _("Fine if 10-10 is met");
+static const u8 sU_S4_GYM_114_Choice1[] = _("Fine: it is a quota share");
+static const u8 sU_S4_GYM_114_Choice2[] = _("Fails risk transfer: use deposit accounting");
+static const u8 sU_S4_GYM_114_Choice3[] = _("Fine: any loss counts");
+static const u8 sU_S4_GYM_114_Explain[] = _("Max loss 0.5% cannot meet 10-10 or a 1%\nERD; no reinsurance credit. Exam answer: No\nmeaningful risk transfer: deposit\naccounting, no reserve or RBC credit.");
+static const struct QuizQuestion sU_S4_GYM_114 = {
+    .prompt = sU_S4_GYM_114_Prompt,
+    .choices = { sU_S4_GYM_114_Choice0, sU_S4_GYM_114_Choice1, sU_S4_GYM_114_Choice2, sU_S4_GYM_114_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 54,
+    .explanation = sU_S4_GYM_114_Explain,
+};
+
+static const u8 sU_S4_GYM_115_Prompt[] = _("A treaty pools many small, independent\nsub-risks. Why might it fail risk transfer?");
+static const u8 sU_S4_GYM_115_Choice0[] = _("Small risks have no premium");
+static const u8 sU_S4_GYM_115_Choice1[] = _("Pools are illegal");
+static const u8 sU_S4_GYM_115_Choice2[] = _("Brokers take the risk");
+static const u8 sU_S4_GYM_115_Choice3[] = _("Variances add, so the total is predictable");
+static const u8 sU_S4_GYM_115_Explain[] = _("Central Limit Theorem: the sum gets\nrelatively tight, so big losses become\nunlikely. Exam answer: Aggregating sub-risks\nshrinks relative variance (CLT), lowering\nERD.");
+static const struct QuizQuestion sU_S4_GYM_115 = {
+    .prompt = sU_S4_GYM_115_Prompt,
+    .choices = { sU_S4_GYM_115_Choice0, sU_S4_GYM_115_Choice1, sU_S4_GYM_115_Choice2, sU_S4_GYM_115_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 54,
+    .explanation = sU_S4_GYM_115_Explain,
+};
+
+static const u8 sU_S4_GYM_116_Prompt[] = _("Ceding 60% cuts profit and growth charges by\n0.81% of premium; reinsurance costs 0.5% of\nceded premium. Net saving?");
+static const u8 sU_S4_GYM_116_Choice0[] = _("0.30%");
+static const u8 sU_S4_GYM_116_Choice1[] = _("0.51%");
+static const u8 sU_S4_GYM_116_Choice2[] = _("0.81%");
+static const u8 sU_S4_GYM_116_Choice3[] = _("1.11%");
+static const u8 sU_S4_GYM_116_Explain[] = _("0.81% - 0.5% x 60% = 0.81% - 0.30% =\n0.51%.");
+static const struct QuizQuestion sU_S4_GYM_116 = {
+    .prompt = sU_S4_GYM_116_Prompt,
+    .choices = { sU_S4_GYM_116_Choice0, sU_S4_GYM_116_Choice1, sU_S4_GYM_116_Choice2, sU_S4_GYM_116_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 55,
+    .explanation = sU_S4_GYM_116_Explain,
+};
+
+static const u8 sU_S4_GYM_117_Prompt[] = _("Q4 includes a one-time 20M reserve release.\nBefore projecting next year, the analyst\nshould:");
+static const u8 sU_S4_GYM_117_Choice0[] = _("Add 20M to next year");
+static const u8 sU_S4_GYM_117_Choice1[] = _("Normalize: remove the release");
+static const u8 sU_S4_GYM_117_Choice2[] = _("Annualize Q4 x 4");
+static const u8 sU_S4_GYM_117_Choice3[] = _("Drop Q4 entirely");
+static const u8 sU_S4_GYM_117_Explain[] = _("Non-recurring items distort the run-rate;\nnormalize before forecasting. Exam answer:\nNormalize reported results for unusual or\nnon-recurring items.");
+static const struct QuizQuestion sU_S4_GYM_117 = {
+    .prompt = sU_S4_GYM_117_Prompt,
+    .choices = { sU_S4_GYM_117_Choice0, sU_S4_GYM_117_Choice1, sU_S4_GYM_117_Choice2, sU_S4_GYM_117_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 56,
+    .explanation = sU_S4_GYM_117_Explain,
+};
+
+static const u8 sU_S4_GYM_118_Prompt[] = _("Plan A books reinsurance recoveries as\nrevenue and commissions in benefits. To\ncompare with peers:");
+static const u8 sU_S4_GYM_118_Choice0[] = _("Leave as reported");
+static const u8 sU_S4_GYM_118_Choice1[] = _("Drop all reinsurance");
+static const u8 sU_S4_GYM_118_Choice2[] = _("Move admin into benefits");
+static const u8 sU_S4_GYM_118_Choice3[] = _("Net recoveries in benefits; commissions to\nadmin");
+static const u8 sU_S4_GYM_118_Explain[] = _("Recoveries offset cost; commissions are\nadmin; investment income is non-operating.\nExam answer: Adjust: reinsurance recoveries\nas cost offsets, commissions as admin\nexpense.");
+static const struct QuizQuestion sU_S4_GYM_118 = {
+    .prompt = sU_S4_GYM_118_Prompt,
+    .choices = { sU_S4_GYM_118_Choice0, sU_S4_GYM_118_Choice1, sU_S4_GYM_118_Choice2, sU_S4_GYM_118_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 57,
+    .explanation = sU_S4_GYM_118_Explain,
+};
+
+static const u8 sU_S4_GYM_A1_Prompt[] = _("Celadon Health: TAC 90M, ACL 40M. (a) RBC\nratio?");
+static const u8 sU_S4_GYM_A1_Choice0[] = _("44%");
+static const u8 sU_S4_GYM_A1_Choice1[] = _("180%");
+static const u8 sU_S4_GYM_A1_Choice2[] = _("225%");
+static const u8 sU_S4_GYM_A1_Choice3[] = _("250%");
+static const u8 sU_S4_GYM_A1_Explain[] = _("90 / 40 = 225%.");
+static const struct QuizQuestion sU_S4_GYM_A1 = {
+    .prompt = sU_S4_GYM_A1_Prompt,
+    .choices = { sU_S4_GYM_A1_Choice0, sU_S4_GYM_A1_Choice1, sU_S4_GYM_A1_Choice2, sU_S4_GYM_A1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 48,
+    .explanation = sU_S4_GYM_A1_Explain,
+};
+
+static const u8 sU_S4_GYM_A2_Prompt[] = _("Celadon Health (b): a bad year cuts TAC to\n70M; ACL stays 40M. Action level?");
+static const u8 sU_S4_GYM_A2_Choice0[] = _("Regulatory action level");
+static const u8 sU_S4_GYM_A2_Choice1[] = _("Authorized control level");
+static const u8 sU_S4_GYM_A2_Choice2[] = _("No action");
+static const u8 sU_S4_GYM_A2_Choice3[] = _("Company action level");
+static const u8 sU_S4_GYM_A2_Explain[] = _("70 / 40 = 175%, inside 150-200%: company\naction level. Exam answer: 175% of ACL:\ncompany action level; file an RBC plan.");
+static const struct QuizQuestion sU_S4_GYM_A2 = {
+    .prompt = sU_S4_GYM_A2_Prompt,
+    .choices = { sU_S4_GYM_A2_Choice0, sU_S4_GYM_A2_Choice1, sU_S4_GYM_A2_Choice2, sU_S4_GYM_A2_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 48,
+    .explanation = sU_S4_GYM_A2_Explain,
+};
+
+static const u8 sU_S4_GYM_A3_Prompt[] = _("Celadon Health (c): capital needed to get\nback to 225% of ACL 40M?");
+static const u8 sU_S4_GYM_A3_Choice0[] = _("10M");
+static const u8 sU_S4_GYM_A3_Choice1[] = _("20M");
+static const u8 sU_S4_GYM_A3_Choice2[] = _("28.6M");
+static const u8 sU_S4_GYM_A3_Choice3[] = _("50M");
+static const u8 sU_S4_GYM_A3_Explain[] = _("Target TAC 225% x 40 = 90M; 90 - 70 = 20M.");
+static const struct QuizQuestion sU_S4_GYM_A3 = {
+    .prompt = sU_S4_GYM_A3_Prompt,
+    .choices = { sU_S4_GYM_A3_Choice0, sU_S4_GYM_A3_Choice1, sU_S4_GYM_A3_Choice2, sU_S4_GYM_A3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 52,
+    .explanation = sU_S4_GYM_A3_Explain,
+};
+
+static const u8 sU_S4_GYM_B1_Prompt[] = _("Tangela Re quotes stop loss for a\n20,000-member plan. (a) Data it will ask\nfor?");
+static const u8 sU_S4_GYM_B1_Choice0[] = _("None: manual rates only");
+static const u8 sU_S4_GYM_B1_Choice1[] = _("3-5 years of enrollment, claims, large\nclaims");
+static const u8 sU_S4_GYM_B1_Choice2[] = _("The current rate only");
+static const u8 sU_S4_GYM_B1_Choice3[] = _("Provider tax returns");
+static const u8 sU_S4_GYM_B1_Explain[] = _("Plus network and care management\ninformation, transplant lists and\ndisclosures. Exam answer: Quote data: 3-5\nyears of enrollment and claims, 50% large\nclaim files, under an NDA.");
+static const struct QuizQuestion sU_S4_GYM_B1 = {
+    .prompt = sU_S4_GYM_B1_Prompt,
+    .choices = { sU_S4_GYM_B1_Choice0, sU_S4_GYM_B1_Choice1, sU_S4_GYM_B1_Choice2, sU_S4_GYM_B1_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 53,
+    .explanation = sU_S4_GYM_B1_Explain,
+};
+
+static const u8 sU_S4_GYM_B2_Prompt[] = _("Tangela Re (b): lookback shows a 15% loss\nin one of 7 years, gains otherwise. Simple\nERD?");
+static const u8 sU_S4_GYM_B2_Choice0[] = _("1.0%");
+static const u8 sU_S4_GYM_B2_Choice1[] = _("2.1%");
+static const u8 sU_S4_GYM_B2_Choice2[] = _("7.0%");
+static const u8 sU_S4_GYM_B2_Choice3[] = _("15.0%");
+static const u8 sU_S4_GYM_B2_Explain[] = _("15% / 7 = 2.1%, above 1%: risk transfer\nshown.");
+static const struct QuizQuestion sU_S4_GYM_B2 = {
+    .prompt = sU_S4_GYM_B2_Prompt,
+    .choices = { sU_S4_GYM_B2_Choice0, sU_S4_GYM_B2_Choice1, sU_S4_GYM_B2_Choice2, sU_S4_GYM_B2_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 54,
+    .explanation = sU_S4_GYM_B2_Explain,
+};
+
+static const u8 sU_S4_GYM_B3_Prompt[] = _("Tangela Re (c): on the cedent GAAP income\nstatement, ceded claims are:");
+static const u8 sU_S4_GYM_B3_Choice0[] = _("Contra-expense");
+static const u8 sU_S4_GYM_B3_Choice1[] = _("Revenue");
+static const u8 sU_S4_GYM_B3_Choice2[] = _("Admin expense");
+static const u8 sU_S4_GYM_B3_Choice3[] = _("A reinsurer liability");
+static const u8 sU_S4_GYM_B3_Explain[] = _("Ceded premium is contra-revenue; ceded\nclaims and allowances are contra-expense.\nExam answer: Ceded claims reduce claims\nexpense (contra-expense).");
+static const struct QuizQuestion sU_S4_GYM_B3 = {
+    .prompt = sU_S4_GYM_B3_Prompt,
+    .choices = { sU_S4_GYM_B3_Choice0, sU_S4_GYM_B3_Choice1, sU_S4_GYM_B3_Choice2, sU_S4_GYM_B3_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 40,
+    .explanation = sU_S4_GYM_B3_Explain,
+};
+
+static const u8 sU_S4_GYM_C1_Prompt[] = _("Erika Mutual: premium 500M, benefits 425M,\nadmin 55M. (a) Health benefit ratio?");
+static const u8 sU_S4_GYM_C1_Choice0[] = _("11%");
+static const u8 sU_S4_GYM_C1_Choice1[] = _("85%");
+static const u8 sU_S4_GYM_C1_Choice2[] = _("89%");
+static const u8 sU_S4_GYM_C1_Choice3[] = _("96%");
+static const u8 sU_S4_GYM_C1_Explain[] = _("425 / 500 = 85%.");
+static const struct QuizQuestion sU_S4_GYM_C1 = {
+    .prompt = sU_S4_GYM_C1_Prompt,
+    .choices = { sU_S4_GYM_C1_Choice0, sU_S4_GYM_C1_Choice1, sU_S4_GYM_C1_Choice2, sU_S4_GYM_C1_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 57,
+    .explanation = sU_S4_GYM_C1_Explain,
+};
+
+static const u8 sU_S4_GYM_C2_Prompt[] = _("Erika Mutual (b): operating margin, before\ninvestment income?");
+static const u8 sU_S4_GYM_C2_Choice0[] = _("4%");
+static const u8 sU_S4_GYM_C2_Choice1[] = _("11%");
+static const u8 sU_S4_GYM_C2_Choice2[] = _("15%");
+static const u8 sU_S4_GYM_C2_Choice3[] = _("96%");
+static const u8 sU_S4_GYM_C2_Explain[] = _("100% - 85% - 11% = 4% (20M).");
+static const struct QuizQuestion sU_S4_GYM_C2 = {
+    .prompt = sU_S4_GYM_C2_Prompt,
+    .choices = { sU_S4_GYM_C2_Choice0, sU_S4_GYM_C2_Choice1, sU_S4_GYM_C2_Choice2, sU_S4_GYM_C2_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 57,
+    .explanation = sU_S4_GYM_C2_Explain,
+};
+
+static const u8 sU_S4_GYM_C3_Prompt[] = _("Erika Mutual (c): net income 20M, assets\n250M, equity 125M. ROE?");
+static const u8 sU_S4_GYM_C3_Choice0[] = _("4%");
+static const u8 sU_S4_GYM_C3_Choice1[] = _("8%");
+static const u8 sU_S4_GYM_C3_Choice2[] = _("16%");
+static const u8 sU_S4_GYM_C3_Choice3[] = _("32%");
+static const u8 sU_S4_GYM_C3_Explain[] = _("DuPont: 2.0 turnover x 4% margin x 2.0\nleverage = 16%.");
+static const struct QuizQuestion sU_S4_GYM_C3 = {
+    .prompt = sU_S4_GYM_C3_Prompt,
+    .choices = { sU_S4_GYM_C3_Choice0, sU_S4_GYM_C3_Choice1, sU_S4_GYM_C3_Choice2, sU_S4_GYM_C3_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 56,
+    .explanation = sU_S4_GYM_C3_Explain,
+};
+
+static const u8 sU_S4_GYM_C4_Prompt[] = _("Erika Mutual (d): H2 is 30M, other risks\nnear zero, TAC 125M. RBC ratio?");
+static const u8 sU_S4_GYM_C4_Choice0[] = _("240%");
+static const u8 sU_S4_GYM_C4_Choice1[] = _("417%");
+static const u8 sU_S4_GYM_C4_Choice2[] = _("833%");
+static const u8 sU_S4_GYM_C4_Choice3[] = _("1667%");
+static const u8 sU_S4_GYM_C4_Explain[] = _("ACL about half of H2 = 15M; 125 / 15 =\n833%.");
+static const struct QuizQuestion sU_S4_GYM_C4 = {
+    .prompt = sU_S4_GYM_C4_Prompt,
+    .choices = { sU_S4_GYM_C4_Choice0, sU_S4_GYM_C4_Choice1, sU_S4_GYM_C4_Choice2, sU_S4_GYM_C4_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 6,
+    .topicId = 52,
+    .explanation = sU_S4_GYM_C4_Explain,
+};
+
+static const u8 sU_S4_GYM_C5_Prompt[] = _("Erika Mutual (e): at 833% the board wants a\n60% structured quota share to free capital.\nCritique.");
+static const u8 sU_S4_GYM_C5_Choice0[] = _("Bad: quota share raises H2");
+static const u8 sU_S4_GYM_C5_Choice1[] = _("Weak case: capital is not a constraint");
+static const u8 sU_S4_GYM_C5_Choice2[] = _("Good: always cede for ROE");
+static const u8 sU_S4_GYM_C5_Choice3[] = _("Required: RBC is capped");
+static const u8 sU_S4_GYM_C5_Explain[] = _("Structured reinsurance pays when RBC binds;\ncompare its cost of capital with the plan\nown first. Exam answer: Use when capital\nconstrained and reinsurance cost of capital\n< own cost of capital.");
+static const struct QuizQuestion sU_S4_GYM_C5 = {
+    .prompt = sU_S4_GYM_C5_Prompt,
+    .choices = { sU_S4_GYM_C5_Choice0, sU_S4_GYM_C5_Choice1, sU_S4_GYM_C5_Choice2, sU_S4_GYM_C5_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 55,
+    .explanation = sU_S4_GYM_C5_Explain,
+};
+
 static const struct QuizQuestion *const sPool_S1_wild[] = {
     &sU_S1_RES_001,
     &sU_S1_RES_011,
@@ -5531,6 +6913,20 @@ static const struct QuizQuestion *const sPool_S4_gym[] = {
     &sU_S4_GYM_102,
     &sU_S4_GYM_103,
     &sU_S4_GYM_104,
+    &sU_S4_GYM_105,
+    &sU_S4_GYM_106,
+    &sU_S4_GYM_107,
+    &sU_S4_GYM_108,
+    &sU_S4_GYM_109,
+    &sU_S4_GYM_110,
+    &sU_S4_GYM_111,
+    &sU_S4_GYM_112,
+    &sU_S4_GYM_113,
+    &sU_S4_GYM_114,
+    &sU_S4_GYM_115,
+    &sU_S4_GYM_116,
+    &sU_S4_GYM_117,
+    &sU_S4_GYM_118,
 };
 
 static const struct QuizQuestion *const sPool_S9_wild[] = {
@@ -5583,16 +6979,88 @@ static const struct QuizQuestion *const sPool_S9_trainer[] = {
     &sU_S1_FOF_129,
 };
 
+static const struct QuizQuestion *const sPool_S10_wild[] = {
+    &sU_S4_RB_001,
+    &sU_S4_RB_002,
+    &sU_S4_RB_003,
+    &sU_S4_RB_004,
+    &sU_S4_RB_005,
+    &sU_S4_RB_006,
+    &sU_S4_RB_007,
+    &sU_S4_RB_008,
+    &sU_S4_RB_009,
+    &sU_S4_RB_010,
+    &sU_S4_RB_011,
+    &sU_S4_RB_012,
+    &sU_S4_RB_013,
+    &sU_S4_RB_014,
+    &sU_S4_RB_015,
+    &sU_S4_RB_016,
+    &sU_S4_RB_017,
+    &sU_S4_RB_018,
+    &sU_S4_RB_019,
+    &sU_S4_RB_020,
+    &sU_S4_RB_021,
+    &sU_S4_RB_022,
+    &sU_S4_RB_023,
+    &sU_S4_RB_024,
+    &sU_S4_RB_025,
+};
+
+static const struct QuizQuestion *const sPool_S10_trainer[] = {
+    &sU_S4_RB_101,
+    &sU_S4_RB_102,
+    &sU_S4_RB_103,
+    &sU_S4_RB_104,
+    &sU_S4_RB_105,
+    &sU_S4_RB_106,
+    &sU_S4_RB_107,
+    &sU_S4_RB_108,
+    &sU_S4_RB_109,
+    &sU_S4_RB_110,
+    &sU_S4_RB_111,
+    &sU_S4_RB_112,
+    &sU_S4_RB_113,
+    &sU_S4_RB_114,
+    &sU_S4_RB_115,
+    &sU_S4_RB_116,
+    &sU_S4_RB_117,
+    &sU_S4_RB_118,
+    &sU_S4_RB_119,
+    &sU_S4_RB_120,
+    &sU_S4_RB_121,
+    &sU_S4_RB_122,
+    &sU_S4_RB_123,
+    &sU_S4_RB_124,
+    &sU_S4_RB_125,
+    &sU_S4_RB_126,
+    &sU_S4_RB_127,
+    &sU_S4_RB_128,
+    &sU_S4_RB_129,
+    &sU_S4_RB_130,
+    &sU_S4_RB_131,
+    &sU_S4_RB_132,
+    &sU_S4_RB_133,
+    &sU_S4_RB_134,
+    &sU_S4_RB_135,
+    &sU_S4_RB_136,
+    &sU_S4_RB_137,
+    &sU_S4_RB_138,
+    &sU_S4_RB_139,
+    &sU_S4_RB_140,
+};
+
 const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT] = {
     [1] = { { sPool_S1_wild, 21 }, { sPool_S1_trainer, 28 }, { sPool_S1_gym, 17 } },
     [2] = { { sPool_S2_wild, 21 }, { sPool_S2_trainer, 30 }, { sPool_S2_gym, 7 } },
     [3] = { { sPool_S3_wild, 24 }, { sPool_S3_trainer, 35 }, { sPool_S3_gym, 10 } },
-    [4] = { { sPool_S4_wild, 24 }, { sPool_S4_trainer, 35 }, { sPool_S4_gym, 4 } },
+    [4] = { { sPool_S4_wild, 24 }, { sPool_S4_trainer, 35 }, { sPool_S4_gym, 18 } },
     [5] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [6] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [7] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [8] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [9] = { { sPool_S9_wild, 15 }, { sPool_S9_trainer, 29 }, { NULL, 0 } },
+    [10] = { { sPool_S10_wild, 25 }, { sPool_S10_trainer, 40 }, { NULL, 0 } },
 };
 
 static const struct QuizQuestion *const sScenario_S1_0[] = {  // S1.GYM.A
@@ -5659,10 +7127,37 @@ static const struct Quiz201UScenario sScenarios_S3[] = {
     { sScenario_S3_2, 5 },
 };
 
+static const struct QuizQuestion *const sScenario_S4_0[] = {  // Celadon Health
+    &sU_S4_GYM_A1,
+    &sU_S4_GYM_A2,
+    &sU_S4_GYM_A3,
+};
+
+static const struct QuizQuestion *const sScenario_S4_1[] = {  // Tangela Re
+    &sU_S4_GYM_B1,
+    &sU_S4_GYM_B2,
+    &sU_S4_GYM_B3,
+};
+
+static const struct QuizQuestion *const sScenario_S4_2[] = {  // Erika Mutual
+    &sU_S4_GYM_C1,
+    &sU_S4_GYM_C2,
+    &sU_S4_GYM_C3,
+    &sU_S4_GYM_C4,
+    &sU_S4_GYM_C5,
+};
+
+static const struct Quiz201UScenario sScenarios_S4[] = {
+    { sScenario_S4_0, 3 },
+    { sScenario_S4_1, 3 },
+    { sScenario_S4_2, 5 },
+};
+
 const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] = {
     [1] = { sScenarios_S1, 2 },
     [2] = { sScenarios_S2, 2 },
     [3] = { sScenarios_S3, 3 },
+    [4] = { sScenarios_S4, 3 },
 };
 
 static const struct QuizQuestion *const sMidterm_S4_0[] = {  // Midterm A Game Corner Health
@@ -5947,6 +7442,51 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_BULBASAUR[] = {
 };
 static const struct QuizBank sBank_SPECIES_BULBASAUR = { sBankQuestions_SPECIES_BULBASAUR, 5 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GROWLITHE[] = {
+    &sU_S4_RB_001,
+    &sU_S4_RB_002,
+    &sU_S4_RB_003,
+    &sU_S4_RB_004,
+    &sU_S4_RB_005,
+};
+static const struct QuizBank sBank_SPECIES_GROWLITHE = { sBankQuestions_SPECIES_GROWLITHE, 5 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VULPIX[] = {
+    &sU_S4_RB_006,
+    &sU_S4_RB_007,
+    &sU_S4_RB_008,
+    &sU_S4_RB_009,
+    &sU_S4_RB_010,
+};
+static const struct QuizBank sBank_SPECIES_VULPIX = { sBankQuestions_SPECIES_VULPIX, 5 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GASTLY[] = {
+    &sU_S4_RB_011,
+    &sU_S4_RB_012,
+    &sU_S4_RB_013,
+    &sU_S4_RB_014,
+    &sU_S4_RB_015,
+};
+static const struct QuizBank sBank_SPECIES_GASTLY = { sBankQuestions_SPECIES_GASTLY, 5 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_CUBONE[] = {
+    &sU_S4_RB_016,
+    &sU_S4_RB_017,
+    &sU_S4_RB_018,
+    &sU_S4_RB_019,
+    &sU_S4_RB_020,
+};
+static const struct QuizBank sBank_SPECIES_CUBONE = { sBankQuestions_SPECIES_CUBONE, 5 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HAUNTER[] = {
+    &sU_S4_RB_021,
+    &sU_S4_RB_022,
+    &sU_S4_RB_023,
+    &sU_S4_RB_024,
+    &sU_S4_RB_025,
+};
+static const struct QuizBank sBank_SPECIES_HAUNTER = { sBankQuestions_SPECIES_HAUNTER, 5 };
+
 const struct QuizBank *Quiz201U_GetBank(u16 species)
 {
     switch (species)
@@ -6019,6 +7559,16 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_SANDSHREW;
     case SPECIES_BULBASAUR:
         return &sBank_SPECIES_BULBASAUR;
+    case SPECIES_GROWLITHE:
+        return &sBank_SPECIES_GROWLITHE;
+    case SPECIES_VULPIX:
+        return &sBank_SPECIES_VULPIX;
+    case SPECIES_GASTLY:
+        return &sBank_SPECIES_GASTLY;
+    case SPECIES_CUBONE:
+        return &sBank_SPECIES_CUBONE;
+    case SPECIES_HAUNTER:
+        return &sBank_SPECIES_HAUNTER;
     default:
         return NULL;
     }
@@ -6030,6 +7580,35 @@ u8 Quiz201U_GetAreaForMap(u16 mapId)
     {
     case (MAP_GROUP(MAP_ROUTE3) << 8) | MAP_NUM(MAP_ROUTE3):
         return 9;  // FOF
+    case (MAP_GROUP(MAP_ROUTE7) << 8) | MAP_NUM(MAP_ROUTE7):
+    case (MAP_GROUP(MAP_CELADON_CITY) << 8) | MAP_NUM(MAP_CELADON_CITY):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_1F) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_1F):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_2F) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_2F):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_3F) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_3F):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_4F) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_4F):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_5F) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_5F):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF):
+    case (MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_ELEVATOR) << 8) | MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_ELEVATOR):
+    case (MAP_GROUP(MAP_CELADON_CITY_CONDOMINIUMS_1F) << 8) | MAP_NUM(MAP_CELADON_CITY_CONDOMINIUMS_1F):
+    case (MAP_GROUP(MAP_CELADON_CITY_CONDOMINIUMS_2F) << 8) | MAP_NUM(MAP_CELADON_CITY_CONDOMINIUMS_2F):
+    case (MAP_GROUP(MAP_CELADON_CITY_CONDOMINIUMS_3F) << 8) | MAP_NUM(MAP_CELADON_CITY_CONDOMINIUMS_3F):
+    case (MAP_GROUP(MAP_CELADON_CITY_CONDOMINIUMS_ROOF) << 8) | MAP_NUM(MAP_CELADON_CITY_CONDOMINIUMS_ROOF):
+    case (MAP_GROUP(MAP_CELADON_CITY_CONDOMINIUMS_ROOF_ROOM) << 8) | MAP_NUM(MAP_CELADON_CITY_CONDOMINIUMS_ROOF_ROOM):
+    case (MAP_GROUP(MAP_CELADON_CITY_POKEMON_CENTER_1F) << 8) | MAP_NUM(MAP_CELADON_CITY_POKEMON_CENTER_1F):
+    case (MAP_GROUP(MAP_CELADON_CITY_POKEMON_CENTER_2F) << 8) | MAP_NUM(MAP_CELADON_CITY_POKEMON_CENTER_2F):
+    case (MAP_GROUP(MAP_CELADON_CITY_GAME_CORNER) << 8) | MAP_NUM(MAP_CELADON_CITY_GAME_CORNER):
+    case (MAP_GROUP(MAP_CELADON_CITY_GAME_CORNER_PRIZE_ROOM) << 8) | MAP_NUM(MAP_CELADON_CITY_GAME_CORNER_PRIZE_ROOM):
+    case (MAP_GROUP(MAP_CELADON_CITY_RESTAURANT) << 8) | MAP_NUM(MAP_CELADON_CITY_RESTAURANT):
+    case (MAP_GROUP(MAP_CELADON_CITY_HOUSE1) << 8) | MAP_NUM(MAP_CELADON_CITY_HOUSE1):
+    case (MAP_GROUP(MAP_CELADON_CITY_HOTEL) << 8) | MAP_NUM(MAP_CELADON_CITY_HOTEL):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_1F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_1F):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_2F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_2F):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_3F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_3F):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_4F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_4F):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_5F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_5F):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_6F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_6F):
+    case (MAP_GROUP(MAP_POKEMON_TOWER_7F) << 8) | MAP_NUM(MAP_POKEMON_TOWER_7F):
+        return 10;  // RBC
     default:
         return 0;
     }

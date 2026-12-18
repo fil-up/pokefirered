@@ -35,3 +35,13 @@ CeladonCity_Restaurant_Text_ThoughtIdWinItBack::
     .string "I always thought I was going to\n"
     .string "win it back…$"
 
+
+CeladonCity_Restaurant_Text_FatManLesson::
+    .string "Munch…\p"
+    .string "The man at that table lost it all\n"
+    .string "at the slots.\p"
+    .string "He never checked his ratios. Do\n"
+    .string "you know yours?$"
+
+CeladonCity_Restaurant_Text_FatManReward::
+    .string "Good! Take this. I can't eat it.$"

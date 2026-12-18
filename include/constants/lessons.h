@@ -52,6 +52,16 @@
 #define LESSON_STATUTORY_VS_GAAP         45  // S4_L09: Statutory vs GAAP (GH201-400 Sec 6)
 #define LESSON_THE_ACTUARIAL_OPINION     46  // S4_L10: The Actuarial Opinion (Read. Think. Write. (2004))
 #define LESSON_ASOP_21_AUDITORS          47  // S4_L11: ASOP 21 and Auditors (ASOP 21)
-#define LESSON_COUNT                     48
+#define LESSON_RBC_PURPOSE_ACTION_LEVELS 48  // S4_L12: RBC Purpose and Action Levels (GI Ch. 41 pp.701-705)
+#define LESSON_THE_RBC_FORMULA           49  // S4_L13: The RBC Formula (GI Ch. 41 pp.705-706)
+#define LESSON_H2_UNDERWRITING_RISK      50  // S4_L14: H2 Underwriting Risk (GI Ch. 41 pp.706-711)
+#define LESSON_H0_H1_H3_H4_OP_RISK       51  // S4_L15: H0, H1, H3, H4 and Operational Risk (GI Ch. 41 pp.711-715)
+#define LESSON_RBC_RATIO_SHORTCUTS       52  // S4_L16: RBC Ratio Shortcuts (GH201-402)
+#define LESSON_REINSURANCE_TYPES         53  // S4_L17: Reinsurance Types (GH201-101 pp.1-13)
+#define LESSON_RISK_TRANSFER_ERD         54  // S4_L18: Risk Transfer and ERD (GH201-101 pp.13-20)
+#define LESSON_STRUCTURED_REINSURANCE    55  // S4_L19: Structured Reinsurance (GH201-401)
+#define LESSON_ROE_GROWTH_DUPONT         56  // S4_L20: ROE, Growth and DuPont (GI Ch. 43 pp.753-761)
+#define LESSON_PERFORMANCE_RATIOS        57  // S4_L21: Performance Ratios (GI Ch. 43 pp.762-777)
+#define LESSON_COUNT                     58
 
 #endif // GUARD_CONSTANTS_LESSONS_H

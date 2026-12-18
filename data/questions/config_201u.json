@@ -6,7 +6,8 @@
     { "id": "FOF", "section": 1, "name": "1 Flow of Funds", "area": "FOF" },
     { "id": "RESCALC", "section": 2, "name": "2 Reserving calc" },
     { "id": "BEYOND", "section": 3, "name": "3 Beyond IBNR" },
-    { "id": "FINSTMT", "section": 4, "name": "4 Financial statements" }
+    { "id": "FINSTMT", "section": 4, "name": "4 Financial statements" },
+    { "id": "RBCRE", "section": 4, "name": "4 RBC and reinsurance", "area": "RBC" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -56,7 +57,17 @@
     { "id": "S4.L08", "block": "FINSTMT", "name": "GAAP for insurers" },
     { "id": "S4.L09", "block": "FINSTMT", "name": "Statutory vs GAAP" },
     { "id": "S4.L10", "block": "FINSTMT", "name": "The actuarial opinion" },
-    { "id": "S4.L11", "block": "FINSTMT", "name": "ASOP 21 and auditors" }
+    { "id": "S4.L11", "block": "FINSTMT", "name": "ASOP 21 and auditors" },
+    { "id": "S4.L12", "block": "RBCRE", "name": "RBC purpose, action levels" },
+    { "id": "S4.L13", "block": "RBCRE", "name": "The RBC formula" },
+    { "id": "S4.L14", "block": "RBCRE", "name": "H2 underwriting risk" },
+    { "id": "S4.L15", "block": "RBCRE", "name": "H0, H1, H3, H4, op risk" },
+    { "id": "S4.L16", "block": "RBCRE", "name": "RBC ratio shortcuts" },
+    { "id": "S4.L17", "block": "RBCRE", "name": "Reinsurance types" },
+    { "id": "S4.L18", "block": "RBCRE", "name": "Risk transfer, ERD" },
+    { "id": "S4.L19", "block": "RBCRE", "name": "Structured reinsurance" },
+    { "id": "S4.L20", "block": "RBCRE", "name": "ROE, growth, DuPont" },
+    { "id": "S4.L21", "block": "RBCRE", "name": "Performance ratios" }
   ],
   "sections": {
     "1": {
@@ -81,11 +92,58 @@
     }
   },
   "areas": {
-    "FOF": {
-      "_comment": "Flow of Funds rides on Route 3: its trainers ask the block's trainer questions and its three own wild species carry the wild ones (five each, in lesson order). Gym-tier rows of the block still go to the section's gym (Pewter Gym). An area's pool number is 8 + its position in this list.",
-      "maps": ["MAP_ROUTE3"],
-      "wild_species": ["SPECIES_JIGGLYPUFF", "SPECIES_SANDSHREW", "SPECIES_BULBASAUR"],
-      "bank_size": 5
-    }
+      "FOF": {
+          "_comment": "Flow of Funds rides on Route 3: its trainers ask the block's trainer questions and its three own wild species carry the wild ones (five each, in lesson order). Gym-tier rows of the block still go to the section's gym (Pewter Gym). An area's pool number is 8 + its position in this list.",
+          "maps": [
+              "MAP_ROUTE3"
+          ],
+          "wild_species": [
+              "SPECIES_JIGGLYPUFF",
+              "SPECIES_SANDSHREW",
+              "SPECIES_BULBASAUR"
+          ],
+          "bank_size": 5
+      },
+      "RBC": {
+          "_comment": "RBC, reinsurance and performance (Section 4b) ride on Route 7, Celadon (not its gym or the Rocket Hideout, which keep Section 4) and the Pokemon Tower. Route 7 species carry the first lessons, Tower species the later ones. Gym-tier rows go to Erika's gym.",
+          "maps": [
+              "MAP_ROUTE7",
+              "MAP_CELADON_CITY",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_1F",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_2F",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_3F",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_4F",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_5F",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_ROOF",
+              "MAP_CELADON_CITY_DEPARTMENT_STORE_ELEVATOR",
+              "MAP_CELADON_CITY_CONDOMINIUMS_1F",
+              "MAP_CELADON_CITY_CONDOMINIUMS_2F",
+              "MAP_CELADON_CITY_CONDOMINIUMS_3F",
+              "MAP_CELADON_CITY_CONDOMINIUMS_ROOF",
+              "MAP_CELADON_CITY_CONDOMINIUMS_ROOF_ROOM",
+              "MAP_CELADON_CITY_POKEMON_CENTER_1F",
+              "MAP_CELADON_CITY_POKEMON_CENTER_2F",
+              "MAP_CELADON_CITY_GAME_CORNER",
+              "MAP_CELADON_CITY_GAME_CORNER_PRIZE_ROOM",
+              "MAP_CELADON_CITY_RESTAURANT",
+              "MAP_CELADON_CITY_HOUSE1",
+              "MAP_CELADON_CITY_HOTEL",
+              "MAP_POKEMON_TOWER_1F",
+              "MAP_POKEMON_TOWER_2F",
+              "MAP_POKEMON_TOWER_3F",
+              "MAP_POKEMON_TOWER_4F",
+              "MAP_POKEMON_TOWER_5F",
+              "MAP_POKEMON_TOWER_6F",
+              "MAP_POKEMON_TOWER_7F"
+          ],
+          "wild_species": [
+              "SPECIES_GROWLITHE",
+              "SPECIES_VULPIX",
+              "SPECIES_GASTLY",
+              "SPECIES_CUBONE",
+              "SPECIES_HAUNTER"
+          ],
+          "bank_size": 5
+      }
   }
 }

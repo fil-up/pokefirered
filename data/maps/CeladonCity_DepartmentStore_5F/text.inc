@@ -21,3 +21,12 @@ CeladonCity_DepartmentStore_5F_Text_HereForStatEnhancers::
 CeladonCity_DepartmentStore_5F_Text_Drugstore::
     .string "5F: DRUGSTORE$"
 
+
+CeladonCity_DepartmentStore_5F_Text_FloorSignLesson::
+    .string "5F: DRUGSTORE\p"
+    .string "Small print: assets, receivables\n"
+    .string "and growth carry risk too.$"
+
+CeladonCity_DepartmentStore_5F_Text_FloorSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

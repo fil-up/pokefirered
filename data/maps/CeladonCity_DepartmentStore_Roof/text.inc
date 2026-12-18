@@ -80,3 +80,12 @@ CeladonCity_DepartmentStore_Roof_Text_NoMoreRoomForStuff::
 CeladonCity_DepartmentStore_Roof_Text_NotThirsty::
     .string "Not thirsty!$"
 
+
+CeladonCity_DepartmentStore_Roof_Text_CooltrainerMLesson::
+    .string "My sister is a TRAINER, believe it\n"
+    .string "or not.\p"
+    .string "Me? I run RBC ratios in my head.\n"
+    .string "Want the shortcuts?$"
+
+CeladonCity_DepartmentStore_Roof_Text_CooltrainerMReward::
+    .string "Quick! Here, have one of these.$"

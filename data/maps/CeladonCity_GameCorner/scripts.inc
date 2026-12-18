@@ -98,9 +98,17 @@ CeladonCity_GameCorner_EventScript_ClerkNotEnoughMoney::
 CeladonCity_GameCorner_EventScript_BaldingMan::
 	lock
 	faceplayer
-	msgbox CeladonCity_GameCorner_Text_RumoredTeamRocketRunsThisPlace
+	msgbox CeladonCity_GameCorner_Text_BaldingManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_STRUCTURED_REINSURANCE
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_GameCorner_EventScript_BaldingMan_Done
+	goto_if_set FLAG_LESSON_REWARD_STRUCTURED_REINSURANCE, CeladonCity_GameCorner_EventScript_BaldingMan_Done
+	msgbox CeladonCity_GameCorner_Text_BaldingManReward
+	giveitem ITEM_FULL_HEAL
+	setflag FLAG_LESSON_REWARD_STRUCTURED_REINSURANCE
+CeladonCity_GameCorner_EventScript_BaldingMan_Done::
 	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
-	end
 
 CeladonCity_GameCorner_EventScript_FaceSlotMachine::
 	closemessage

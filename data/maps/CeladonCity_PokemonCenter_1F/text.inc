@@ -13,3 +13,12 @@ CeladonCity_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike::
     .string "If I had a BIKE, I would go to\n"
     .string "CYCLING ROAD!$"
 
+
+CeladonCity_PokemonCenter_1F_Text_YoungsterLesson::
+    .string "If I had a BIKE, I would go to\n"
+    .string "CYCLING ROAD!\p"
+    .string "I'm saving up. My returns compound,\n"
+    .string "you know. Ask me how!$"
+
+CeladonCity_PokemonCenter_1F_Text_YoungsterReward::
+    .string "Nice! Here, I'll invest in you.$"

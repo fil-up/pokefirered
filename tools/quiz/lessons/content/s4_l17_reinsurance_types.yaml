@@ -1,0 +1,96 @@
+# Lesson S4.L17: Reinsurance Types
+# Source: GH201-101 Group and Health Reinsurance pp.1-13. Syllabus LO 2d.
+id: S4_L17
+const: LESSON_REINSURANCE_TYPES
+name: Reinsurance Types
+section: 4
+lo: 2d
+source: GH201-101 pp.1-13
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: Reinsurance Types
+    subtitle: GH201-101  -  LO 2d
+    goals:
+      - {level: list, text: Name the main covers}
+      - {level: compare, text: Quota share vs XOL}
+      - {level: describe, text: Lasers and quote data}
+      - {level: trap, text: Hiding a known claimant}
+
+  - level: list
+    type: list
+    heading: Main covers
+    items:
+      - name: Excess of loss
+        note: above a deductible
+      - name: Quota share
+        note: fixed percent
+      - name: Aggregate
+        note: total losses
+      - name: Capital-motivated
+        note: use their capital
+    footer: "*Retrocession*: reinsurers cede too."
+
+  - level: compare
+    type: compare
+    heading: Two treaties
+    left:
+      title: Quota share
+      points:
+        - "Shares *every* claim"
+        - "Start-ups, growth"
+    right:
+      title: Excess of loss
+      points:
+        - "Pays *above* attachment"
+        - "Outlier claims"
+    key: "quota share funds growth; XOL stops a single big hit."
+
+  - level: describe
+    type: term
+    heading: Quoting data
+    body: "Under an NDA: *3-5 years* of enrollment and claims, large claim files, care management."
+    bullets:
+      - "Trend old large claims: 700K x 1.1 to the 4th = 1.02M."
+      - "Disclose known large claimants."
+
+  - level: describe
+    type: term
+    heading: Lasers
+    body: "A known high-cost member gets a *higher deductible* instead of loading everyone."
+    bullets:
+      - "Common for rare-disease drugs, dialysis."
+      - "Keeps the group rate fair."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Let's not mention the transplant case; the quote will be cheaper."
+    flaw: "Quotes need *disclosure*; a hidden claim voids the deal."
+    fix: "Disclose it and accept a laser if offered."
+
+  - level: quiz
+    type: check
+    question: "A tiny Medicaid HMO fears one *2M* gene therapy claim. Best cover?"
+    options:
+      - "Quota share 10%"
+      - "Specific excess of loss"
+      - "Retrocession"
+      - "No reinsurance"
+    answer: 2
+    right:
+      body: "One claim could wipe out capital: *specific XOL* caps it."
+      exam_answer: "Specific excess of loss protects small plans from insolvency on outlier claims."
+    wrong:
+      body: "The risk is one huge claim: buy *specific excess of loss*."
+
+recap:
+  type: recap
+  heading: Recap - Reinsurance
+  bullets:
+    - {level: list, text: "XOL, quota share, aggregate, capital-motivated."}
+    - {level: compare, text: "QS shares all; XOL pays above a deductible."}
+    - {level: describe, text: "Lasers price known claimants."}
+    - {level: trap, text: "Always disclose known large claims."}

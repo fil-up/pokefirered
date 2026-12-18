@@ -7,8 +7,8 @@
 // Topics (lessons) and categories (topic blocks) for the saved record and
 // the GRADES screen. Topic ids are positions in config_201u.json: add new
 // topics at the end, and raise "version" there if an existing one moves.
-#define QUIZ_TOPIC_COUNT 48
-#define QUIZ_CATEGORY_COUNT 5
+#define QUIZ_TOPIC_COUNT 58
+#define QUIZ_CATEGORY_COUNT 6
 #define QUIZ_TOPICS_VERSION 100
 extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
 extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];
@@ -17,7 +17,7 @@ extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];
 #define QUIZ_201U_NUM_SECTIONS 8
 // Pools 1-8 are the gym sections. Higher numbers are areas: a few maps
 // inside a section whose trainers and wild species carry one topic block.
-#define QUIZ_201U_NUM_POOLS 9
+#define QUIZ_201U_NUM_POOLS 10
 
 enum Quiz201UTier
 {

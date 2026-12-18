@@ -1,0 +1,101 @@
+# Lesson S4.L20: ROE, Growth and DuPont
+# Source: GI Ch. 43 pp.753-761, 775. Syllabus LO 2b, 2c.
+id: S4_L20
+const: LESSON_ROE_GROWTH_DUPONT
+name: ROE, Growth and DuPont
+section: 4
+lo: 2c
+source: GI Ch. 43 pp.753-761
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: ROE and DuPont
+    subtitle: GI Ch. 43  -  LO 2b, 2c
+    goals:
+      - {level: list, text: The DuPont factors}
+      - {level: calc, text: ROE from DuPont}
+      - {level: calc, text: Gordon P/E}
+      - {level: trap, text: Growth past ROE}
+
+  - level: list
+    type: list
+    heading: DuPont
+    items:
+      - name: Asset turnover
+        note: revenue / assets
+      - name: Net margin
+        note: income / revenue
+      - name: Leverage
+        note: assets / equity
+    footer: "ROE = *turnover x margin x leverage*."
+
+  - level: calc
+    type: calc
+    heading: Staff model plan
+    table:
+      cols: [Factor, Value]
+      widths: [3, 1]
+      rows:
+        - [Turnover, "2.05"]
+        - [Net margin, "3.49%"]
+        - [Leverage, "2.1"]
+    steps:
+      - "2.05 x 3.49% = 7.15% ROA"
+      - "7.15% x 2.1"
+    result: "ROE = *15%*"
+
+  - level: describe
+    type: term
+    heading: Gordon growth
+    body: "*P = D / (k - G)*, so *P/E = 1 / (k - G)* when all is paid out."
+    bullets:
+      - "k 13%, G 3%: P/E 10.0x."
+      - "k 13%, G 6%: P/E 14.3x."
+
+  - level: compare
+    type: compare
+    heading: Same 15% ROE
+    left:
+      title: Staff model
+      points:
+        - "Fixed assets"
+        - "*Low* turnover"
+    right:
+      title: FFS plan
+      points:
+        - "Liquid assets"
+        - "*Higher* turnover"
+    key: "each factor is a management toggle."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "ROE is 15%, but we will grow 25% a year on retained earnings."
+    flaw: "Internal growth is *capped at ROE*: 15%."
+    fix: "Raise ROE, add leverage, or issue dilutive equity."
+
+  - level: quiz
+    type: check
+    question: "Turnover *2.0*, net margin *4%*, leverage *2.0*. ROE?"
+    options:
+      - "4%"
+      - "8%"
+      - "16%"
+      - "32%"
+    answer: 3
+    right:
+      body: "2.0 x 4% x 2.0 = *16%*."
+      exam_answer: "DuPont ROE = turnover x net margin x leverage = 16%."
+    wrong:
+      body: "ROA 8%, times leverage 2.0 = *16%*."
+
+recap:
+  type: recap
+  heading: Recap - ROE
+  bullets:
+    - {level: list, text: "Turnover x margin x leverage."}
+    - {level: calc, text: "P/E = 1 / (k - G)."}
+    - {level: compare, text: "Same ROE, different toggles."}
+    - {level: trap, text: "Internal growth is capped at ROE."}

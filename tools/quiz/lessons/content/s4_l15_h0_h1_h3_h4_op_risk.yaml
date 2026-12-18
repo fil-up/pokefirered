@@ -1,0 +1,101 @@
+# Lesson S4.L15: H0, H1, H3, H4 and Operational Risk
+# Source: GI Ch. 41 pp.711-715. Syllabus LO 2d.
+id: S4_L15
+const: LESSON_H0_H1_H3_H4_OP_RISK
+name: H0, H1, H3, H4 and Operational Risk
+section: 4
+lo: 2d
+source: GI Ch. 41 pp.711-715
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: The Other H's
+    subtitle: GI Ch. 41  -  LO 2d
+    goals:
+      - {level: list, text: What each H charges}
+      - {level: calc, text: H1 and H3 charges}
+      - {level: describe, text: Excessive growth}
+      - {level: trap, text: A reserve risk charge}
+
+  - level: list
+    type: list
+    heading: What they charge
+    items:
+      - name: H0
+        note: affiliates, off-balance
+      - name: H1
+        note: stocks 15%, property 10%
+      - name: H3
+        note: receivables
+      - name: H4
+        note: admin, ASO, growth
+    footer: "Operational risk: *3%* add-on."
+
+  - level: calc
+    type: calc
+    heading: H3 credit risk
+    table:
+      cols: [Receivable, Amount]
+      widths: [3, 1]
+      rows:
+        - [Capitation prepaid 2%, "50M"]
+        - [Reinsurance due 0.5%, "40M"]
+    steps:
+      - "50 x 2% + 40 x 0.5%"
+    result: "H3 = *1.2M*"
+
+  - level: describe
+    type: term
+    heading: Excessive growth
+    body: "H4 adds *50%* of underwriting RBC growth above a safe harbor."
+    bullets:
+      - "Safe harbor: revenue growth + 10%."
+      - "Fast growth is a known solvency risk."
+
+  - level: compare
+    type: compare
+    heading: Reserve risk
+    left:
+      title: Medical
+      points:
+        - "*No* charge"
+        - Relies on the opinion
+    right:
+      title: LTC, disability
+      points:
+        - "*5%* of claim reserves"
+        - Long tails
+    key: "good and sufficient reserves stand in for a charge."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our medical IBNR is thin, but RBC will catch it in H2."
+    flaw: "No reserve charge: RBC *assumes* reserves are adequate."
+    fix: "Fix the reserves; the opinion carries that weight."
+
+  - level: quiz
+    type: check
+    question: "Common stock *20M* (15%) and real estate *10M* (10%). H1?"
+    options:
+      - "3M"
+      - "4M"
+      - "5M"
+      - "30M"
+    answer: 2
+    right:
+      body: "20 x 15% + 10 x 10% = *4M*."
+      exam_answer: "H1 = carrying value x factor, summed = 4M."
+    wrong:
+      body: "3M for stock plus 1M for property = *4M*."
+
+recap:
+  type: recap
+  heading: Recap - Other H's
+  bullets:
+    - {level: list, text: "H1 assets, H3 receivables, H4 admin and growth."}
+    - {level: calc, text: "H3: capitation 2%, reinsurance 0.5%."}
+    - {level: describe, text: "Growth: 50% above revenue growth + 10%."}
+    - {level: trap, text: "No medical reserve charge."}

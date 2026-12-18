@@ -68,7 +68,18 @@ CeladonCity_EventScript_SilphCoScientist::
 	end
 
 CeladonCity_EventScript_TrainerTips1::
-	msgbox CeladonCity_Text_ExplainXAccuracyDireHit, MSGBOX_SIGN
+	lockall
+	msgbox CeladonCity_Text_TrainerTips1Lesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_REINSURANCE_TYPES
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_EventScript_TrainerTips1_Done
+	goto_if_set FLAG_LESSON_REWARD_REINSURANCE_TYPES, CeladonCity_EventScript_TrainerTips1_Done
+	msgbox CeladonCity_Text_TrainerTips1Reward
+	giveitem ITEM_REPEL
+	setflag FLAG_LESSON_REWARD_REINSURANCE_TYPES
+CeladonCity_EventScript_TrainerTips1_Done::
+	releaseall
 	end
 
 CeladonCity_EventScript_CitySign::

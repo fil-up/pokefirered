@@ -1,0 +1,104 @@
+# Lesson S4.L14: H2 Underwriting Risk
+# Source: GI Ch. 41 pp.706-711. Syllabus LO 2d.
+id: S4_L14
+const: LESSON_H2_UNDERWRITING_RISK
+name: H2 Underwriting Risk
+section: 4
+lo: 2d
+source: GI Ch. 41 pp.706-711
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: H2 Underwriting
+    subtitle: GI Ch. 41  -  LO 2d
+    goals:
+      - {level: list, text: Managed care discounts}
+      - {level: calc, text: Tiered factors}
+      - {level: calc, text: Claim fluctuation charge}
+      - {level: trap, text: Same factor for stop loss}
+
+  - level: describe
+    type: term
+    heading: Claim fluctuation
+    body: "*Premium x loss ratio x tiered factor x managed care factor*, with an alternative floor."
+    bullets:
+      - "Factors fall as premium grows (tiers)."
+      - "Six product groupings."
+
+  - level: list
+    type: list
+    heading: Managed care discount
+    items:
+      - name: No contract
+        note: 0%
+      - name: Fee schedules
+        note: 15%
+      - name: Bonus, withhold
+        note: up to 25%
+      - name: Capitation
+        note: 60%
+      - name: Salaried
+        note: 75%
+    footer: "Weight by *paid claims*."
+
+  - level: calc
+    type: calc
+    heading: Tiered factor
+    table:
+      cols: [Comprehensive, Amount]
+      widths: [3, 1]
+      rows:
+        - [Premium, "250M"]
+        - [First 25M at, "15%"]
+        - [Excess at, "9%"]
+    steps:
+      - "15% x 25/250 + 9% x 225/250"
+    result: "Factor = *9.6%*"
+
+  - level: compare
+    type: compare
+    heading: Other H2 factors
+    left:
+      title: Stop loss
+      points:
+        - "*35%* first 25M"
+        - 25% above
+    right:
+      title: LTC
+      points:
+        - "*10%* first 50M"
+        - 3% above
+    key: "volatile products carry far higher factors."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We priced our stop loss capital using the medical H2 factor."
+    flaw: "Stop loss is far more *volatile*: 35% on the first 25M."
+    fix: "Use the stop loss factors; expect much more capital."
+
+  - level: quiz
+    type: check
+    question: "Premium *100M*, LR *80%*, factor *10%*, managed care discount *25%*. Charge?"
+    options:
+      - "2.0M"
+      - "6.0M"
+      - "8.0M"
+      - "10.0M"
+    answer: 2
+    right:
+      body: "100 x 80% x 10% x 0.75 = *6.0M*."
+      exam_answer: "H2 = premium x LR x factor x (1 - managed care discount) = 6.0M."
+    wrong:
+      body: "Multiply through: 100 x 0.8 x 0.1 x 0.75 = *6.0M*."
+
+recap:
+  type: recap
+  heading: Recap - H2
+  bullets:
+    - {level: calc, text: "Premium x LR x tiered factor x MC factor."}
+    - {level: list, text: "Discounts: 0, 15, 25, 60, 75%."}
+    - {level: compare, text: "Stop loss 35%; LTC 10% then 3%."}
+    - {level: trap, text: "Volatile lines need their own factors."}

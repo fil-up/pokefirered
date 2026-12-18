@@ -287,15 +287,25 @@
 #define FLAG_0x0DE               0x0DE
 #define FLAG_LESSON_REWARD_ASOP_21_AUDITORS FLAG_0x0DE // Quiz hack: lesson reward given
 #define FLAG_0x0DF               0x0DF
+#define FLAG_LESSON_REWARD_RBC_PURPOSE_ACTION_LEVELS FLAG_0x0DF // Quiz hack: lesson reward given
 #define FLAG_0x0E0               0x0E0
+#define FLAG_LESSON_REWARD_THE_RBC_FORMULA FLAG_0x0E0 // Quiz hack: lesson reward given
 #define FLAG_0x0E1               0x0E1
+#define FLAG_LESSON_REWARD_H2_UNDERWRITING_RISK FLAG_0x0E1 // Quiz hack: lesson reward given
 #define FLAG_0x0E2               0x0E2
+#define FLAG_LESSON_REWARD_H0_H1_H3_H4_OP_RISK FLAG_0x0E2 // Quiz hack: lesson reward given
 #define FLAG_0x0E3               0x0E3
+#define FLAG_LESSON_REWARD_RBC_RATIO_SHORTCUTS FLAG_0x0E3 // Quiz hack: lesson reward given
 #define FLAG_0x0E4               0x0E4
+#define FLAG_LESSON_REWARD_REINSURANCE_TYPES FLAG_0x0E4 // Quiz hack: lesson reward given
 #define FLAG_0x0E5               0x0E5
+#define FLAG_LESSON_REWARD_RISK_TRANSFER_ERD FLAG_0x0E5 // Quiz hack: lesson reward given
 #define FLAG_0x0E6               0x0E6
+#define FLAG_LESSON_REWARD_STRUCTURED_REINSURANCE FLAG_0x0E6 // Quiz hack: lesson reward given
 #define FLAG_0x0E7               0x0E7
+#define FLAG_LESSON_REWARD_ROE_GROWTH_DUPONT FLAG_0x0E7 // Quiz hack: lesson reward given
 #define FLAG_0x0E8               0x0E8
+#define FLAG_LESSON_REWARD_PERFORMANCE_RATIOS FLAG_0x0E8 // Quiz hack: lesson reward given
 #define FLAG_0x0E9               0x0E9
 #define FLAG_0x0EA               0x0EA
 #define FLAG_0x0EB               0x0EB

@@ -1,0 +1,103 @@
+# Lesson S4.L18: Risk Transfer and ERD
+# Source: GH201-101 pp.13-20. Syllabus LO 2d.
+id: S4_L18
+const: LESSON_RISK_TRANSFER_ERD
+name: Risk Transfer and ERD
+section: 4
+lo: 2d
+source: GH201-101 pp.13-20
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: Risk Transfer
+    subtitle: GH201-101  -  LO 2d
+    goals:
+      - {level: list, text: The two tests}
+      - {level: calc, text: Lookback ERD}
+      - {level: calc, text: Monte Carlo ERD}
+      - {level: trap, text: Credit with no risk}
+
+  - level: describe
+    type: term
+    heading: Why it matters
+    body: "Real risk transfer earns *reinsurance accounting* and RBC credit. Else: *deposit*."
+    bullets:
+      - "Few specific rules; auditors check it."
+      - "Some treaties are deemed to pass."
+
+  - level: list
+    type: list
+    heading: The tests
+    items:
+      - name: 10-10 rule
+        note: 10% chance of 10% loss
+      - name: ERD
+        note: at least 1%
+      - name: Lookback
+        note: trend past years
+      - name: Monte Carlo
+        note: simulate scenarios
+    footer: "ERD = expected reinsurer *deficit*."
+
+  - level: calc
+    type: calc
+    heading: Lookback ERD
+    table:
+      cols: [Ten years, Loss]
+      widths: [3, 1]
+      rows:
+        - [Year A, "10%"]
+        - [Year B, "5%"]
+        - [Year C, "15%"]
+        - [Year D, "10%"]
+    steps:
+      - "10% x (10 + 5 + 15 + 10)%"
+    result: "ERD = *4%*, passes"
+
+  - level: compare
+    type: compare
+    heading: What weakens it
+    left:
+      title: Less risk
+      points:
+        - "Many small *pooled* risks"
+        - High retentions
+    right:
+      title: Less loss
+      points:
+        - "Rich *refunds*, caps"
+        - Low expected LR
+    key: "CLT: pooled variances add, so totals get predictable."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "The reinsurer can lose 0.5% at most, but we take full reserve credit."
+    flaw: "Cannot meet *10-10* or a *1%* ERD: no risk transfer."
+    fix: "Use deposit accounting, or restructure the treaty."
+
+  - level: quiz
+    type: check
+    question: "Scenarios: *2%* lose 10%, *2%* lose 50%, *4%* lose 75%. ERD?"
+    options:
+      - "1.4%"
+      - "4.2%"
+      - "8.0%"
+      - "45%"
+    answer: 2
+    right:
+      body: "0.2% + 1.0% + 3.0% = *4.2%*, above 1%."
+      exam_answer: "Monte Carlo ERD = sum of probability x loss % = 4.2%."
+    wrong:
+      body: "Weight each loss: 0.2 + 1.0 + 3.0 = *4.2%*."
+
+recap:
+  type: recap
+  heading: Recap - Risk Transfer
+  bullets:
+    - {level: list, text: "10-10 rule or ERD of 1%+."}
+    - {level: calc, text: "ERD = sum of probability x loss %."}
+    - {level: compare, text: "Pooling and refunds weaken transfer."}
+    - {level: trap, text: "No transfer: deposit accounting."}

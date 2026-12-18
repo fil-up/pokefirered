@@ -10,7 +10,18 @@ CeladonCity_DepartmentStore_5F_EventScript_Sailor::
 	end
 
 CeladonCity_DepartmentStore_5F_EventScript_FloorSign::
-	msgbox CeladonCity_DepartmentStore_5F_Text_Drugstore, MSGBOX_SIGN
+	lockall
+	msgbox CeladonCity_DepartmentStore_5F_Text_FloorSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_H0_H1_H3_H4_OP_RISK
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_5F_EventScript_FloorSign_Done
+	goto_if_set FLAG_LESSON_REWARD_H0_H1_H3_H4_OP_RISK, CeladonCity_DepartmentStore_5F_EventScript_FloorSign_Done
+	msgbox CeladonCity_DepartmentStore_5F_Text_FloorSignReward
+	giveitem ITEM_SUPER_POTION
+	setflag FLAG_LESSON_REWARD_H0_H1_H3_H4_OP_RISK
+CeladonCity_DepartmentStore_5F_EventScript_FloorSign_Done::
+	releaseall
 	end
 
 CeladonCity_DepartmentStore_5F_EventScript_ClerkXItems::

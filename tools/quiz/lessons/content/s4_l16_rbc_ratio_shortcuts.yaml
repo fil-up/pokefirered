@@ -1,0 +1,102 @@
+# Lesson S4.L16: RBC Ratio Shortcuts
+# Source: GH201-402 RBC Calculation Examples. Syllabus LO 2d.
+id: S4_L16
+const: LESSON_RBC_RATIO_SHORTCUTS
+name: RBC Ratio Shortcuts
+section: 4
+lo: 2d
+source: GH201-402
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: RBC Shortcuts
+    subtitle: GH201-402  -  LO 2d
+    goals:
+      - {level: describe, text: Why H2 is enough}
+      - {level: calc, text: New ratio from new H2}
+      - {level: calc, text: Capital infusion}
+      - {level: trap, text: Shrinking means safe}
+
+  - level: describe
+    type: term
+    heading: H2 rules
+    body: "For short-term health, ACL is about *half of H2*, so the ratio moves with H2."
+    bullets:
+      - "New ratio = old ratio x old H2 / new H2."
+      - "Long-term products: asset risk matters too."
+
+  - level: calc
+    type: calc
+    heading: Selling stop loss
+    table:
+      cols: [Carrier, Value]
+      widths: [3, 1]
+      rows:
+        - [RBC ratio, "250%"]
+        - [Old H2, "12.75%"]
+        - [New H2, "17.75%"]
+    steps:
+      - "250% x 12.75 / 17.75"
+    result: "New ratio = *179.6%*"
+
+  - level: calc
+    type: calc
+    heading: Capital infusion
+    table:
+      cols: [Plan, Value]
+      widths: [3, 1]
+      rows:
+        - [Now, "175%"]
+        - [Target, "225%"]
+        - [Surplus, "100M"]
+    steps:
+      - "(225 / 175 - 1) x 100M"
+    result: "Raise *28.6M*, round to 30M"
+
+  - level: compare
+    type: compare
+    heading: Fixing a low ratio
+    left:
+      title: Run-off
+      points:
+        - "No new sales"
+        - "175% to 225%: *4.4 years*"
+    right:
+      title: Infusion
+      points:
+        - "Add capital now"
+        - "About *28.6M*"
+    key: "growth lowers the ratio; shrinking lifts it slowly."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We lost half our Medicaid lives, so our RBC ratio doubles today."
+    flaw: "600% is an *upper limit*; capital may fall too."
+    fix: "Model capital and H2 together over the run-off."
+
+  - level: quiz
+    type: check
+    question: "RBC *300%*. Insured business doubles; capital is flat. New ratio?"
+    options:
+      - "100%"
+      - "150%"
+      - "300%"
+      - "600%"
+    answer: 2
+    right:
+      body: "H2 doubles: 300% x 1/2 = *150%*."
+      exam_answer: "RBC new = RBC old x H2 old / H2 new = 150%."
+    wrong:
+      body: "Twice the H2 means half the ratio: *150%*."
+
+recap:
+  type: recap
+  heading: Recap - Shortcuts
+  bullets:
+    - {level: describe, text: "ACL is about half of H2."}
+    - {level: calc, text: "New ratio = old x old H2 / new H2."}
+    - {level: calc, text: "Infusion = (target / now - 1) x surplus."}
+    - {level: trap, text: "Lost business: ratio rises at most."}

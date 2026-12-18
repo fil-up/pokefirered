@@ -112,3 +112,12 @@ CeladonCity_Text_SomeoneStoleSilphScope::
     .string "But I lost sight of him!\n"
     .string "Where'd he go?$"
 
+
+CeladonCity_Text_TrainerTips1Lesson::
+    .string "TRAINER TIPS\p"
+    .string "One big hit can knock out a small\n"
+    .string "team. Insurers buy backup too!$"
+
+CeladonCity_Text_TrainerTips1Reward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

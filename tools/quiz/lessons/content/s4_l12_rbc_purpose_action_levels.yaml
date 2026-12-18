@@ -1,0 +1,95 @@
+# Lesson S4.L12: RBC Purpose and Action Levels
+# Source: GI Ch. 41 pp.701-705. Syllabus LO 2d.
+id: S4_L12
+const: LESSON_RBC_PURPOSE_ACTION_LEVELS
+name: RBC Purpose and Action Levels
+section: 4
+lo: 2d
+source: GI Ch. 41 pp.701-705
+
+cards:
+  - level: list
+    type: title
+    kicker: RBC AND REINSURANCE
+    title: Why RBC?
+    subtitle: GI Ch. 41  -  LO 2d
+    goals:
+      - {level: list, text: Name the action levels}
+      - {level: calc, text: RBC ratio and level}
+      - {level: describe, text: The trend test}
+      - {level: trap, text: RBC as a strength ranking}
+
+  - level: describe
+    type: term
+    heading: Risk-based capital
+    body: "A *minimum* capital level for an insurer's size and risk. A floor, not a target."
+    bullets:
+      - "Replaced fixed capital rules after 1980s failures."
+      - "Health formula since 1998; Orange blank."
+
+  - level: list
+    type: list
+    heading: Action levels (TAC / ACL)
+    items:
+      - name: Company action
+        note: under 200%, file a plan
+      - name: Regulatory action
+        note: under 150%, orders
+      - name: Authorized control
+        note: under 100%, may act
+      - name: Mandatory control
+        note: under 70%, must seize
+    footer: "RBC ratio = *TAC / ACL*."
+
+  - level: calc
+    type: calc
+    heading: Which level?
+    table:
+      cols: [Plan, Amount]
+      widths: [3, 1]
+      rows:
+        - [Total adjusted capital, "36M"]
+        - [Authorized control level, "20M"]
+    steps:
+      - "36 / 20 = 180%"
+      - "150% to 200% band"
+    result: "*Company action* level"
+
+  - level: describe
+    type: term
+    heading: The trend test
+    body: "Between *200% and 300%*, a combined ratio over *105%* also triggers company action."
+    bullets:
+      - "Catches a plan sliding toward 200%."
+      - "Health blank filers: 95%+ health premium and reserves."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our RBC ratio is 900%, so we are the strongest plan in the state."
+    flaw: "Fixed factors *flag weak* insurers; they do not rank strength."
+    fix: "Use RBC as a floor; judge strength with fuller analysis."
+
+  - level: quiz
+    type: check
+    question: "TAC is *28M* and ACL is *20M*. Which level applies?"
+    options:
+      - "None"
+      - "Company action"
+      - "Regulatory action"
+      - "Authorized control"
+    answer: 3
+    right:
+      body: "28 / 20 = *140%*, in the 100-150% band: regulatory action."
+      exam_answer: "RBC ratio = TAC / ACL = 140%: regulatory action level (100% to 150%)."
+    wrong:
+      body: "28 / 20 = *140%*. 100% to 150% is the *regulatory action* level."
+
+recap:
+  type: recap
+  heading: Recap - RBC Purpose
+  bullets:
+    - {level: list, text: "Levels: 200%, 150%, 100%, 70% of ACL."}
+    - {level: calc, text: "RBC ratio = TAC / ACL."}
+    - {level: describe, text: "Trend test: 200-300% and CR over 105%."}
+    - {level: trap, text: "RBC flags weak plans; not a ranking."}

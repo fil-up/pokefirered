@@ -6,7 +6,18 @@ CeladonCity_DepartmentStore_1F_EventScript_Receptionist::
 	end
 
 CeladonCity_DepartmentStore_1F_EventScript_LayoutSign::
-	msgbox CeladonCity_DepartmentStore_1F_Text_FloorDescriptions, MSGBOX_SIGN
+	lockall
+	msgbox CeladonCity_DepartmentStore_1F_Text_LayoutSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_RBC_PURPOSE_ACTION_LEVELS
+	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_1F_EventScript_LayoutSign_Done
+	goto_if_set FLAG_LESSON_REWARD_RBC_PURPOSE_ACTION_LEVELS, CeladonCity_DepartmentStore_1F_EventScript_LayoutSign_Done
+	msgbox CeladonCity_DepartmentStore_1F_Text_LayoutSignReward
+	giveitem ITEM_POTION
+	setflag FLAG_LESSON_REWARD_RBC_PURPOSE_ACTION_LEVELS
+CeladonCity_DepartmentStore_1F_EventScript_LayoutSign_Done::
+	releaseall
 	end
 
 CeladonCity_DepartmentStore_1F_EventScript_FloorSign::

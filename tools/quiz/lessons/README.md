@@ -184,6 +184,25 @@ Celadon, so none can be missed.
 | S4.L10 Actuarial Opinion | Pokemon Tower sign (21,7) | Ice Heal |
 | S4.L11 ASOP 21 | Route 8 Underground Path sign (16,5) | Full Heal |
 
+## Where the Section 4b lessons are (Celadon)
+
+Route 7, Celadon (except its gym and the Rocket Hideout) and the Pokemon Tower
+form the RBC area: their trainers and Growlithe, Vulpix, Gastly, Cubone and
+Haunter ask Section 4b questions.
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S4.L12 Why RBC? | Dept Store 1F floor guide (9,11) | Potion |
+| S4.L13 The RBC Formula | Dept Store 2F floor sign (4,1) | Poke Ball |
+| S4.L14 H2 Underwriting | Dept Store 4F, man buying a Poke Doll | Antidote |
+| S4.L15 The Other H's | Dept Store 5F floor sign (8,1) | Super Potion |
+| S4.L16 RBC Shortcuts | Dept Store roof, cooltrainer | Great Ball |
+| S4.L17 Reinsurance Types | Celadon Trainer Tips sign (33,16) | Repel |
+| S4.L18 Risk Transfer | Condominiums 3F, middle computer (4,9)-(5,9) | Escape Rope |
+| S4.L19 Structured Re | Game Corner, balding man at the slots | Full Heal |
+| S4.L20 ROE and DuPont | Celadon Pokemon Center, youngster | Paralyze Heal |
+| S4.L21 Performance Ratios | Restaurant, man at the counter | Ice Heal |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -193,16 +212,16 @@ causes it:
   must be a few words. A list footer is one line.
 - Table cells are narrow. Give the label column more room with `widths: [3, 1]`.
 - A memo card has to fit the quote, the flaw and the fix. Keep each to two lines.
-- In a YAML flow map, quote any text that has a comma:
+- In a YAML flow map or table row, quote any text that has a comma:
   `{level: calc, text: "Run factor, loss ratio, average size"}`. Unquoted, YAML
   cuts the text at the comma and the build still passes.
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 48 lessons
-of Sections 1 to 4a are 759 images and about 2.7 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 58 lessons
+of Sections 1 to 4 are 899 images and about 3.1 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 18.7 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 19.2 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`
