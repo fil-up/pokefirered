@@ -115,6 +115,23 @@ one-time reward on a pass.
 | S1.L08 Stochastic Reserving | Pewter Pokemon Center gentleman | Awakening |
 | S1.L09 Picking a Method | Pewter Gym sign | Great Ball |
 
+## Where the Flow of Funds lessons are (Pewter Museum)
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S1.F01 Supply, Demand & Price | 1F, Aerodactyl fossil case | Potion |
+| S1.F02 Who Pays for Care | 1F, Kabutops fossil case | Poke Ball |
+| S1.F07 Income & Spending | 1F, old man | Repel |
+| S1.F03 Agency & Licensure | 2F, scientist | Antidote |
+| S1.F04 Physician Supply & Groups | 2F, man near the moon stone | Awakening |
+| S1.F05 Hospital Money Flow | 2F, moon stone case | Escape Rope |
+| S1.F06 Hospital Competition | 2F, space shuttle | Super Potion |
+| S1.F08 Canada: The System | 2F, old man | Great Ball |
+| S1.F09 Canada: Transfers | 2F, little girl | Paralyze Heal |
+| S1.F10 Canada: Sustainability | 2F, her father | Super Potion |
+
+The 1F back room (Old Amber, move tutor) is unchanged.
+
 Each prize has its own flag (`FLAG_LESSON_REWARD_*` in `include/constants/flags.h`).
 
 ## Things that trip the builder
@@ -132,9 +149,11 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The nine
-Section 1 lessons are 180 images and about 660 KB. Every `detail:` is one more
-image, and a check question is one image per answer plus one. With Section 1
-in, the ROM has about 178 KB spare below 16 MB, so the next section needs the
-32 MB size: change `--pad-to 0x9000000` in the Makefile to `0xA000000`. The
-linker script already allows 32 MB.
+Each card image costs roughly 3-4 KB of ROM after compression. The nineteen
+Section 1 lessons are 335 images and about 1.2 MB. Every `detail:` is one more
+image, and a check question is one image per answer plus one. The ROM is
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 17.2 MB.
+
+Lesson ids in `include/constants/lessons.h` follow the file names in
+`content/`, so they shift when a file is added. Scripts use the `LESSON_*`
+names and nothing saves an id, so that is harmless.

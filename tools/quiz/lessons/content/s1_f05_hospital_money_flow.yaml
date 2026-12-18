@@ -1,0 +1,120 @@
+# Lesson S1.F05: Hospital Money Flow
+# Source: GH201-102 pp. 5-6; Getzen sections 7.4 and 8.5 (book pp. 141-143, 161-164). Syllabus LO 5c.
+id: S1_F05
+const: LESSON_HOSPITAL_MONEY_FLOW
+name: Hospital Money Flow
+section: 1
+lo: 5c
+source: GH201-102 pp. 5-6; Getzen pp. 141-164
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Hospital Money Flow
+    subtitle: GH201-102, Getzen  -  LO 5c
+    goals:
+      - {level: list, text: Name how hospitals get paid}
+      - {level: calc, text: Run an RCCAC and a margin test}
+      - {level: describe, text: Explain cost shifting}
+      - {level: trap, text: Spot a true cost claim}
+
+  - level: list
+    type: list
+    heading: How hospitals get paid
+    items:
+      - name: Chargemaster
+        note: the list prices
+      - name: Discounted charges
+        note: a percent of list
+      - name: Percent of Medicare
+        note: such as 80% or 115%
+      - name: Cost reimbursement
+        note: the old way
+        detail:
+          type: term
+          heading: Cost reimbursement
+          body: Pay the hospital its *incurred cost*. Blue Cross used it to get nonprofits to break-even.
+          bullets:
+            - It gave *no cost control*, so it is gone.
+            - Still used to *estimate* unit cost.
+
+  - level: calc
+    type: calc
+    heading: RCCAC
+    table:
+      cols: [Department, Amount]
+      widths: [3, 1]
+      rows:
+        - [Total cost, 20M]
+        - [Billed charges, 40M]
+        - [One payer's charges, 6M]
+    steps:
+      - "Ratio: 20 / 40 = *0.5*"
+      - "Payer cost: 0.5 x 6 = *3M*"
+    result: "Estimated cost = *3M*"
+
+  - level: calc
+    type: calc
+    heading: Is the hospital profitable?
+    table:
+      cols: [Ratio, Value]
+      widths: [3, 1]
+      rows:
+        - [Cost to charge, "25%"]
+        - [Payment to charge, "30%"]
+    steps:
+      - "Margin = 1 - cost / payment"
+      - "1 - 25 / 30 = *16.7%*"
+    result: "Profit when cost ratio is *below* payment ratio"
+
+  - level: describe
+    type: term
+    heading: Cost shifting
+    tag: cross-subsidy
+    body: Charge one group *more* to cover losses on another.
+    bullets:
+      - Commercial rates subsidize Medicaid.
+      - Simple cases subsidize complex ones.
+      - Charity, teaching and research ride on bills.
+
+  - level: describe
+    type: term
+    heading: Where the money goes
+    tag: 75% labor
+    body: Expenses are *labor*, professional fees and supplies.
+    bullets:
+      - Labor is about *75%*.
+      - Cutting cost means cutting staff or pay.
+      - "Nonprofit or for-profit: care is much alike."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: The RCCAC shows this service truly costs 500. Price it at 500.
+    flaw: "RCCAC scales an *arbitrary list charge*. It is circular."
+    fix: Treat it as an *estimate*. No source gives true cost.
+
+  - level: quiz
+    type: check
+    question: "Department cost *20M*, charges *40M*. A payer's charges are *10M*. RCCAC cost?"
+    options:
+      - "2.5M"
+      - "5M"
+      - "10M"
+      - "20M"
+    answer: 2
+    right:
+      body: "Ratio = 20 / 40 = 0.5. Cost = 0.5 x 10M = *5M*."
+      exam_answer: "Payer cost = (department cost / department charges) x payer charges = 0.5 x 10M = 5M."
+    wrong:
+      body: "First the ratio: cost / charges = *0.5*. Then multiply by the payer's charges."
+
+recap:
+  type: recap
+  heading: Recap - Hospital Money Flow
+  bullets:
+    - {level: list, text: "List price, discounts, percent of Medicare."}
+    - {level: calc, text: "RCCAC = cost / charges, times payer charges."}
+    - {level: describe, text: "One group pays more to cover another."}
+    - {level: trap, text: "RCCAC cost is an estimate, not truth."}

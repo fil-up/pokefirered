@@ -52,3 +52,58 @@ PewterCity_Museum_1F_Text_MeteoriteThatFellOnMtMoon::
     .string "A meteorite that fell on MT. MOON.\n"
     .string "It is thought to be a MOON STONE.$"
 
+
+PewterCity_Museum_2F_Text_ScientistLesson::
+    .string "This floor has a special exhibit:\n"
+    .string "HOW THE MONEY FLOWS.\p"
+    .string "Start with the doctor. You trust\n"
+    .string "your doctor, don't you?$"
+
+PewterCity_Museum_2F_Text_ScientistReward::
+    .string "Exactly! Take this, on the house.$"
+
+PewterCity_Museum_2F_Text_ManLesson::
+    .string "MOON STONE? Never mind that.\p"
+    .string "Do you know how long it takes to\n"
+    .string "make a new doctor?$"
+
+PewterCity_Museum_2F_Text_ManReward::
+    .string "Eight years! Here, this will keep\n"
+    .string "you awake for the rest.$"
+
+PewterCity_Museum_2F_Text_ExhibitHospitalMoney::
+    .string "EXHIBIT: HOSPITAL MONEY FLOW\p"
+    .string "A meteorite costs whatever the\n"
+    .string "list says. So does a hospital stay.$"
+
+PewterCity_Museum_2F_Text_ExhibitHospitalCompetition::
+    .string "EXHIBIT: HOSPITAL COMPETITION\p"
+    .string "The space race had nothing on the\n"
+    .string "medical arms race.$"
+
+PewterCity_Museum_2F_Text_OldManLesson::
+    .string "I bought a color TV just to watch\n"
+    .string "the moon landing.\p"
+    .string "My cousin in Canada watched it from\n"
+    .string "a hospital bed. Paid nothing!$"
+
+PewterCity_Museum_2F_Text_OldManReward::
+    .string "Sharp as my cousin. Take this.$"
+
+PewterCity_Museum_2F_Text_LittleGirlLesson::
+    .string "I asked Daddy who pays the doctors\n"
+    .string "in Canada.\p"
+    .string "He drew me this!$"
+
+PewterCity_Museum_2F_Text_LittleGirlReward::
+    .string "You read it faster than me!\n"
+    .string "Here, you can have this.$"
+
+PewterCity_Museum_2F_Text_BaldingManLesson::
+    .string "Yes, yes, a PIKACHU. Soon.\p"
+    .string "First tell me: can Canada keep\n"
+    .string "paying for all of this?$"
+
+PewterCity_Museum_2F_Text_BaldingManReward::
+    .string "Right. Not without changes.\n"
+    .string "Take this for the road.$"

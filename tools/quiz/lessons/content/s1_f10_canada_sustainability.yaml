@@ -1,0 +1,115 @@
+# Lesson S1.F10: Canada: Sustainability
+# Source: SOA/CIA Sustainability of the Canadian Health Care System (2013), report pp. 1-3, 51-54, 82; GH201-102 pp. 10-12. Syllabus LO 5d.
+id: S1_F10
+const: LESSON_CANADA_SUSTAINABILITY
+name: "Canada: Sustainability"
+section: 1
+lo: 5d
+source: SOA/CIA report pp. 1-3, 51-54, 82
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Sustainability
+    subtitle: SOA/CIA report  -  LO 5d
+    goals:
+      - {level: calc, text: Split growth into aging and real cost}
+      - {level: compare, text: Set the base case against history}
+      - {level: describe, text: Explain the physician gap}
+      - {level: trap, text: Spot a rosy reading of the base case}
+
+  - level: calc
+    type: calc
+    heading: Growth = aging + real cost
+    table:
+      cols: [Scenario, Aging, Real cost]
+      rows:
+        - [Past, "1.0%", "3.2%"]
+        - [Trend, "1.9%", "3.2%"]
+        - [Base, "1.9%", "1.6%"]
+    steps:
+      - "Trend: 1.9 + 3.2 = *5.1%*"
+      - "Base: 1.9 + 1.6 = *3.5%*"
+    result: "Base case real growth = *3.5%*"
+
+  - level: compare
+    type: compare
+    heading: "2037: two paths"
+    left:
+      title: Base
+      points:
+        - 315B a year
+        - 12.7% of GDP
+        - 65% of revenue
+    right:
+      title: Historical trend
+      points:
+        - 467B a year
+        - 18.9% of GDP
+        - 103% of revenue
+    key: the base case assumes new policies that curb cost.
+
+  - level: describe
+    type: term
+    heading: Revenue cannot keep up
+    tag: 1.9% vs 3.5%
+    body: Provincial revenue grows about *1.9%* real. Health grows *3.5%*.
+    bullets:
+      - Workforce growth slows to 0.4%.
+      - Real GDP growth slows to 1.7%.
+      - Other programs get *crowded out*.
+
+  - level: describe
+    type: term
+    heading: The physician gap
+    tag: 46% more
+    body: Aging and population growth need *46% more* physician capacity by 2037.
+    bullets:
+      - "More graduates: slow."
+      - More international graduates.
+      - More non-MD providers.
+
+  - level: list
+    type: list
+    heading: Why the US spends more
+    items:
+      - name: Technology
+        note: the latest, used widely
+      - name: Pay
+        note: doctors and staff
+      - name: Administration
+        note: many insurance plans
+      - name: No central control
+        note: of cost
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: The base scenario shows the system is sustainable as it stands.
+    flaw: "Base assumes *new cost limits*, and still takes 65% of revenue."
+    fix: Say which policy *delivers* 1.6% real cost growth.
+
+  - level: quiz
+    type: check
+    question: "Aging adds *1.9%* and real cost adds *1.6%*. Base case real growth is:"
+    options:
+      - "0.3%"
+      - "3.0%"
+      - "3.5%"
+      - "5.1%"
+    answer: 3
+    right:
+      body: "1.9 + 1.6 = *3.5%*. With the historical 3.2% real cost it is 5.1%."
+      exam_answer: "Total real growth = aging and population growth + real cost growth = 1.9% + 1.6% = 3.5%."
+    wrong:
+      body: "*Add* the two pieces: 1.9% + 1.6% = *3.5%*. 5.1% uses the historical 3.2%."
+
+recap:
+  type: recap
+  heading: Recap - Sustainability
+  bullets:
+    - {level: calc, text: "Base 3.5% = 1.9% aging + 1.6% real cost."}
+    - {level: compare, text: "12.7% of GDP, or 18.9% on trend."}
+    - {level: describe, text: "46% more physician capacity needed."}
+    - {level: trap, text: "Base case is not business as usual."}

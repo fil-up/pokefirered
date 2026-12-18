@@ -209,15 +209,25 @@
 #define FLAG_0x0B7               0x0B7
 #define FLAG_LESSON_REWARD_PICKING_A_METHOD FLAG_0x0B7 // Quiz hack: lesson reward given
 #define FLAG_0x0B8               0x0B8
+#define FLAG_LESSON_REWARD_SUPPLY_DEMAND_PRICE FLAG_0x0B8 // Quiz hack: lesson reward given
 #define FLAG_0x0B9               0x0B9
+#define FLAG_LESSON_REWARD_WHO_PAYS_FOR_CARE FLAG_0x0B9 // Quiz hack: lesson reward given
 #define FLAG_0x0BA               0x0BA
+#define FLAG_LESSON_REWARD_INCOME_AND_SPENDING FLAG_0x0BA // Quiz hack: lesson reward given
 #define FLAG_0x0BB               0x0BB
+#define FLAG_LESSON_REWARD_AGENCY_AND_LICENSURE FLAG_0x0BB // Quiz hack: lesson reward given
 #define FLAG_0x0BC               0x0BC
+#define FLAG_LESSON_REWARD_PHYSICIAN_SUPPLY FLAG_0x0BC // Quiz hack: lesson reward given
 #define FLAG_0x0BD               0x0BD
+#define FLAG_LESSON_REWARD_HOSPITAL_MONEY_FLOW FLAG_0x0BD // Quiz hack: lesson reward given
 #define FLAG_0x0BE               0x0BE
+#define FLAG_LESSON_REWARD_HOSPITAL_COMPETITION FLAG_0x0BE // Quiz hack: lesson reward given
 #define FLAG_0x0BF               0x0BF
+#define FLAG_LESSON_REWARD_CANADA_THE_SYSTEM FLAG_0x0BF // Quiz hack: lesson reward given
 #define FLAG_0x0C0               0x0C0
+#define FLAG_LESSON_REWARD_CANADA_TRANSFERS FLAG_0x0C0 // Quiz hack: lesson reward given
 #define FLAG_0x0C1               0x0C1
+#define FLAG_LESSON_REWARD_CANADA_SUSTAINABILITY FLAG_0x0C1 // Quiz hack: lesson reward given
 #define FLAG_0x0C2               0x0C2
 #define FLAG_0x0C3               0x0C3
 #define FLAG_0x0C4               0x0C4

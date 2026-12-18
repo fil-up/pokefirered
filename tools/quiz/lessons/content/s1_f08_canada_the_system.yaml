@@ -1,0 +1,119 @@
+# Lesson S1.F08: Canada: The System
+# Source: GH201-102 study note, section E, pp. 6-12. Syllabus LO 5d.
+id: S1_F08
+const: LESSON_CANADA_THE_SYSTEM
+name: "Canada: The System"
+section: 1
+lo: 5d
+source: GH201-102 pp. 6-12
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: "Canada: The System"
+    subtitle: GH201-102  -  LO 5d
+    goals:
+      - {level: list, text: Name the five Health Act criteria}
+      - {level: describe, text: Say what Medicare covers and leaves out}
+      - {level: compare, text: Contrast Canada and the US}
+      - {level: trap, text: Spot a fix Canada cannot use}
+
+  - level: list
+    type: list
+    heading: Canada Health Act criteria
+    items:
+      - name: Comprehensive
+        note: hospital, MD care
+      - name: Universal
+        note: all residents
+      - name: Portable
+        note: across provinces
+      - name: Accessible
+        note: no barriers
+      - name: Public admin
+        note: non-profit
+
+  - level: compare
+    type: compare
+    heading: Covered or not
+    left:
+      title: Medicare covers
+      points:
+        - Hospital, ward room
+        - Physician services
+        - Drugs in hospital
+    right:
+      title: Left out
+      points:
+        - Retail drugs
+        - Semi-private rooms
+        - Paramedical, vision
+    key: supplementary plans fill the gaps.
+
+  - level: describe
+    type: term
+    heading: Physicians in Canada
+    tag: fee-for-service
+    body: Most are *self-employed*, paid per service on a *provincial fee schedule*.
+    bullets:
+      - The PCP is the *gatekeeper* to specialists.
+      - No private cover for insured services.
+      - A 1962 strike beat a salary model.
+
+  - level: describe
+    type: term
+    heading: Hospitals in Canada
+    tag: global budget
+    body: A yearly *lump sum*, negotiated with the ministry or a regional authority.
+    bullets:
+      - Little billing per procedure.
+      - Labor is about 70% of cost.
+
+  - level: compare
+    type: compare
+    heading: Canada vs US
+    left:
+      title: Canada
+      points:
+        - 11.2% of GDP
+        - 73% public
+        - "*Supply-side* limits"
+    right:
+      title: US
+      points:
+        - 16.6% of GDP
+        - 55% public
+        - "*Demand-side* tools"
+    key: the public share does not explain the cost.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Vitamin D tests jumped from 1.7M to 66M. Add a patient copay.
+    flaw: "Charges that block access break the *Canada Health Act*."
+    fix: Limit *payment* to set diagnoses, as Ontario did.
+
+  - level: quiz
+    type: check
+    question: Which is *not* a Canada Health Act criterion?
+    options:
+      - Universality
+      - Portability
+      - Competitiveness
+      - Accessibility
+    answer: 3
+    right:
+      body: "The five: comprehensive, universal, portable, accessible, *public administration*."
+      exam_answer: "CHA criteria: comprehensiveness, universality, portability, accessibility, public non-profit administration."
+    wrong:
+      body: "That one is on the list. The odd one out is *competitiveness*."
+
+recap:
+  type: recap
+  heading: "Recap - Canada: The System"
+  bullets:
+    - {level: list, text: "Five criteria unlock the federal transfer."}
+    - {level: describe, text: "Hospital and MD care in. Retail drugs out."}
+    - {level: compare, text: "Canada limits supply. The US leans on demand."}
+    - {level: trap, text: "No copays on insured services."}

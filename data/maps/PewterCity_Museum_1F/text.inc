@@ -85,3 +85,28 @@ PewterCity_Museum_1F_Text_KabutopsFossil::
     .string "KABUTOPS Fossil\n"
     .string "A primitive and rare POKéMON.$"
 
+
+PewterCity_Museum_Text_ExhibitPrize::
+    .string "A prize is taped under the plaque.\n"
+    .string "For visitors who get it right!$"
+
+PewterCity_Museum_1F_Text_ExhibitSupplyDemand::
+    .string "EXHIBIT 1\n"
+    .string "SUPPLY, DEMAND AND PRICE\p"
+    .string "The oldest bones in economics.$"
+
+PewterCity_Museum_1F_Text_ExhibitWhoPays::
+    .string "EXHIBIT 2\n"
+    .string "WHO PAYS FOR CARE\p"
+    .string "Follow the money.$"
+
+PewterCity_Museum_1F_Text_OldManLesson::
+    .string "I should be grateful for my long\n"
+    .string "life.\p"
+    .string "When I was young, health care was\n"
+    .string "3.5 percent of the economy!\p"
+    .string "Now look at this chart.$"
+
+PewterCity_Museum_1F_Text_OldManReward::
+    .string "You young folks catch on fast.\n"
+    .string "Take this.$"

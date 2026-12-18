@@ -1,0 +1,119 @@
+# Lesson S1.F01: Supply, Demand & Price
+# Source: GH201-102 study note, section A.01, pp. 1-2. Syllabus LO 5a.
+id: S1_F01
+const: LESSON_SUPPLY_DEMAND_PRICE
+name: Supply, Demand & Price
+section: 1
+lo: 5a
+source: GH201-102 pp. 1-2
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Supply & Demand
+    subtitle: GH201-102  -  LO 5a
+    goals:
+      - {level: list, text: Name the three prices of care}
+      - {level: describe, text: Explain elastic and inelastic demand}
+      - {level: calc, text: Find a marginal revenue}
+      - {level: trap, text: Spot a plan that expects shopping}
+
+  - level: list
+    type: list
+    heading: Three prices of care
+    items:
+      - name: Money price
+        note: what you pay
+      - name: Time price
+        note: your time to get it
+        detail:
+          type: term
+          heading: Time price
+          body: The opportunity cost of the *buyer's time*. It does not change with the item's price.
+          bullets:
+            - "Cereal: a far store saves 0.45. Not worth the trip."
+            - "TV: it saves 450. Worth the trip."
+            - So time price matters most for cheap items.
+      - name: Pain price
+        note: pain and risk without care
+
+  - level: describe
+    type: term
+    heading: Price elasticity of demand
+    tag: "% Q / % P"
+    body: How much the *quantity demanded* moves when the *price* moves 1%.
+    bullets:
+      - "Elastic: buyers react a lot."
+      - "Inelastic: buyers barely react."
+      - Equilibrium is where supply meets demand.
+
+  - level: compare
+    type: compare
+    heading: One patient vs society
+    left:
+      title: One patient
+      points:
+        - "*Need* drives care"
+        - Price hardly matters
+        - "Demand: *inelastic*"
+    right:
+      title: Society
+      points:
+        - Sets budgets, coverage
+        - Reacts to total cost
+        - "Demand: *elastic*"
+    key: a higher price on urgent care adds revenue, not savings.
+
+  - level: calc
+    type: calc
+    heading: Marginal revenue
+    table:
+      cols: [Boxes sold, Price, Revenue]
+      rows:
+        - [1, "3.00", "3.00"]
+        - [2, "1.50", "3.00"]
+    steps:
+      - "MR = revenue after - revenue before"
+      - "3.00 - 3.00 = *0*"
+    result: "Marginal revenue of box 2 = *0*"
+
+  - level: describe
+    type: term
+    heading: Theorem of exchange
+    tag: both gain
+    body: A voluntary trade happens because it leaves *both* buyer and seller better off.
+    bullets:
+      - Trades can be goods, time, money or information.
+      - Laws and markets shape how the gain is split.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Raise the ER copay. Patients will shop for a cheaper emergency room.
+    flaw: "Urgent care has a high *pain price*. Demand is *inelastic*."
+    fix: Steer *non-urgent* care, where money and time prices matter.
+
+  - level: quiz
+    type: check
+    question: For *urgent* care, which price weighs most on the patient?
+    options:
+      - Money price
+      - Time price
+      - Pain price
+      - List price
+    answer: 3
+    right:
+      body: "The *pain price*: the cost of pain and the risk of going without care."
+      exam_answer: "For urgent conditions the pain price outweighs money and time price, so patients do not shop on cost."
+    wrong:
+      body: "Money and time prices matter for *routine* buys. Urgent care is driven by the *pain price*."
+
+recap:
+  type: recap
+  heading: Recap - Supply, Demand & Price
+  bullets:
+    - {level: list, text: "Full price = money + time + pain."}
+    - {level: describe, text: "One patient: inelastic. Society: elastic."}
+    - {level: calc, text: "MR = change in total revenue."}
+    - {level: trap, text: "Patients do not shop for urgent care."}

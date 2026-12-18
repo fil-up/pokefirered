@@ -1,0 +1,120 @@
+# Lesson S1.F06: Hospital Competition
+# Source: Getzen, Health Economics and Financing, sections 7.5 and 8.4 (book pp. 143-146, 159-161). Syllabus LO 5c.
+id: S1_F06
+const: LESSON_HOSPITAL_COMPETITION
+name: Hospital Competition
+section: 1
+lo: 5c
+source: Getzen pp. 143-146, 159-161
+
+cards:
+  - level: list
+    type: title
+    kicker: FLOW OF FUNDS
+    title: Hospital Competition
+    subtitle: Getzen Ch. 7, 8  -  LO 5c
+    goals:
+      - {level: list, text: Name what hospitals compete for}
+      - {level: describe, text: Explain economies of scale}
+      - {level: calc, text: Compare occupancy by size}
+      - {level: trap, text: Spot a saving that ignores volume}
+
+  - level: list
+    type: list
+    heading: Hospitals compete for
+    items:
+      - name: Patients
+        note: maternity, outpatient, ER
+      - name: Physicians
+        note: they control admissions
+        detail:
+          type: term
+          heading: The medical arms race
+          body: Each hospital buys the *newest equipment* to attract physicians.
+          bullets:
+            - Machines are duplicated and sit idle.
+            - This competition can *raise* cost.
+      - name: Contracts
+        note: discounts for volume
+
+  - level: describe
+    type: term
+    heading: Economies of scale
+    tag: 100 to 500 beds
+    body: With many *fixed costs*, cost per patient day falls as volume rises.
+    bullets:
+      - "Under *100 beds*: too small."
+      - "Over *500 beds*: diseconomies."
+      - Mergers in the 2020s cut cost about 2.3%.
+
+  - level: calc
+    type: calc
+    heading: Occupancy by size
+    table:
+      cols: [Beds, Buffer, Filled]
+      rows:
+        - [40, 10, "75%"]
+        - [400, 25, "94%"]
+    steps:
+      - "40 beds: 30 / 40 = *75%*"
+      - "400 beds: 375 / 400 = *94%*"
+    result: "Big hospitals *pool* the swings"
+
+  - level: compare
+    type: compare
+    heading: Cheaper tech, more spending
+    left:
+      title: "1980"
+      points:
+        - Surgery 25,000
+        - Deaths 70% to 68%
+        - Most pick the drug
+    right:
+      title: "2020"
+      points:
+        - Surgery 15,000
+        - Deaths 29% to 14%
+        - Most pick surgery
+    key: better value draws more patients, so the total rises.
+
+  - level: list
+    type: list
+    heading: Measuring success
+    items:
+      - name: Survivor analysis
+        note: who enters, exits, grows
+      - name: Market share
+        note: and total assets
+      - name: Community benefit
+        note: hard to measure
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: The new procedure costs 40% less per case, so our budget for it will fall.
+    flaw: "Cheaper and better care draws *more patients*."
+    fix: Project *volume* too. Total spending can rise.
+
+  - level: quiz
+    type: check
+    question: Who controls most hospital *admissions*, and so is courted the most?
+    options:
+      - Patients
+      - Physicians
+      - Insurers
+      - Regulators
+    answer: 2
+    right:
+      body: "*Physicians* decide where most patients are admitted."
+      exam_answer: "Hospitals compete for whoever controls the choice: physicians for most admissions, patients for self-referred care, payers for contracts."
+    wrong:
+      body: "Patients pick for maternity or the ER. For most stays the *physician* chooses the hospital."
+
+recap:
+  type: recap
+  heading: Recap - Hospital Competition
+  bullets:
+    - {level: list, text: "Patients, physicians and contracts."}
+    - {level: describe, text: "Best size: 100 to 500 beds."}
+    - {level: calc, text: "Occupancy = filled / total beds."}
+    - {level: trap, text: "Lower unit cost can lift total spend."}
