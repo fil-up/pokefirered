@@ -355,3 +355,12 @@ OneIsland_PokemonCenter_1F_Text_MachineLinkedWithKantoAndHoenn::
 OneIsland_PokemonCenter_1F_Text_ObtainedTriPass::
     .string "Obtained the TRI-PASS!$"
 
+
+OneIsland_PokemonCenter_1F_Text_HikerLesson::
+    .string "On this island, there's an enormous\n"
+    .string "volcano.\p"
+    .string "My plan can't charge me more\n"
+    .string "for my bad knees. Why not?$"
+
+OneIsland_PokemonCenter_1F_Text_HikerReward::
+    .string "Ha! That's the rule! Take this.$"

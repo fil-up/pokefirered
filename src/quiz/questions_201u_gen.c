@@ -15,6 +15,7 @@ static const u8 sCategoryName_5[] = _("4 RBC and reinsurance");
 static const u8 sCategoryName_6[] = _("5 Medicare");
 static const u8 sCategoryName_7[] = _("6 Regulation");
 static const u8 sCategoryName_8[] = _("7 Medicaid");
+static const u8 sCategoryName_9[] = _("8 ACA");
 static const u8 sTopicName_0[] = _("Dates and lags");
 static const u8 sTopicName_1[] = _("Unpaid claim pieces");
 static const u8 sTopicName_2[] = _("Basis, margin, controls");
@@ -102,6 +103,14 @@ static const u8 sTopicName_83[] = _("Rate rules, cost model");
 static const u8 sTopicName_84[] = _("Loads, withholds, ranges");
 static const u8 sTopicName_85[] = _("MLR, corridors, pools");
 static const u8 sTopicName_86[] = _("Risk adjustment, ASOP 49");
+static const u8 sTopicName_87[] = _("ACA early reforms, MLR");
+static const u8 sTopicName_88[] = _("Rating rules, EHB");
+static const u8 sTopicName_89[] = _("Exchanges, metal levels");
+static const u8 sTopicName_90[] = _("The three Rs");
+static const u8 sTopicName_91[] = _("Subsidies, CSR, mandates");
+static const u8 sTopicName_92[] = _("Taxes, 1332, other plans");
+static const u8 sTopicName_93[] = _("Subsidy math paradoxes");
+static const u8 sTopicName_94[] = _("Silver loading, RA");
 
 const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_0,
@@ -113,6 +122,7 @@ const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_6,
     sCategoryName_7,
     sCategoryName_8,
+    sCategoryName_9,
 };
 
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
@@ -203,6 +213,14 @@ const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_84,
     sTopicName_85,
     sTopicName_86,
+    sTopicName_87,
+    sTopicName_88,
+    sTopicName_89,
+    sTopicName_90,
+    sTopicName_91,
+    sTopicName_92,
+    sTopicName_93,
+    sTopicName_94,
 };
 
 const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
@@ -293,6 +311,14 @@ const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
     8,  // S7.L06 Loads, withholds, ranges
     8,  // S7.L07 MLR, corridors, pools
     8,  // S7.L08 Risk adjustment, ASOP 49
+    9,  // S8.L01 ACA early reforms, MLR
+    9,  // S8.L02 Rating rules, EHB
+    9,  // S8.L03 Exchanges, metal levels
+    9,  // S8.L04 The three Rs
+    9,  // S8.L05 Subsidies, CSR, mandates
+    9,  // S8.L06 Taxes, 1332, other plans
+    9,  // S8.L07 Subsidy math paradoxes
+    9,  // S8.L08 Silver loading, RA
 };
 
 // Questions
@@ -9686,6 +9712,1116 @@ static const struct QuizQuestion sU_S7_GYM_D5 = {
     .explanation = sU_S7_GYM_D5_Explain,
 };
 
+static const u8 sU_S8_AC_001_Prompt[] = _("Under the ACA, dependents can stay on a\nparent plan up to age:");
+static const u8 sU_S8_AC_001_Choice0[] = _("18");
+static const u8 sU_S8_AC_001_Choice1[] = _("21");
+static const u8 sU_S8_AC_001_Choice2[] = _("26");
+static const u8 sU_S8_AC_001_Choice3[] = _("30");
+static const u8 sU_S8_AC_001_Explain[] = _("Effective September 2010, for all plans\nincluding grandfathered ones.");
+static const struct QuizQuestion sU_S8_AC_001 = {
+    .prompt = sU_S8_AC_001_Prompt,
+    .choices = { sU_S8_AC_001_Choice0, sU_S8_AC_001_Choice1, sU_S8_AC_001_Choice2, sU_S8_AC_001_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 87,
+    .explanation = sU_S8_AC_001_Explain,
+};
+
+static const u8 sU_S8_AC_002_Prompt[] = _("The ACA minimum MLR for large group coverage\nis:");
+static const u8 sU_S8_AC_002_Choice0[] = _("75%");
+static const u8 sU_S8_AC_002_Choice1[] = _("80%");
+static const u8 sU_S8_AC_002_Choice2[] = _("85%");
+static const u8 sU_S8_AC_002_Choice3[] = _("90%");
+static const u8 sU_S8_AC_002_Explain[] = _("85% large group; 80% small group and\nindividual.");
+static const struct QuizQuestion sU_S8_AC_002 = {
+    .prompt = sU_S8_AC_002_Prompt,
+    .choices = { sU_S8_AC_002_Choice0, sU_S8_AC_002_Choice1, sU_S8_AC_002_Choice2, sU_S8_AC_002_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 87,
+    .explanation = sU_S8_AC_002_Explain,
+};
+
+static const u8 sU_S8_AC_003_Prompt[] = _("The ACA lets premiums vary by age by at\nmost:");
+static const u8 sU_S8_AC_003_Choice0[] = _("1.5 to 1");
+static const u8 sU_S8_AC_003_Choice1[] = _("2 to 1");
+static const u8 sU_S8_AC_003_Choice2[] = _("5 to 1");
+static const u8 sU_S8_AC_003_Choice3[] = _("3 to 1");
+static const u8 sU_S8_AC_003_Explain[] = _("Age 64 and older versus age 21; tobacco up\nto 1.5 to 1.");
+static const struct QuizQuestion sU_S8_AC_003 = {
+    .prompt = sU_S8_AC_003_Prompt,
+    .choices = { sU_S8_AC_003_Choice0, sU_S8_AC_003_Choice1, sU_S8_AC_003_Choice2, sU_S8_AC_003_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 88,
+    .explanation = sU_S8_AC_003_Explain,
+};
+
+static const u8 sU_S8_AC_004_Prompt[] = _("Which can an ACA individual plan NOT use to\nset a premium?");
+static const u8 sU_S8_AC_004_Choice0[] = _("Rating area");
+static const u8 sU_S8_AC_004_Choice1[] = _("Health status");
+static const u8 sU_S8_AC_004_Choice2[] = _("Age");
+static const u8 sU_S8_AC_004_Choice3[] = _("Tobacco use");
+static const u8 sU_S8_AC_004_Explain[] = _("Allowed: age, area, plan design, tobacco,\nfamily size.");
+static const struct QuizQuestion sU_S8_AC_004 = {
+    .prompt = sU_S8_AC_004_Prompt,
+    .choices = { sU_S8_AC_004_Choice0, sU_S8_AC_004_Choice1, sU_S8_AC_004_Choice2, sU_S8_AC_004_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 88,
+    .explanation = sU_S8_AC_004_Explain,
+};
+
+static const u8 sU_S8_AC_005_Prompt[] = _("How many essential health benefit categories\nare there?");
+static const u8 sU_S8_AC_005_Choice0[] = _("5");
+static const u8 sU_S8_AC_005_Choice1[] = _("8");
+static const u8 sU_S8_AC_005_Choice2[] = _("10");
+static const u8 sU_S8_AC_005_Choice3[] = _("12");
+static const u8 sU_S8_AC_005_Explain[] = _("Ten categories; each state picks a benchmark\nplan for the details.");
+static const struct QuizQuestion sU_S8_AC_005 = {
+    .prompt = sU_S8_AC_005_Prompt,
+    .choices = { sU_S8_AC_005_Choice0, sU_S8_AC_005_Choice1, sU_S8_AC_005_Choice2, sU_S8_AC_005_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 88,
+    .explanation = sU_S8_AC_005_Explain,
+};
+
+static const u8 sU_S8_AC_006_Prompt[] = _("A gold plan targets an actuarial value of:");
+static const u8 sU_S8_AC_006_Choice0[] = _("60%");
+static const u8 sU_S8_AC_006_Choice1[] = _("70%");
+static const u8 sU_S8_AC_006_Choice2[] = _("80%");
+static const u8 sU_S8_AC_006_Choice3[] = _("90%");
+static const u8 sU_S8_AC_006_Explain[] = _("Bronze 60, silver 70, gold 80, platinum 90.");
+static const struct QuizQuestion sU_S8_AC_006 = {
+    .prompt = sU_S8_AC_006_Prompt,
+    .choices = { sU_S8_AC_006_Choice0, sU_S8_AC_006_Choice1, sU_S8_AC_006_Choice2, sU_S8_AC_006_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 89,
+    .explanation = sU_S8_AC_006_Explain,
+};
+
+static const u8 sU_S8_AC_007_Prompt[] = _("A plan certified to be sold on an exchange\nis a:");
+static const u8 sU_S8_AC_007_Choice0[] = _("Qualified health plan");
+static const u8 sU_S8_AC_007_Choice1[] = _("Grandfathered plan");
+static const u8 sU_S8_AC_007_Choice2[] = _("Catastrophic waiver");
+static const u8 sU_S8_AC_007_Choice3[] = _("Medigap plan");
+static const u8 sU_S8_AC_007_Explain[] = _("QHPs meet benefit, network, marketing and\nreporting rules.");
+static const struct QuizQuestion sU_S8_AC_007 = {
+    .prompt = sU_S8_AC_007_Prompt,
+    .choices = { sU_S8_AC_007_Choice0, sU_S8_AC_007_Choice1, sU_S8_AC_007_Choice2, sU_S8_AC_007_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 89,
+    .explanation = sU_S8_AC_007_Explain,
+};
+
+static const u8 sU_S8_AC_008_Prompt[] = _("Which of the ACA three Rs is permanent?");
+static const u8 sU_S8_AC_008_Choice0[] = _("Risk corridors");
+static const u8 sU_S8_AC_008_Choice1[] = _("Transitional reinsurance");
+static const u8 sU_S8_AC_008_Choice2[] = _("Rate review");
+static const u8 sU_S8_AC_008_Choice3[] = _("Risk adjustment");
+static const u8 sU_S8_AC_008_Explain[] = _("Reinsurance and corridors ran 2014 to 2016\nonly.");
+static const struct QuizQuestion sU_S8_AC_008 = {
+    .prompt = sU_S8_AC_008_Prompt,
+    .choices = { sU_S8_AC_008_Choice0, sU_S8_AC_008_Choice1, sU_S8_AC_008_Choice2, sU_S8_AC_008_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 90,
+    .explanation = sU_S8_AC_008_Explain,
+};
+
+static const u8 sU_S8_AC_009_Prompt[] = _("ACA risk adjustment moves money from plans\nwith:");
+static const u8 sU_S8_AC_009_Choice0[] = _("Lower risk to higher risk");
+static const u8 sU_S8_AC_009_Choice1[] = _("Higher risk to lower risk");
+static const u8 sU_S8_AC_009_Choice2[] = _("Insurers to HHS");
+static const u8 sU_S8_AC_009_Choice3[] = _("Members to plans");
+static const u8 sU_S8_AC_009_Explain[] = _("Below-average risk plans pay; above-average\nrisk plans receive.");
+static const struct QuizQuestion sU_S8_AC_009 = {
+    .prompt = sU_S8_AC_009_Prompt,
+    .choices = { sU_S8_AC_009_Choice0, sU_S8_AC_009_Choice1, sU_S8_AC_009_Choice2, sU_S8_AC_009_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 90,
+    .explanation = sU_S8_AC_009_Explain,
+};
+
+static const u8 sU_S8_AC_010_Prompt[] = _("The premium tax credit is tied to the premium\nof the:");
+static const u8 sU_S8_AC_010_Choice0[] = _("Lowest silver plan");
+static const u8 sU_S8_AC_010_Choice1[] = _("Second-lowest silver plan");
+static const u8 sU_S8_AC_010_Choice2[] = _("Lowest bronze plan");
+static const u8 sU_S8_AC_010_Choice3[] = _("Average gold plan");
+static const u8 sU_S8_AC_010_Explain[] = _("The benchmark plan sets the dollar subsidy.");
+static const struct QuizQuestion sU_S8_AC_010 = {
+    .prompt = sU_S8_AC_010_Prompt,
+    .choices = { sU_S8_AC_010_Choice0, sU_S8_AC_010_Choice1, sU_S8_AC_010_Choice2, sU_S8_AC_010_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 91,
+    .explanation = sU_S8_AC_010_Explain,
+};
+
+static const u8 sU_S8_AC_011_Prompt[] = _("The employer mandate applies to employers\nwith at least:");
+static const u8 sU_S8_AC_011_Choice0[] = _("20 full-time staff");
+static const u8 sU_S8_AC_011_Choice1[] = _("25 full-time staff");
+static const u8 sU_S8_AC_011_Choice2[] = _("100 full-time staff");
+static const u8 sU_S8_AC_011_Choice3[] = _("50 full-time staff");
+static const u8 sU_S8_AC_011_Explain[] = _("Penalty is 2,000 per full-time employee\nbeyond the first 30.");
+static const struct QuizQuestion sU_S8_AC_011 = {
+    .prompt = sU_S8_AC_011_Prompt,
+    .choices = { sU_S8_AC_011_Choice0, sU_S8_AC_011_Choice1, sU_S8_AC_011_Choice2, sU_S8_AC_011_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 1,
+    .topicId = 91,
+    .explanation = sU_S8_AC_011_Explain,
+};
+
+static const u8 sU_S8_AC_012_Prompt[] = _("A state that wants to run its own\nreinsurance program uses a:");
+static const u8 sU_S8_AC_012_Choice0[] = _("Section 1332 waiver");
+static const u8 sU_S8_AC_012_Choice1[] = _("Section 1115 waiver");
+static const u8 sU_S8_AC_012_Choice2[] = _("Rate range");
+static const u8 sU_S8_AC_012_Choice3[] = _("Risk corridor");
+static const u8 sU_S8_AC_012_Explain[] = _("Most 1332 waivers are reinsurance, with\nfederal pass-through funding.");
+static const struct QuizQuestion sU_S8_AC_012 = {
+    .prompt = sU_S8_AC_012_Prompt,
+    .choices = { sU_S8_AC_012_Choice0, sU_S8_AC_012_Choice1, sU_S8_AC_012_Choice2, sU_S8_AC_012_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 92,
+    .explanation = sU_S8_AC_012_Explain,
+};
+
+static const u8 sU_S8_AC_013_Prompt[] = _("The subsidy equals the benchmark premium\nminus the enrollee:");
+static const u8 sU_S8_AC_013_Choice0[] = _("Tax refund");
+static const u8 sU_S8_AC_013_Choice1[] = _("Maximum contribution");
+static const u8 sU_S8_AC_013_Choice2[] = _("Deductible");
+static const u8 sU_S8_AC_013_Choice3[] = _("Age factor");
+static const u8 sU_S8_AC_013_Explain[] = _("The contribution is a percent of income, the\nsame at every age.");
+static const struct QuizQuestion sU_S8_AC_013 = {
+    .prompt = sU_S8_AC_013_Prompt,
+    .choices = { sU_S8_AC_013_Choice0, sU_S8_AC_013_Choice1, sU_S8_AC_013_Choice2, sU_S8_AC_013_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 93,
+    .explanation = sU_S8_AC_013_Explain,
+};
+
+static const u8 sU_S8_AC_014_Prompt[] = _("In October 2017 the federal government\nstopped paying insurers for:");
+static const u8 sU_S8_AC_014_Choice0[] = _("Cost-sharing reductions");
+static const u8 sU_S8_AC_014_Choice1[] = _("Risk adjustment");
+static const u8 sU_S8_AC_014_Choice2[] = _("Premium tax credits");
+static const u8 sU_S8_AC_014_Choice3[] = _("Medicaid expansion");
+static const u8 sU_S8_AC_014_Explain[] = _("Insurers then loaded the CSR cost into\nsilver premiums.");
+static const struct QuizQuestion sU_S8_AC_014 = {
+    .prompt = sU_S8_AC_014_Prompt,
+    .choices = { sU_S8_AC_014_Choice0, sU_S8_AC_014_Choice1, sU_S8_AC_014_Choice2, sU_S8_AC_014_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 94,
+    .explanation = sU_S8_AC_014_Explain,
+};
+
+static const u8 sU_S8_AC_015_Prompt[] = _("After silver loading, which plan could cost\nan older subsidized member nothing?");
+static const u8 sU_S8_AC_015_Choice0[] = _("Platinum");
+static const u8 sU_S8_AC_015_Choice1[] = _("Bronze");
+static const u8 sU_S8_AC_015_Choice2[] = _("Silver");
+static const u8 sU_S8_AC_015_Choice3[] = _("Gold");
+static const u8 sU_S8_AC_015_Explain[] = _("The bigger subsidy can exceed the full\nbronze premium.");
+static const struct QuizQuestion sU_S8_AC_015 = {
+    .prompt = sU_S8_AC_015_Prompt,
+    .choices = { sU_S8_AC_015_Choice0, sU_S8_AC_015_Choice1, sU_S8_AC_015_Choice2, sU_S8_AC_015_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 94,
+    .explanation = sU_S8_AC_015_Explain,
+};
+
+static const u8 sU_S8_AC_101_Prompt[] = _("Under the ACA an insurer may rescind\ncoverage only for:");
+static const u8 sU_S8_AC_101_Choice0[] = _("A large claim");
+static const u8 sU_S8_AC_101_Choice1[] = _("Late premium once");
+static const u8 sU_S8_AC_101_Choice2[] = _("A new diagnosis");
+static const u8 sU_S8_AC_101_Choice3[] = _("Fraud");
+static const u8 sU_S8_AC_101_Explain[] = _("Applies to grandfathered plans too. Exam\nanswer: Rescission banned except for fraud\nor intentional misrepresentation.");
+static const struct QuizQuestion sU_S8_AC_101 = {
+    .prompt = sU_S8_AC_101_Prompt,
+    .choices = { sU_S8_AC_101_Choice0, sU_S8_AC_101_Choice1, sU_S8_AC_101_Choice2, sU_S8_AC_101_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 87,
+    .explanation = sU_S8_AC_101_Explain,
+};
+
+static const u8 sU_S8_AC_102_Prompt[] = _("Preventive services with no cost sharing are\nthose rated A or B by the:");
+static const u8 sU_S8_AC_102_Choice0[] = _("USPSTF");
+static const u8 sU_S8_AC_102_Choice1[] = _("NAIC");
+static const u8 sU_S8_AC_102_Choice2[] = _("CMS actuary");
+static const u8 sU_S8_AC_102_Choice3[] = _("AMA");
+static const u8 sU_S8_AC_102_Explain[] = _("US Preventive Services Task Force;\nimmunizations too. Exam answer: Preventive\ncare: USPSTF A or B, no cost sharing (not\ngrandfathered plans).");
+static const struct QuizQuestion sU_S8_AC_102 = {
+    .prompt = sU_S8_AC_102_Prompt,
+    .choices = { sU_S8_AC_102_Choice0, sU_S8_AC_102_Choice1, sU_S8_AC_102_Choice2, sU_S8_AC_102_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 87,
+    .explanation = sU_S8_AC_102_Explain,
+};
+
+static const u8 sU_S8_AC_103_Prompt[] = _("Large group premium 50M; MLR 83%. Rebate\nowed?");
+static const u8 sU_S8_AC_103_Choice0[] = _("0");
+static const u8 sU_S8_AC_103_Choice1[] = _("1M");
+static const u8 sU_S8_AC_103_Choice2[] = _("1.5M");
+static const u8 sU_S8_AC_103_Choice3[] = _("2M");
+static const u8 sU_S8_AC_103_Explain[] = _("(85% - 83%) x 50M = 1M.");
+static const struct QuizQuestion sU_S8_AC_103 = {
+    .prompt = sU_S8_AC_103_Prompt,
+    .choices = { sU_S8_AC_103_Choice0, sU_S8_AC_103_Choice1, sU_S8_AC_103_Choice2, sU_S8_AC_103_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 87,
+    .explanation = sU_S8_AC_103_Explain,
+};
+
+static const u8 sU_S8_AC_104_Prompt[] = _("Since 2014 the ACA MLR is measured over:");
+static const u8 sU_S8_AC_104_Choice0[] = _("Two years");
+static const u8 sU_S8_AC_104_Choice1[] = _("Five years");
+static const u8 sU_S8_AC_104_Choice2[] = _("Three years");
+static const u8 sU_S8_AC_104_Choice3[] = _("One year");
+static const u8 sU_S8_AC_104_Explain[] = _("A three-year average smooths small blocks.\nExam answer: MLR: three-year aggregation\nfrom 2014.");
+static const struct QuizQuestion sU_S8_AC_104 = {
+    .prompt = sU_S8_AC_104_Prompt,
+    .choices = { sU_S8_AC_104_Choice0, sU_S8_AC_104_Choice1, sU_S8_AC_104_Choice2, sU_S8_AC_104_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 87,
+    .explanation = sU_S8_AC_104_Explain,
+};
+
+static const u8 sU_S8_AC_105_Prompt[] = _("Age 21 premium is 250. Highest allowed\npremium at age 64, non-smoker?");
+static const u8 sU_S8_AC_105_Choice0[] = _("375");
+static const u8 sU_S8_AC_105_Choice1[] = _("500");
+static const u8 sU_S8_AC_105_Choice2[] = _("750");
+static const u8 sU_S8_AC_105_Choice3[] = _("1,000");
+static const u8 sU_S8_AC_105_Explain[] = _("3 x 250 = 750.");
+static const struct QuizQuestion sU_S8_AC_105 = {
+    .prompt = sU_S8_AC_105_Prompt,
+    .choices = { sU_S8_AC_105_Choice0, sU_S8_AC_105_Choice1, sU_S8_AC_105_Choice2, sU_S8_AC_105_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 88,
+    .explanation = sU_S8_AC_105_Explain,
+};
+
+static const u8 sU_S8_AC_106_Prompt[] = _("An employer group waiting period may be at\nmost:");
+static const u8 sU_S8_AC_106_Choice0[] = _("30 days");
+static const u8 sU_S8_AC_106_Choice1[] = _("60 days");
+static const u8 sU_S8_AC_106_Choice2[] = _("180 days");
+static const u8 sU_S8_AC_106_Choice3[] = _("90 days");
+static const u8 sU_S8_AC_106_Explain[] = _("From 2014, grandfathered plans included.\nExam answer: Waiting periods capped at 90\ndays.");
+static const struct QuizQuestion sU_S8_AC_106 = {
+    .prompt = sU_S8_AC_106_Prompt,
+    .choices = { sU_S8_AC_106_Choice0, sU_S8_AC_106_Choice1, sU_S8_AC_106_Choice2, sU_S8_AC_106_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 88,
+    .explanation = sU_S8_AC_106_Explain,
+};
+
+static const u8 sU_S8_AC_107_Prompt[] = _("Compared with a new plan, a grandfathered\nplan does NOT have to:");
+static const u8 sU_S8_AC_107_Choice0[] = _("Drop lifetime limits");
+static const u8 sU_S8_AC_107_Choice1[] = _("Cover EHB in metal tiers");
+static const u8 sU_S8_AC_107_Choice2[] = _("Cover kids to 26");
+static const u8 sU_S8_AC_107_Choice3[] = _("Avoid rescission");
+static const u8 sU_S8_AC_107_Explain[] = _("Grandfathered plans keep age-26, rescission\nand limit rules. Exam answer:\nGrandfathered: exempt from EHB, metal\nlevels, preventive, single risk pool.");
+static const struct QuizQuestion sU_S8_AC_107 = {
+    .prompt = sU_S8_AC_107_Prompt,
+    .choices = { sU_S8_AC_107_Choice0, sU_S8_AC_107_Choice1, sU_S8_AC_107_Choice2, sU_S8_AC_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 88,
+    .explanation = sU_S8_AC_107_Explain,
+};
+
+static const u8 sU_S8_AC_108_Prompt[] = _("A state adds a new mandate beyond its EHB\nbenchmark. Who pays for it on the exchange?");
+static const u8 sU_S8_AC_108_Choice0[] = _("The insurer");
+static const u8 sU_S8_AC_108_Choice1[] = _("HHS");
+static const u8 sU_S8_AC_108_Choice2[] = _("The member");
+static const u8 sU_S8_AC_108_Choice3[] = _("The state");
+static const u8 sU_S8_AC_108_Explain[] = _("States defray mandates added after 2011\nbeyond EHB. Exam answer: States pay for\nmandates beyond EHB.");
+static const struct QuizQuestion sU_S8_AC_108 = {
+    .prompt = sU_S8_AC_108_Prompt,
+    .choices = { sU_S8_AC_108_Choice0, sU_S8_AC_108_Choice1, sU_S8_AC_108_Choice2, sU_S8_AC_108_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 88,
+    .explanation = sU_S8_AC_108_Explain,
+};
+
+static const u8 sU_S8_AC_109_Prompt[] = _("After 2017, silver AV must fall in what\nrange?");
+static const u8 sU_S8_AC_109_Choice0[] = _("66% to 72%");
+static const u8 sU_S8_AC_109_Choice1[] = _("68% to 72%");
+static const u8 sU_S8_AC_109_Choice2[] = _("70% to 75%");
+static const u8 sU_S8_AC_109_Choice3[] = _("65% to 75%");
+static const u8 sU_S8_AC_109_Explain[] = _("Target 70% with -4 / +2 points.");
+static const struct QuizQuestion sU_S8_AC_109 = {
+    .prompt = sU_S8_AC_109_Prompt,
+    .choices = { sU_S8_AC_109_Choice0, sU_S8_AC_109_Choice1, sU_S8_AC_109_Choice2, sU_S8_AC_109_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 89,
+    .explanation = sU_S8_AC_109_Explain,
+};
+
+static const u8 sU_S8_AC_110_Prompt[] = _("The single risk pool means an insurer prices\nits individual plans:");
+static const u8 sU_S8_AC_110_Choice0[] = _("Only on exchange");
+static const u8 sU_S8_AC_110_Choice1[] = _("On and off exchange together");
+static const u8 sU_S8_AC_110_Choice2[] = _("By each plan alone");
+static const u8 sU_S8_AC_110_Choice3[] = _("By each county alone");
+static const u8 sU_S8_AC_110_Explain[] = _("All non-grandfathered plans in a market are\none pool. Exam answer: Single risk pool per\nmarket, on and off exchange.");
+static const struct QuizQuestion sU_S8_AC_110 = {
+    .prompt = sU_S8_AC_110_Prompt,
+    .choices = { sU_S8_AC_110_Choice0, sU_S8_AC_110_Choice1, sU_S8_AC_110_Choice2, sU_S8_AC_110_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 89,
+    .explanation = sU_S8_AC_110_Explain,
+};
+
+static const u8 sU_S8_AC_111_Prompt[] = _("The Basic Health Program covers people from\n133% to 200% FPL and gets:");
+static const u8 sU_S8_AC_111_Choice0[] = _("A 90% match");
+static const u8 sU_S8_AC_111_Choice1[] = _("Nothing federal");
+static const u8 sU_S8_AC_111_Choice2[] = _("95% of forgone subsidies");
+static const u8 sU_S8_AC_111_Choice3[] = _("100% of Medicaid cost");
+static const u8 sU_S8_AC_111_Explain[] = _("Paid 95% of the PTC and CSR they would have\nhad. MN and NY. Exam answer: BHP: 133-200%\nFPL, 95% of forgone PTC and CSR.");
+static const struct QuizQuestion sU_S8_AC_111 = {
+    .prompt = sU_S8_AC_111_Prompt,
+    .choices = { sU_S8_AC_111_Choice0, sU_S8_AC_111_Choice1, sU_S8_AC_111_Choice2, sU_S8_AC_111_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 89,
+    .explanation = sU_S8_AC_111_Explain,
+};
+
+static const u8 sU_S8_AC_112_Prompt[] = _("A catastrophic plan is mainly for people:");
+static const u8 sU_S8_AC_112_Choice0[] = _("Over age 64");
+static const u8 sU_S8_AC_112_Choice1[] = _("On Medicaid");
+static const u8 sU_S8_AC_112_Choice2[] = _("In large groups");
+static const u8 sU_S8_AC_112_Choice3[] = _("Under age 30");
+static const u8 sU_S8_AC_112_Explain[] = _("Lower value, outside the metal tiers. Exam\nanswer: Catastrophic plans: generally under\n30.");
+static const struct QuizQuestion sU_S8_AC_112 = {
+    .prompt = sU_S8_AC_112_Prompt,
+    .choices = { sU_S8_AC_112_Choice0, sU_S8_AC_112_Choice1, sU_S8_AC_112_Choice2, sU_S8_AC_112_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 89,
+    .explanation = sU_S8_AC_112_Explain,
+};
+
+static const u8 sU_S8_AC_113_Prompt[] = _("Reinsurance pays 80% between 45K and 250K.\nA member costs 145K. Payment?");
+static const u8 sU_S8_AC_113_Choice0[] = _("80K");
+static const u8 sU_S8_AC_113_Choice1[] = _("100K");
+static const u8 sU_S8_AC_113_Choice2[] = _("116K");
+static const u8 sU_S8_AC_113_Choice3[] = _("145K");
+static const u8 sU_S8_AC_113_Explain[] = _("80% x (145K - 45K) = 80K.");
+static const struct QuizQuestion sU_S8_AC_113 = {
+    .prompt = sU_S8_AC_113_Prompt,
+    .choices = { sU_S8_AC_113_Choice0, sU_S8_AC_113_Choice1, sU_S8_AC_113_Choice2, sU_S8_AC_113_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 90,
+    .explanation = sU_S8_AC_113_Explain,
+};
+
+static const u8 sU_S8_AC_114_Prompt[] = _("Why were 2014 risk corridor payments only\n12.6% of what was owed?");
+static const u8 sU_S8_AC_114_Choice0[] = _("States refused");
+static const u8 sU_S8_AC_114_Choice1[] = _("Run budget neutral");
+static const u8 sU_S8_AC_114_Choice2[] = _("Fraud found");
+static const u8 sU_S8_AC_114_Choice3[] = _("Rates too high");
+static const u8 sU_S8_AC_114_Explain[] = _("Collections fell short; the 2020 Supreme\nCourt ruling paid the rest. Exam answer:\nCorridors prorated (12.6%, 3.8%, 1.0%)\nuntil Maine Community Health Options (2020).");
+static const struct QuizQuestion sU_S8_AC_114 = {
+    .prompt = sU_S8_AC_114_Prompt,
+    .choices = { sU_S8_AC_114_Choice0, sU_S8_AC_114_Choice1, sU_S8_AC_114_Choice2, sU_S8_AC_114_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 90,
+    .explanation = sU_S8_AC_114_Explain,
+};
+
+static const u8 sU_S8_AC_115_Prompt[] = _("Transitional reinsurance was funded by:");
+static const u8 sU_S8_AC_115_Choice0[] = _("Member premiums only");
+static const u8 sU_S8_AC_115_Choice1[] = _("State taxes");
+static const u8 sU_S8_AC_115_Choice2[] = _("Medicare");
+static const u8 sU_S8_AC_115_Choice3[] = _("Fees on all plans");
+static const u8 sU_S8_AC_115_Explain[] = _("Including self-funded plans. Exam answer:\nReinsurance funded by contributions from\ninsurers and self-funded plans.");
+static const struct QuizQuestion sU_S8_AC_115 = {
+    .prompt = sU_S8_AC_115_Prompt,
+    .choices = { sU_S8_AC_115_Choice0, sU_S8_AC_115_Choice1, sU_S8_AC_115_Choice2, sU_S8_AC_115_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 90,
+    .explanation = sU_S8_AC_115_Explain,
+};
+
+static const u8 sU_S8_AC_116_Prompt[] = _("Why does ACA risk adjustment exist at all?");
+static const u8 sU_S8_AC_116_Choice0[] = _("To cut premiums");
+static const u8 sU_S8_AC_116_Choice1[] = _("To pay brokers");
+static const u8 sU_S8_AC_116_Choice2[] = _("Rates cannot use health");
+static const u8 sU_S8_AC_116_Choice3[] = _("To fund exchanges");
+static const u8 sU_S8_AC_116_Explain[] = _("Guaranteed issue and no health rating would\nreward cherry-picking. Exam answer: Risk\nadjustment offsets selection when rating\ncannot use health status.");
+static const struct QuizQuestion sU_S8_AC_116 = {
+    .prompt = sU_S8_AC_116_Prompt,
+    .choices = { sU_S8_AC_116_Choice0, sU_S8_AC_116_Choice1, sU_S8_AC_116_Choice2, sU_S8_AC_116_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 90,
+    .explanation = sU_S8_AC_116_Explain,
+};
+
+static const u8 sU_S8_AC_117_Prompt[] = _("Cost-sharing reductions go to silver\nenrollees up to:");
+static const u8 sU_S8_AC_117_Choice0[] = _("250% FPL");
+static const u8 sU_S8_AC_117_Choice1[] = _("138% FPL");
+static const u8 sU_S8_AC_117_Choice2[] = _("200% FPL");
+static const u8 sU_S8_AC_117_Choice3[] = _("400% FPL");
+static const u8 sU_S8_AC_117_Explain[] = _("Variants at 94%, 87% and 73% AV. Exam\nanswer: CSR: silver, to 250% FPL;\n94/87/73% AV.");
+static const struct QuizQuestion sU_S8_AC_117 = {
+    .prompt = sU_S8_AC_117_Prompt,
+    .choices = { sU_S8_AC_117_Choice0, sU_S8_AC_117_Choice1, sU_S8_AC_117_Choice2, sU_S8_AC_117_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 91,
+    .explanation = sU_S8_AC_117_Explain,
+};
+
+static const u8 sU_S8_AC_118_Prompt[] = _("Income 60,000; flat amount 695; rate 2.5%.\nIndividual mandate penalty?");
+static const u8 sU_S8_AC_118_Choice0[] = _("695");
+static const u8 sU_S8_AC_118_Choice1[] = _("1,200");
+static const u8 sU_S8_AC_118_Choice2[] = _("1,500");
+static const u8 sU_S8_AC_118_Choice3[] = _("2,085");
+static const u8 sU_S8_AC_118_Explain[] = _("Greater of 695 or 2.5% x 60,000 = 1,500.");
+static const struct QuizQuestion sU_S8_AC_118 = {
+    .prompt = sU_S8_AC_118_Prompt,
+    .choices = { sU_S8_AC_118_Choice0, sU_S8_AC_118_Choice1, sU_S8_AC_118_Choice2, sU_S8_AC_118_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 91,
+    .explanation = sU_S8_AC_118_Explain,
+};
+
+static const u8 sU_S8_AC_119_Prompt[] = _("An employer with 80 full-time staff offers\nno coverage; one gets a tax credit.\nPenalty?");
+static const u8 sU_S8_AC_119_Choice0[] = _("2K");
+static const u8 sU_S8_AC_119_Choice1[] = _("60K");
+static const u8 sU_S8_AC_119_Choice2[] = _("100K");
+static const u8 sU_S8_AC_119_Choice3[] = _("160K");
+static const u8 sU_S8_AC_119_Explain[] = _("2,000 x (80 - 30) = 100K.");
+static const struct QuizQuestion sU_S8_AC_119 = {
+    .prompt = sU_S8_AC_119_Prompt,
+    .choices = { sU_S8_AC_119_Choice0, sU_S8_AC_119_Choice1, sU_S8_AC_119_Choice2, sU_S8_AC_119_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 91,
+    .explanation = sU_S8_AC_119_Explain,
+};
+
+static const u8 sU_S8_AC_120_Prompt[] = _("The small business tax credit is for\nemployers with at most:");
+static const u8 sU_S8_AC_120_Choice0[] = _("10 employees");
+static const u8 sU_S8_AC_120_Choice1[] = _("50 employees");
+static const u8 sU_S8_AC_120_Choice2[] = _("100 employees");
+static const u8 sU_S8_AC_120_Choice3[] = _("25 employees");
+static const u8 sU_S8_AC_120_Explain[] = _("Up to 50% of premiums, via SHOP, for two\nyears. Exam answer: Small business credit:\n25 or fewer employees, up to 50%.");
+static const struct QuizQuestion sU_S8_AC_120 = {
+    .prompt = sU_S8_AC_120_Prompt,
+    .choices = { sU_S8_AC_120_Choice0, sU_S8_AC_120_Choice1, sU_S8_AC_120_Choice2, sU_S8_AC_120_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 91,
+    .explanation = sU_S8_AC_120_Explain,
+};
+
+static const u8 sU_S8_AC_121_Prompt[] = _("Cadillac tax: 40% above 10,200. Single plan\nvalue 11,700. Tax?");
+static const u8 sU_S8_AC_121_Choice0[] = _("400");
+static const u8 sU_S8_AC_121_Choice1[] = _("600");
+static const u8 sU_S8_AC_121_Choice2[] = _("1,500");
+static const u8 sU_S8_AC_121_Choice3[] = _("4,680");
+static const u8 sU_S8_AC_121_Explain[] = _("40% x (11,700 - 10,200) = 600. It was\nrepealed before it was collected.");
+static const struct QuizQuestion sU_S8_AC_121 = {
+    .prompt = sU_S8_AC_121_Prompt,
+    .choices = { sU_S8_AC_121_Choice0, sU_S8_AC_121_Choice1, sU_S8_AC_121_Choice2, sU_S8_AC_121_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 92,
+    .explanation = sU_S8_AC_121_Explain,
+};
+
+static const u8 sU_S8_AC_122_Prompt[] = _("Which is NOT a 1332 waiver guardrail?");
+static const u8 sU_S8_AC_122_Choice0[] = _("Lower insurer profits");
+static const u8 sU_S8_AC_122_Choice1[] = _("Coverage as comprehensive");
+static const u8 sU_S8_AC_122_Choice2[] = _("Coverage as affordable");
+static const u8 sU_S8_AC_122_Choice3[] = _("No added deficit");
+static const u8 sU_S8_AC_122_Explain[] = _("Also: cover a comparable number of people.\nExam answer: 1332 guardrails:\ncomprehensive, affordable, comparable\ncoverage, deficit neutral.");
+static const struct QuizQuestion sU_S8_AC_122 = {
+    .prompt = sU_S8_AC_122_Prompt,
+    .choices = { sU_S8_AC_122_Choice0, sU_S8_AC_122_Choice1, sU_S8_AC_122_Choice2, sU_S8_AC_122_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 92,
+    .explanation = sU_S8_AC_122_Explain,
+};
+
+static const u8 sU_S8_AC_123_Prompt[] = _("Since 2018 a short-term plan can last up\nto:");
+static const u8 sU_S8_AC_123_Choice0[] = _("90 days");
+static const u8 sU_S8_AC_123_Choice1[] = _("6 months");
+static const u8 sU_S8_AC_123_Choice2[] = _("3 years");
+static const u8 sU_S8_AC_123_Choice3[] = _("364 days");
+static const u8 sU_S8_AC_123_Explain[] = _("Renewable up to 36 months; exempt from ACA\nrating and EHB. Exam answer: STLDI: up to\n364 days (2018 rule), outside ACA rules.");
+static const struct QuizQuestion sU_S8_AC_123 = {
+    .prompt = sU_S8_AC_123_Prompt,
+    .choices = { sU_S8_AC_123_Choice0, sU_S8_AC_123_Choice1, sU_S8_AC_123_Choice2, sU_S8_AC_123_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 92,
+    .explanation = sU_S8_AC_123_Explain,
+};
+
+static const u8 sU_S8_AC_124_Prompt[] = _("Why might young, healthy buyers leave the\nACA market for an AHP?");
+static const u8 sU_S8_AC_124_Choice0[] = _("No ACA rating or EHB");
+static const u8 sU_S8_AC_124_Choice1[] = _("Bigger subsidies");
+static const u8 sU_S8_AC_124_Choice2[] = _("Guaranteed issue");
+static const u8 sU_S8_AC_124_Choice3[] = _("Lower deductibles by law");
+static const u8 sU_S8_AC_124_Explain[] = _("They escape community rating, so they pay\nless. Exam answer: AHPs and STLDI pull\nhealthy lives out of the ACA pool.");
+static const struct QuizQuestion sU_S8_AC_124 = {
+    .prompt = sU_S8_AC_124_Prompt,
+    .choices = { sU_S8_AC_124_Choice0, sU_S8_AC_124_Choice1, sU_S8_AC_124_Choice2, sU_S8_AC_124_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 92,
+    .explanation = sU_S8_AC_124_Explain,
+};
+
+static const u8 sU_S8_AC_125_Prompt[] = _("The ACA health insurer tax was:");
+static const u8 sU_S8_AC_125_Choice0[] = _("Paid by members");
+static const u8 sU_S8_AC_125_Choice1[] = _("Repealed from 2021");
+static const u8 sU_S8_AC_125_Choice2[] = _("Still in force");
+static const u8 sU_S8_AC_125_Choice3[] = _("Never passed");
+static const u8 sU_S8_AC_125_Explain[] = _("Moratorium 2017, suspended 2019, repealed\n2021. Exam answer: Health insurer fee\nrepealed for 2021 on.");
+static const struct QuizQuestion sU_S8_AC_125 = {
+    .prompt = sU_S8_AC_125_Prompt,
+    .choices = { sU_S8_AC_125_Choice0, sU_S8_AC_125_Choice1, sU_S8_AC_125_Choice2, sU_S8_AC_125_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 92,
+    .explanation = sU_S8_AC_125_Explain,
+};
+
+static const u8 sU_S8_AC_126_Prompt[] = _("All gross rates drop 10%. What happens to a\nsubsidized member in a plan below the\nbenchmark?");
+static const u8 sU_S8_AC_126_Choice0[] = _("No change");
+static const u8 sU_S8_AC_126_Choice1[] = _("Subsidy rises");
+static const u8 sU_S8_AC_126_Choice2[] = _("Net premium rises");
+static const u8 sU_S8_AC_126_Choice3[] = _("Net premium falls");
+static const u8 sU_S8_AC_126_Explain[] = _("The subsidy falls more dollars than that\nplan premium falls. Exam answer: Lower\ngross premiums cut the subsidy, so net rises\nfor below-benchmark plans.");
+static const struct QuizQuestion sU_S8_AC_126 = {
+    .prompt = sU_S8_AC_126_Prompt,
+    .choices = { sU_S8_AC_126_Choice0, sU_S8_AC_126_Choice1, sU_S8_AC_126_Choice2, sU_S8_AC_126_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 93,
+    .explanation = sU_S8_AC_126_Explain,
+};
+
+static const u8 sU_S8_AC_127_Prompt[] = _("For a bronze plan below the benchmark, who\npays less net: a subsidized 64-year-old or\n24-year-old?");
+static const u8 sU_S8_AC_127_Choice0[] = _("The 24-year-old");
+static const u8 sU_S8_AC_127_Choice1[] = _("The same");
+static const u8 sU_S8_AC_127_Choice2[] = _("Neither gets help");
+static const u8 sU_S8_AC_127_Choice3[] = _("The 64-year-old");
+static const u8 sU_S8_AC_127_Explain[] = _("The subsidy scales with the 3:1 age curve;\nthe contribution does not. Exam answer: Age\neffect: older subsidized enrollees pay less\nfor below-benchmark plans.");
+static const struct QuizQuestion sU_S8_AC_127 = {
+    .prompt = sU_S8_AC_127_Prompt,
+    .choices = { sU_S8_AC_127_Choice0, sU_S8_AC_127_Choice1, sU_S8_AC_127_Choice2, sU_S8_AC_127_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 93,
+    .explanation = sU_S8_AC_127_Explain,
+};
+
+static const u8 sU_S8_AC_128_Prompt[] = _("A new insurer enters with a low silver\nprice. Effect on subsidized members of\nexisting plans?");
+static const u8 sU_S8_AC_128_Choice0[] = _("Net premiums rise");
+static const u8 sU_S8_AC_128_Choice1[] = _("Net premiums fall");
+static const u8 sU_S8_AC_128_Choice2[] = _("No change");
+static const u8 sU_S8_AC_128_Choice3[] = _("Subsidies rise");
+static const u8 sU_S8_AC_128_Explain[] = _("The second-lowest silver drops, so every\nsubsidy shrinks. Exam answer: More\ncompetition lowers the benchmark and raises\nnet premiums.");
+static const struct QuizQuestion sU_S8_AC_128 = {
+    .prompt = sU_S8_AC_128_Prompt,
+    .choices = { sU_S8_AC_128_Choice0, sU_S8_AC_128_Choice1, sU_S8_AC_128_Choice2, sU_S8_AC_128_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 93,
+    .explanation = sU_S8_AC_128_Explain,
+};
+
+static const u8 sU_S8_AC_129_Prompt[] = _("Why did silver loading raise subsidies?");
+static const u8 sU_S8_AC_129_Choice0[] = _("Ages changed");
+static const u8 sU_S8_AC_129_Choice1[] = _("Benchmark is silver");
+static const u8 sU_S8_AC_129_Choice2[] = _("CSR was refunded");
+static const u8 sU_S8_AC_129_Choice3[] = _("Bronze got richer");
+static const u8 sU_S8_AC_129_Explain[] = _("Silver premiums rose about 20%, and the\nsubsidy follows silver. Exam answer: Silver\nloading raised the benchmark, so subsidies\nrose.");
+static const struct QuizQuestion sU_S8_AC_129 = {
+    .prompt = sU_S8_AC_129_Prompt,
+    .choices = { sU_S8_AC_129_Choice0, sU_S8_AC_129_Choice1, sU_S8_AC_129_Choice2, sU_S8_AC_129_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 94,
+    .explanation = sU_S8_AC_129_Explain,
+};
+
+static const u8 sU_S8_AC_130_Prompt[] = _("A simple test that risk adjustment works is\nthat it:");
+static const u8 sU_S8_AC_130_Choice0[] = _("Brings MLRs closer");
+static const u8 sU_S8_AC_130_Choice1[] = _("Raises all MLRs");
+static const u8 sU_S8_AC_130_Choice2[] = _("Cuts all premiums");
+static const u8 sU_S8_AC_130_Choice3[] = _("Ends transfers");
+static const u8 sU_S8_AC_130_Explain[] = _("Loss ratio compression: measured by absolute\ndeviation or least squares. Exam answer:\nGood risk adjustment compresses insurers\nMLRs toward the market MLR.");
+static const struct QuizQuestion sU_S8_AC_130 = {
+    .prompt = sU_S8_AC_130_Prompt,
+    .choices = { sU_S8_AC_130_Choice0, sU_S8_AC_130_Choice1, sU_S8_AC_130_Choice2, sU_S8_AC_130_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 94,
+    .explanation = sU_S8_AC_130_Explain,
+};
+
+static const u8 sU_S8_AC_131_Prompt[] = _("Calculated transfer 2M; the state dilutes\ntransfers by 50%. Transfer paid?");
+static const u8 sU_S8_AC_131_Choice0[] = _("0.5M");
+static const u8 sU_S8_AC_131_Choice1[] = _("1M");
+static const u8 sU_S8_AC_131_Choice2[] = _("2M");
+static const u8 sU_S8_AC_131_Choice3[] = _("3M");
+static const u8 sU_S8_AC_131_Explain[] = _("(1 - 50%) x 2M = 1M.");
+static const struct QuizQuestion sU_S8_AC_131 = {
+    .prompt = sU_S8_AC_131_Prompt,
+    .choices = { sU_S8_AC_131_Choice0, sU_S8_AC_131_Choice1, sU_S8_AC_131_Choice2, sU_S8_AC_131_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 94,
+    .explanation = sU_S8_AC_131_Explain,
+};
+
+static const u8 sU_S8_AC_132_Prompt[] = _("RAND: letting ages 50 to 64 buy Medicare\nwould make ACA premiums:");
+static const u8 sU_S8_AC_132_Choice0[] = _("Fall");
+static const u8 sU_S8_AC_132_Choice1[] = _("Stay level");
+static const u8 sU_S8_AC_132_Choice2[] = _("Vanish");
+static const u8 sU_S8_AC_132_Choice3[] = _("Rise");
+static const u8 sU_S8_AC_132_Explain[] = _("Older ACA enrollees are relatively healthy\nfor their age; young ones skew sick. Exam\nanswer: Medicare buy-in removes relatively\nhealthy older lives, raising ACA premiums.");
+static const struct QuizQuestion sU_S8_AC_132 = {
+    .prompt = sU_S8_AC_132_Prompt,
+    .choices = { sU_S8_AC_132_Choice0, sU_S8_AC_132_Choice1, sU_S8_AC_132_Choice2, sU_S8_AC_132_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 4,
+    .topicId = 94,
+    .explanation = sU_S8_AC_132_Explain,
+};
+
+static const u8 sU_S8_AC_133_Prompt[] = _("A worker is offered affordable employer\ncoverage with at least 60% AV. Can they get\na tax credit?");
+static const u8 sU_S8_AC_133_Choice0[] = _("Only on silver");
+static const u8 sU_S8_AC_133_Choice1[] = _("Only if under 30");
+static const u8 sU_S8_AC_133_Choice2[] = _("No");
+static const u8 sU_S8_AC_133_Choice3[] = _("Yes, always");
+static const u8 sU_S8_AC_133_Explain[] = _("Affordable minimum value coverage blocks the\nPTC. Exam answer: Affordable minimum value\n(60% AV) employer coverage bars the PTC.");
+static const struct QuizQuestion sU_S8_AC_133 = {
+    .prompt = sU_S8_AC_133_Prompt,
+    .choices = { sU_S8_AC_133_Choice0, sU_S8_AC_133_Choice1, sU_S8_AC_133_Choice2, sU_S8_AC_133_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 91,
+    .explanation = sU_S8_AC_133_Explain,
+};
+
+static const u8 sU_S8_AC_134_Prompt[] = _("ACA plans may NOT set dollar limits on:");
+static const u8 sU_S8_AC_134_Choice0[] = _("Dental");
+static const u8 sU_S8_AC_134_Choice1[] = _("Vision");
+static const u8 sU_S8_AC_134_Choice2[] = _("Premiums");
+static const u8 sU_S8_AC_134_Choice3[] = _("Lifetime benefits");
+static const u8 sU_S8_AC_134_Explain[] = _("Annual limits only on non-essential\nbenefits. Exam answer: No lifetime limits;\nannual limits only on non-EHB.");
+static const struct QuizQuestion sU_S8_AC_134 = {
+    .prompt = sU_S8_AC_134_Prompt,
+    .choices = { sU_S8_AC_134_Choice0, sU_S8_AC_134_Choice1, sU_S8_AC_134_Choice2, sU_S8_AC_134_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 87,
+    .explanation = sU_S8_AC_134_Explain,
+};
+
+static const u8 sU_S8_GYM_101_Prompt[] = _("Benchmark silver rises from 350 to 420 by\nsilver loading. Contribution 300. New\nsubsidy?");
+static const u8 sU_S8_GYM_101_Choice0[] = _("50");
+static const u8 sU_S8_GYM_101_Choice1[] = _("70");
+static const u8 sU_S8_GYM_101_Choice2[] = _("120");
+static const u8 sU_S8_GYM_101_Choice3[] = _("420");
+static const u8 sU_S8_GYM_101_Explain[] = _("420 - 300 = 120, up from 50.");
+static const struct QuizQuestion sU_S8_GYM_101 = {
+    .prompt = sU_S8_GYM_101_Prompt,
+    .choices = { sU_S8_GYM_101_Choice0, sU_S8_GYM_101_Choice1, sU_S8_GYM_101_Choice2, sU_S8_GYM_101_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 94,
+    .explanation = sU_S8_GYM_101_Explain,
+};
+
+static const u8 sU_S8_GYM_102_Prompt[] = _("Silvers 315 and 350; benchmark 350. A new\nsilver at 310 enters. Subsidy change?");
+static const u8 sU_S8_GYM_102_Choice0[] = _("-40");
+static const u8 sU_S8_GYM_102_Choice1[] = _("-35");
+static const u8 sU_S8_GYM_102_Choice2[] = _("-5");
+static const u8 sU_S8_GYM_102_Choice3[] = _("0");
+static const u8 sU_S8_GYM_102_Explain[] = _("Benchmark becomes 315, so the subsidy falls\n35.");
+static const struct QuizQuestion sU_S8_GYM_102 = {
+    .prompt = sU_S8_GYM_102_Prompt,
+    .choices = { sU_S8_GYM_102_Choice0, sU_S8_GYM_102_Choice1, sU_S8_GYM_102_Choice2, sU_S8_GYM_102_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_102_Explain,
+};
+
+static const u8 sU_S8_GYM_103_Prompt[] = _("Small group, 3-year premium 30M; claims plus\nquality 23.4M. Rebate?");
+static const u8 sU_S8_GYM_103_Choice0[] = _("0");
+static const u8 sU_S8_GYM_103_Choice1[] = _("300K");
+static const u8 sU_S8_GYM_103_Choice2[] = _("600K");
+static const u8 sU_S8_GYM_103_Choice3[] = _("1.5M");
+static const u8 sU_S8_GYM_103_Explain[] = _("MLR 78%; (80% - 78%) x 30M = 600K.");
+static const struct QuizQuestion sU_S8_GYM_103 = {
+    .prompt = sU_S8_GYM_103_Prompt,
+    .choices = { sU_S8_GYM_103_Choice0, sU_S8_GYM_103_Choice1, sU_S8_GYM_103_Choice2, sU_S8_GYM_103_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 87,
+    .explanation = sU_S8_GYM_103_Explain,
+};
+
+static const u8 sU_S8_GYM_104_Prompt[] = _("Memo: we cut all our rates 10%, so every\nmember pays less. Critique.");
+static const u8 sU_S8_GYM_104_Choice0[] = _("Subsidized ones may pay more");
+static const u8 sU_S8_GYM_104_Choice1[] = _("Correct");
+static const u8 sU_S8_GYM_104_Choice2[] = _("Only gold rises");
+static const u8 sU_S8_GYM_104_Choice3[] = _("Only age 21 benefits");
+static const u8 sU_S8_GYM_104_Explain[] = _("Below-benchmark plans lose more subsidy than\npremium. Exam answer: Lower gross can mean\nhigher net for subsidized members below the\nbenchmark.");
+static const struct QuizQuestion sU_S8_GYM_104 = {
+    .prompt = sU_S8_GYM_104_Prompt,
+    .choices = { sU_S8_GYM_104_Choice0, sU_S8_GYM_104_Choice1, sU_S8_GYM_104_Choice2, sU_S8_GYM_104_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 6,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_104_Explain,
+};
+
+static const u8 sU_S8_GYM_105_Prompt[] = _("Memo: regulators should focus only on gross\nrate increases. Critique.");
+static const u8 sU_S8_GYM_105_Choice0[] = _("Correct");
+static const u8 sU_S8_GYM_105_Choice1[] = _("Ban silver");
+static const u8 sU_S8_GYM_105_Choice2[] = _("Drop rate review");
+static const u8 sU_S8_GYM_105_Choice3[] = _("Check metal alignment");
+static const u8 sU_S8_GYM_105_Explain[] = _("Each metal level should be priced from a\nstandard population. Exam answer: Premium\nalignment across metals matters more than\ngross rate changes.");
+static const struct QuizQuestion sU_S8_GYM_105 = {
+    .prompt = sU_S8_GYM_105_Prompt,
+    .choices = { sU_S8_GYM_105_Choice0, sU_S8_GYM_105_Choice1, sU_S8_GYM_105_Choice2, sU_S8_GYM_105_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 6,
+    .topicId = 94,
+    .explanation = sU_S8_GYM_105_Explain,
+};
+
+static const u8 sU_S8_GYM_106_Prompt[] = _("A state wants lower gross premiums for\nunsubsidized buyers. Recommend:");
+static const u8 sU_S8_GYM_106_Choice0[] = _("A 1332 reinsurance waiver");
+static const u8 sU_S8_GYM_106_Choice1[] = _("A 1115 waiver");
+static const u8 sU_S8_GYM_106_Choice2[] = _("Ending the EHB");
+static const u8 sU_S8_GYM_106_Choice3[] = _("A risk corridor");
+static const u8 sU_S8_GYM_106_Explain[] = _("Pass-through funding pays for most of it.\nExam answer: 1332 reinsurance waivers lower\ngross premiums.");
+static const struct QuizQuestion sU_S8_GYM_106 = {
+    .prompt = sU_S8_GYM_106_Prompt,
+    .choices = { sU_S8_GYM_106_Choice0, sU_S8_GYM_106_Choice1, sU_S8_GYM_106_Choice2, sU_S8_GYM_106_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 92,
+    .explanation = sU_S8_GYM_106_Explain,
+};
+
+static const u8 sU_S8_GYM_107_Prompt[] = _("Why do insurers price silver low even though\nit lowers subsidies?");
+static const u8 sU_S8_GYM_107_Choice0[] = _("To avoid MLR rebates");
+static const u8 sU_S8_GYM_107_Choice1[] = _("To win CSR members");
+static const u8 sU_S8_GYM_107_Choice2[] = _("Required by law");
+static const u8 sU_S8_GYM_107_Choice3[] = _("Silver costs less");
+static const u8 sU_S8_GYM_107_Explain[] = _("Silver is the base plan for profitable CSR\nenrollees. Exam answer: Silver plays a dual\nrole: subsidy benchmark and CSR base plan.");
+static const struct QuizQuestion sU_S8_GYM_107 = {
+    .prompt = sU_S8_GYM_107_Prompt,
+    .choices = { sU_S8_GYM_107_Choice0, sU_S8_GYM_107_Choice1, sU_S8_GYM_107_Choice2, sU_S8_GYM_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 94,
+    .explanation = sU_S8_GYM_107_Explain,
+};
+
+static const u8 sU_S8_GYM_108_Prompt[] = _("An employer with 230 full-time staff offers\nno coverage. Employer mandate penalty?");
+static const u8 sU_S8_GYM_108_Choice0[] = _("60K");
+static const u8 sU_S8_GYM_108_Choice1[] = _("200K");
+static const u8 sU_S8_GYM_108_Choice2[] = _("400K");
+static const u8 sU_S8_GYM_108_Choice3[] = _("460K");
+static const u8 sU_S8_GYM_108_Explain[] = _("2,000 x (230 - 30) = 400K.");
+static const struct QuizQuestion sU_S8_GYM_108 = {
+    .prompt = sU_S8_GYM_108_Prompt,
+    .choices = { sU_S8_GYM_108_Choice0, sU_S8_GYM_108_Choice1, sU_S8_GYM_108_Choice2, sU_S8_GYM_108_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 91,
+    .explanation = sU_S8_GYM_108_Explain,
+};
+
+static const u8 sU_S8_GYM_A1_Prompt[] = _("Viridian Health (a): age 21 base rate 300.\nHighest allowed rate at age 64, non-smoker?");
+static const u8 sU_S8_GYM_A1_Choice0[] = _("450");
+static const u8 sU_S8_GYM_A1_Choice1[] = _("600");
+static const u8 sU_S8_GYM_A1_Choice2[] = _("900");
+static const u8 sU_S8_GYM_A1_Choice3[] = _("1,200");
+static const u8 sU_S8_GYM_A1_Explain[] = _("3 x 300 = 900.");
+static const struct QuizQuestion sU_S8_GYM_A1 = {
+    .prompt = sU_S8_GYM_A1_Prompt,
+    .choices = { sU_S8_GYM_A1_Choice0, sU_S8_GYM_A1_Choice1, sU_S8_GYM_A1_Choice2, sU_S8_GYM_A1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 88,
+    .explanation = sU_S8_GYM_A1_Explain,
+};
+
+static const u8 sU_S8_GYM_A2_Prompt[] = _("Viridian Health (b): the same 64-year-old\nsmokes. Highest allowed rate?");
+static const u8 sU_S8_GYM_A2_Choice0[] = _("900");
+static const u8 sU_S8_GYM_A2_Choice1[] = _("1,200");
+static const u8 sU_S8_GYM_A2_Choice2[] = _("1,350");
+static const u8 sU_S8_GYM_A2_Choice3[] = _("1,800");
+static const u8 sU_S8_GYM_A2_Explain[] = _("900 x 1.5 = 1,350.");
+static const struct QuizQuestion sU_S8_GYM_A2 = {
+    .prompt = sU_S8_GYM_A2_Prompt,
+    .choices = { sU_S8_GYM_A2_Choice0, sU_S8_GYM_A2_Choice1, sU_S8_GYM_A2_Choice2, sU_S8_GYM_A2_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 88,
+    .explanation = sU_S8_GYM_A2_Explain,
+};
+
+static const u8 sU_S8_GYM_A3_Prompt[] = _("Viridian Health (c): individual premium 10M;\nMLR 77%. Rebate?");
+static const u8 sU_S8_GYM_A3_Choice0[] = _("0");
+static const u8 sU_S8_GYM_A3_Choice1[] = _("300K");
+static const u8 sU_S8_GYM_A3_Choice2[] = _("800K");
+static const u8 sU_S8_GYM_A3_Choice3[] = _("2.3M");
+static const u8 sU_S8_GYM_A3_Explain[] = _("(80% - 77%) x 10M = 300K.");
+static const struct QuizQuestion sU_S8_GYM_A3 = {
+    .prompt = sU_S8_GYM_A3_Prompt,
+    .choices = { sU_S8_GYM_A3_Choice0, sU_S8_GYM_A3_Choice1, sU_S8_GYM_A3_Choice2, sU_S8_GYM_A3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 87,
+    .explanation = sU_S8_GYM_A3_Explain,
+};
+
+static const u8 sU_S8_GYM_B1_Prompt[] = _("Rocket Exchange (a): a plan has AV 71%. Its\nmetal level?");
+static const u8 sU_S8_GYM_B1_Choice0[] = _("Bronze");
+static const u8 sU_S8_GYM_B1_Choice1[] = _("Gold");
+static const u8 sU_S8_GYM_B1_Choice2[] = _("None");
+static const u8 sU_S8_GYM_B1_Choice3[] = _("Silver");
+static const u8 sU_S8_GYM_B1_Explain[] = _("Silver range 66% to 72%. Exam answer:\nSilver 70%, -4/+2.");
+static const struct QuizQuestion sU_S8_GYM_B1 = {
+    .prompt = sU_S8_GYM_B1_Prompt,
+    .choices = { sU_S8_GYM_B1_Choice0, sU_S8_GYM_B1_Choice1, sU_S8_GYM_B1_Choice2, sU_S8_GYM_B1_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 5,
+    .topicId = 89,
+    .explanation = sU_S8_GYM_B1_Explain,
+};
+
+static const u8 sU_S8_GYM_B2_Prompt[] = _("Rocket Exchange (b): a member at 180% FPL\npicks silver. CSR variant AV?");
+static const u8 sU_S8_GYM_B2_Choice0[] = _("70%");
+static const u8 sU_S8_GYM_B2_Choice1[] = _("73%");
+static const u8 sU_S8_GYM_B2_Choice2[] = _("87%");
+static const u8 sU_S8_GYM_B2_Choice3[] = _("94%");
+static const u8 sU_S8_GYM_B2_Explain[] = _("94% to 150% FPL, 87% to 200%, 73% to\n250%. Exam answer: CSR AVs: 94% (to 150%),\n87% (to 200%), 73% (to 250% FPL).");
+static const struct QuizQuestion sU_S8_GYM_B2 = {
+    .prompt = sU_S8_GYM_B2_Prompt,
+    .choices = { sU_S8_GYM_B2_Choice0, sU_S8_GYM_B2_Choice1, sU_S8_GYM_B2_Choice2, sU_S8_GYM_B2_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 91,
+    .explanation = sU_S8_GYM_B2_Explain,
+};
+
+static const u8 sU_S8_GYM_B3_Prompt[] = _("Rocket Exchange (c): HHS runs the exchange\nand the state does little. This is a:");
+static const u8 sU_S8_GYM_B3_Choice0[] = _("Federally facilitated one");
+static const u8 sU_S8_GYM_B3_Choice1[] = _("State-based one");
+static const u8 sU_S8_GYM_B3_Choice2[] = _("Partnership");
+static const u8 sU_S8_GYM_B3_Choice3[] = _("SHOP only");
+static const u8 sU_S8_GYM_B3_Explain[] = _("FFM: healthcare.gov, federal functions.\nExam answer: Marketplace types: SBM,\nSBM-FP, partnership, FFM.");
+static const struct QuizQuestion sU_S8_GYM_B3 = {
+    .prompt = sU_S8_GYM_B3_Prompt,
+    .choices = { sU_S8_GYM_B3_Choice0, sU_S8_GYM_B3_Choice1, sU_S8_GYM_B3_Choice2, sU_S8_GYM_B3_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 89,
+    .explanation = sU_S8_GYM_B3_Explain,
+};
+
+static const u8 sU_S8_GYM_C1_Prompt[] = _("Earth Badge Mutual (a): reinsurance 80%\nfrom 45K to 250K. A member costs 300K.\nPayment?");
+static const u8 sU_S8_GYM_C1_Choice0[] = _("164K");
+static const u8 sU_S8_GYM_C1_Choice1[] = _("200K");
+static const u8 sU_S8_GYM_C1_Choice2[] = _("204K");
+static const u8 sU_S8_GYM_C1_Choice3[] = _("240K");
+static const u8 sU_S8_GYM_C1_Explain[] = _("80% x (250K - 45K) = 164K; nothing above\nthe cap.");
+static const struct QuizQuestion sU_S8_GYM_C1 = {
+    .prompt = sU_S8_GYM_C1_Prompt,
+    .choices = { sU_S8_GYM_C1_Choice0, sU_S8_GYM_C1_Choice1, sU_S8_GYM_C1_Choice2, sU_S8_GYM_C1_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 90,
+    .explanation = sU_S8_GYM_C1_Explain,
+};
+
+static const u8 sU_S8_GYM_C2_Prompt[] = _("Earth Badge Mutual (b): 2014 corridor owed\n10M, prorated at 12.6%. Paid at first?");
+static const u8 sU_S8_GYM_C2_Choice0[] = _("126K");
+static const u8 sU_S8_GYM_C2_Choice1[] = _("1.26M");
+static const u8 sU_S8_GYM_C2_Choice2[] = _("8.74M");
+static const u8 sU_S8_GYM_C2_Choice3[] = _("10M");
+static const u8 sU_S8_GYM_C2_Explain[] = _("12.6% x 10M = 1.26M; the rest came after\nthe 2020 ruling.");
+static const struct QuizQuestion sU_S8_GYM_C2 = {
+    .prompt = sU_S8_GYM_C2_Prompt,
+    .choices = { sU_S8_GYM_C2_Choice0, sU_S8_GYM_C2_Choice1, sU_S8_GYM_C2_Choice2, sU_S8_GYM_C2_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 90,
+    .explanation = sU_S8_GYM_C2_Explain,
+};
+
+static const u8 sU_S8_GYM_C3_Prompt[] = _("Earth Badge Mutual (c): it attracts healthy\nmembers and pays into risk adjustment. Its\nview?");
+static const u8 sU_S8_GYM_C3_Choice0[] = _("RA is a subsidy to it");
+static const u8 sU_S8_GYM_C3_Choice1[] = _("RA is optional");
+static const u8 sU_S8_GYM_C3_Choice2[] = _("RA ended in 2016");
+static const u8 sU_S8_GYM_C3_Choice3[] = _("RA penalizes low cost");
+static const u8 sU_S8_GYM_C3_Explain[] = _("Critics say HHS-HCC understates healthy\nrisk. Exam answer: Critique: transfers\npenalize low-cost insurers with healthy\nmembers.");
+static const struct QuizQuestion sU_S8_GYM_C3 = {
+    .prompt = sU_S8_GYM_C3_Prompt,
+    .choices = { sU_S8_GYM_C3_Choice0, sU_S8_GYM_C3_Choice1, sU_S8_GYM_C3_Choice2, sU_S8_GYM_C3_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 6,
+    .topicId = 90,
+    .explanation = sU_S8_GYM_C3_Explain,
+};
+
+static const u8 sU_S8_GYM_D1_Prompt[] = _("Nidoking Benefits (a): 120 full-time staff,\nno coverage offered. Employer penalty?");
+static const u8 sU_S8_GYM_D1_Choice0[] = _("60K");
+static const u8 sU_S8_GYM_D1_Choice1[] = _("120K");
+static const u8 sU_S8_GYM_D1_Choice2[] = _("180K");
+static const u8 sU_S8_GYM_D1_Choice3[] = _("240K");
+static const u8 sU_S8_GYM_D1_Explain[] = _("2,000 x (120 - 30) = 180K.");
+static const struct QuizQuestion sU_S8_GYM_D1 = {
+    .prompt = sU_S8_GYM_D1_Prompt,
+    .choices = { sU_S8_GYM_D1_Choice0, sU_S8_GYM_D1_Choice1, sU_S8_GYM_D1_Choice2, sU_S8_GYM_D1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 91,
+    .explanation = sU_S8_GYM_D1_Explain,
+};
+
+static const u8 sU_S8_GYM_D2_Prompt[] = _("Nidoking Benefits (b): family plan 29,500;\nthreshold 27,500; Cadillac rate 40%. Tax?");
+static const u8 sU_S8_GYM_D2_Choice0[] = _("800");
+static const u8 sU_S8_GYM_D2_Choice1[] = _("1,200");
+static const u8 sU_S8_GYM_D2_Choice2[] = _("2,000");
+static const u8 sU_S8_GYM_D2_Choice3[] = _("11,800");
+static const u8 sU_S8_GYM_D2_Explain[] = _("40% x 2,000 = 800 (never collected).");
+static const struct QuizQuestion sU_S8_GYM_D2 = {
+    .prompt = sU_S8_GYM_D2_Prompt,
+    .choices = { sU_S8_GYM_D2_Choice0, sU_S8_GYM_D2_Choice1, sU_S8_GYM_D2_Choice2, sU_S8_GYM_D2_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 92,
+    .explanation = sU_S8_GYM_D2_Explain,
+};
+
+static const u8 sU_S8_GYM_D3_Prompt[] = _("Nidoking Benefits (c): a 20-person\nsubsidiary buys SHOP cover. Most credit, as\na share of premium?");
+static const u8 sU_S8_GYM_D3_Choice0[] = _("25%");
+static const u8 sU_S8_GYM_D3_Choice1[] = _("35%");
+static const u8 sU_S8_GYM_D3_Choice2[] = _("50%");
+static const u8 sU_S8_GYM_D3_Choice3[] = _("100%");
+static const u8 sU_S8_GYM_D3_Explain[] = _("50% for taxable employers, 35% for\ntax-exempt. Exam answer: Small business\ncredit: up to 50% (35% tax-exempt).");
+static const struct QuizQuestion sU_S8_GYM_D3 = {
+    .prompt = sU_S8_GYM_D3_Prompt,
+    .choices = { sU_S8_GYM_D3_Choice0, sU_S8_GYM_D3_Choice1, sU_S8_GYM_D3_Choice2, sU_S8_GYM_D3_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 91,
+    .explanation = sU_S8_GYM_D3_Explain,
+};
+
+static const u8 sU_S8_GYM_E1_Prompt[] = _("Giovanni Health (a): income 48,000;\ncontribution 7.5%. Monthly contribution?");
+static const u8 sU_S8_GYM_E1_Choice0[] = _("250");
+static const u8 sU_S8_GYM_E1_Choice1[] = _("300");
+static const u8 sU_S8_GYM_E1_Choice2[] = _("360");
+static const u8 sU_S8_GYM_E1_Choice3[] = _("600");
+static const u8 sU_S8_GYM_E1_Explain[] = _("48,000 x 7.5% / 12 = 300.");
+static const struct QuizQuestion sU_S8_GYM_E1 = {
+    .prompt = sU_S8_GYM_E1_Prompt,
+    .choices = { sU_S8_GYM_E1_Choice0, sU_S8_GYM_E1_Choice1, sU_S8_GYM_E1_Choice2, sU_S8_GYM_E1_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_E1_Explain,
+};
+
+static const u8 sU_S8_GYM_E2_Prompt[] = _("Giovanni Health (b): benchmark at age 64 is\n1,050. Subsidy?");
+static const u8 sU_S8_GYM_E2_Choice0[] = _("300");
+static const u8 sU_S8_GYM_E2_Choice1[] = _("750");
+static const u8 sU_S8_GYM_E2_Choice2[] = _("1,050");
+static const u8 sU_S8_GYM_E2_Choice3[] = _("1,350");
+static const u8 sU_S8_GYM_E2_Explain[] = _("1,050 - 300 = 750.");
+static const struct QuizQuestion sU_S8_GYM_E2 = {
+    .prompt = sU_S8_GYM_E2_Prompt,
+    .choices = { sU_S8_GYM_E2_Choice0, sU_S8_GYM_E2_Choice1, sU_S8_GYM_E2_Choice2, sU_S8_GYM_E2_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_E2_Explain,
+};
+
+static const u8 sU_S8_GYM_E3_Prompt[] = _("Giovanni Health (c): bronze at age 64 costs\n810. Net premium?");
+static const u8 sU_S8_GYM_E3_Choice0[] = _("0");
+static const u8 sU_S8_GYM_E3_Choice1[] = _("60");
+static const u8 sU_S8_GYM_E3_Choice2[] = _("510");
+static const u8 sU_S8_GYM_E3_Choice3[] = _("810");
+static const u8 sU_S8_GYM_E3_Explain[] = _("810 - 750 = 60.");
+static const struct QuizQuestion sU_S8_GYM_E3 = {
+    .prompt = sU_S8_GYM_E3_Prompt,
+    .choices = { sU_S8_GYM_E3_Choice0, sU_S8_GYM_E3_Choice1, sU_S8_GYM_E3_Choice2, sU_S8_GYM_E3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_E3_Explain,
+};
+
+static const u8 sU_S8_GYM_E4_Prompt[] = _("Giovanni Health (d): all rates drop 10%.\nChange in that bronze net premium?");
+static const u8 sU_S8_GYM_E4_Choice0[] = _("-81");
+static const u8 sU_S8_GYM_E4_Choice1[] = _("-24");
+static const u8 sU_S8_GYM_E4_Choice2[] = _("+24");
+static const u8 sU_S8_GYM_E4_Choice3[] = _("+105");
+static const u8 sU_S8_GYM_E4_Explain[] = _("Subsidy 945 - 300 = 645; bronze 729 - 645\n= 84, up 24.");
+static const struct QuizQuestion sU_S8_GYM_E4 = {
+    .prompt = sU_S8_GYM_E4_Prompt,
+    .choices = { sU_S8_GYM_E4_Choice0, sU_S8_GYM_E4_Choice1, sU_S8_GYM_E4_Choice2, sU_S8_GYM_E4_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 6,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_E4_Explain,
+};
+
+static const u8 sU_S8_GYM_E5_Prompt[] = _("Giovanni Health (e): memo says more insurers\nwill cut what subsidized members pay.\nCritique.");
+static const u8 sU_S8_GYM_E5_Choice0[] = _("Correct");
+static const u8 sU_S8_GYM_E5_Choice1[] = _("Only bronze falls");
+static const u8 sU_S8_GYM_E5_Choice2[] = _("Subsidies rise");
+static const u8 sU_S8_GYM_E5_Choice3[] = _("Benchmark falls; net rises");
+static const u8 sU_S8_GYM_E5_Explain[] = _("The second-lowest silver drops and subsidies\nshrink. Exam answer: Competition lowers the\nbenchmark and raises net premiums of\nexisting plans.");
+static const struct QuizQuestion sU_S8_GYM_E5 = {
+    .prompt = sU_S8_GYM_E5_Prompt,
+    .choices = { sU_S8_GYM_E5_Choice0, sU_S8_GYM_E5_Choice1, sU_S8_GYM_E5_Choice2, sU_S8_GYM_E5_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 6,
+    .topicId = 93,
+    .explanation = sU_S8_GYM_E5_Explain,
+};
+
 static const struct QuizQuestion *const sPool_S1_wild[] = {
     &sU_S1_RES_001,
     &sU_S1_RES_011,
@@ -10172,6 +11308,72 @@ static const struct QuizQuestion *const sPool_S7_gym[] = {
     &sU_S7_GYM_106,
 };
 
+static const struct QuizQuestion *const sPool_S8_wild[] = {
+    &sU_S8_AC_001,
+    &sU_S8_AC_002,
+    &sU_S8_AC_003,
+    &sU_S8_AC_004,
+    &sU_S8_AC_005,
+    &sU_S8_AC_006,
+    &sU_S8_AC_007,
+    &sU_S8_AC_008,
+    &sU_S8_AC_009,
+    &sU_S8_AC_010,
+    &sU_S8_AC_011,
+    &sU_S8_AC_012,
+    &sU_S8_AC_013,
+    &sU_S8_AC_014,
+    &sU_S8_AC_015,
+};
+
+static const struct QuizQuestion *const sPool_S8_trainer[] = {
+    &sU_S8_AC_101,
+    &sU_S8_AC_102,
+    &sU_S8_AC_103,
+    &sU_S8_AC_104,
+    &sU_S8_AC_105,
+    &sU_S8_AC_106,
+    &sU_S8_AC_107,
+    &sU_S8_AC_108,
+    &sU_S8_AC_109,
+    &sU_S8_AC_110,
+    &sU_S8_AC_111,
+    &sU_S8_AC_112,
+    &sU_S8_AC_113,
+    &sU_S8_AC_114,
+    &sU_S8_AC_115,
+    &sU_S8_AC_116,
+    &sU_S8_AC_117,
+    &sU_S8_AC_118,
+    &sU_S8_AC_119,
+    &sU_S8_AC_120,
+    &sU_S8_AC_121,
+    &sU_S8_AC_122,
+    &sU_S8_AC_123,
+    &sU_S8_AC_124,
+    &sU_S8_AC_125,
+    &sU_S8_AC_126,
+    &sU_S8_AC_127,
+    &sU_S8_AC_128,
+    &sU_S8_AC_129,
+    &sU_S8_AC_130,
+    &sU_S8_AC_131,
+    &sU_S8_AC_132,
+    &sU_S8_AC_133,
+    &sU_S8_AC_134,
+};
+
+static const struct QuizQuestion *const sPool_S8_gym[] = {
+    &sU_S8_GYM_101,
+    &sU_S8_GYM_102,
+    &sU_S8_GYM_103,
+    &sU_S8_GYM_104,
+    &sU_S8_GYM_105,
+    &sU_S8_GYM_106,
+    &sU_S8_GYM_107,
+    &sU_S8_GYM_108,
+};
+
 static const struct QuizQuestion *const sPool_S9_wild[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -10301,7 +11503,7 @@ const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER
     [5] = { { sPool_S5_wild, 15 }, { sPool_S5_trainer, 24 }, { sPool_S5_gym, 6 } },
     [6] = { { NULL, 0 }, { sPool_S6_trainer, 55 }, { sPool_S6_gym, 10 } },
     [7] = { { sPool_S7_wild, 15 }, { sPool_S7_trainer, 25 }, { sPool_S7_gym, 6 } },
-    [8] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
+    [8] = { { sPool_S8_wild, 15 }, { sPool_S8_trainer, 34 }, { sPool_S8_gym, 8 } },
     [9] = { { sPool_S9_wild, 15 }, { sPool_S9_trainer, 29 }, { NULL, 0 } },
     [10] = { { sPool_S10_wild, 25 }, { sPool_S10_trainer, 40 }, { NULL, 0 } },
 };
@@ -10495,6 +11697,46 @@ static const struct Quiz201UScenario sScenarios_S7[] = {
     { sScenario_S7_3, 5 },
 };
 
+static const struct QuizQuestion *const sScenario_S8_0[] = {  // Viridian Health
+    &sU_S8_GYM_A1,
+    &sU_S8_GYM_A2,
+    &sU_S8_GYM_A3,
+};
+
+static const struct QuizQuestion *const sScenario_S8_1[] = {  // Rocket Exchange
+    &sU_S8_GYM_B1,
+    &sU_S8_GYM_B2,
+    &sU_S8_GYM_B3,
+};
+
+static const struct QuizQuestion *const sScenario_S8_2[] = {  // Earth Badge Mutual
+    &sU_S8_GYM_C1,
+    &sU_S8_GYM_C2,
+    &sU_S8_GYM_C3,
+};
+
+static const struct QuizQuestion *const sScenario_S8_3[] = {  // Nidoking Benefits
+    &sU_S8_GYM_D1,
+    &sU_S8_GYM_D2,
+    &sU_S8_GYM_D3,
+};
+
+static const struct QuizQuestion *const sScenario_S8_4[] = {  // Giovanni Health
+    &sU_S8_GYM_E1,
+    &sU_S8_GYM_E2,
+    &sU_S8_GYM_E3,
+    &sU_S8_GYM_E4,
+    &sU_S8_GYM_E5,
+};
+
+static const struct Quiz201UScenario sScenarios_S8[] = {
+    { sScenario_S8_0, 3 },
+    { sScenario_S8_1, 3 },
+    { sScenario_S8_2, 3 },
+    { sScenario_S8_3, 3 },
+    { sScenario_S8_4, 5 },
+};
+
 const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] = {
     [1] = { sScenarios_S1, 2 },
     [2] = { sScenarios_S2, 2 },
@@ -10503,6 +11745,7 @@ const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] 
     [5] = { sScenarios_S5, 4 },
     [6] = { sScenarios_S6, 4 },
     [7] = { sScenarios_S7, 4 },
+    [8] = { sScenarios_S8, 5 },
 };
 
 static const struct QuizQuestion *const sMidterm_S4_0[] = {  // Midterm A Game Corner Health
@@ -10822,6 +12065,41 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_TANGELA[] = {
 };
 static const struct QuizBank sBank_SPECIES_TANGELA = { sBankQuestions_SPECIES_TANGELA, 3 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PONYTA[] = {
+    &sU_S8_AC_001,
+    &sU_S8_AC_002,
+    &sU_S8_AC_003,
+};
+static const struct QuizBank sBank_SPECIES_PONYTA = { sBankQuestions_SPECIES_PONYTA, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_EXEGGCUTE[] = {
+    &sU_S8_AC_004,
+    &sU_S8_AC_005,
+    &sU_S8_AC_006,
+};
+static const struct QuizBank sBank_SPECIES_EXEGGCUTE = { sBankQuestions_SPECIES_EXEGGCUTE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MACHOKE[] = {
+    &sU_S8_AC_007,
+    &sU_S8_AC_008,
+    &sU_S8_AC_009,
+};
+static const struct QuizBank sBank_SPECIES_MACHOKE = { sBankQuestions_SPECIES_MACHOKE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ARBOK[] = {
+    &sU_S8_AC_010,
+    &sU_S8_AC_011,
+    &sU_S8_AC_012,
+};
+static const struct QuizBank sBank_SPECIES_ARBOK = { sBankQuestions_SPECIES_ARBOK, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MAROWAK[] = {
+    &sU_S8_AC_013,
+    &sU_S8_AC_014,
+    &sU_S8_AC_015,
+};
+static const struct QuizBank sBank_SPECIES_MAROWAK = { sBankQuestions_SPECIES_MAROWAK, 3 };
+
 static const struct QuizQuestion *const sBankQuestions_SPECIES_JIGGLYPUFF[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -10976,6 +12254,16 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_KOFFING;
     case SPECIES_TANGELA:
         return &sBank_SPECIES_TANGELA;
+    case SPECIES_PONYTA:
+        return &sBank_SPECIES_PONYTA;
+    case SPECIES_EXEGGCUTE:
+        return &sBank_SPECIES_EXEGGCUTE;
+    case SPECIES_MACHOKE:
+        return &sBank_SPECIES_MACHOKE;
+    case SPECIES_ARBOK:
+        return &sBank_SPECIES_ARBOK;
+    case SPECIES_MAROWAK:
+        return &sBank_SPECIES_MAROWAK;
     case SPECIES_JIGGLYPUFF:
         return &sBank_SPECIES_JIGGLYPUFF;
     case SPECIES_SANDSHREW:

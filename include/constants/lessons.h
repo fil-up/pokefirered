@@ -91,6 +91,14 @@
 #define LESSON_LOADS_WITHHOLDS_RANGES    84  // S7_L06: Loads, Withholds (GH201-406 pp.14-16; ASOP 49 3.2.12-3.2.15)
 #define LESSON_MLR_CORRIDORS_POOLS       85  // S7_L07: MLR, Corridors (GH201-406 pp.17-23, 27)
 #define LESSON_RISK_ADJUSTMENT_ASOP49    86  // S7_L08: Risk Adj., ASOP 49 (GH201-406 pp.24-26; ASOP 49)
-#define LESSON_COUNT                     87
+#define LESSON_ACA_EARLY_REFORMS_MLR     87  // S8_L01: ACA Early Reforms (GI Ch. 19 pp.299-300)
+#define LESSON_RATING_RULES_EHB          88  // S8_L02: Rating Rules, EHB (GI Ch. 19 pp.301-303)
+#define LESSON_EXCHANGES_METAL_LEVELS    89  // S8_L03: Exchanges, Metals (GI Ch. 19 pp.303-305)
+#define LESSON_THREE_RS                  90  // S8_L04: The Three Rs (GI Ch. 19 pp.305-306)
+#define LESSON_SUBSIDIES_MANDATES        91  // S8_L05: Subsidies, Mandates (GI Ch. 19 pp.306-308)
+#define LESSON_TAXES_WAIVERS_NON_ACA     92  // S8_L06: Taxes, Waivers (GI Ch. 19 pp.308-314)
+#define LESSON_SUBSIDY_MATH              93  // S8_L07: Subsidy Math (GH201-405 pp.3-8)
+#define LESSON_SILVER_LOADING_RA         94  // S8_L08: Silver Loading, RA (GH201-405 pp.8-14)
+#define LESSON_COUNT                     95
 
 #endif // GUARD_CONSTANTS_LESSONS_H

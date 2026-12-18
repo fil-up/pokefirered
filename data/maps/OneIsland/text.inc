@@ -60,3 +60,13 @@ OneIsland_Text_IsntWarmClimateHereGreat::
     .string "Hi, sight-seeing, are you?\n"
     .string "Isn't the warm climate here great?$"
 
+
+OneIsland_Text_IslandSignLesson::
+    .string "ONE ISLAND\n"
+    .string "Friends Gather at Knot Island\p"
+    .string "Below: ISLAND HEALTH MARKET.\n"
+    .string "WHAT CHANGED IN 2010?$"
+
+OneIsland_Text_IslandSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

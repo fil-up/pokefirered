@@ -12,3 +12,12 @@ TwoIsland_PokemonCenter_1F_Text_OldLadyLivesOutOnCape::
     .string "She's been there since I don't know\n"
     .string "when.$"
 
+
+TwoIsland_PokemonCenter_1F_Text_GBAKidLesson::
+    .string "Have you visited the GAME CORNER\n"
+    .string "already?\p"
+    .string "My dad says the island got a waiver\n"
+    .string "for its health plans. What's that?$"
+
+TwoIsland_PokemonCenter_1F_Text_GBAKidReward::
+    .string "Cool! You can have this.$"

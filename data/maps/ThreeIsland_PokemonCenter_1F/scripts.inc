@@ -23,5 +23,17 @@ ThreeIsland_PokemonCenter_1F_EventScript_Lass::
 	end
 
 ThreeIsland_PokemonCenter_1F_EventScript_Rocker::
-	msgbox ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox ThreeIsland_PokemonCenter_1F_Text_RockerLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_SUBSIDY_MATH
+	goto_if_eq VAR_RESULT, FALSE, ThreeIsland_PokemonCenter_1F_EventScript_Rocker_Done
+	goto_if_set FLAG_LESSON_REWARD_SUBSIDY_MATH, ThreeIsland_PokemonCenter_1F_EventScript_Rocker_Done
+	msgbox ThreeIsland_PokemonCenter_1F_Text_RockerReward
+	giveitem ITEM_MAX_ELIXIR
+	setflag FLAG_LESSON_REWARD_SUBSIDY_MATH
+ThreeIsland_PokemonCenter_1F_EventScript_Rocker_Done::
+	release
 	end

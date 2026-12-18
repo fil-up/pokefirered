@@ -29,7 +29,19 @@ ThreeIsland_Mart_EventScript_Picnicker::
 	end
 
 ThreeIsland_Mart_EventScript_BugCatcher::
-	msgbox ThreeIsland_Mart_Text_PeopleHealWithBerriesFromForest, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox ThreeIsland_Mart_Text_BugCatcherLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_SILVER_LOADING_RA
+	goto_if_eq VAR_RESULT, FALSE, ThreeIsland_Mart_EventScript_BugCatcher_Done
+	goto_if_set FLAG_LESSON_REWARD_SILVER_LOADING_RA, ThreeIsland_Mart_EventScript_BugCatcher_Done
+	msgbox ThreeIsland_Mart_Text_BugCatcherReward
+	giveitem ITEM_RARE_CANDY
+	setflag FLAG_LESSON_REWARD_SILVER_LOADING_RA
+ThreeIsland_Mart_EventScript_BugCatcher_Done::
+	release
 	end
 
 ThreeIsland_Mart_EventScript_Youngster::

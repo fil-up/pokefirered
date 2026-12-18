@@ -365,13 +365,21 @@
 #define FLAG_0x105               0x105
 #define FLAG_LESSON_REWARD_RISK_ADJUSTMENT_ASOP49 FLAG_0x105 // Quiz hack: lesson reward given
 #define FLAG_0x106               0x106
+#define FLAG_LESSON_REWARD_ACA_EARLY_REFORMS_MLR FLAG_0x106 // Quiz hack: lesson reward given
 #define FLAG_0x107               0x107
+#define FLAG_LESSON_REWARD_RATING_RULES_EHB FLAG_0x107 // Quiz hack: lesson reward given
 #define FLAG_0x108               0x108
+#define FLAG_LESSON_REWARD_EXCHANGES_METAL_LEVELS FLAG_0x108 // Quiz hack: lesson reward given
 #define FLAG_0x109               0x109
+#define FLAG_LESSON_REWARD_THREE_RS FLAG_0x109 // Quiz hack: lesson reward given
 #define FLAG_0x10A               0x10A
+#define FLAG_LESSON_REWARD_SUBSIDIES_MANDATES FLAG_0x10A // Quiz hack: lesson reward given
 #define FLAG_0x10B               0x10B
+#define FLAG_LESSON_REWARD_TAXES_WAIVERS_NON_ACA FLAG_0x10B // Quiz hack: lesson reward given
 #define FLAG_0x10C               0x10C
+#define FLAG_LESSON_REWARD_SUBSIDY_MATH FLAG_0x10C // Quiz hack: lesson reward given
 #define FLAG_0x10D               0x10D
+#define FLAG_LESSON_REWARD_SILVER_LOADING_RA FLAG_0x10D // Quiz hack: lesson reward given
 #define FLAG_0x10E               0x10E
 #define FLAG_0x10F               0x10F
 #define FLAG_0x110               0x110

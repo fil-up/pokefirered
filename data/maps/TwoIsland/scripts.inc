@@ -205,7 +205,18 @@ TwoIsland_EventScript_LittleBoy::
 	end
 
 TwoIsland_EventScript_IslandSign::
-	msgbox TwoIsland_Text_IslandSign, MSGBOX_SIGN
+	lockall
+	msgbox TwoIsland_Text_IslandSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_SUBSIDIES_MANDATES
+	goto_if_eq VAR_RESULT, FALSE, TwoIsland_EventScript_IslandSign_Done
+	goto_if_set FLAG_LESSON_REWARD_SUBSIDIES_MANDATES, TwoIsland_EventScript_IslandSign_Done
+	msgbox TwoIsland_Text_IslandSignReward
+	giveitem ITEM_FULL_RESTORE
+	setflag FLAG_LESSON_REWARD_SUBSIDIES_MANDATES
+TwoIsland_EventScript_IslandSign_Done::
+	releaseall
 	end
 
 TwoIsland_EventScript_JoyfulGameCornerSign::

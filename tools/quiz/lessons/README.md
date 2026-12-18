@@ -261,6 +261,26 @@ Koffing and Tangela carry the 15 wild questions (three each, lesson order).
 | S7.L07 MLR, Corridors | Cinnabar Mart, scientist | Max Revive |
 | S7.L08 Risk Adj., ASOP 49 | Lab Research Room computer, after the bird e-mail | Full Restore |
 
+## Where the Section 8 lessons are (Sevii Islands 1 to 3, ACA)
+
+Viridian has almost no room, so the ACA is taught on One, Two and Three
+Island, which open right after Blaine. Giovanni's gym is the ACA exam. Ponyta
+and Exeggcute carry the first wild questions on the islands; Machoke, Arbok and
+Marowak on Mt. Ember, Route 23 and Victory Road ask the later ones as review.
+Route 22 counts as Section 8 only after the seventh badge, so the rival's first
+fight there still asks Section 1 questions.
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S8.L01 ACA Early Reforms | One Island sign (14,13) | Max Potion |
+| S8.L02 Rating Rules, EHB | One Island Pokemon Center, hiker | Ultra Ball |
+| S8.L03 Exchanges, Metals | Kindle Road, Ember Spa sign (13,59) | Max Repel |
+| S8.L04 The Three Rs | Ember Spa, old man | Max Revive |
+| S8.L05 Subsidies, Mandates | Two Island sign (29,8) | Full Restore |
+| S8.L06 Taxes, Waivers | Two Island Pokemon Center, kid | PP Up |
+| S8.L07 Subsidy Math | Three Island Pokemon Center, rocker | Max Elixir |
+| S8.L08 Silver Loading, RA | Three Island Mart, bug catcher | Rare Candy |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -276,10 +296,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 87 lessons
-of Sections 1 to 7 are 1,305 images and about 4.4 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 95 lessons
+of Sections 1 to 8 are 1,417 images and about 4.8 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 20.5 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 20.9 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`

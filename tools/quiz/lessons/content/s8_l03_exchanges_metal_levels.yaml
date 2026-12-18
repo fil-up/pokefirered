@@ -1,0 +1,96 @@
+# Lesson S8.L03: Exchanges, Metals
+# Source: GI Ch. 19 pp.303-305. Syllabus LO 4c.
+id: S8_L03
+const: LESSON_EXCHANGES_METAL_LEVELS
+name: Exchanges, Metals
+section: 8
+lo: 4c
+source: GI Ch. 19 pp.303-305
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: Exchanges, Metals
+  subtitle: GI Ch. 19  -  LO 4c
+  goals:
+  - level: list
+    text: Metal levels
+  - level: compare
+    text: Marketplace types
+  - level: describe
+    text: Single risk pool
+  - level: trap
+    text: AV ranges
+- level: list
+  type: list
+  heading: Metal levels
+  items:
+  - name: Bronze
+    note: 60% AV
+  - name: Silver
+    note: 70% AV
+  - name: Gold
+    note: 80% AV
+  - name: Platinum
+    note: 90% AV
+  footer: 'Catastrophic: mostly under age 30.'
+- level: compare
+  type: compare
+  heading: Marketplaces
+  left:
+    title: State-based
+    points:
+    - State runs it
+    - 12 states + DC
+  right:
+    title: Federal (FFM)
+    points:
+    - '*healthcare.gov*'
+    - 26 states
+  key: Also SBM on federal platform and partnerships.
+- level: describe
+  type: term
+  heading: Single risk pool
+  body: All non-grandfathered plans in a market are *one pool*, on and off exchange.
+  bullets:
+  - Individual and small group apart.
+  - QHPs only on exchanges.
+- level: describe
+  type: term
+  heading: Basic Health Program
+  body: For *133-200%* FPL; the state gets 95% of forgone subsidies.
+  bullets:
+  - Minnesota and New York.
+  - 'CO-OPs: 23 opened, 4 left.'
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Our plan has AV 65%, so it counts as silver.
+  flaw: Silver allows *66% to 72%* (-4 / +2) after 2017.
+  fix: At 65% it is bronze (up to 65% in some cases).
+- level: quiz
+  type: check
+  question: A plan has AV 81%. Its metal level?
+  options:
+  - Silver
+  - Gold
+  - Platinum
+  - None
+  answer: 2
+  right:
+    body: 'Gold range is 76% to 82%: *gold*.'
+    exam_answer: Metal AV targets 60/70/80/90 with -4/+2 points after 2017.
+  wrong:
+    body: '80% target, -4 / +2: *gold*.'
+recap:
+  type: recap
+  heading: Recap - Exchanges, Metals
+  bullets:
+  - level: list
+    text: 60, 70, 80, 90% AV.
+  - level: compare
+    text: State-based vs federal exchange.
+  - level: describe
+    text: One pool on and off exchange.
+  - level: trap
+    text: Silver is 66% to 72%.

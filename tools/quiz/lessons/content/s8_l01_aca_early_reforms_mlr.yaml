@@ -1,0 +1,102 @@
+# Lesson S8.L01: ACA Early Reforms
+# Source: GI Ch. 19 pp.299-300. Syllabus LO 4c.
+id: S8_L01
+const: LESSON_ACA_EARLY_REFORMS_MLR
+name: ACA Early Reforms
+section: 8
+lo: 4c
+source: GI Ch. 19 pp.299-300
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: ACA Early Reforms
+  subtitle: GI Ch. 19  -  LO 4c
+  goals:
+  - level: list
+    text: The 2010 reforms
+  - level: describe
+    text: Who runs the ACA
+  - level: calc
+    text: MLR rebate
+  - level: trap
+    text: Grandfathered plans
+- level: list
+  type: list
+  heading: 2010 reforms
+  items:
+  - name: Kids to 26
+    note: all plans
+  - name: No rescission
+    note: except fraud
+  - name: No lifetime limits
+    note: 'annual: non-EHB'
+  - name: Preventive
+    note: USPSTF A/B, free
+  footer: PPACA plus HCERA, March 2010.
+- level: describe
+  type: term
+  heading: Who runs it
+  body: HHS, CMS and *CCIIO* write rules; the yearly *payment notice* sets the numbers.
+  bullets:
+  - States and the NAIC carry it out.
+  - 'Rate review: justify big increases.'
+- level: calc
+  type: calc
+  heading: MLR rebate
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Large group premium
+      - 40M
+    - - MLR
+      - 82%
+    - - Minimum
+      - 85%
+  steps:
+  - (85% - 82%) x 40M
+  result: Rebate = *1.2M*
+- level: list
+  type: term
+  heading: MLR rules
+  body: '*85%* large group; *80%* small group and individual.'
+  bullets:
+  - Three-year average from 2014.
+  - 'Small employer: 50 (states up to 100).'
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Our grandfathered plan is exempt, so we can rescind and cap lifetime benefits.
+  flaw: Grandfathered plans still follow *age 26, rescission and limit* rules.
+  fix: Only EHB, metal tiers and some others are waived.
+- level: quiz
+  type: check
+  question: Small group premium 20M; MLR 77%. Rebate owed?
+  options:
+  - '0'
+  - 400K
+  - 600K
+  - 1.6M
+  answer: 3
+  right:
+    body: (80% - 77%) x 20M = *600K*.
+    exam_answer: Rebate = (minimum MLR - actual MLR) x premium; 80% small group.
+  wrong:
+    body: 'Small group minimum is 80%: *600K*.'
+recap:
+  type: recap
+  heading: Recap - ACA Early Reforms
+  bullets:
+  - level: list
+    text: Age 26, no rescission, no lifetime caps.
+  - level: describe
+    text: HHS, CCIIO, payment notice.
+  - level: calc
+    text: Rebate = (min - actual) x premium.
+  - level: trap
+    text: Grandfathered still has core rules.

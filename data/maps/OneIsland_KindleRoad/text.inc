@@ -162,3 +162,13 @@ OneIsland_KindleRoad_Text_EmberSpaSign::
     .string "Light the Fire in Your Heart!\n"
     .string "EMBER SPA$"
 
+
+OneIsland_KindleRoad_Text_EmberSpaSignLesson::
+    .string "Light the Fire in Your Heart!\n"
+    .string "EMBER SPA\p"
+    .string "Spa plans: BRONZE, SILVER, GOLD\n"
+    .string "and PLATINUM. Compare here!$"
+
+OneIsland_KindleRoad_Text_EmberSpaSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

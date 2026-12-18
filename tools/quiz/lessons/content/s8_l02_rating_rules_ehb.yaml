@@ -1,0 +1,104 @@
+# Lesson S8.L02: Rating Rules, EHB
+# Source: GI Ch. 19 pp.301-303. Syllabus LO 4c.
+id: S8_L02
+const: LESSON_RATING_RULES_EHB
+name: Rating Rules, EHB
+section: 8
+lo: 4c
+source: GI Ch. 19 pp.301-303
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: Rating Rules, EHB
+  subtitle: GI Ch. 19  -  LO 4c
+  goals:
+  - level: list
+    text: Allowed rating factors
+  - level: calc
+    text: Age and tobacco limits
+  - level: describe
+    text: Essential benefits
+  - level: trap
+    text: New state mandates
+- level: list
+  type: list
+  heading: Rating factors
+  items:
+  - name: Age
+    note: 3 to 1
+  - name: Tobacco
+    note: 1.5 to 1
+  - name: Area
+    note: rating areas
+  - name: Plan design
+    note: and network
+  - name: Family size
+    note: tiers
+  footer: No health status rating at all.
+- level: calc
+  type: calc
+  heading: Rating limits
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Age 21 rate
+      - '200'
+    - - Age 64 cap
+      - 3x
+    - - Tobacco cap
+      - 1.5x
+  steps:
+  - 200 x 3 x 1.5
+  result: 'Most for a 64 smoker: *900*'
+- level: describe
+  type: term
+  heading: Market rules
+  body: '*Guaranteed issue* and renewal; no pre-existing condition exclusions.'
+  bullets:
+  - 'Waiting periods: 90 days max.'
+  - Grandfathered and transitional plans exempt.
+- level: describe
+  type: term
+  heading: EHB
+  body: '*Ten categories*; each state picks a benchmark plan for the details.'
+  bullets:
+  - Covers services, not cost sharing.
+  - 'Since 2020: change with actuarial cert.'
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: The state added an IVF mandate, so we load it into our exchange rates.
+  flaw: Mandates beyond EHB are *paid by the state*.
+  fix: Track the cost the state must defray.
+- level: quiz
+  type: check
+  question: Age 21 rate 250. Highest rate for a 64-year-old who smokes?
+  options:
+  - '375'
+  - '750'
+  - 1,125
+  - 1,500
+  answer: 3
+  right:
+    body: 250 x 3 x 1.5 = *1,125*.
+    exam_answer: Age limit 3:1 (64+ vs 21); tobacco limit 1.5:1.
+  wrong:
+    body: '3 for age, 1.5 for tobacco: *1,125*.'
+recap:
+  type: recap
+  heading: Recap - Rating Rules, EHB
+  bullets:
+  - level: list
+    text: Age, tobacco, area, design, family.
+  - level: calc
+    text: Max = base x 3 x 1.5.
+  - level: describe
+    text: Guaranteed issue; ten EHB.
+  - level: trap
+    text: States pay new mandates.

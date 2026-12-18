@@ -1,0 +1,96 @@
+# Lesson S8.L08: Silver Loading, RA
+# Source: GH201-405 pp.8-14. Syllabus LO 4c.
+id: S8_L08
+const: LESSON_SILVER_LOADING_RA
+name: Silver Loading, RA
+section: 8
+lo: 4c
+source: GH201-405 pp.8-14
+cards:
+- level: list
+  type: title
+  kicker: ACA
+  title: Silver Loading, RA
+  subtitle: GH201-405  -  LO 4c
+  goals:
+  - level: describe
+    text: CSR defunding
+  - level: calc
+    text: Silver loading
+  - level: describe
+    text: Risk adjustment critique
+  - level: trap
+    text: Gross rate focus
+- level: describe
+  type: term
+  heading: CSR defunding
+  body: 'Oct 2017: no more CSR payments. Insurers *loaded silver* about 20%.'
+  bullets:
+  - Benchmark up, subsidies up.
+  - Free bronze; gold below silver.
+- level: calc
+  type: calc
+  heading: Silver loading
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Benchmark before
+      - '350'
+    - - Benchmark after
+      - '420'
+    - - Contribution
+      - '300'
+  steps:
+  - 420 - 300
+  result: Subsidy *50 to 120*
+- level: describe
+  type: term
+  heading: RA critique
+  body: HHS-HCC may *understate healthy risk*, so low-cost plans pay too much.
+  bullets:
+  - 'Dilution: cut transfers up to 50%.'
+  - 'Test: MLRs pulled closer.'
+- level: describe
+  type: term
+  heading: Dual role of silver
+  body: Silver sets subsidies *and* is the CSR base plan.
+  bullets:
+  - Insurers price silver low to win CSR.
+  - Auto re-enrollment keeps it low.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Regulators should judge the market by gross rate changes.
+  flaw: Gross changes hide *net* effects on subsidized members.
+  fix: Enforce premium alignment across metals.
+- level: quiz
+  type: check
+  question: Benchmark rises from 400 to 480 by silver loading; contribution 300. New subsidy?
+  options:
+  - '80'
+  - '100'
+  - '180'
+  - '480'
+  answer: 3
+  right:
+    body: 480 - 300 = *180*, up from 100.
+    exam_answer: Subsidy = benchmark - contribution; silver loading raises it.
+  wrong:
+    body: 'New subsidy: *180*.'
+recap:
+  type: recap
+  heading: Recap - Silver Loading, RA
+  bullets:
+  - level: describe
+    text: CSR cut in 2017; silver loaded.
+  - level: calc
+    text: Higher benchmark, bigger subsidy.
+  - level: describe
+    text: RA may penalize low-cost plans.
+  - level: trap
+    text: Watch net, not gross.

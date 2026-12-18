@@ -98,7 +98,18 @@ OneIsland_EventScript_BaldingMan::
 	end
 
 OneIsland_EventScript_IslandSign::
-	msgbox OneIsland_Text_IslandSign, MSGBOX_SIGN
+	lockall
+	msgbox OneIsland_Text_IslandSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ACA_EARLY_REFORMS_MLR
+	goto_if_eq VAR_RESULT, FALSE, OneIsland_EventScript_IslandSign_Done
+	goto_if_set FLAG_LESSON_REWARD_ACA_EARLY_REFORMS_MLR, OneIsland_EventScript_IslandSign_Done
+	msgbox OneIsland_Text_IslandSignReward
+	giveitem ITEM_MAX_POTION
+	setflag FLAG_LESSON_REWARD_ACA_EARLY_REFORMS_MLR
+OneIsland_EventScript_IslandSign_Done::
+	releaseall
 	end
 
 OneIsland_EventScript_PokemonNetCenterSign::

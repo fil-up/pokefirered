@@ -52,3 +52,12 @@ OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06::
     .string "That shatters boulders as if they\n"
     .string "were made of crackers.$"
 
+
+OneIsland_KindleRoad_EmberSpa_Text_OldManLesson::
+    .string "Aaaah! This is heavenly!\n"
+    .string "The water warms me to my core!\p"
+    .string "I ran an insurer back in 2014.\n"
+    .string "Three Rs kept us afloat!$"
+
+OneIsland_KindleRoad_EmberSpa_Text_OldManReward::
+    .string "You know your Rs! Here, take this.$"

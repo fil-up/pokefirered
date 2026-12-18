@@ -10,7 +10,8 @@
     { "id": "RBCRE", "section": 4, "name": "4 RBC and reinsurance", "area": "RBC" },
     { "id": "MEDICARE", "section": 5, "name": "5 Medicare" },
     { "id": "REGULATION", "section": 6, "name": "6 Regulation" },
-    { "id": "MEDICAID", "section": 7, "name": "7 Medicaid" }
+    { "id": "MEDICAID", "section": 7, "name": "7 Medicaid" },
+    { "id": "ACA", "section": 8, "name": "8 ACA" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -99,7 +100,15 @@
     { "id": "S7.L05", "block": "MEDICAID", "name": "Rate rules, cost model" },
     { "id": "S7.L06", "block": "MEDICAID", "name": "Loads, withholds, ranges" },
     { "id": "S7.L07", "block": "MEDICAID", "name": "MLR, corridors, pools" },
-    { "id": "S7.L08", "block": "MEDICAID", "name": "Risk adjustment, ASOP 49" }
+    { "id": "S7.L08", "block": "MEDICAID", "name": "Risk adjustment, ASOP 49" },
+    { "id": "S8.L01", "block": "ACA", "name": "ACA early reforms, MLR" },
+    { "id": "S8.L02", "block": "ACA", "name": "Rating rules, EHB" },
+    { "id": "S8.L03", "block": "ACA", "name": "Exchanges, metal levels" },
+    { "id": "S8.L04", "block": "ACA", "name": "The three Rs" },
+    { "id": "S8.L05", "block": "ACA", "name": "Subsidies, CSR, mandates" },
+    { "id": "S8.L06", "block": "ACA", "name": "Taxes, 1332, other plans" },
+    { "id": "S8.L07", "block": "ACA", "name": "Subsidy math paradoxes" },
+    { "id": "S8.L08", "block": "ACA", "name": "Silver loading, RA" }
   ],
   "sections": {
     "1": {
@@ -130,6 +139,11 @@
     "7": {
       "_comment": "Blaine, Medicaid: Routes 16 to 18 grass (Doduo), Seafoam Islands (Seel), Pokemon Mansion (Grimer, Koffing), Route 21 grass (Tangela). Three each, in lesson order.",
       "wild_species": ["SPECIES_DODUO", "SPECIES_SEEL", "SPECIES_GRIMER", "SPECIES_KOFFING", "SPECIES_TANGELA"],
+      "bank_size": 3
+    },
+    "8": {
+      "_comment": "Giovanni, ACA: taught on Sevii Islands 1 to 3. Ponyta (Kindle Road, Mt. Ember) and Exeggcute (Berry Forest) carry the first lessons; Machoke, Arbok and Marowak (Mt. Ember, Route 23, Victory Road) the later ones as review before the League.",
+      "wild_species": ["SPECIES_PONYTA", "SPECIES_EXEGGCUTE", "SPECIES_MACHOKE", "SPECIES_ARBOK", "SPECIES_MAROWAK"],
       "bank_size": 3
     }
   },
