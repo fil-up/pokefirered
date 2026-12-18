@@ -1,0 +1,25 @@
+{
+  "_comment": "GH 201-U content map. blocks = GRADES categories, topics = lessons (GRADES rows and the key of the saved record). Topic ids are positions in this list: only ever add topics at the END. If an existing topic has to move or go, raise version (1-255); that clears every player's saved record once.",
+  "version": 100,
+  "blocks": [
+    { "id": "RES101", "section": 1, "name": "1 Reserving 101" }
+  ],
+  "topics": [
+    { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
+    { "id": "S1.L02", "block": "RES101", "name": "Unpaid claim pieces" },
+    { "id": "S1.L03", "block": "RES101", "name": "Basis, margin, controls" },
+    { "id": "S1.L04", "block": "RES101", "name": "What moves the lags" },
+    { "id": "S1.L05", "block": "RES101", "name": "Reserve cells and LAE" },
+    { "id": "S1.L06", "block": "RES101", "name": "Reserve methods" },
+    { "id": "S1.L07", "block": "RES101", "name": "Development method" },
+    { "id": "S1.L08", "block": "RES101", "name": "Stochastic reserving" },
+    { "id": "S1.L09", "block": "RES101", "name": "Picking a method, ASOPs" }
+  ],
+  "sections": {
+    "1": {
+      "_comment": "Wild species of Routes 1, 2, 22 and Viridian Forest, in the order the player meets them",
+      "wild_species": ["SPECIES_PIDGEY", "SPECIES_RATTATA", "SPECIES_MANKEY", "SPECIES_CATERPIE", "SPECIES_WEEDLE", "SPECIES_METAPOD", "SPECIES_KAKUNA", "SPECIES_PIKACHU"],
+      "bank_size": 4
+    }
+  }
+}

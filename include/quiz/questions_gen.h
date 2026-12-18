@@ -15,17 +15,13 @@ struct QuizQuestion
     const u8 *choices[4];
     u8 correctIndex;
     u8 difficulty;
-    u8 topicId;       // index into gQuizTopicNames / saved topic stats
+    u8 topicId;       // index into gQuizTopicNames / saved topic stats, or QUIZ_TOPIC_NONE
     const u8 *explanation;
 };
 
-// Topics (category + sub-topic). The player's right/total counts are saved per topic.
-#define QUIZ_TOPIC_COUNT 37
-#define QUIZ_CATEGORY_COUNT 5
-#define QUIZ_TOPICS_VERSION 6
-extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
-extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];
-extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];
+// GH 101 questions (this file) are not tracked on the GRADES screen. The tracked
+// topics are the GH 201-U lessons: see quiz/questions_201u_gen.h (build_201u.py).
+#define QUIZ_TOPIC_NONE 0xFF
 
 // Question bank struct (array of pointers to questions)
 struct QuizBank

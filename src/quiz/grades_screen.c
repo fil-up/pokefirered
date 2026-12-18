@@ -10,7 +10,7 @@
 #include "graphics.h"
 #include "field_fadetransition.h"
 #include "constants/songs.h"
-#include "quiz/questions_gen.h"
+#include "quiz/questions_201u_gen.h"
 #include "quiz/quiz_stats.h"
 #include "quiz/grades_screen.h"
 
