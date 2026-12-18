@@ -303,6 +303,7 @@ static u8 Quiz_GetTrainerQuestionSource(enum QuizTrainerTier trainerTier)
 // per Pokemon. Sections without 201-U questions yet keep the old species banks.
 
 extern u8 Quiz_GetSectionForMap(u16 mapId);  // section_config.c
+extern bool8 Quiz_IsReviewMap(u16 mapId);    // section_config.c
 
 // Pool for this map's trainers when it has GH 201-U questions, else 0.
 // An area (a few maps that carry one topic block) wins over the map's section.
@@ -354,6 +355,7 @@ static void Quiz_Start201UPool(u8 section, bool8 inGym)
 // Weak topics hit "not very effective", so that Pokemon takes longer.
 
 #define QUIZ_MOCK_EXAM_CHAMPION 5
+#define QUIZ_MOCK_EXAM_REVIEW   6     // post-game Sevii 4-7 trainers: every section, trainer tier too
 #define QUIZ_POOL_MOCK_FLAG     0x80  // poolSection value: QUIZ_POOL_MOCK_FLAG | exam
 
 static u8 Quiz_GetMockExam(u16 mapId, u8 trainerClass)
@@ -374,7 +376,7 @@ static u8 Quiz_GetMockExam(u16 mapId, u8 trainerClass)
 
 static bool8 Quiz_MockExamHasSection(u8 exam, u8 section)
 {
-    if (exam == QUIZ_MOCK_EXAM_CHAMPION)
+    if (exam >= QUIZ_MOCK_EXAM_CHAMPION)
         return TRUE;
     return section == exam * 2 - 1 || section == exam * 2;
 }
@@ -426,7 +428,7 @@ static void Quiz_StartMockExamPool(u8 exam)
     sQuizState.poolSection = QUIZ_POOL_MOCK_FLAG | exam;
     // Gym-tier questions first; when they run out the pool refills with the
     // trainer tier too (Quiz_SelectGymPoolQuestion)
-    sQuizState.gymPoolCount = Quiz_BuildMockExamPool(exam, FALSE);
+    sQuizState.gymPoolCount = Quiz_BuildMockExamPool(exam, exam == QUIZ_MOCK_EXAM_REVIEW);
 }
 
 // The section with the lowest percent right on GRADES (no answers counts as
@@ -1044,6 +1046,9 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
             u16 currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
             u8 section = Quiz_Get201USection(currentMapId);
             u8 exam = Quiz_GetMockExam(currentMapId, trainerClass);
+
+            if (exam == 0 && Quiz_IsReviewMap(currentMapId))
+                exam = QUIZ_MOCK_EXAM_REVIEW;
 
             if (exam != 0 && section != 0)
             {

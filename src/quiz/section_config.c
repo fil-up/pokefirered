@@ -3,6 +3,9 @@
 #include "constants/map_groups.h"
 #include "constants/flags.h"
 #include "event_data.h"
+#include "overworld.h"
+#include "constants/region_map_sections.h"
+#include "quiz/grades_map.h"
 
 // Get the section number (1-8) for a given map ID
 // Sections are aligned with gym progression:
@@ -340,4 +343,14 @@ u8 Quiz_GetCurrentSection(void)
 {
     u16 currentMapId = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
     return Quiz_GetSectionForMap(currentMapId);
+}
+
+// Sevii Islands 4 to 7 (post-game) belong to no section: no GRADES category
+// on the town map. Their trainers ask a mixed review of every section.
+bool8 Quiz_IsReviewMap(u16 mapId)
+{
+    u8 mapsec = Overworld_GetMapHeaderByGroupAndId(mapId >> 8, mapId & 0xFF)->regionMapSectionId;
+
+    return mapsec >= SEVII_MAPSEC_START && mapsec < MAPSEC_NONE
+        && QuizGradesMap_GetCategory(mapsec) == QUIZ_GRADES_MAPSEC_NONE;
 }
