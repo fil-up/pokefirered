@@ -1,0 +1,122 @@
+# Lesson S2.L03: Completion Factors
+# Source: GH201-100 Health Reserves, printed pp. 30-31 (Exhibits 4a-4b). Syllabus LO 1c.
+id: S2_L03
+const: LESSON_COMPLETION_FACTORS
+name: Completion Factors
+section: 2
+lo: 1c
+source: Health Reserves pp. 30-31
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Completion Factors
+    subtitle: Health Reserves Exh. 4  -  LO 1c
+    goals:
+      - {level: list, text: Name the chain-ladder steps}
+      - {level: calc, text: Factors to completion factors}
+      - {level: compare, text: Age-to-age vs completion}
+      - {level: trap, text: Divide - never multiply}
+
+  - level: list
+    type: list
+    heading: Chain ladder
+    items:
+      - name: Age-to-age factors
+        note: lag t+1 / lag t
+      - name: Average
+        note: across months
+      - name: Last lag = 1.000
+        note: fully paid
+      - name: Divide back
+        note: one lag at a time
+      - name: Fully incurred
+        note: paid / completion
+
+  - level: calc
+    type: calc
+    heading: Age-to-age factors
+    table:
+      cols: [Lag, Cumulative, Factor]
+      rows:
+        - ["0", "200", "3.000"]
+        - ["1", "600", "1.267"]
+        - ["2", "760", "1.053"]
+        - ["3", "800", "-"]
+    steps:
+      - "Next lag / this lag"
+      - "760 / 600 = *1.267*"
+
+  - level: calc
+    type: calc
+    heading: Completion factors
+    table:
+      cols: [Lag, Factor, Completion]
+      rows:
+        - ["3", "-", "1.000"]
+        - ["2", "1.053", "0.950"]
+        - ["1", "1.267", "0.750"]
+        - ["0", "3.000", "0.250"]
+    steps:
+      - "Lag 2: 1.000 / 1.053 = *0.950*"
+      - "Lag 1: 0.950 / 1.267 = *0.750*"
+      - "Lag 0: 0.750 / 3.000 = *0.250*"
+
+  - level: describe
+    type: term
+    heading: What a completion factor says
+    tag: "0.250"
+    body: The share of a month's ultimate *paid so far*.
+    bullets:
+      - "0.250 at lag 0: a quarter is paid in month one."
+      - "Shortcut: 1 / product of all later factors."
+      - "Fully incurred = paid / completion factor."
+
+  - level: compare
+    type: compare
+    heading: Two factors, two directions
+    left:
+      title: Age-to-age
+      points:
+        - Above 1.000
+        - "*Falls* with lag"
+        - Built from data
+    right:
+      title: Completion
+      points:
+        - Below 1.000
+        - "*Rises* with lag"
+        - Built from factors
+    key: both reach 1.000 once the month is fully paid.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Lag 1 completion is 0.750, so ultimate = paid x 0.750.
+    flaw: "That *shrinks* the ultimate below what is already paid."
+    fix: "*Divide*: ultimate = paid / 0.750."
+
+  - level: quiz
+    type: check
+    question: "Completion at lag 2 is *0.950*. The lag 1 to 2 factor is *1.267*. Completion at lag 1?"
+    options:
+      - "0.750"
+      - "0.800"
+      - "1.204"
+      - "0.683"
+    answer: 1
+    right:
+      body: "0.950 / 1.267 = *0.750*. Divide back one lag at a time."
+      exam_answer: "CF(1) = CF(2) / age-to-age factor(1) = 0.750."
+    wrong:
+      body: "Work *backward*: divide the later completion factor by the factor. 0.950 / 1.267 = *0.750*."
+
+recap:
+  type: recap
+  heading: Recap - Completion Factors
+  bullets:
+    - {level: list, text: "Factors, average, 1.000, divide back, divide paid."}
+    - {level: calc, text: "CF(t) = CF(t+1) / factor(t)."}
+    - {level: compare, text: "Factors fall to 1.000; completion rises to it."}
+    - {level: trap, text: "Ultimate = paid / CF, never paid x CF."}

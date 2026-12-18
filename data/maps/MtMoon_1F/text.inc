@@ -90,3 +90,21 @@ MtMoon_1F_Text_BrockHelpsExcavateFossils::
     .string "under MT. MOON.\p"
     .string "Sometimes, BROCK of PEWTER GYM\n"
     .string "lends me a hand.$"
+
+MtMoon_1F_Text_ZubatSignLesson::
+    .string "Beware!\n"
+    .string "ZUBAT is a bloodsucker!\p"
+    .string "Below, someone has scratched\n"
+    .string "a table of completion factors.$"
+
+MtMoon_1F_Text_LessonPrize::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+MtMoon_1F_Text_BaldingManLesson::
+    .string "Digging is like averaging factors.\n"
+    .string "Toss out the odd rocks first!$"
+
+MtMoon_1F_Text_BaldingManReward::
+    .string "Ha! A fellow digger. Take this,\n"
+    .string "it keeps the ZUBAT away.$"

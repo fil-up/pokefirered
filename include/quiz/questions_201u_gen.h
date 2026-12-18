@@ -7,8 +7,8 @@
 // Topics (lessons) and categories (topic blocks) for the saved record and
 // the GRADES screen. Topic ids are positions in config_201u.json: add new
 // topics at the end, and raise "version" there if an existing one moves.
-#define QUIZ_TOPIC_COUNT 19
-#define QUIZ_CATEGORY_COUNT 2
+#define QUIZ_TOPIC_COUNT 27
+#define QUIZ_CATEGORY_COUNT 3
 #define QUIZ_TOPICS_VERSION 100
 extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
 extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];

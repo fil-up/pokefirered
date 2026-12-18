@@ -1,0 +1,134 @@
+# Lesson S2.L04: Averaging Factors
+# Source: GH201-100 Health Reserves, printed pp. 31-34 (Exhibit 5). Syllabus LO 1b, 1c.
+id: S2_L04
+const: LESSON_AVERAGING_FACTORS
+name: Averaging Factors
+section: 2
+lo: 1c
+source: Health Reserves pp. 31-34
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Averaging Factors
+    subtitle: Health Reserves Exh. 5  -  LO 1b, 1c
+    goals:
+      - {level: list, text: Name five ways to average}
+      - {level: calc, text: "Simple, high-low, weighted"}
+      - {level: compare, text: Short vs long averages}
+      - {level: trap, text: Catch a buried speedup}
+
+  - level: list
+    type: list
+    heading: Ways to average
+    items:
+      - name: Simple
+        note: last 3, 6, 12
+      - name: High-low out
+        note: drop max and min
+      - name: Weighted
+        note: newest counts most
+        detail:
+          type: term
+          heading: Weighted averages
+          body: Give *recent* factors more weight.
+          bullets:
+            - "Sum of digits: weights 1, 2, 3 ... n."
+            - "Squares: weights 1, 4, 9 ... n x n."
+            - "Declining: each older month gets 80% of the next."
+      - name: Harmonic, geometric
+        note: other means
+      - name: Dollar-weighted
+        note: sum dollars first
+
+  - level: calc
+    type: calc
+    heading: Simple vs high-low
+    intro: "Lag 1 factors: 2.2, 2.4, 2.5, 3.1"
+    steps:
+      - "Simple: 10.2 / 4 = *2.55*"
+      - "Drop 3.1 and 2.2: (2.4 + 2.5) / 2 = *2.45*"
+    result: "The shock month moves the simple average"
+
+  - level: calc
+    type: calc
+    heading: Sum of digits
+    table:
+      cols: [Month, Factor, Weight]
+      rows:
+        - [Oldest, "2.0", "1"]
+        - [Middle, "2.3", "2"]
+        - [Newest, "2.6", "3"]
+    steps:
+      - "(2.0 + 4.6 + 7.8) / 6 = *2.40*"
+    result: "Weighted factor = *2.40*"
+
+  - level: calc
+    type: calc
+    heading: Dollar-weighted
+    table:
+      cols: [Month, Lag 0, Lag 1]
+      rows:
+        - [A, "200", "600"]
+        - [B, "300", "700"]
+    steps:
+      - "(600 + 700) / (200 + 300) = *2.60*"
+      - "Simple mean of 3.00 and 2.33 = 2.67"
+    result: "Dollars first, then the ratio"
+
+  - level: compare
+    type: compare
+    heading: Short vs long average
+    left:
+      title: 3 months
+      points:
+        - Current
+        - Catches *changes*
+        - False alarms
+    right:
+      title: 12 months
+      points:
+        - Stable
+        - "*Buries* changes"
+        - Lags reality
+    key: run several and pick the most plausible pattern.
+
+  - level: describe
+    type: term
+    heading: Growing or shrinking block
+    body: Dollar-weighted ratios get pushed around by *growth*, inflation and seasonality.
+    bullets:
+      - "Fix: divide each lag's paid by that month's *members* first."
+      - Every average throws away some information.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: We always take the 12-month simple average. Payments sped up last quarter.
+    flaw: "The long average *buries* the speedup, so the factors are stale."
+    fix: Run *shorter or weighted* averages and test which fits.
+
+  - level: quiz
+    type: check
+    question: "Factors *2.0, 2.4, 2.6, 3.0, 2.5*. Average excluding the high and the low?"
+    options:
+      - "2.40"
+      - "2.50"
+      - "2.56"
+      - "2.63"
+    answer: 2
+    right:
+      body: "Drop 3.0 and 2.0: (2.4 + 2.6 + 2.5) / 3 = *2.50*."
+      exam_answer: "High-low exclusion = (sum - max - min) / (n - 2) = 2.50."
+    wrong:
+      body: "Remove *both* 3.0 and 2.0, then average the other three: *2.50*."
+
+recap:
+  type: recap
+  heading: Recap - Averaging Factors
+  bullets:
+    - {level: list, text: "Simple, high-low, weighted, harmonic, dollar."}
+    - {level: calc, text: "Sum of digits: weights 1, 2, 3 over 6."}
+    - {level: compare, text: "Short = current, long = stable."}
+    - {level: trap, text: "A long average hides a speedup."}

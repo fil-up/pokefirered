@@ -132,6 +132,19 @@ one-time reward on a pass.
 
 The 1F back room (Old Amber, move tutor) is unchanged.
 
+## Where the Section 2 lessons are (Route 4 to Cerulean)
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S2.L01 Claim Triangles | Route 4 Pokemon Center, gentleman | Potion |
+| S2.L02 Age-to-Ultimate | Route 4 Pokemon Center, newspaper | Poke Ball |
+| S2.L03 Completion Factors | Mt. Moon 1F, Zubat warning sign (19,26) | Escape Rope |
+| S2.L04 Averaging Factors | Mt. Moon 1F, fossil digger (after his Brock line) | Repel |
+| S2.L05 Ultimate, IBNR & Tail | Route 4 route sign east of Mt. Moon (34,7) | Antidote |
+| S2.L06 Recent Months | Cerulean Pokemon Center, gentleman | Super Potion |
+| S2.L07 What Bends the Pattern | Cerulean City Trainer Tips sign (19,32) | Paralyze Heal |
+| S2.L08 Margin & Run-Out | Cerulean Gym sign | Great Ball |
+
 Each prize has its own flag (`FLAG_LESSON_REWARD_*` in `include/constants/flags.h`).
 
 ## Things that trip the builder
@@ -149,10 +162,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The nineteen
-Section 1 lessons are 335 images and about 1.2 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 27 lessons
+of Sections 1 and 2 are 462 images and about 1.7 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 17.2 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 17.6 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`

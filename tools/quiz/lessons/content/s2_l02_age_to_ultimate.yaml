@@ -1,0 +1,118 @@
+# Lesson S2.L02: Age-to-Ultimate
+# Source: GH201-100 Health Reserves, printed pp. 28-30 (Exhibits 3a-3b). Syllabus LO 1b, 1c.
+id: S2_L02
+const: LESSON_AGE_TO_ULTIMATE
+name: Age-to-Ultimate
+section: 2
+lo: 1c
+source: Health Reserves pp. 28-30
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Age-to-Ultimate
+    subtitle: Health Reserves Exh. 3  -  LO 1b, 1c
+    goals:
+      - {level: list, text: Name the four steps}
+      - {level: calc, text: Percent of ultimate to a reserve}
+      - {level: compare, text: Age-to-ultimate vs age-to-age}
+      - {level: trap, text: Distrust a one-month pattern}
+
+  - level: list
+    type: list
+    heading: Four steps
+    items:
+      - name: Pick run-out months
+        note: ultimate is known
+      - name: Percent of ultimate
+        note: cumulative / ultimate
+      - name: Average them
+        note: the mean factor method
+      - name: Apply to open months
+        note: paid / percent - paid
+
+  - level: calc
+    type: calc
+    heading: Percent of ultimate
+    table:
+      cols: [January, Cumulative, "% of ult."]
+      rows:
+        - ["Lag 0", "200", "25%"]
+        - ["Lag 1", "600", "75%"]
+        - ["Lag 2", "760", "95%"]
+        - ["Ultimate", "800", "100%"]
+    steps:
+      - "Divide each lag by the ultimate"
+      - "600 / 800 = *75%*"
+
+  - level: calc
+    type: calc
+    heading: Apply it
+    table:
+      cols: [March, Amount]
+      widths: [3, 1]
+      rows:
+        - [Paid through lag 1, "480"]
+        - [Percent of ultimate, "75%"]
+    steps:
+      - "Ultimate: 480 / 0.75 = *640*"
+      - "Unpaid: 640 - 480 = *160*"
+    result: "March unpaid = *160*"
+
+  - level: compare
+    type: compare
+    heading: Two ways to read a triangle
+    left:
+      title: Age-to-ultimate
+      points:
+        - Needs *known* ultimates
+        - Old months only
+        - Can be *stale*
+    right:
+      title: Age-to-age
+      points:
+        - Lag over prior lag
+        - Uses *recent* months
+        - Fresher pattern
+    key: ultimates take 24 to 36 months to be known.
+
+  - level: describe
+    type: term
+    heading: One month is not a pattern
+    tag: Exh. 3a-3b
+    body: The reading runs two single run-out months and gets *7.8M vs 9.4M* unpaid.
+    bullets:
+      - One month carries its own noise.
+      - Average several months instead.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: We used January's pattern alone. It is our newest fully run-out month.
+    flaw: "One month's pattern is *unstable*. The reserve swings with it."
+    fix: "*Average* several run-out months, or use age-to-age factors."
+
+  - level: quiz
+    type: check
+    question: "At lag 2, *95%* of ultimate is paid. April paid to date: *1,140*. Unpaid?"
+    options:
+      - "57"
+      - "60"
+      - "1,083"
+      - "1,200"
+    answer: 2
+    right:
+      body: "Ultimate = 1,140 / 0.95 = *1,200*. Unpaid = 1,200 - 1,140 = *60*."
+      exam_answer: "Unpaid = paid / percent of ultimate - paid = 60."
+    wrong:
+      body: "*Divide* paid by 95% for the ultimate (1,200), then subtract paid: *60*."
+
+recap:
+  type: recap
+  heading: Recap - Age-to-Ultimate
+  bullets:
+    - {level: list, text: "Run-out months, percent, average, apply."}
+    - {level: calc, text: "Ultimate = paid / percent of ultimate."}
+    - {level: compare, text: "Known ultimates are old: patterns go stale."}
+    - {level: trap, text: "Never trust one month's pattern."}

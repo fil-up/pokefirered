@@ -229,13 +229,21 @@
 #define FLAG_0x0C1               0x0C1
 #define FLAG_LESSON_REWARD_CANADA_SUSTAINABILITY FLAG_0x0C1 // Quiz hack: lesson reward given
 #define FLAG_0x0C2               0x0C2
+#define FLAG_LESSON_REWARD_CLAIM_TRIANGLES FLAG_0x0C2 // Quiz hack: lesson reward given
 #define FLAG_0x0C3               0x0C3
+#define FLAG_LESSON_REWARD_AGE_TO_ULTIMATE FLAG_0x0C3 // Quiz hack: lesson reward given
 #define FLAG_0x0C4               0x0C4
+#define FLAG_LESSON_REWARD_COMPLETION_FACTORS FLAG_0x0C4 // Quiz hack: lesson reward given
 #define FLAG_0x0C5               0x0C5
+#define FLAG_LESSON_REWARD_AVERAGING_FACTORS FLAG_0x0C5 // Quiz hack: lesson reward given
 #define FLAG_0x0C6               0x0C6
+#define FLAG_LESSON_REWARD_ULTIMATE_IBNR_TAIL FLAG_0x0C6 // Quiz hack: lesson reward given
 #define FLAG_0x0C7               0x0C7
+#define FLAG_LESSON_REWARD_RECENT_MONTHS FLAG_0x0C7 // Quiz hack: lesson reward given
 #define FLAG_0x0C8               0x0C8
+#define FLAG_LESSON_REWARD_WHAT_BENDS_THE_PATTERN FLAG_0x0C8 // Quiz hack: lesson reward given
 #define FLAG_0x0C9               0x0C9
+#define FLAG_LESSON_REWARD_MARGIN_AND_RUN_OUT FLAG_0x0C9 // Quiz hack: lesson reward given
 #define FLAG_0x0CA               0x0CA
 #define FLAG_0x0CB               0x0CB
 #define FLAG_0x0CC               0x0CC

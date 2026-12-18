@@ -180,3 +180,12 @@ CeruleanCity_Text_GymSign::
     .string "LEADER: MISTY\l"
     .string "The Tomboyish Mermaid!$"
 
+
+CeruleanCity_Text_TrainerTipsLesson::
+    .string "TRAINER TIPS\p"
+    .string "Backlogs, workdays, big claims:\n"
+    .string "what bends a lag pattern?$"
+
+CeruleanCity_Text_LessonPrize::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

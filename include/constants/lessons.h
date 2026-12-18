@@ -23,6 +23,14 @@
 #define LESSON_DEVELOPMENT_METHOD        16  // S1_L07: Development Method (GI Ch. 39 pp. 670-677)
 #define LESSON_STOCHASTIC_RESERVING      17  // S1_L08: Stochastic Reserving (GI Ch. 39 pp. 678-682)
 #define LESSON_PICKING_A_METHOD          18  // S1_L09: Picking a Method (GI Ch. 39 pp. 676-684)
-#define LESSON_COUNT                     19
+#define LESSON_CLAIM_TRIANGLES           19  // S2_L01: Claim Triangles (Health Reserves pp. 26-28)
+#define LESSON_AGE_TO_ULTIMATE           20  // S2_L02: Age-to-Ultimate (Health Reserves pp. 28-30)
+#define LESSON_COMPLETION_FACTORS        21  // S2_L03: Completion Factors (Health Reserves pp. 30-31)
+#define LESSON_AVERAGING_FACTORS         22  // S2_L04: Averaging Factors (Health Reserves pp. 31-34)
+#define LESSON_ULTIMATE_IBNR_TAIL        23  // S2_L05: Ultimate, IBNR & Tail (Health Reserves pp. 34-35, 39-40)
+#define LESSON_RECENT_MONTHS             24  // S2_L06: Recent Months (Health Reserves pp. 23-24, 35-38)
+#define LESSON_WHAT_BENDS_THE_PATTERN    25  // S2_L07: What Bends the Pattern (Health Reserves pp. 38-42)
+#define LESSON_MARGIN_AND_RUN_OUT        26  // S2_L08: Margin & Run-Out (Health Reserves pp. 15-16, 42-46)
+#define LESSON_COUNT                     27
 
 #endif // GUARD_CONSTANTS_LESSONS_H

@@ -8,6 +8,7 @@
 // Category and topic names
 static const u8 sCategoryName_0[] = _("1 Reserving 101");
 static const u8 sCategoryName_1[] = _("1 Flow of Funds");
+static const u8 sCategoryName_2[] = _("2 Reserving calc");
 static const u8 sTopicName_0[] = _("Dates and lags");
 static const u8 sTopicName_1[] = _("Unpaid claim pieces");
 static const u8 sTopicName_2[] = _("Basis, margin, controls");
@@ -27,10 +28,19 @@ static const u8 sTopicName_15[] = _("Income and spending");
 static const u8 sTopicName_16[] = _("Canada: the system");
 static const u8 sTopicName_17[] = _("Canada: transfers");
 static const u8 sTopicName_18[] = _("Canada: sustainability");
+static const u8 sTopicName_19[] = _("Claim triangles");
+static const u8 sTopicName_20[] = _("Age-to-ultimate");
+static const u8 sTopicName_21[] = _("Completion factors");
+static const u8 sTopicName_22[] = _("Averaging factors");
+static const u8 sTopicName_23[] = _("Ultimate, IBNR, tail");
+static const u8 sTopicName_24[] = _("Recent months");
+static const u8 sTopicName_25[] = _("What bends the pattern");
+static const u8 sTopicName_26[] = _("Margin and run-out");
 
 const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_0,
     sCategoryName_1,
+    sCategoryName_2,
 };
 
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
@@ -53,6 +63,14 @@ const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_16,
     sTopicName_17,
     sTopicName_18,
+    sTopicName_19,
+    sTopicName_20,
+    sTopicName_21,
+    sTopicName_22,
+    sTopicName_23,
+    sTopicName_24,
+    sTopicName_25,
+    sTopicName_26,
 };
 
 const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
@@ -75,6 +93,14 @@ const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
     1,  // S1.F08 Canada: the system
     1,  // S1.F09 Canada: transfers
     1,  // S1.F10 Canada: sustainability
+    2,  // S2.L01 Claim triangles
+    2,  // S2.L02 Age-to-ultimate
+    2,  // S2.L03 Completion factors
+    2,  // S2.L04 Averaging factors
+    2,  // S2.L05 Ultimate, IBNR, tail
+    2,  // S2.L06 Recent months
+    2,  // S2.L07 What bends the pattern
+    2,  // S2.L08 Margin and run-out
 };
 
 // Questions
@@ -1848,6 +1874,996 @@ static const struct QuizQuestion sU_S1_FOF_211 = {
     .explanation = sU_S1_FOF_211_Explain,
 };
 
+static const u8 sU_S2_RC_001_Prompt[] = _("In a claim triangle, the lag of a payment\nis:");
+static const u8 sU_S2_RC_001_Choice0[] = _("Payment month minus incurred month");
+static const u8 sU_S2_RC_001_Choice1[] = _("Incurred month minus valuation month");
+static const u8 sU_S2_RC_001_Choice2[] = _("Report month minus payment month");
+static const u8 sU_S2_RC_001_Choice3[] = _("Months since the policy was issued");
+static const u8 sU_S2_RC_001_Explain[] = _("Lag = payment date - incurred date. Lag 0\nmeans paid in the month the claim was\nincurred.");
+static const struct QuizQuestion sU_S2_RC_001 = {
+    .prompt = sU_S2_RC_001_Prompt,
+    .choices = { sU_S2_RC_001_Choice0, sU_S2_RC_001_Choice1, sU_S2_RC_001_Choice2, sU_S2_RC_001_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 19,
+    .explanation = sU_S2_RC_001_Explain,
+};
+
+static const u8 sU_S2_RC_002_Prompt[] = _("Cumulative paid at a lag is:");
+static const u8 sU_S2_RC_002_Choice0[] = _("The payment made in that lag only");
+static const u8 sU_S2_RC_002_Choice1[] = _("All payments from lag 0 through that lag");
+static const u8 sU_S2_RC_002_Choice2[] = _("Ultimate minus paid to date");
+static const u8 sU_S2_RC_002_Choice3[] = _("Paid claims divided by premium");
+static const u8 sU_S2_RC_002_Explain[] = _("Cumulative = running total of the\nincremental payments, lag 0 through lag t.");
+static const struct QuizQuestion sU_S2_RC_002 = {
+    .prompt = sU_S2_RC_002_Prompt,
+    .choices = { sU_S2_RC_002_Choice0, sU_S2_RC_002_Choice1, sU_S2_RC_002_Choice2, sU_S2_RC_002_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 19,
+    .explanation = sU_S2_RC_002_Explain,
+};
+
+static const u8 sU_S2_RC_003_Prompt[] = _("For medical completion factors, a triangle\nusually needs about how many months of\nhistory?");
+static const u8 sU_S2_RC_003_Choice0[] = _("6");
+static const u8 sU_S2_RC_003_Choice1[] = _("12");
+static const u8 sU_S2_RC_003_Choice2[] = _("24");
+static const u8 sU_S2_RC_003_Choice3[] = _("120");
+static const u8 sU_S2_RC_003_Explain[] = _("About 24 months for medical completion\nfactors. Companies keep 48 to 60 months for\ntrend studies.");
+static const struct QuizQuestion sU_S2_RC_003 = {
+    .prompt = sU_S2_RC_003_Prompt,
+    .choices = { sU_S2_RC_003_Choice0, sU_S2_RC_003_Choice1, sU_S2_RC_003_Choice2, sU_S2_RC_003_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 19,
+    .explanation = sU_S2_RC_003_Explain,
+};
+
+static const u8 sU_S2_RC_004_Prompt[] = _("In the age-to-ultimate method, the percent\nof ultimate at a lag is cumulative paid at\nthat lag divided by:");
+static const u8 sU_S2_RC_004_Choice0[] = _("Ultimate paid");
+static const u8 sU_S2_RC_004_Choice1[] = _("Paid at the prior lag");
+static const u8 sU_S2_RC_004_Choice2[] = _("Earned premium");
+static const u8 sU_S2_RC_004_Choice3[] = _("Member months");
+static const u8 sU_S2_RC_004_Explain[] = _("Percent of ultimate = cumulative paid at lag\nt / ultimate paid, read from a month that\nhas fully run out.");
+static const struct QuizQuestion sU_S2_RC_004 = {
+    .prompt = sU_S2_RC_004_Prompt,
+    .choices = { sU_S2_RC_004_Choice0, sU_S2_RC_004_Choice1, sU_S2_RC_004_Choice2, sU_S2_RC_004_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 20,
+    .explanation = sU_S2_RC_004_Explain,
+};
+
+static const u8 sU_S2_RC_005_Prompt[] = _("A fully run-out month has ultimate 800. Paid\nthrough lag 1: 600. Percent of ultimate at\nlag 1?");
+static const u8 sU_S2_RC_005_Choice0[] = _("25%");
+static const u8 sU_S2_RC_005_Choice1[] = _("60%");
+static const u8 sU_S2_RC_005_Choice2[] = _("75%");
+static const u8 sU_S2_RC_005_Choice3[] = _("133%");
+static const u8 sU_S2_RC_005_Explain[] = _("600 / 800 = 75%. The other 25% is paid at\nlater lags.");
+static const struct QuizQuestion sU_S2_RC_005 = {
+    .prompt = sU_S2_RC_005_Prompt,
+    .choices = { sU_S2_RC_005_Choice0, sU_S2_RC_005_Choice1, sU_S2_RC_005_Choice2, sU_S2_RC_005_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 20,
+    .explanation = sU_S2_RC_005_Explain,
+};
+
+static const u8 sU_S2_RC_006_Prompt[] = _("Why is the age-to-ultimate method also\ncalled the mean factor method?");
+static const u8 sU_S2_RC_006_Choice0[] = _("It averages the percentages over several\nmonths");
+static const u8 sU_S2_RC_006_Choice1[] = _("It uses the mean claim size");
+static const u8 sU_S2_RC_006_Choice2[] = _("It divides by mean premium");
+static const u8 sU_S2_RC_006_Choice3[] = _("It uses the median month");
+static const u8 sU_S2_RC_006_Explain[] = _("Percent-of-ultimate patterns from several\nrun-out months are averaged, hence mean\nfactor.");
+static const struct QuizQuestion sU_S2_RC_006 = {
+    .prompt = sU_S2_RC_006_Prompt,
+    .choices = { sU_S2_RC_006_Choice0, sU_S2_RC_006_Choice1, sU_S2_RC_006_Choice2, sU_S2_RC_006_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 20,
+    .explanation = sU_S2_RC_006_Explain,
+};
+
+static const u8 sU_S2_RC_007_Prompt[] = _("An age-to-age (development) factor is\ncumulative paid at lag t+1 divided by:");
+static const u8 sU_S2_RC_007_Choice0[] = _("Cumulative paid at lag t");
+static const u8 sU_S2_RC_007_Choice1[] = _("Ultimate paid");
+static const u8 sU_S2_RC_007_Choice2[] = _("Incremental paid at lag t+1");
+static const u8 sU_S2_RC_007_Choice3[] = _("Earned premium");
+static const u8 sU_S2_RC_007_Explain[] = _("Age-to-age factor = cumulative at t+1 /\ncumulative at t. Example: 4,250 / 1,750 =\n2.429.");
+static const struct QuizQuestion sU_S2_RC_007 = {
+    .prompt = sU_S2_RC_007_Prompt,
+    .choices = { sU_S2_RC_007_Choice0, sU_S2_RC_007_Choice1, sU_S2_RC_007_Choice2, sU_S2_RC_007_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 21,
+    .explanation = sU_S2_RC_007_Explain,
+};
+
+static const u8 sU_S2_RC_008_Prompt[] = _("To build completion factors, the oldest lag\nis usually set to:");
+static const u8 sU_S2_RC_008_Choice0[] = _("0.000");
+static const u8 sU_S2_RC_008_Choice1[] = _("0.500");
+static const u8 sU_S2_RC_008_Choice2[] = _("1.000");
+static const u8 sU_S2_RC_008_Choice3[] = _("2.000");
+static const u8 sU_S2_RC_008_Explain[] = _("Set the last lag to 1.000 (fully paid), then\ndivide back through the age-to-age factors.");
+static const struct QuizQuestion sU_S2_RC_008 = {
+    .prompt = sU_S2_RC_008_Prompt,
+    .choices = { sU_S2_RC_008_Choice0, sU_S2_RC_008_Choice1, sU_S2_RC_008_Choice2, sU_S2_RC_008_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 21,
+    .explanation = sU_S2_RC_008_Explain,
+};
+
+static const u8 sU_S2_RC_009_Prompt[] = _("Paid to date 300, completion factor 0.75.\nFully incurred claims?");
+static const u8 sU_S2_RC_009_Choice0[] = _("225");
+static const u8 sU_S2_RC_009_Choice1[] = _("375");
+static const u8 sU_S2_RC_009_Choice2[] = _("400");
+static const u8 sU_S2_RC_009_Choice3[] = _("525");
+static const u8 sU_S2_RC_009_Explain[] = _("300 / 0.75 = 400. Divide by the completion\nfactor, never multiply.");
+static const struct QuizQuestion sU_S2_RC_009 = {
+    .prompt = sU_S2_RC_009_Prompt,
+    .choices = { sU_S2_RC_009_Choice0, sU_S2_RC_009_Choice1, sU_S2_RC_009_Choice2, sU_S2_RC_009_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 21,
+    .explanation = sU_S2_RC_009_Explain,
+};
+
+static const u8 sU_S2_RC_010_Prompt[] = _("Which average drops the highest and lowest\nfactor first?");
+static const u8 sU_S2_RC_010_Choice0[] = _("Harmonic mean");
+static const u8 sU_S2_RC_010_Choice1[] = _("High-low exclusion");
+static const u8 sU_S2_RC_010_Choice2[] = _("Sum of digits");
+static const u8 sU_S2_RC_010_Choice3[] = _("Geometric mean");
+static const u8 sU_S2_RC_010_Explain[] = _("High-low exclusion: e.g. 6 of the last 8\nfactors, discarding the max and min.");
+static const struct QuizQuestion sU_S2_RC_010 = {
+    .prompt = sU_S2_RC_010_Prompt,
+    .choices = { sU_S2_RC_010_Choice0, sU_S2_RC_010_Choice1, sU_S2_RC_010_Choice2, sU_S2_RC_010_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 22,
+    .explanation = sU_S2_RC_010_Explain,
+};
+
+static const u8 sU_S2_RC_011_Prompt[] = _("A sum-of-digits weighted average gives the\nmost weight to:");
+static const u8 sU_S2_RC_011_Choice0[] = _("The oldest month");
+static const u8 sU_S2_RC_011_Choice1[] = _("The most recent month");
+static const u8 sU_S2_RC_011_Choice2[] = _("The largest factor");
+static const u8 sU_S2_RC_011_Choice3[] = _("The smallest factor");
+static const u8 sU_S2_RC_011_Explain[] = _("Weights 1, 2, 3 ... n run from oldest to\nnewest, so the newest month counts most.");
+static const struct QuizQuestion sU_S2_RC_011 = {
+    .prompt = sU_S2_RC_011_Prompt,
+    .choices = { sU_S2_RC_011_Choice0, sU_S2_RC_011_Choice1, sU_S2_RC_011_Choice2, sU_S2_RC_011_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 22,
+    .explanation = sU_S2_RC_011_Explain,
+};
+
+static const u8 sU_S2_RC_012_Prompt[] = _("A dollar-weighted development factor is\nfound by:");
+static const u8 sU_S2_RC_012_Choice0[] = _("Averaging the factors");
+static const u8 sU_S2_RC_012_Choice1[] = _("Summing dollars at lag t+1, then dividing by\nthe sum at lag t");
+static const u8 sU_S2_RC_012_Choice2[] = _("Taking the nth root of the product");
+static const u8 sU_S2_RC_012_Choice3[] = _("Dropping the high and low");
+static const u8 sU_S2_RC_012_Explain[] = _("Average the dollars first, then take the\nratio. One odd month gets less weight.");
+static const struct QuizQuestion sU_S2_RC_012 = {
+    .prompt = sU_S2_RC_012_Prompt,
+    .choices = { sU_S2_RC_012_Choice0, sU_S2_RC_012_Choice1, sU_S2_RC_012_Choice2, sU_S2_RC_012_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 22,
+    .explanation = sU_S2_RC_012_Explain,
+};
+
+static const u8 sU_S2_RC_013_Prompt[] = _("Unpaid claim liability equals:");
+static const u8 sU_S2_RC_013_Choice0[] = _("Fully incurred claims minus paid to date");
+static const u8 sU_S2_RC_013_Choice1[] = _("Paid to date times the completion factor");
+static const u8 sU_S2_RC_013_Choice2[] = _("Premium minus paid claims");
+static const u8 sU_S2_RC_013_Choice3[] = _("Paid to date minus fully incurred");
+static const u8 sU_S2_RC_013_Explain[] = _("Unpaid = fully incurred - paid to date.\nFully incurred = paid / completion factor.");
+static const struct QuizQuestion sU_S2_RC_013 = {
+    .prompt = sU_S2_RC_013_Prompt,
+    .choices = { sU_S2_RC_013_Choice0, sU_S2_RC_013_Choice1, sU_S2_RC_013_Choice2, sU_S2_RC_013_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 23,
+    .explanation = sU_S2_RC_013_Explain,
+};
+
+static const u8 sU_S2_RC_014_Prompt[] = _("Paid claims 100. Claim liability 30 at the\nstart of the year, 40 at the end. Incurred\nclaims?");
+static const u8 sU_S2_RC_014_Choice0[] = _("90");
+static const u8 sU_S2_RC_014_Choice1[] = _("100");
+static const u8 sU_S2_RC_014_Choice2[] = _("110");
+static const u8 sU_S2_RC_014_Choice3[] = _("170");
+static const u8 sU_S2_RC_014_Explain[] = _("Incurred = paid + ending liability -\nbeginning liability = 100 + 40 - 30 = 110.");
+static const struct QuizQuestion sU_S2_RC_014 = {
+    .prompt = sU_S2_RC_014_Prompt,
+    .choices = { sU_S2_RC_014_Choice0, sU_S2_RC_014_Choice1, sU_S2_RC_014_Choice2, sU_S2_RC_014_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 23,
+    .explanation = sU_S2_RC_014_Explain,
+};
+
+static const u8 sU_S2_RC_015_Prompt[] = _("Setting the last completion factor to 0.970\ninstead of 1.000 assumes:");
+static const u8 sU_S2_RC_015_Choice0[] = _("Claims were overpaid by 3%");
+static const u8 sU_S2_RC_015_Choice1[] = _("3% of claims are still unpaid at that lag");
+static const u8 sU_S2_RC_015_Choice2[] = _("Premium falls by 3%");
+static const u8 sU_S2_RC_015_Choice3[] = _("Nothing changes");
+static const u8 sU_S2_RC_015_Explain[] = _("A tail below 1.000 says some claims are\nstill to come. It scales every earlier\ncompletion factor too.");
+static const struct QuizQuestion sU_S2_RC_015 = {
+    .prompt = sU_S2_RC_015_Prompt,
+    .choices = { sU_S2_RC_015_Choice0, sU_S2_RC_015_Choice1, sU_S2_RC_015_Choice2, sU_S2_RC_015_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 23,
+    .explanation = sU_S2_RC_015_Explain,
+};
+
+static const u8 sU_S2_RC_016_Prompt[] = _("Why are the most recent months the hardest\nto estimate?");
+static const u8 sU_S2_RC_016_Choice0[] = _("Small paid amounts divided by tiny completion\nfactors magnify noise");
+static const u8 sU_S2_RC_016_Choice1[] = _("They have no members yet");
+static const u8 sU_S2_RC_016_Choice2[] = _("Their premium is unknown");
+static const u8 sU_S2_RC_016_Choice3[] = _("They are always overstated");
+static const u8 sU_S2_RC_016_Explain[] = _("At 15% complete, every 1 of noise in paid\nbecomes about 7 in the estimate. Half the\nliability can sit in the latest month.");
+static const struct QuizQuestion sU_S2_RC_016 = {
+    .prompt = sU_S2_RC_016_Prompt,
+    .choices = { sU_S2_RC_016_Choice0, sU_S2_RC_016_Choice1, sU_S2_RC_016_Choice2, sU_S2_RC_016_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 24,
+    .explanation = sU_S2_RC_016_Explain,
+};
+
+static const u8 sU_S2_RC_017_Prompt[] = _("The projection method reserve is:");
+static const u8 sU_S2_RC_017_Choice0[] = _("Projected PMPM x member months - paid claims");
+static const u8 sU_S2_RC_017_Choice1[] = _("Paid / completion factor");
+static const u8 sU_S2_RC_017_Choice2[] = _("Expected loss ratio x premium");
+static const u8 sU_S2_RC_017_Choice3[] = _("Paid x completion factor");
+static const u8 sU_S2_RC_017_Explain[] = _("Projection: projected cost per member per\nmonth times exposure, less what is already\npaid.");
+static const struct QuizQuestion sU_S2_RC_017 = {
+    .prompt = sU_S2_RC_017_Prompt,
+    .choices = { sU_S2_RC_017_Choice0, sU_S2_RC_017_Choice1, sU_S2_RC_017_Choice2, sU_S2_RC_017_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 24,
+    .explanation = sU_S2_RC_017_Explain,
+};
+
+static const u8 sU_S2_RC_018_Prompt[] = _("Which method needs no claim triangle, only\npremium and an expected loss ratio?");
+static const u8 sU_S2_RC_018_Choice0[] = _("Development method");
+static const u8 sU_S2_RC_018_Choice1[] = _("Loss ratio method");
+static const u8 sU_S2_RC_018_Choice2[] = _("Tabular method");
+static const u8 sU_S2_RC_018_Choice3[] = _("Examiner method");
+static const u8 sU_S2_RC_018_Explain[] = _("Loss ratio method: expected loss ratio x\nearned premium - paid claims.");
+static const struct QuizQuestion sU_S2_RC_018 = {
+    .prompt = sU_S2_RC_018_Prompt,
+    .choices = { sU_S2_RC_018_Choice0, sU_S2_RC_018_Choice1, sU_S2_RC_018_Choice2, sU_S2_RC_018_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 24,
+    .explanation = sU_S2_RC_018_Explain,
+};
+
+static const u8 sU_S2_RC_019_Prompt[] = _("The most common cause of a shift in\ncompletion patterns is:");
+static const u8 sU_S2_RC_019_Choice0[] = _("Claim processing changes");
+static const u8 sU_S2_RC_019_Choice1[] = _("Premium rate changes");
+static const u8 sU_S2_RC_019_Choice2[] = _("New ASOPs");
+static const u8 sU_S2_RC_019_Choice3[] = _("Interest rates");
+static const u8 sU_S2_RC_019_Explain[] = _("Software changes, staffing, coding, catch-up\nperiods, workdays and electronic submission\nall move the pattern.");
+static const struct QuizQuestion sU_S2_RC_019 = {
+    .prompt = sU_S2_RC_019_Prompt,
+    .choices = { sU_S2_RC_019_Choice0, sU_S2_RC_019_Choice1, sU_S2_RC_019_Choice2, sU_S2_RC_019_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 25,
+    .explanation = sU_S2_RC_019_Explain,
+};
+
+static const u8 sU_S2_RC_020_Prompt[] = _("Workday seasonality: which month tends to\nhave heavy incurred cost?");
+static const u8 sU_S2_RC_020_Choice0[] = _("February");
+static const u8 sU_S2_RC_020_Choice1[] = _("October");
+static const u8 sU_S2_RC_020_Choice2[] = _("A month with many holidays");
+static const u8 sU_S2_RC_020_Choice3[] = _("Every month is equal");
+static const u8 sU_S2_RC_020_Explain[] = _("More workdays, more services. October is\nheavy, February light, holidays reduce\nservices.");
+static const struct QuizQuestion sU_S2_RC_020 = {
+    .prompt = sU_S2_RC_020_Prompt,
+    .choices = { sU_S2_RC_020_Choice0, sU_S2_RC_020_Choice1, sU_S2_RC_020_Choice2, sU_S2_RC_020_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 25,
+    .explanation = sU_S2_RC_020_Explain,
+};
+
+static const u8 sU_S2_RC_021_Prompt[] = _("Claim reserves should be sufficient under:");
+static const u8 sU_S2_RC_021_Choice0[] = _("Best-case conditions");
+static const u8 sU_S2_RC_021_Choice1[] = _("Moderately adverse conditions");
+static const u8 sU_S2_RC_021_Choice2[] = _("A worst-case catastrophe");
+static const u8 sU_S2_RC_021_Choice3[] = _("Expected conditions only");
+static const u8 sU_S2_RC_021_Explain[] = _("The appointed actuary should be satisfied\nreserves cover obligations under moderately\nadverse conditions.");
+static const struct QuizQuestion sU_S2_RC_021 = {
+    .prompt = sU_S2_RC_021_Prompt,
+    .choices = { sU_S2_RC_021_Choice0, sU_S2_RC_021_Choice1, sU_S2_RC_021_Choice2, sU_S2_RC_021_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 26,
+    .explanation = sU_S2_RC_021_Explain,
+};
+
+static const u8 sU_S2_RC_101_Prompt[] = _("January incurrals, incremental paid: lag 0\n200, lag 1 400, lag 2 160. Cumulative paid\nat lag 2?");
+static const u8 sU_S2_RC_101_Choice0[] = _("160");
+static const u8 sU_S2_RC_101_Choice1[] = _("560");
+static const u8 sU_S2_RC_101_Choice2[] = _("600");
+static const u8 sU_S2_RC_101_Choice3[] = _("760");
+static const u8 sU_S2_RC_101_Explain[] = _("200 + 400 + 160 = 760. Cumulative adds\nevery lag so far.");
+static const struct QuizQuestion sU_S2_RC_101 = {
+    .prompt = sU_S2_RC_101_Prompt,
+    .choices = { sU_S2_RC_101_Choice0, sU_S2_RC_101_Choice1, sU_S2_RC_101_Choice2, sU_S2_RC_101_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 19,
+    .explanation = sU_S2_RC_101_Explain,
+};
+
+static const u8 sU_S2_RC_102_Prompt[] = _("Which is NOT a condition for the development\nmethod to work well?");
+static const u8 sU_S2_RC_102_Choice0[] = _("Incurred and paid dates are recorded");
+static const u8 sU_S2_RC_102_Choice1[] = _("The lag pattern is fairly consistent");
+static const u8 sU_S2_RC_102_Choice2[] = _("Incurral periods are long compared to the\nrun-out");
+static const u8 sU_S2_RC_102_Choice3[] = _("There is enough claim volume");
+static const u8 sU_S2_RC_102_Explain[] = _("Incurral periods should be SHORT relative to\nthe run-out. The fifth condition: premium or\nexposure is available. Exam answer:\nConditions: dates recorded, consistent lags,\nshort incurral periods vs run-out, enough\nvolume, premium or exposure available.");
+static const struct QuizQuestion sU_S2_RC_102 = {
+    .prompt = sU_S2_RC_102_Prompt,
+    .choices = { sU_S2_RC_102_Choice0, sU_S2_RC_102_Choice1, sU_S2_RC_102_Choice2, sU_S2_RC_102_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 19,
+    .explanation = sU_S2_RC_102_Explain,
+};
+
+static const u8 sU_S2_RC_103_Prompt[] = _("The claim extract counts printed checks that\nare being held as paid. Using it, the unpaid\nliability is likely:");
+static const u8 sU_S2_RC_103_Choice0[] = _("Understated");
+static const u8 sU_S2_RC_103_Choice1[] = _("Overstated");
+static const u8 sU_S2_RC_103_Choice2[] = _("Unaffected");
+static const u8 sU_S2_RC_103_Choice3[] = _("Doubled");
+static const u8 sU_S2_RC_103_Explain[] = _("Held checks are not paid in the ledger.\nCalling them paid moves them out of the\nunpaid estimate, so it is understated. Exam\nanswer: Without a shared definition of paid\n(held checks), the actuary understates the\nunpaid liability.");
+static const struct QuizQuestion sU_S2_RC_103 = {
+    .prompt = sU_S2_RC_103_Prompt,
+    .choices = { sU_S2_RC_103_Choice0, sU_S2_RC_103_Choice1, sU_S2_RC_103_Choice2, sU_S2_RC_103_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 19,
+    .explanation = sU_S2_RC_103_Explain,
+};
+
+static const u8 sU_S2_RC_104_Prompt[] = _("Lag 1 is 75% of ultimate. March incurrals\npaid through lag 1: 480. Ultimate?");
+static const u8 sU_S2_RC_104_Choice0[] = _("360");
+static const u8 sU_S2_RC_104_Choice1[] = _("555");
+static const u8 sU_S2_RC_104_Choice2[] = _("600");
+static const u8 sU_S2_RC_104_Choice3[] = _("640");
+static const u8 sU_S2_RC_104_Explain[] = _("Ultimate = 480 / 0.75 = 640.");
+static const struct QuizQuestion sU_S2_RC_104 = {
+    .prompt = sU_S2_RC_104_Prompt,
+    .choices = { sU_S2_RC_104_Choice0, sU_S2_RC_104_Choice1, sU_S2_RC_104_Choice2, sU_S2_RC_104_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 20,
+    .explanation = sU_S2_RC_104_Explain,
+};
+
+static const u8 sU_S2_RC_105_Prompt[] = _("At lag 2, 95% of ultimate is paid. April\npaid to date: 1,140. Unpaid?");
+static const u8 sU_S2_RC_105_Choice0[] = _("57");
+static const u8 sU_S2_RC_105_Choice1[] = _("60");
+static const u8 sU_S2_RC_105_Choice2[] = _("1,083");
+static const u8 sU_S2_RC_105_Choice3[] = _("1,200");
+static const u8 sU_S2_RC_105_Explain[] = _("Ultimate = 1,140 / 0.95 = 1,200. Unpaid =\n1,200 - 1,140 = 60. (57 is 5% of paid, the\nwrong base.)");
+static const struct QuizQuestion sU_S2_RC_105 = {
+    .prompt = sU_S2_RC_105_Prompt,
+    .choices = { sU_S2_RC_105_Choice0, sU_S2_RC_105_Choice1, sU_S2_RC_105_Choice2, sU_S2_RC_105_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 20,
+    .explanation = sU_S2_RC_105_Explain,
+};
+
+static const u8 sU_S2_RC_106_Prompt[] = _("Main weakness of age-to-ultimate percentages\ncompared to age-to-age factors?");
+static const u8 sU_S2_RC_106_Choice0[] = _("They need known ultimates, which take 24 to\n36 months, so the pattern is stale");
+static const u8 sU_S2_RC_106_Choice1[] = _("They cannot be used for any open month");
+static const u8 sU_S2_RC_106_Choice2[] = _("They need earned premium");
+static const u8 sU_S2_RC_106_Choice3[] = _("They ignore lag 0");
+static const u8 sU_S2_RC_106_Explain[] = _("You only know a month's ultimate once it\nruns out. By then the pattern may be out of\ndate. Age-to-age factors use recent months.\nExam answer: Age-to-ultimate needs\ncompleted months (24-36 months), so patterns\nare stale; age-to-age uses recent data.");
+static const struct QuizQuestion sU_S2_RC_106 = {
+    .prompt = sU_S2_RC_106_Prompt,
+    .choices = { sU_S2_RC_106_Choice0, sU_S2_RC_106_Choice1, sU_S2_RC_106_Choice2, sU_S2_RC_106_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 20,
+    .explanation = sU_S2_RC_106_Explain,
+};
+
+static const u8 sU_S2_RC_107_Prompt[] = _("An analyst builds age-to-ultimate\npercentages from one run-out month only.\nMain concern?");
+static const u8 sU_S2_RC_107_Choice0[] = _("One month is unstable: in the reading, two\nsingle months gave 7.8M vs 9.4M unpaid");
+static const u8 sU_S2_RC_107_Choice1[] = _("It overstates premium");
+static const u8 sU_S2_RC_107_Choice2[] = _("It cannot handle lag 0");
+static const u8 sU_S2_RC_107_Choice3[] = _("None: one month is enough");
+static const u8 sU_S2_RC_107_Explain[] = _("A single month's pattern is noisy. Average\nseveral months (the mean factor method).\nExam answer: A single month's pattern is\nunstable; average across several months.");
+static const struct QuizQuestion sU_S2_RC_107 = {
+    .prompt = sU_S2_RC_107_Prompt,
+    .choices = { sU_S2_RC_107_Choice0, sU_S2_RC_107_Choice1, sU_S2_RC_107_Choice2, sU_S2_RC_107_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 20,
+    .explanation = sU_S2_RC_107_Explain,
+};
+
+static const u8 sU_S2_RC_108_Prompt[] = _("Cumulative paid: lag 1 600, lag 2 760.\nAge-to-age factor, lag 1 to 2?");
+static const u8 sU_S2_RC_108_Choice0[] = _("0.789");
+static const u8 sU_S2_RC_108_Choice1[] = _("1.160");
+static const u8 sU_S2_RC_108_Choice2[] = _("1.267");
+static const u8 sU_S2_RC_108_Choice3[] = _("1.360");
+static const u8 sU_S2_RC_108_Explain[] = _("760 / 600 = 1.267. Later over earlier, so\nthe factor is above 1.");
+static const struct QuizQuestion sU_S2_RC_108 = {
+    .prompt = sU_S2_RC_108_Prompt,
+    .choices = { sU_S2_RC_108_Choice0, sU_S2_RC_108_Choice1, sU_S2_RC_108_Choice2, sU_S2_RC_108_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 21,
+    .explanation = sU_S2_RC_108_Explain,
+};
+
+static const u8 sU_S2_RC_109_Prompt[] = _("Completion factor at lag 2 is 0.950. Lag 1\nto 2 factor is 1.267. Completion factor at\nlag 1?");
+static const u8 sU_S2_RC_109_Choice0[] = _("0.750");
+static const u8 sU_S2_RC_109_Choice1[] = _("0.800");
+static const u8 sU_S2_RC_109_Choice2[] = _("1.204");
+static const u8 sU_S2_RC_109_Choice3[] = _("0.683");
+static const u8 sU_S2_RC_109_Explain[] = _("Divide back: 0.950 / 1.267 = 0.750.\nMultiplying (1.204) goes the wrong way.");
+static const struct QuizQuestion sU_S2_RC_109 = {
+    .prompt = sU_S2_RC_109_Prompt,
+    .choices = { sU_S2_RC_109_Choice0, sU_S2_RC_109_Choice1, sU_S2_RC_109_Choice2, sU_S2_RC_109_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 21,
+    .explanation = sU_S2_RC_109_Explain,
+};
+
+static const u8 sU_S2_RC_110_Prompt[] = _("Age-to-age factors: lag 0 to 1 is 3.000,\nlag 1 to 2 is 1.250, then 1.000. Completion\nfactor at lag 0?");
+static const u8 sU_S2_RC_110_Choice0[] = _("0.250");
+static const u8 sU_S2_RC_110_Choice1[] = _("0.267");
+static const u8 sU_S2_RC_110_Choice2[] = _("0.333");
+static const u8 sU_S2_RC_110_Choice3[] = _("0.800");
+static const u8 sU_S2_RC_110_Explain[] = _("CF(2) = 1.000, CF(1) = 1 / 1.25 = 0.800,\nCF(0) = 0.800 / 3.000 = 0.267.");
+static const struct QuizQuestion sU_S2_RC_110 = {
+    .prompt = sU_S2_RC_110_Prompt,
+    .choices = { sU_S2_RC_110_Choice0, sU_S2_RC_110_Choice1, sU_S2_RC_110_Choice2, sU_S2_RC_110_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 21,
+    .explanation = sU_S2_RC_110_Explain,
+};
+
+static const u8 sU_S2_RC_111_Prompt[] = _("As the lag grows, which way do age-to-age\nfactors and completion factors move?");
+static const u8 sU_S2_RC_111_Choice0[] = _("Age-to-age fall to 1.000; completion rise to\n1.000");
+static const u8 sU_S2_RC_111_Choice1[] = _("Age-to-age rise; completion fall");
+static const u8 sU_S2_RC_111_Choice2[] = _("Both rise");
+static const u8 sU_S2_RC_111_Choice3[] = _("Both fall");
+static const u8 sU_S2_RC_111_Explain[] = _("Age-to-age factors start well above 1 and\nshrink. Completion factors start low and\nclimb to 1.000. Exam answer: Age-to-age\nfactors decline toward 1.000; completion\nfactors increase toward 1.000.");
+static const struct QuizQuestion sU_S2_RC_111 = {
+    .prompt = sU_S2_RC_111_Prompt,
+    .choices = { sU_S2_RC_111_Choice0, sU_S2_RC_111_Choice1, sU_S2_RC_111_Choice2, sU_S2_RC_111_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 21,
+    .explanation = sU_S2_RC_111_Explain,
+};
+
+static const u8 sU_S2_RC_112_Prompt[] = _("Lag 1 factors for four months: 2.2, 2.4,\n2.5, 3.1. Simple average?");
+static const u8 sU_S2_RC_112_Choice0[] = _("2.45");
+static const u8 sU_S2_RC_112_Choice1[] = _("2.50");
+static const u8 sU_S2_RC_112_Choice2[] = _("2.55");
+static const u8 sU_S2_RC_112_Choice3[] = _("2.65");
+static const u8 sU_S2_RC_112_Explain[] = _("(2.2 + 2.4 + 2.5 + 3.1) / 4 = 10.2 / 4 =\n2.55.");
+static const struct QuizQuestion sU_S2_RC_112 = {
+    .prompt = sU_S2_RC_112_Prompt,
+    .choices = { sU_S2_RC_112_Choice0, sU_S2_RC_112_Choice1, sU_S2_RC_112_Choice2, sU_S2_RC_112_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 22,
+    .explanation = sU_S2_RC_112_Explain,
+};
+
+static const u8 sU_S2_RC_113_Prompt[] = _("Lag 1 factors: 2.2, 2.4, 2.5, 3.1. Average\nexcluding the high and low?");
+static const u8 sU_S2_RC_113_Choice0[] = _("2.40");
+static const u8 sU_S2_RC_113_Choice1[] = _("2.45");
+static const u8 sU_S2_RC_113_Choice2[] = _("2.55");
+static const u8 sU_S2_RC_113_Choice3[] = _("2.65");
+static const u8 sU_S2_RC_113_Explain[] = _("Drop 3.1 and 2.2: (2.4 + 2.5) / 2 = 2.45.");
+static const struct QuizQuestion sU_S2_RC_113 = {
+    .prompt = sU_S2_RC_113_Prompt,
+    .choices = { sU_S2_RC_113_Choice0, sU_S2_RC_113_Choice1, sU_S2_RC_113_Choice2, sU_S2_RC_113_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 22,
+    .explanation = sU_S2_RC_113_Explain,
+};
+
+static const u8 sU_S2_RC_114_Prompt[] = _("Sum-of-digits weights 1, 2, 3 (oldest to\nnewest) on factors 2.0, 2.3, 2.6. Weighted\nfactor?");
+static const u8 sU_S2_RC_114_Choice0[] = _("2.30");
+static const u8 sU_S2_RC_114_Choice1[] = _("2.40");
+static const u8 sU_S2_RC_114_Choice2[] = _("2.45");
+static const u8 sU_S2_RC_114_Choice3[] = _("2.60");
+static const u8 sU_S2_RC_114_Explain[] = _("(1 x 2.0 + 2 x 2.3 + 3 x 2.6) / 6 = 14.4 /\n6 = 2.40.");
+static const struct QuizQuestion sU_S2_RC_114 = {
+    .prompt = sU_S2_RC_114_Prompt,
+    .choices = { sU_S2_RC_114_Choice0, sU_S2_RC_114_Choice1, sU_S2_RC_114_Choice2, sU_S2_RC_114_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 22,
+    .explanation = sU_S2_RC_114_Explain,
+};
+
+static const u8 sU_S2_RC_115_Prompt[] = _("Two months: lag 0 paid 200 and 300, lag 1\npaid 600 and 700. Dollar-weighted lag 0 to 1\nfactor?");
+static const u8 sU_S2_RC_115_Choice0[] = _("2.50");
+static const u8 sU_S2_RC_115_Choice1[] = _("2.60");
+static const u8 sU_S2_RC_115_Choice2[] = _("2.67");
+static const u8 sU_S2_RC_115_Choice3[] = _("3.00");
+static const u8 sU_S2_RC_115_Explain[] = _("(600 + 700) / (200 + 300) = 1,300 / 500 =\n2.60. Averaging 3.00 and 2.33 gives 2.67,\nthe simple average.");
+static const struct QuizQuestion sU_S2_RC_115 = {
+    .prompt = sU_S2_RC_115_Prompt,
+    .choices = { sU_S2_RC_115_Choice0, sU_S2_RC_115_Choice1, sU_S2_RC_115_Choice2, sU_S2_RC_115_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 22,
+    .explanation = sU_S2_RC_115_Explain,
+};
+
+static const u8 sU_S2_RC_116_Prompt[] = _("May incurred-and-paid 22.2M, completion\nfactor 0.3924. Unpaid liability?");
+static const u8 sU_S2_RC_116_Choice0[] = _("8.7M");
+static const u8 sU_S2_RC_116_Choice1[] = _("22.2M");
+static const u8 sU_S2_RC_116_Choice2[] = _("34.4M");
+static const u8 sU_S2_RC_116_Choice3[] = _("56.6M");
+static const u8 sU_S2_RC_116_Explain[] = _("Fully incurred = 22.2 / 0.3924 = 56.6M.\nUnpaid = 56.6 - 22.2 = 34.4M. (8.7M\nmultiplies instead of divides.)");
+static const struct QuizQuestion sU_S2_RC_116 = {
+    .prompt = sU_S2_RC_116_Prompt,
+    .choices = { sU_S2_RC_116_Choice0, sU_S2_RC_116_Choice1, sU_S2_RC_116_Choice2, sU_S2_RC_116_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 3,
+    .topicId = 23,
+    .explanation = sU_S2_RC_116_Explain,
+};
+
+static const u8 sU_S2_RC_117_Prompt[] = _("Incurred claims 500, paid claims 470, claim\nliability at the start 120. Claim liability\nat the end?");
+static const u8 sU_S2_RC_117_Choice0[] = _("90");
+static const u8 sU_S2_RC_117_Choice1[] = _("150");
+static const u8 sU_S2_RC_117_Choice2[] = _("120");
+static const u8 sU_S2_RC_117_Choice3[] = _("620");
+static const u8 sU_S2_RC_117_Explain[] = _("Incurred = paid + end - start, so 500 =\n470 + end - 120, end = 150.");
+static const struct QuizQuestion sU_S2_RC_117 = {
+    .prompt = sU_S2_RC_117_Prompt,
+    .choices = { sU_S2_RC_117_Choice0, sU_S2_RC_117_Choice1, sU_S2_RC_117_Choice2, sU_S2_RC_117_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 23,
+    .explanation = sU_S2_RC_117_Explain,
+};
+
+static const u8 sU_S2_RC_118_Prompt[] = _("The last-lag tail changes from 1.000 to\n0.970. A month's completion factor was\n0.800. New factor?");
+static const u8 sU_S2_RC_118_Choice0[] = _("0.770");
+static const u8 sU_S2_RC_118_Choice1[] = _("0.776");
+static const u8 sU_S2_RC_118_Choice2[] = _("0.824");
+static const u8 sU_S2_RC_118_Choice3[] = _("0.830");
+static const u8 sU_S2_RC_118_Explain[] = _("Every completion factor scales by the tail:\n0.800 x 0.970 = 0.776. Lower factor, bigger\nreserve.");
+static const struct QuizQuestion sU_S2_RC_118 = {
+    .prompt = sU_S2_RC_118_Prompt,
+    .choices = { sU_S2_RC_118_Choice0, sU_S2_RC_118_Choice1, sU_S2_RC_118_Choice2, sU_S2_RC_118_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 23,
+    .explanation = sU_S2_RC_118_Explain,
+};
+
+static const u8 sU_S2_RC_119_Prompt[] = _("Late COB recoveries push a completion factor\nabove 1.000. Why is that often not allowed?");
+static const u8 sU_S2_RC_119_Choice0[] = _("It is unconservative unless history shows it\nand practices are unchanged");
+static const u8 sU_S2_RC_119_Choice1[] = _("Factors above 1.000 cannot be computed");
+static const u8 sU_S2_RC_119_Choice2[] = _("It doubles the reserve");
+static const u8 sU_S2_RC_119_Choice3[] = _("ASOPs ban recoveries");
+static const u8 sU_S2_RC_119_Explain[] = _("Above 1.000 means negative future payments,\nwhich lowers the reserve. Allow it only with\nevidence. Exam answer: Completion factors\nabove 1.000 are unconservative; use only\nwith historical evidence and unchanged\npractices.");
+static const struct QuizQuestion sU_S2_RC_119 = {
+    .prompt = sU_S2_RC_119_Prompt,
+    .choices = { sU_S2_RC_119_Choice0, sU_S2_RC_119_Choice1, sU_S2_RC_119_Choice2, sU_S2_RC_119_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 23,
+    .explanation = sU_S2_RC_119_Explain,
+};
+
+static const u8 sU_S2_RC_120_Prompt[] = _("10,000 members, trended PMPM 300, paid so\nfar 600K. Projection reserve for the month?");
+static const u8 sU_S2_RC_120_Choice0[] = _("2,400K");
+static const u8 sU_S2_RC_120_Choice1[] = _("3,000K");
+static const u8 sU_S2_RC_120_Choice2[] = _("3,600K");
+static const u8 sU_S2_RC_120_Choice3[] = _("600K");
+static const u8 sU_S2_RC_120_Explain[] = _("Incurred = 10,000 x 300 = 3,000K. Reserve\n= 3,000K - 600K = 2,400K.");
+static const struct QuizQuestion sU_S2_RC_120 = {
+    .prompt = sU_S2_RC_120_Prompt,
+    .choices = { sU_S2_RC_120_Choice0, sU_S2_RC_120_Choice1, sU_S2_RC_120_Choice2, sU_S2_RC_120_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 2,
+    .topicId = 24,
+    .explanation = sU_S2_RC_120_Explain,
+};
+
+static const u8 sU_S2_RC_121_Prompt[] = _("Earned premium 2,000K, expected loss ratio\n85%, paid 500K. Loss ratio reserve?");
+static const u8 sU_S2_RC_121_Choice0[] = _("1,200K");
+static const u8 sU_S2_RC_121_Choice1[] = _("1,500K");
+static const u8 sU_S2_RC_121_Choice2[] = _("1,700K");
+static const u8 sU_S2_RC_121_Choice3[] = _("2,200K");
+static const u8 sU_S2_RC_121_Explain[] = _("Expected claims = 85% x 2,000K = 1,700K.\nReserve = 1,700K - 500K = 1,200K.");
+static const struct QuizQuestion sU_S2_RC_121 = {
+    .prompt = sU_S2_RC_121_Prompt,
+    .choices = { sU_S2_RC_121_Choice0, sU_S2_RC_121_Choice1, sU_S2_RC_121_Choice2, sU_S2_RC_121_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 24,
+    .explanation = sU_S2_RC_121_Explain,
+};
+
+static const u8 sU_S2_RC_122_Prompt[] = _("Credibility Z = 0.40 on the completion\nestimate (2.5M). The PMPM estimate is 3.0M.\nBlended incurred?");
+static const u8 sU_S2_RC_122_Choice0[] = _("2.7M");
+static const u8 sU_S2_RC_122_Choice1[] = _("2.75M");
+static const u8 sU_S2_RC_122_Choice2[] = _("2.8M");
+static const u8 sU_S2_RC_122_Choice3[] = _("2.9M");
+static const u8 sU_S2_RC_122_Explain[] = _("0.40 x 2.5 + 0.60 x 3.0 = 1.0 + 1.8 =\n2.8M. Z goes on the completion estimate.");
+static const struct QuizQuestion sU_S2_RC_122 = {
+    .prompt = sU_S2_RC_122_Prompt,
+    .choices = { sU_S2_RC_122_Choice0, sU_S2_RC_122_Choice1, sU_S2_RC_122_Choice2, sU_S2_RC_122_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 24,
+    .explanation = sU_S2_RC_122_Explain,
+};
+
+static const u8 sU_S2_RC_123_Prompt[] = _("Loss ratio circularity means:");
+static const u8 sU_S2_RC_123_Choice0[] = _("If premiums are too low, an assumed loss\nratio understates claims and the reported\nratio stays too low");
+static const u8 sU_S2_RC_123_Choice1[] = _("Loss ratios always rise over time");
+static const u8 sU_S2_RC_123_Choice2[] = _("Premium is set from the reserve");
+static const u8 sU_S2_RC_123_Choice3[] = _("The method cannot be used twice");
+static const u8 sU_S2_RC_123_Explain[] = _("Assume 85%, book 85%, report 85%, until\ncompleted data finally shows the truth. Exam\nanswer: Inadequate premium x assumed loss\nratio understates incurred claims, keeping\nreported loss ratios understated.");
+static const struct QuizQuestion sU_S2_RC_123 = {
+    .prompt = sU_S2_RC_123_Prompt,
+    .choices = { sU_S2_RC_123_Choice0, sU_S2_RC_123_Choice1, sU_S2_RC_123_Choice2, sU_S2_RC_123_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 24,
+    .explanation = sU_S2_RC_123_Explain,
+};
+
+static const u8 sU_S2_RC_124_Prompt[] = _("Claims on hand rose by 2,000 this month.\nAverage payment per claim: 150. Inventory\nadjustment to the reserve?");
+static const u8 sU_S2_RC_124_Choice0[] = _("+150K");
+static const u8 sU_S2_RC_124_Choice1[] = _("+300K");
+static const u8 sU_S2_RC_124_Choice2[] = _("+2,150K");
+static const u8 sU_S2_RC_124_Choice3[] = _("-300K");
+static const u8 sU_S2_RC_124_Explain[] = _("2,000 x 150 = 300K more owed. A growing\nbacklog adds to the reserve.");
+static const struct QuizQuestion sU_S2_RC_124 = {
+    .prompt = sU_S2_RC_124_Prompt,
+    .choices = { sU_S2_RC_124_Choice0, sU_S2_RC_124_Choice1, sU_S2_RC_124_Choice2, sU_S2_RC_124_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 25,
+    .explanation = sU_S2_RC_124_Explain,
+};
+
+static const u8 sU_S2_RC_125_Prompt[] = _("A new system cleared a backlog in December,\nso recent months look more complete. With\nthe old factors, the reserve is likely:");
+static const u8 sU_S2_RC_125_Choice0[] = _("Overstated");
+static const u8 sU_S2_RC_125_Choice1[] = _("Understated");
+static const u8 sU_S2_RC_125_Choice2[] = _("Unaffected");
+static const u8 sU_S2_RC_125_Choice3[] = _("Zero");
+static const u8 sU_S2_RC_125_Explain[] = _("More paid divided by the same low completion\nfactors gives too big an ultimate. Exam\nanswer: A processing speedup with unadjusted\nfactors overstates the reserve.");
+static const struct QuizQuestion sU_S2_RC_125 = {
+    .prompt = sU_S2_RC_125_Prompt,
+    .choices = { sU_S2_RC_125_Choice0, sU_S2_RC_125_Choice1, sU_S2_RC_125_Choice2, sU_S2_RC_125_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 25,
+    .explanation = sU_S2_RC_125_Explain,
+};
+
+static const u8 sU_S2_RC_126_Prompt[] = _("Best way to handle a 2M transplant claim in\nthe triangle?");
+static const u8 sU_S2_RC_126_Choice0[] = _("Pull it out, reserve it by case, then apply\nany stop loss");
+static const u8 sU_S2_RC_126_Choice1[] = _("Leave it in so the factors see it");
+static const u8 sU_S2_RC_126_Choice2[] = _("Double the lag 1 factor");
+static const u8 sU_S2_RC_126_Choice3[] = _("Delete it for good");
+static const u8 sU_S2_RC_126_Explain[] = _("Shock claims distort the factors. Remove\nlarge claims, add them back by case\nenumeration, and apply reinsurance. Exam\nanswer: Remove large claims from\ndevelopment data; add back by case\nenumeration and apply stop loss.");
+static const struct QuizQuestion sU_S2_RC_126 = {
+    .prompt = sU_S2_RC_126_Prompt,
+    .choices = { sU_S2_RC_126_Choice0, sU_S2_RC_126_Choice1, sU_S2_RC_126_Choice2, sU_S2_RC_126_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 25,
+    .explanation = sU_S2_RC_126_Explain,
+};
+
+static const u8 sU_S2_RC_127_Prompt[] = _("This month had five check runs instead of\nfour. Effect on the lag pattern?");
+static const u8 sU_S2_RC_127_Choice0[] = _("More looks paid this month, which bends the\nfactors");
+static const u8 sU_S2_RC_127_Choice1[] = _("None: lags use incurred dates");
+static const u8 sU_S2_RC_127_Choice2[] = _("Less looks paid this month");
+static const u8 sU_S2_RC_127_Choice3[] = _("Only premium changes");
+static const u8 sU_S2_RC_127_Explain[] = _("The number of payment cycles changes what is\nrecorded as paid, which distorts development\npatterns. Exam answer: The number of check\nruns per month distorts development\npatterns.");
+static const struct QuizQuestion sU_S2_RC_127 = {
+    .prompt = sU_S2_RC_127_Prompt,
+    .choices = { sU_S2_RC_127_Choice0, sU_S2_RC_127_Choice1, sU_S2_RC_127_Choice2, sU_S2_RC_127_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 25,
+    .explanation = sU_S2_RC_127_Explain,
+};
+
+static const u8 sU_S2_RC_128_Prompt[] = _("Best estimate 2.0M. Explicit margin 8%.\nReserve held?");
+static const u8 sU_S2_RC_128_Choice0[] = _("1.84M");
+static const u8 sU_S2_RC_128_Choice1[] = _("2.00M");
+static const u8 sU_S2_RC_128_Choice2[] = _("2.16M");
+static const u8 sU_S2_RC_128_Choice3[] = _("2.80M");
+static const u8 sU_S2_RC_128_Explain[] = _("2.0M x 1.08 = 2.16M.");
+static const struct QuizQuestion sU_S2_RC_128 = {
+    .prompt = sU_S2_RC_128_Prompt,
+    .choices = { sU_S2_RC_128_Choice0, sU_S2_RC_128_Choice1, sU_S2_RC_128_Choice2, sU_S2_RC_128_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 26,
+    .explanation = sU_S2_RC_128_Explain,
+};
+
+static const u8 sU_S2_RC_129_Prompt[] = _("Prior reserve 5.0M. Since then 4.4M was paid\non those claims and 0.3M is still estimated.\nRedundancy?");
+static const u8 sU_S2_RC_129_Choice0[] = _("0.3M");
+static const u8 sU_S2_RC_129_Choice1[] = _("0.6M");
+static const u8 sU_S2_RC_129_Choice2[] = _("0.7M");
+static const u8 sU_S2_RC_129_Choice3[] = _("-0.3M");
+static const u8 sU_S2_RC_129_Explain[] = _("Redundancy = 5.0 - (4.4 + 0.3) = 0.3M.\nPositive means the reserve was more than\nenough.");
+static const struct QuizQuestion sU_S2_RC_129 = {
+    .prompt = sU_S2_RC_129_Prompt,
+    .choices = { sU_S2_RC_129_Choice0, sU_S2_RC_129_Choice1, sU_S2_RC_129_Choice2, sU_S2_RC_129_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 26,
+    .explanation = sU_S2_RC_129_Explain,
+};
+
+static const u8 sU_S2_RC_130_Prompt[] = _("An implicit margin is:");
+static const u8 sU_S2_RC_130_Choice0[] = _("Conservatism built into the assumptions\nthemselves");
+static const u8 sU_S2_RC_130_Choice1[] = _("A percentage load on the best estimate");
+static const u8 sU_S2_RC_130_Choice2[] = _("A separate reserve for LAE");
+static const u8 sU_S2_RC_130_Choice3[] = _("A margin shown only in GAAP");
+static const u8 sU_S2_RC_130_Explain[] = _("Explicit = a stated % load on a near-mean\nestimate. Implicit = conservative factors,\ntrend or loss ratio. Exam answer: Explicit\nmargin: % load on best estimate; implicit:\nconservative assumptions.");
+static const struct QuizQuestion sU_S2_RC_130 = {
+    .prompt = sU_S2_RC_130_Prompt,
+    .choices = { sU_S2_RC_130_Choice0, sU_S2_RC_130_Choice1, sU_S2_RC_130_Choice2, sU_S2_RC_130_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 26,
+    .explanation = sU_S2_RC_130_Explain,
+};
+
+static const u8 sU_S2_GYM_101_Prompt[] = _("Age-to-age factors: 2.40 (lag 0 to 1), 1.25\n(1 to 2), 1.04 (2 to 3), then complete.\nCompletion factor at lag 0?");
+static const u8 sU_S2_GYM_101_Choice0[] = _("0.321");
+static const u8 sU_S2_GYM_101_Choice1[] = _("0.333");
+static const u8 sU_S2_GYM_101_Choice2[] = _("0.417");
+static const u8 sU_S2_GYM_101_Choice3[] = _("0.769");
+static const u8 sU_S2_GYM_101_Explain[] = _("CF(0) = 1 / (2.40 x 1.25 x 1.04) = 1 /\n3.12 = 0.321.");
+static const struct QuizQuestion sU_S2_GYM_101 = {
+    .prompt = sU_S2_GYM_101_Prompt,
+    .choices = { sU_S2_GYM_101_Choice0, sU_S2_GYM_101_Choice1, sU_S2_GYM_101_Choice2, sU_S2_GYM_101_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 21,
+    .explanation = sU_S2_GYM_101_Explain,
+};
+
+static const u8 sU_S2_GYM_102_Prompt[] = _("Memo: we take age-to-ultimate percentages\nfrom months incurred 3 years ago, so they\nreflect today. Best critique?");
+static const u8 sU_S2_GYM_102_Choice0[] = _("Fine: older months are fully run out");
+static const u8 sU_S2_GYM_102_Choice1[] = _("Old patterns may be stale if processing\nchanged; test them on recent age-to-age\nfactors");
+static const u8 sU_S2_GYM_102_Choice2[] = _("Wrong: never use run-out months");
+static const u8 sU_S2_GYM_102_Choice3[] = _("Fine if premium is stable");
+static const u8 sU_S2_GYM_102_Explain[] = _("Known ultimates take 24-36 months, so the\npattern can be out of date. Check against\nrecent development. Exam answer:\nAge-to-ultimate patterns can be stale;\ncompare with recent age-to-age factors.");
+static const struct QuizQuestion sU_S2_GYM_102 = {
+    .prompt = sU_S2_GYM_102_Prompt,
+    .choices = { sU_S2_GYM_102_Choice0, sU_S2_GYM_102_Choice1, sU_S2_GYM_102_Choice2, sU_S2_GYM_102_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 20,
+    .explanation = sU_S2_GYM_102_Explain,
+};
+
+static const u8 sU_S2_GYM_103_Prompt[] = _("We always use the 12-month simple average.\nPayments sped up three months ago. Best\ncritique?");
+static const u8 sU_S2_GYM_103_Choice0[] = _("Fine: 12 months is the most stable");
+static const u8 sU_S2_GYM_103_Choice1[] = _("The long average buries the speedup; run\nshorter or weighted averages and pick the\nmost plausible");
+static const u8 sU_S2_GYM_103_Choice2[] = _("Use a 24-month average instead");
+static const u8 sU_S2_GYM_103_Choice3[] = _("Drop averaging and use one month");
+static const u8 sU_S2_GYM_103_Explain[] = _("Short averages catch changes, long ones bury\nthem. Run several and check which incurred\npattern makes sense. Exam answer: Long\naverages bury recent changes; compare\nseveral averages and choose the most\nplausible.");
+static const struct QuizQuestion sU_S2_GYM_103 = {
+    .prompt = sU_S2_GYM_103_Prompt,
+    .choices = { sU_S2_GYM_103_Choice0, sU_S2_GYM_103_Choice1, sU_S2_GYM_103_Choice2, sU_S2_GYM_103_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 22,
+    .explanation = sU_S2_GYM_103_Explain,
+};
+
+static const u8 sU_S2_GYM_104_Prompt[] = _("Claims keep paying after month 12, but the\ncompletion factor at lag 12 is 1.000. Effect\non the reserve?");
+static const u8 sU_S2_GYM_104_Choice0[] = _("Overstated");
+static const u8 sU_S2_GYM_104_Choice1[] = _("Understated for every open month");
+static const u8 sU_S2_GYM_104_Choice2[] = _("Understated only for month 12");
+static const u8 sU_S2_GYM_104_Choice3[] = _("No effect");
+static const u8 sU_S2_GYM_104_Explain[] = _("A missing tail makes every completion factor\ntoo high, so every ultimate and reserve is\ntoo low. Exam answer: A 1.000 tail when\nclaims still run out understates all open\nmonths; set a tail below 1.000.");
+static const struct QuizQuestion sU_S2_GYM_104 = {
+    .prompt = sU_S2_GYM_104_Prompt,
+    .choices = { sU_S2_GYM_104_Choice0, sU_S2_GYM_104_Choice1, sU_S2_GYM_104_Choice2, sU_S2_GYM_104_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 23,
+    .explanation = sU_S2_GYM_104_Explain,
+};
+
+static const u8 sU_S2_GYM_105_Prompt[] = _("December is set by the 85% pricing loss\nratio. The block has lost money all year.\nBest critique?");
+static const u8 sU_S2_GYM_105_Choice0[] = _("Fine: pricing ratios are best estimates");
+static const u8 sU_S2_GYM_105_Choice1[] = _("Circular: low premium x assumed ratio\nunderstates claims; use trended PMPM from\ncompleted months");
+static const u8 sU_S2_GYM_105_Choice2[] = _("Use 100% instead");
+static const u8 sU_S2_GYM_105_Choice3[] = _("Use completion factors for December");
+static const u8 sU_S2_GYM_105_Explain[] = _("Completed months show the real cost level.\nTrend that PMPM instead of trusting the\npricing assumption. Exam answer: Loss ratio\ncircularity: an inadequate premium\nunderstates claims; use trended PMPM.");
+static const struct QuizQuestion sU_S2_GYM_105 = {
+    .prompt = sU_S2_GYM_105_Prompt,
+    .choices = { sU_S2_GYM_105_Choice0, sU_S2_GYM_105_Choice1, sU_S2_GYM_105_Choice2, sU_S2_GYM_105_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 24,
+    .explanation = sU_S2_GYM_105_Explain,
+};
+
+static const u8 sU_S2_GYM_106_Prompt[] = _("A 1.2M transplant claim sits in this year's\ndata. Stop loss pays above 250K. Best\nhandling?");
+static const u8 sU_S2_GYM_106_Choice0[] = _("Leave it in the triangle");
+static const u8 sU_S2_GYM_106_Choice1[] = _("Pull it out, reserve it by case net of the\nstop loss, develop the rest");
+static const u8 sU_S2_GYM_106_Choice2[] = _("Spread it over 12 months");
+static const u8 sU_S2_GYM_106_Choice3[] = _("Double the margin");
+static const u8 sU_S2_GYM_106_Explain[] = _("Shock claims distort factors. Case-reserve\nthem and apply reinsurance by tracking the\nlarge claims. Exam answer: Remove large\nclaims, case reserve them, apply stop-loss\nrecoveries; develop the remainder.");
+static const struct QuizQuestion sU_S2_GYM_106 = {
+    .prompt = sU_S2_GYM_106_Prompt,
+    .choices = { sU_S2_GYM_106_Choice0, sU_S2_GYM_106_Choice1, sU_S2_GYM_106_Choice2, sU_S2_GYM_106_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 25,
+    .explanation = sU_S2_GYM_106_Explain,
+};
+
+static const u8 sU_S2_GYM_107_Prompt[] = _("Run-out shows reserves 15% redundant three\nyears in a row. Best next step?");
+static const u8 sU_S2_GYM_107_Choice0[] = _("Keep everything: redundancy is safe");
+static const u8 sU_S2_GYM_107_Choice1[] = _("Review factors and margin, since big\nredundancy distorts earnings and taxes");
+static const u8 sU_S2_GYM_107_Choice2[] = _("Raise the margin");
+static const u8 sU_S2_GYM_107_Choice3[] = _("Release it and change nothing");
+static const u8 sU_S2_GYM_107_Explain[] = _("Margin should reflect real uncertainty.\nPersistent redundancy means the method or\nmargin is off. Exam answer: Overstated\nreserves distort earnings and taxes;\nrecalibrate assumptions using run-out.");
+static const struct QuizQuestion sU_S2_GYM_107 = {
+    .prompt = sU_S2_GYM_107_Prompt,
+    .choices = { sU_S2_GYM_107_Choice0, sU_S2_GYM_107_Choice1, sU_S2_GYM_107_Choice2, sU_S2_GYM_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 26,
+    .explanation = sU_S2_GYM_107_Explain,
+};
+
+static const u8 sU_S2_GYM_A1_Prompt[] = _("Cerulean Health. February incurrals:\ncumulative paid 300 at lag 0, 750 at lag 1.\n(a) Lag 0 to 1 factor?");
+static const u8 sU_S2_GYM_A1_Choice0[] = _("0.400");
+static const u8 sU_S2_GYM_A1_Choice1[] = _("1.500");
+static const u8 sU_S2_GYM_A1_Choice2[] = _("2.500");
+static const u8 sU_S2_GYM_A1_Choice3[] = _("3.500");
+static const u8 sU_S2_GYM_A1_Explain[] = _("750 / 300 = 2.500. Later cumulative over\nearlier.");
+static const struct QuizQuestion sU_S2_GYM_A1 = {
+    .prompt = sU_S2_GYM_A1_Prompt,
+    .choices = { sU_S2_GYM_A1_Choice0, sU_S2_GYM_A1_Choice1, sU_S2_GYM_A1_Choice2, sU_S2_GYM_A1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 21,
+    .explanation = sU_S2_GYM_A1_Explain,
+};
+
+static const u8 sU_S2_GYM_A2_Prompt[] = _("Cerulean Health (b): selected factors 1.200\n(lag 1 to 2) and 1.050 (2 to 3), complete at\nlag 3. Completion factor at lag 1?");
+static const u8 sU_S2_GYM_A2_Choice0[] = _("0.794");
+static const u8 sU_S2_GYM_A2_Choice1[] = _("0.833");
+static const u8 sU_S2_GYM_A2_Choice2[] = _("0.952");
+static const u8 sU_S2_GYM_A2_Choice3[] = _("1.260");
+static const u8 sU_S2_GYM_A2_Explain[] = _("CF(3) = 1.000, CF(2) = 1 / 1.05 = 0.952,\nCF(1) = 0.952 / 1.2 = 0.794.");
+static const struct QuizQuestion sU_S2_GYM_A2 = {
+    .prompt = sU_S2_GYM_A2_Prompt,
+    .choices = { sU_S2_GYM_A2_Choice0, sU_S2_GYM_A2_Choice1, sU_S2_GYM_A2_Choice2, sU_S2_GYM_A2_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 21,
+    .explanation = sU_S2_GYM_A2_Explain,
+};
+
+static const u8 sU_S2_GYM_A3_Prompt[] = _("Cerulean Health (c): February has 750 paid\nat lag 1, completion factor 0.794. February\nunpaid?");
+static const u8 sU_S2_GYM_A3_Choice0[] = _("155");
+static const u8 sU_S2_GYM_A3_Choice1[] = _("195");
+static const u8 sU_S2_GYM_A3_Choice2[] = _("595");
+static const u8 sU_S2_GYM_A3_Choice3[] = _("945");
+static const u8 sU_S2_GYM_A3_Explain[] = _("Ultimate = 750 / 0.794 = 945. Unpaid = 945\n- 750 = 195. (155 multiplies.)");
+static const struct QuizQuestion sU_S2_GYM_A3 = {
+    .prompt = sU_S2_GYM_A3_Prompt,
+    .choices = { sU_S2_GYM_A3_Choice0, sU_S2_GYM_A3_Choice1, sU_S2_GYM_A3_Choice2, sU_S2_GYM_A3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 23,
+    .explanation = sU_S2_GYM_A3_Explain,
+};
+
+static const u8 sU_S2_GYM_B1_Prompt[] = _("Misty Mutual, valuation Dec 31. (a) Lag 1\nfactors for four months: 2.30, 2.50, 2.40,\n3.20. Average excluding high and low?");
+static const u8 sU_S2_GYM_B1_Choice0[] = _("2.40");
+static const u8 sU_S2_GYM_B1_Choice1[] = _("2.45");
+static const u8 sU_S2_GYM_B1_Choice2[] = _("2.60");
+static const u8 sU_S2_GYM_B1_Choice3[] = _("2.85");
+static const u8 sU_S2_GYM_B1_Explain[] = _("Drop 3.20 and 2.30: (2.50 + 2.40) / 2 =\n2.45. The simple average 2.60 lets the shock\nmonth in.");
+static const struct QuizQuestion sU_S2_GYM_B1 = {
+    .prompt = sU_S2_GYM_B1_Prompt,
+    .choices = { sU_S2_GYM_B1_Choice0, sU_S2_GYM_B1_Choice1, sU_S2_GYM_B1_Choice2, sU_S2_GYM_B1_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 22,
+    .explanation = sU_S2_GYM_B1_Explain,
+};
+
+static const u8 sU_S2_GYM_B2_Prompt[] = _("Misty Mutual (b): November paid 1,500K,\ncompletion factor 0.75. November unpaid?");
+static const u8 sU_S2_GYM_B2_Choice0[] = _("375K");
+static const u8 sU_S2_GYM_B2_Choice1[] = _("500K");
+static const u8 sU_S2_GYM_B2_Choice2[] = _("1,125K");
+static const u8 sU_S2_GYM_B2_Choice3[] = _("2,000K");
+static const u8 sU_S2_GYM_B2_Explain[] = _("Ultimate = 1,500 / 0.75 = 2,000K. Unpaid =\n500K.");
+static const struct QuizQuestion sU_S2_GYM_B2 = {
+    .prompt = sU_S2_GYM_B2_Prompt,
+    .choices = { sU_S2_GYM_B2_Choice0, sU_S2_GYM_B2_Choice1, sU_S2_GYM_B2_Choice2, sU_S2_GYM_B2_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 23,
+    .explanation = sU_S2_GYM_B2_Explain,
+};
+
+static const u8 sU_S2_GYM_B3_Prompt[] = _("Misty Mutual (c): December paid 720K, 4,500K\nby completion, 5,000K by PMPM. Z = 20% on\ncompletion. December unpaid?");
+static const u8 sU_S2_GYM_B3_Choice0[] = _("3,780K");
+static const u8 sU_S2_GYM_B3_Choice1[] = _("4,180K");
+static const u8 sU_S2_GYM_B3_Choice2[] = _("4,280K");
+static const u8 sU_S2_GYM_B3_Choice3[] = _("4,900K");
+static const u8 sU_S2_GYM_B3_Explain[] = _("Blend = 0.2 x 4,500 + 0.8 x 5,000 =\n4,900K. Unpaid = 4,900 - 720 = 4,180K.");
+static const struct QuizQuestion sU_S2_GYM_B3 = {
+    .prompt = sU_S2_GYM_B3_Prompt,
+    .choices = { sU_S2_GYM_B3_Choice0, sU_S2_GYM_B3_Choice1, sU_S2_GYM_B3_Choice2, sU_S2_GYM_B3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 24,
+    .explanation = sU_S2_GYM_B3_Explain,
+};
+
+static const u8 sU_S2_GYM_B4_Prompt[] = _("Misty Mutual (d): the CFO wants a 30%\nexplicit margin on the total as a cushion.\nBest critique?");
+static const u8 sU_S2_GYM_B4_Choice0[] = _("Fine: more margin is always safer");
+static const u8 sU_S2_GYM_B4_Choice1[] = _("Margin should match the uncertainty; 30%\noverstates and distorts earnings and taxes");
+static const u8 sU_S2_GYM_B4_Choice2[] = _("Margins are not allowed in statutory\nreserves");
+static const u8 sU_S2_GYM_B4_Choice3[] = _("Put the margin only on November");
+static const u8 sU_S2_GYM_B4_Explain[] = _("Hold enough for moderately adverse\nconditions. Too much margin misstates\nearnings and taxes. Exam answer: Margin\nshould reflect uncertainty (moderately\nadverse conditions); overstatement distorts\nearnings and taxes.");
+static const struct QuizQuestion sU_S2_GYM_B4 = {
+    .prompt = sU_S2_GYM_B4_Prompt,
+    .choices = { sU_S2_GYM_B4_Choice0, sU_S2_GYM_B4_Choice1, sU_S2_GYM_B4_Choice2, sU_S2_GYM_B4_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 26,
+    .explanation = sU_S2_GYM_B4_Explain,
+};
+
+static const u8 sU_S2_GYM_B5_Prompt[] = _("Misty Mutual (e): a year later, run-out\nshows the reserve 10% redundant, almost all\nfrom December. Best next step?");
+static const u8 sU_S2_GYM_B5_Choice0[] = _("Raise the margin");
+static const u8 sU_S2_GYM_B5_Choice1[] = _("Test the December PMPM trend against\ncompleted months and refit it");
+static const u8 sU_S2_GYM_B5_Choice2[] = _("Use completion factors only for December");
+static const u8 sU_S2_GYM_B5_Choice3[] = _("Change nothing: redundancy is safe");
+static const u8 sU_S2_GYM_B5_Explain[] = _("December came from the PMPM estimate, so its\ntrend was too high. Check projected vs\ncompleted months. Exam answer: Run-out\npoints to the December PMPM trend; check it\nagainst completed months and refit.");
+static const struct QuizQuestion sU_S2_GYM_B5 = {
+    .prompt = sU_S2_GYM_B5_Prompt,
+    .choices = { sU_S2_GYM_B5_Choice0, sU_S2_GYM_B5_Choice1, sU_S2_GYM_B5_Choice2, sU_S2_GYM_B5_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 24,
+    .explanation = sU_S2_GYM_B5_Explain,
+};
+
 static const struct QuizQuestion *const sPool_S1_wild[] = {
     &sU_S1_RES_001,
     &sU_S1_RES_011,
@@ -1923,6 +2939,73 @@ static const struct QuizQuestion *const sPool_S1_gym[] = {
     &sU_S1_FOF_211,
 };
 
+static const struct QuizQuestion *const sPool_S2_wild[] = {
+    &sU_S2_RC_001,
+    &sU_S2_RC_002,
+    &sU_S2_RC_003,
+    &sU_S2_RC_004,
+    &sU_S2_RC_005,
+    &sU_S2_RC_006,
+    &sU_S2_RC_007,
+    &sU_S2_RC_008,
+    &sU_S2_RC_009,
+    &sU_S2_RC_010,
+    &sU_S2_RC_011,
+    &sU_S2_RC_012,
+    &sU_S2_RC_013,
+    &sU_S2_RC_014,
+    &sU_S2_RC_015,
+    &sU_S2_RC_016,
+    &sU_S2_RC_017,
+    &sU_S2_RC_018,
+    &sU_S2_RC_019,
+    &sU_S2_RC_020,
+    &sU_S2_RC_021,
+};
+
+static const struct QuizQuestion *const sPool_S2_trainer[] = {
+    &sU_S2_RC_101,
+    &sU_S2_RC_102,
+    &sU_S2_RC_103,
+    &sU_S2_RC_104,
+    &sU_S2_RC_105,
+    &sU_S2_RC_106,
+    &sU_S2_RC_107,
+    &sU_S2_RC_108,
+    &sU_S2_RC_109,
+    &sU_S2_RC_110,
+    &sU_S2_RC_111,
+    &sU_S2_RC_112,
+    &sU_S2_RC_113,
+    &sU_S2_RC_114,
+    &sU_S2_RC_115,
+    &sU_S2_RC_116,
+    &sU_S2_RC_117,
+    &sU_S2_RC_118,
+    &sU_S2_RC_119,
+    &sU_S2_RC_120,
+    &sU_S2_RC_121,
+    &sU_S2_RC_122,
+    &sU_S2_RC_123,
+    &sU_S2_RC_124,
+    &sU_S2_RC_125,
+    &sU_S2_RC_126,
+    &sU_S2_RC_127,
+    &sU_S2_RC_128,
+    &sU_S2_RC_129,
+    &sU_S2_RC_130,
+};
+
+static const struct QuizQuestion *const sPool_S2_gym[] = {
+    &sU_S2_GYM_101,
+    &sU_S2_GYM_102,
+    &sU_S2_GYM_103,
+    &sU_S2_GYM_104,
+    &sU_S2_GYM_105,
+    &sU_S2_GYM_106,
+    &sU_S2_GYM_107,
+};
+
 static const struct QuizQuestion *const sPool_S9_wild[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -1975,7 +3058,7 @@ static const struct QuizQuestion *const sPool_S9_trainer[] = {
 
 const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT] = {
     [1] = { { sPool_S1_wild, 21 }, { sPool_S1_trainer, 28 }, { sPool_S1_gym, 17 } },
-    [2] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
+    [2] = { { sPool_S2_wild, 21 }, { sPool_S2_trainer, 30 }, { sPool_S2_gym, 7 } },
     [3] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [4] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [5] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
@@ -2004,8 +3087,28 @@ static const struct Quiz201UScenario sScenarios_S1[] = {
     { sScenario_S1_1, 5 },
 };
 
+static const struct QuizQuestion *const sScenario_S2_0[] = {  // S2.GYM.A
+    &sU_S2_GYM_A1,
+    &sU_S2_GYM_A2,
+    &sU_S2_GYM_A3,
+};
+
+static const struct QuizQuestion *const sScenario_S2_1[] = {  // S2.GYM.B
+    &sU_S2_GYM_B1,
+    &sU_S2_GYM_B2,
+    &sU_S2_GYM_B3,
+    &sU_S2_GYM_B4,
+    &sU_S2_GYM_B5,
+};
+
+static const struct Quiz201UScenario sScenarios_S2[] = {
+    { sScenario_S2_0, 3 },
+    { sScenario_S2_1, 5 },
+};
+
 const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] = {
     [1] = { sScenarios_S1, 2 },
+    [2] = { sScenarios_S2, 2 },
 };
 
 static const struct QuizQuestion *const sBankQuestions_SPECIES_PIDGEY[] = {
@@ -2072,6 +3175,55 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_PIKACHU[] = {
 };
 static const struct QuizBank sBank_SPECIES_PIKACHU = { sBankQuestions_SPECIES_PIKACHU, 4 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ZUBAT[] = {
+    &sU_S2_RC_001,
+    &sU_S2_RC_002,
+    &sU_S2_RC_003,
+};
+static const struct QuizBank sBank_SPECIES_ZUBAT = { sBankQuestions_SPECIES_ZUBAT, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GEODUDE[] = {
+    &sU_S2_RC_004,
+    &sU_S2_RC_005,
+    &sU_S2_RC_006,
+};
+static const struct QuizBank sBank_SPECIES_GEODUDE = { sBankQuestions_SPECIES_GEODUDE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PARAS[] = {
+    &sU_S2_RC_007,
+    &sU_S2_RC_008,
+    &sU_S2_RC_009,
+};
+static const struct QuizBank sBank_SPECIES_PARAS = { sBankQuestions_SPECIES_PARAS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_CLEFAIRY[] = {
+    &sU_S2_RC_010,
+    &sU_S2_RC_011,
+    &sU_S2_RC_012,
+};
+static const struct QuizBank sBank_SPECIES_CLEFAIRY = { sBankQuestions_SPECIES_CLEFAIRY, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_EKANS[] = {
+    &sU_S2_RC_013,
+    &sU_S2_RC_014,
+    &sU_S2_RC_015,
+};
+static const struct QuizBank sBank_SPECIES_EKANS = { sBankQuestions_SPECIES_EKANS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ODDISH[] = {
+    &sU_S2_RC_016,
+    &sU_S2_RC_017,
+    &sU_S2_RC_018,
+};
+static const struct QuizBank sBank_SPECIES_ODDISH = { sBankQuestions_SPECIES_ODDISH, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ABRA[] = {
+    &sU_S2_RC_019,
+    &sU_S2_RC_020,
+    &sU_S2_RC_021,
+};
+static const struct QuizBank sBank_SPECIES_ABRA = { sBankQuestions_SPECIES_ABRA, 3 };
+
 static const struct QuizQuestion *const sBankQuestions_SPECIES_JIGGLYPUFF[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -2119,6 +3271,20 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_KAKUNA;
     case SPECIES_PIKACHU:
         return &sBank_SPECIES_PIKACHU;
+    case SPECIES_ZUBAT:
+        return &sBank_SPECIES_ZUBAT;
+    case SPECIES_GEODUDE:
+        return &sBank_SPECIES_GEODUDE;
+    case SPECIES_PARAS:
+        return &sBank_SPECIES_PARAS;
+    case SPECIES_CLEFAIRY:
+        return &sBank_SPECIES_CLEFAIRY;
+    case SPECIES_EKANS:
+        return &sBank_SPECIES_EKANS;
+    case SPECIES_ODDISH:
+        return &sBank_SPECIES_ODDISH;
+    case SPECIES_ABRA:
+        return &sBank_SPECIES_ABRA;
     case SPECIES_JIGGLYPUFF:
         return &sBank_SPECIES_JIGGLYPUFF;
     case SPECIES_SANDSHREW:

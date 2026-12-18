@@ -3,7 +3,8 @@
   "version": 100,
   "blocks": [
     { "id": "RES101", "section": 1, "name": "1 Reserving 101" },
-    { "id": "FOF", "section": 1, "name": "1 Flow of Funds", "area": "FOF" }
+    { "id": "FOF", "section": 1, "name": "1 Flow of Funds", "area": "FOF" },
+    { "id": "RESCALC", "section": 2, "name": "2 Reserving calc" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -24,13 +25,26 @@
     { "id": "S1.F07", "block": "FOF", "name": "Income and spending" },
     { "id": "S1.F08", "block": "FOF", "name": "Canada: the system" },
     { "id": "S1.F09", "block": "FOF", "name": "Canada: transfers" },
-    { "id": "S1.F10", "block": "FOF", "name": "Canada: sustainability" }
+    { "id": "S1.F10", "block": "FOF", "name": "Canada: sustainability" },
+    { "id": "S2.L01", "block": "RESCALC", "name": "Claim triangles" },
+    { "id": "S2.L02", "block": "RESCALC", "name": "Age-to-ultimate" },
+    { "id": "S2.L03", "block": "RESCALC", "name": "Completion factors" },
+    { "id": "S2.L04", "block": "RESCALC", "name": "Averaging factors" },
+    { "id": "S2.L05", "block": "RESCALC", "name": "Ultimate, IBNR, tail" },
+    { "id": "S2.L06", "block": "RESCALC", "name": "Recent months" },
+    { "id": "S2.L07", "block": "RESCALC", "name": "What bends the pattern" },
+    { "id": "S2.L08", "block": "RESCALC", "name": "Margin and run-out" }
   ],
   "sections": {
     "1": {
       "_comment": "Wild species of Routes 1, 2, 22 and Viridian Forest, in the order the player meets them",
       "wild_species": ["SPECIES_PIDGEY", "SPECIES_RATTATA", "SPECIES_MANKEY", "SPECIES_CATERPIE", "SPECIES_WEEDLE", "SPECIES_METAPOD", "SPECIES_KAKUNA", "SPECIES_PIKACHU"],
       "bank_size": 4
+    },
+    "2": {
+      "_comment": "Wild species of Mt. Moon, Route 4 and Routes 24-25, in the order the player meets them; three questions each, in lesson order. Spearow keeps its GH 101 bank (it is also on Routes 3 and 22).",
+      "wild_species": ["SPECIES_ZUBAT", "SPECIES_GEODUDE", "SPECIES_PARAS", "SPECIES_CLEFAIRY", "SPECIES_EKANS", "SPECIES_ODDISH", "SPECIES_ABRA"],
+      "bank_size": 3
     }
   },
   "areas": {

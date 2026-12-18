@@ -1,0 +1,127 @@
+# Lesson S2.L08: Margin & Run-Out
+# Source: GH201-100 Health Reserves, printed pp. 15-16, 42-46. Syllabus LO 1b, 1g.
+id: S2_L08
+const: LESSON_MARGIN_AND_RUN_OUT
+name: Margin & Run-Out
+section: 2
+lo: 1g
+source: Health Reserves pp. 15-16, 42-46
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: Margin & Run-Out
+    subtitle: Health Reserves  -  LO 1b, 1g
+    goals:
+      - {level: list, text: Where margin hides in each method}
+      - {level: calc, text: Explicit margin and redundancy}
+      - {level: compare, text: Explicit vs implicit}
+      - {level: trap, text: Catch a cushion that is too big}
+
+  - level: describe
+    type: term
+    heading: The standard
+    tag: moderately adverse
+    body: Reserves plus future revenue should cover claims under *moderately adverse* conditions.
+    bullets:
+      - Regulators require sufficiency but no formula.
+      - Margin should reflect the *uncertainty*.
+
+  - level: compare
+    type: compare
+    heading: Explicit vs implicit
+    left:
+      title: Explicit
+      points:
+        - A stated % load
+        - On a near-mean estimate
+        - Easy to see
+    right:
+      title: Implicit
+      points:
+        - Conservative assumptions
+        - Factors, trend, ratio
+        - Hidden inside
+    key: either way, document it.
+
+  - level: list
+    type: list
+    heading: Margin by method
+    items:
+      - name: Development
+        note: conservative factors or a load
+      - name: Tabular
+        note: in the table
+      - name: Projection
+        note: in the trend
+      - name: Loss ratio
+        note: in the chosen ratio
+
+  - level: calc
+    type: calc
+    heading: Explicit margin
+    table:
+      cols: [Reserve, Amount]
+      widths: [3, 1]
+      rows:
+        - [Best estimate, "2.0M"]
+        - [Explicit margin, "8%"]
+    steps:
+      - "2.0M x 1.08 = *2.16M*"
+    result: "Reserve held = *2.16M*"
+
+  - level: calc
+    type: calc
+    heading: Run-out study
+    table:
+      cols: [Prior year-end, Amount]
+      widths: [3, 1]
+      rows:
+        - [Original reserve, "5.0M"]
+        - [Paid since, "4.4M"]
+        - [Still estimated, "0.3M"]
+    steps:
+      - "5.0 - (4.4 + 0.3) = *0.3M*"
+      - "Positive = redundant (enough)"
+    result: "Redundancy = *0.3M* (6%)"
+
+  - level: describe
+    type: term
+    heading: How much margin
+    body: Bigger, steadier blocks need *less*. Rare, severe or poorly documented risks need *more*.
+    bullets:
+      - Grouping unlike plans calls for more.
+      - Too much margin *distorts* earnings and taxes.
+      - A range of estimates shows the uncertainty.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: We add 30% to every reserve. More margin is always safer.
+    flaw: "Margin should match *uncertainty*. 30% distorts earnings and taxes."
+    fix: Size it to *moderately adverse* and test it by run-out.
+
+  - level: quiz
+    type: check
+    question: "Prior reserve *5.0M*. Since then *4.4M* was paid and *0.3M* is still estimated. Redundancy?"
+    options:
+      - "0.3M"
+      - "0.6M"
+      - "0.7M"
+      - "-0.3M"
+    answer: 1
+    right:
+      body: "5.0 - (4.4 + 0.3) = *0.3M*, so the reserve was more than enough."
+      exam_answer: "Redundancy = original reserve - (paid since + remaining estimate) = 0.3M."
+    wrong:
+      body: "Subtract *both* what was paid and what is still estimated: 5.0 - 4.7 = *0.3M*."
+
+recap:
+  type: recap
+  heading: Recap - Margin & Run-Out
+  bullets:
+    - {level: describe, text: "Sufficient under moderately adverse conditions."}
+    - {level: compare, text: "Explicit = % load. Implicit = assumptions."}
+    - {level: calc, text: "Redundancy = reserve - (paid + still estimated)."}
+    - {level: trap, text: "Too much margin distorts earnings."}

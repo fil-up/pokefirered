@@ -1,0 +1,123 @@
+# Lesson S2.L07: What Bends the Pattern
+# Source: GH201-100 Health Reserves, printed pp. 11-12, 32, 38-42. Syllabus LO 1d, 1e.
+id: S2_L07
+const: LESSON_WHAT_BENDS_THE_PATTERN
+name: What Bends the Pattern
+section: 2
+lo: 1d
+source: Health Reserves pp. 38-42
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING CALC
+    title: What Bends Lags
+    subtitle: Health Reserves  -  LO 1d, 1e
+    goals:
+      - {level: list, text: Name five pattern benders}
+      - {level: calc, text: Price an inventory change}
+      - {level: compare, text: Slowdown vs speedup}
+      - {level: trap, text: Catch old factors after a cleanup}
+
+  - level: list
+    type: list
+    heading: Pattern benders
+    items:
+      - name: Processing changes
+        note: the most common
+        detail:
+          type: term
+          heading: Processing changes
+          body: The *commonest* cause of a shifted completion pattern.
+          bullets:
+            - New software, coding rules, staffing.
+            - Catch-up periods, weather, outages.
+            - More electronic submission speeds things up.
+      - name: Seasonality
+        note: benefits and habits
+      - name: Workdays
+        note: and check runs
+      - name: Inventory
+        note: claims on hand
+      - name: Large claims
+        note: shocks
+
+  - level: describe
+    type: term
+    heading: Workdays and check runs
+    tag: October
+    body: More workdays, more services. *October* runs heavy, *February* light.
+    bullets:
+      - Holidays cut services.
+      - Five check runs in a month record more as paid.
+      - "Fix: weekly triangles, or adjust for runs."
+
+  - level: calc
+    type: calc
+    heading: Inventory adjustment
+    table:
+      cols: [This month, Amount]
+      widths: [3, 1]
+      rows:
+        - [Rise in claims on hand, "2,000"]
+        - [Average payment, "150"]
+    steps:
+      - "2,000 x 150 = *300K*"
+      - "A growing backlog adds to the reserve"
+    result: "Add *300K* to the reserve"
+
+  - level: compare
+    type: compare
+    heading: Slowdown vs speedup
+    left:
+      title: Slowdown
+      points:
+        - Backlog builds
+        - Looks *less* paid
+        - Old factors *understate*
+    right:
+      title: Speedup
+      points:
+        - Backlog cleared
+        - Looks *more* paid
+        - Old factors *overstate*
+    key: adjust factors, or use inventory or projection.
+
+  - level: describe
+    type: term
+    heading: Large claims and reinsurance
+    body: Pull shock claims *out* of the triangle and add them back *by case*.
+    bullets:
+      - That also lets you apply stop loss claim by claim.
+      - Coinsurance ceded uses the contract percentage.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: A new system cleared our backlog in December. We used the usual factors.
+    flaw: "Recent months look more complete, so the reserve is *overstated*."
+    fix: Adjust the factors or check with *inventory* or projection.
+
+  - level: quiz
+    type: check
+    question: "Claims on hand rose by *2,000*. Average payment *150*. Inventory adjustment?"
+    options:
+      - "+150K"
+      - "+300K"
+      - "+2,150K"
+      - "-300K"
+    answer: 2
+    right:
+      body: "2,000 x 150 = *+300K*. More claims waiting means more owed."
+      exam_answer: "Adjustment = change in claims on hand x average payment = +300K."
+    wrong:
+      body: "Multiply the change in claims on hand by the average payment: *+300K*."
+
+recap:
+  type: recap
+  heading: Recap - What Bends Lags
+  bullets:
+    - {level: list, text: "Processing, seasonality, workdays, inventory, shocks."}
+    - {level: calc, text: "Inventory = change on hand x average payment."}
+    - {level: compare, text: "Slowdown understates, speedup overstates."}
+    - {level: trap, text: "After a cleanup, old factors overstate."}
