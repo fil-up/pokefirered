@@ -17,6 +17,7 @@
 #include "quiz/trainer_scaling.h"
 #include "quiz/gym_lock.h"
 #include "quiz/quiz_timer.h"
+#include "quiz/quiz_stats.h"
 #include "quiz/questions_gen.h"
 #include "quiz/route_completion.h"
 #include "constants/maps.h"
@@ -94,6 +95,8 @@ struct QuizState
     u8 shuffleMap[4];         // Maps display position to actual choice index for answer randomization
     u8 lastVerdict;           // Header for the explanation screen (enum QuizVerdict)
     u8 wrongStreak;           // Wrong answers in a row in trainer multi-question mode
+    u8 progressHalves;        // Trainer battles: damage dealt to the current foe, in half questions
+    u8 lastHitFlags;          // QUIZ_HIT_* for the last right answer
 };
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
@@ -843,6 +846,8 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
 
         sQuizState.gymQuestionsRequired = Quiz_GetTrainerQuestionsRequired(species, trainerTier, isLastPokemon, trainerClass);
         sQuizState.gymQuestionsAnswered = 0;
+        sQuizState.progressHalves = 0;
+        sQuizState.lastHitFlags = 0;
 
         if (sQuizState.gymQuestionsRequired > 1)
         {
@@ -1023,6 +1028,8 @@ void Quiz_ResetBattleState(void)
     sQuizState.isTrainerBattle = FALSE;
     sQuizState.legendaryCapture = FALSE;
     sQuizState.wrongStreak = 0;
+    sQuizState.progressHalves = 0;
+    sQuizState.lastHitFlags = 0;
     sQuizState.gymQuestionsRequired = 0;
     sQuizState.gymQuestionsAnswered = 0;
     sQuizState.gymPoolCount = 0;
@@ -1220,9 +1227,79 @@ void Quiz_OnMoveCursorChanged(u8 moveSlot, u16 moveId)
     Quiz_DisplayAnswerPage();
 }
 
+// Trainer battles: how much a right answer takes off the foe, in half
+// questions. A plain right answer is worth one question (2). Answered fast
+// it is a critical hit (x2). On a topic the player has mastered it is super
+// effective (x2), on a weak topic not very effective (x1/2).
+// Wild battles are left alone: one right answer always wins them.
+static u8 Quiz_RateHit(bool8 correct)
+{
+    u8 halves = 2;
+    u8 rating;
+
+    sQuizState.lastHitFlags = 0;
+    if (!correct || !sQuizState.isTrainerBattle || sQuizState.captureMode || sQuizState.legendaryCapture)
+        return halves;
+
+    if (QuizTimer_WasAnswerFast())
+    {
+        sQuizState.lastHitFlags |= QUIZ_HIT_CRITICAL;
+        halves *= 2;
+    }
+
+    rating = QuizStats_GetRating(sQuizState.currentQuestion->topicId);
+    if (rating == QUIZ_RATING_MASTERED)
+    {
+        sQuizState.lastHitFlags |= QUIZ_HIT_SUPER_EFFECTIVE;
+        halves *= 2;
+    }
+    else if (rating == QUIZ_RATING_WEAK)
+    {
+        sQuizState.lastHitFlags |= QUIZ_HIT_NOT_VERY;
+        halves /= 2;
+    }
+    return halves;
+}
+
+u8 Quiz_GetLastHitFlags(void)
+{
+    return sQuizState.lastHitFlags;
+}
+
+// One-question trainer battles: a fresh question for the same Pokemon
+static void Quiz_SelectNextSingleTrainerQuestion(void)
+{
+    const struct QuizBank *bank = sQuizState.currentBank;
+
+    if (bank != NULL && bank->count > 0)
+    {
+        const struct QuizQuestion *previous = sQuizState.currentQuestion;
+        u8 tries;
+
+        // Not the question that was just answered, when the bank has another
+        for (tries = 0; tries < 8; tries++)
+        {
+            sQuizState.currentQuestionIndex = Random() % bank->count;
+            sQuizState.currentQuestion = bank->questions[sQuizState.currentQuestionIndex];
+            if (sQuizState.currentQuestion != previous)
+                break;
+        }
+    }
+    else
+    {
+        const struct QuizQuestion *question = Quiz_SelectGymPoolQuestion();
+
+        if (question != NULL)
+            sQuizState.currentQuestion = question;
+    }
+    sQuizState.lastHoverIndex = 0xFF;
+    Quiz_ShuffleAnswers();
+}
+
 void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
 {
     u8 actualChoiceIndex;
+    u8 hitHalves;
     
     if (!sQuizState.active)
         return;
@@ -1239,16 +1316,26 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
     // Use shuffle map to get the actual choice index that was selected
     actualChoiceIndex = sQuizState.shuffleMap[moveSlot];
 
+    // Size the hit from the record as it stood before this answer, then
+    // add the answer to the record.
+    hitHalves = Quiz_RateHit(actualChoiceIndex == sQuizState.currentQuestion->correctIndex);
+    QuizStats_Record(sQuizState.currentQuestion->topicId,
+                     actualChoiceIndex == sQuizState.currentQuestion->correctIndex);
+
     if (actualChoiceIndex == sQuizState.currentQuestion->correctIndex)
     {
         // Correct answer
         if (sQuizState.isGymLeader)
         {
-            // Trainer multi-question mode: track correct answers
-            sQuizState.gymQuestionsAnswered++;
+            // Trainer multi-question mode: the hit counts for half, one, two or
+            // four questions (see Quiz_RateHit)
+            sQuizState.progressHalves += hitHalves;
+            sQuizState.gymQuestionsAnswered = sQuizState.progressHalves / 2;
+            if (sQuizState.gymQuestionsAnswered > sQuizState.gymQuestionsRequired)
+                sQuizState.gymQuestionsAnswered = sQuizState.gymQuestionsRequired;
             sQuizState.wrongStreak = 0;
             
-            if (sQuizState.gymQuestionsAnswered >= sQuizState.gymQuestionsRequired)
+            if (sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
             {
                 // All required questions answered correctly
                 if (sQuizState.legendaryCapture)
@@ -1296,9 +1383,14 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
         }
         else if (sQuizState.isTrainerBattle)
         {
-            // Trainer battle: correct answer, no mastery changes
+            // Trainer battle (one question per Pokemon): a plain right answer
+            // is the knockout. A not-very-effective one only takes half, and
+            // the Pokemon gets another question.
             sQuizState.turnResult = QUIZ_TURN_CORRECT;
             Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_CORRECT);
+            sQuizState.progressHalves += hitHalves;
+            if (sQuizState.progressHalves < 2)
+                Quiz_SelectNextSingleTrainerQuestion();
         }
         else
         {
@@ -1331,7 +1423,10 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             // "in confusion" and the foe lands a hit. Progress on this Pokemon is
             // kept unless the tunable says otherwise.
             if (QUIZ_WRONG_ANSWER_RESETS_PROGRESS || sQuizState.legendaryCapture)
+            {
                 sQuizState.gymQuestionsAnswered = 0;
+                sQuizState.progressHalves = 0;
+            }
             if (sQuizState.legendaryCapture)
             {
                 // Wild legendary: wrong answer causes flee
@@ -1412,7 +1507,11 @@ u16 Quiz_GetCurrentQuestionLength(void)
 void Quiz_SetTimedOut(void)
 {
     if (sQuizState.currentQuestion != NULL)
+    {
         Quiz_QueueExplanation(sQuizState.currentQuestion, QUIZ_VERDICT_TIMEOUT);
+        QuizStats_Record(sQuizState.currentQuestion->topicId, FALSE);
+    }
+    sQuizState.lastHitFlags = 0;
     sQuizState.turnResult = QUIZ_TURN_TIMEOUT;
 
     if (sQuizState.isGymLeader && !sQuizState.legendaryCapture)
@@ -1436,20 +1535,28 @@ u8 Quiz_GetWrongStreak(void)
 void Quiz_ResetCurrentPokemonProgress(void)
 {
     sQuizState.gymQuestionsAnswered = 0;
+    sQuizState.progressHalves = 0;
     sQuizState.wrongStreak = 0;
 }
 
+// How far the current foe is toward its knockout. Trainer battles count in
+// half questions, because a hit can be worth half a question or several.
 void Quiz_GetHitProgress(u8 *done, u8 *total)
 {
     if (sQuizState.isGymLeader)
     {
-        *done = sQuizState.gymQuestionsAnswered;
-        *total = sQuizState.gymQuestionsRequired;
+        *done = sQuizState.progressHalves;
+        *total = sQuizState.gymQuestionsRequired * 2;
     }
     else if (sQuizState.captureMode)
     {
         *done = sQuizState.captureProgress;
         *total = sQuizState.captureTotal;
+    }
+    else if (sQuizState.isTrainerBattle)
+    {
+        *done = sQuizState.progressHalves;
+        *total = 2;
     }
     else
     {

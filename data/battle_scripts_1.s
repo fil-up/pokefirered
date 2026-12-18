@@ -4410,6 +4410,10 @@ BattleScript_QuizAttackAnim:
 	waitstate
 	healthbarupdate BS_TARGET
 	datahpupdate BS_TARGET
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
 	tryfaintmon BS_TARGET
 	end
 

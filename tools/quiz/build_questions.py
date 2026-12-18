@@ -378,6 +378,22 @@ def group_by_topic(questions: dict[str, Question]) -> dict[tuple[str, str], list
     return dict(groups)
 
 
+def topic_index(topic_groups: dict) -> dict[tuple[str, str], int]:
+    """Stable id for every (category, topic): its position in sorted order.
+
+    The id is stored on each question (struct QuizQuestion.topicId) and keys
+    the player's saved right/total counts (src/quiz/quiz_stats.c).
+    """
+    return {key: i for i, key in enumerate(sorted(topic_groups.keys()))}
+
+
+def topics_version(topic_groups: dict) -> int:
+    """1-255 fingerprint of the topic list. Saved stats are cleared when it changes."""
+    import zlib
+    joined = '|'.join(f'{c}/{t}' for c, t in sorted(topic_groups.keys()))
+    return zlib.crc32(joined.encode('utf-8')) % 255 + 1
+
+
 def sanitize_topic_name(category: str, topic: str) -> str:
     """Convert category+topic to valid C identifier."""
     combined = f"{category}_{topic}"
@@ -410,8 +426,17 @@ def generate_header(questions: dict[str, Question], species_map: dict, topic_gro
         '    const u8 *choices[4];',
         '    u8 correctIndex;',
         '    u8 difficulty;',
+        '    u8 topicId;       // index into gQuizTopicNames / saved topic stats',
         '    const u8 *explanation;',
         '};',
+        '',
+        '// Topics (category + sub-topic). The player\'s right/total counts are saved per topic.',
+        f'#define QUIZ_TOPIC_COUNT {len(topic_groups)}',
+        f'#define QUIZ_CATEGORY_COUNT {len(set(c for c, _ in topic_groups.keys()))}',
+        f'#define QUIZ_TOPICS_VERSION {topics_version(topic_groups)}',
+        'extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];',
+        'extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];',
+        'extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];',
         '',
         '// Question bank struct (array of pointers to questions)',
         'struct QuizBank',
@@ -533,10 +558,12 @@ def generate_source(questions: dict[str, Question], species_map: dict, topic_gro
         lines.append('')
     
     # Generate question structs
+    topic_ids = topic_index(topic_groups)
     lines.append('// Question structs')
     for qid in sorted(questions.keys()):
         q = questions[qid]
         safe_id = sanitize_id(qid)
+        topic_id = topic_ids[(normalize_category(q.category), normalize_topic(q.sub_topic))]
         
         explain_ref = f'sQ_{safe_id}_Explain' if q.explanation else 'NULL'
         
@@ -551,11 +578,33 @@ def generate_source(questions: dict[str, Question], species_map: dict, topic_gro
             f'    }},',
             f'    .correctIndex = {q.correct_index},',
             f'    .difficulty = {q.difficulty},',
+            f'    .topicId = {topic_id},',
             f'    .explanation = {explain_ref},',
             '};',
             ''
         ])
     
+    # Topic and category names (for the saved stats and the study log screen)
+    categories = sorted(set(c for c, _ in topic_groups.keys()))
+    lines.append('// Topics')
+    for i, name in enumerate(categories):
+        lines.append(f'static const u8 sCategoryName_{i}[] = _("{escape_string(name, apply_word_wrap=False)}");')
+    for (category, topic), i in sorted(topic_ids.items(), key=lambda kv: kv[1]):
+        lines.append(f'static const u8 sTopicName_{i}[] = _("{escape_string(topic, apply_word_wrap=False)}");')
+    lines.append('')
+    lines.append('const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {')
+    for i in range(len(categories)):
+        lines.append(f'    sCategoryName_{i},')
+    lines.extend(['};', ''])
+    lines.append('const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {')
+    for i in range(len(topic_ids)):
+        lines.append(f'    sTopicName_{i},')
+    lines.extend(['};', ''])
+    lines.append('const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {')
+    for (category, topic), i in sorted(topic_ids.items(), key=lambda kv: kv[1]):
+        lines.append(f'    {categories.index(category)},  // {category} / {topic}')
+    lines.extend(['};', ''])
+
     # Generate species banks
     if species_map:
         lines.append('// Species question banks')

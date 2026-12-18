@@ -17,6 +17,7 @@ struct QuizTimer
     u32 lastFrame;   // gMain.vblankCounter2 at the last tick
     u32 acc;         // max HP x frames not yet turned into lost HP (always below the budget between ticks)
     bool8 armed;     // TRUE while a question is waiting for an answer
+    u32 elapsed;     // frames this question has been on the clock (kept after the answer)
 };
 
 static EWRAM_DATA struct QuizTimer sTimer = {0};
@@ -43,6 +44,7 @@ void QuizTimer_Reset(void)
     sTimer.armed = FALSE;
     sTimer.acc = 0;
     sTimer.lastFrame = 0;
+    sTimer.elapsed = 0;
 }
 
 // Start the clock for the question on screen. Does nothing if it is already
@@ -54,6 +56,7 @@ void QuizTimer_Arm(void)
         return;
     sTimer.armed = TRUE;
     sTimer.acc = 0;
+    sTimer.elapsed = 0;
     sTimer.lastFrame = gMain.vblankCounter2;
 }
 
@@ -79,26 +82,44 @@ u16 QuizTimer_GetGymStretch(void)
     return stretch;
 }
 
-// Seconds (in the player's time) that a full HP bar lasts on this question.
-u16 QuizTimer_GetBudgetSeconds(void)
+// The question's normal clock in seconds, before any gym stretch.
+static u32 GetQuestionSeconds(void)
 {
     u32 seconds = QUIZ_TIMER_BASE_SECONDS + Quiz_GetCurrentQuestionLength() / QUIZ_TIMER_CHARS_PER_SECOND;
 
     if (seconds > QUIZ_TIMER_MAX_SECONDS)
         seconds = QUIZ_TIMER_MAX_SECONDS;
-    seconds = seconds * QuizTimer_GetGymStretch() / 10;
     return seconds;
 }
 
-static u32 GetBudgetFrames(void)
+// Seconds (in the player's time) that a full HP bar lasts on this question.
+u16 QuizTimer_GetBudgetSeconds(void)
 {
-    // seconds * 59.7275 * emulator speed
-    u32 frames = (u32)QuizTimer_GetBudgetSeconds() * FRAMES_PER_100_SECONDS / 100;
+    return GetQuestionSeconds() * QuizTimer_GetGymStretch() / 10;
+}
+
+// Player seconds to game frames: seconds * 59.7275 * emulator speed
+static u32 SecondsToFrames(u32 seconds)
+{
+    u32 frames = seconds * FRAMES_PER_100_SECONDS / 100;
 
     frames = frames * QuizTimer_GetEmuSpeed() / 10;
     if (frames == 0)
         frames = 1;
     return frames;
+}
+
+static u32 GetBudgetFrames(void)
+{
+    return SecondsToFrames(QuizTimer_GetBudgetSeconds());
+}
+
+// TRUE if the question on the clock was (or is being) answered within the
+// first 1/QUIZ_CRIT_TIME_DIVISOR of its normal clock. Call it before the
+// current question is swapped for the next one.
+bool8 QuizTimer_WasAnswerFast(void)
+{
+    return sTimer.elapsed * QUIZ_CRIT_TIME_DIVISOR <= SecondsToFrames(GetQuestionSeconds());
 }
 
 // Call every frame while the player is choosing. Drains the HP of `battler`
@@ -120,6 +141,7 @@ bool8 QuizTimer_Tick(u8 battler)
     sTimer.lastFrame = now;
     if (delta == 0)
         return FALSE;
+    sTimer.elapsed += delta;
 
     hp = gBattleMons[battler].hp;
     maxHP = gBattleMons[battler].maxHP;

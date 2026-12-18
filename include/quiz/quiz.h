@@ -96,6 +96,12 @@ void Quiz_SetTimedOut(void);
 // Progress of the current target toward being knocked out or caught:
 // `done` correct answers out of `total`. Used to size each hit.
 void Quiz_GetHitProgress(u8 *done, u8 *total);
+
+// How the last right answer in a trainer battle landed (Quiz_GetLastHitFlags)
+#define QUIZ_HIT_CRITICAL        (1 << 0)  // answered fast: double damage
+#define QUIZ_HIT_SUPER_EFFECTIVE (1 << 1)  // mastered topic: double damage
+#define QUIZ_HIT_NOT_VERY        (1 << 2)  // weak topic: half damage
+u8 Quiz_GetLastHitFlags(void);
 u8 Quiz_GetWrongStreak(void);
 void Quiz_ResetCurrentPokemonProgress(void);
 

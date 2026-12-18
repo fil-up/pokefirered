@@ -15,8 +15,17 @@ struct QuizQuestion
     const u8 *choices[4];
     u8 correctIndex;
     u8 difficulty;
+    u8 topicId;       // index into gQuizTopicNames / saved topic stats
     const u8 *explanation;
 };
+
+// Topics (category + sub-topic). The player's right/total counts are saved per topic.
+#define QUIZ_TOPIC_COUNT 37
+#define QUIZ_CATEGORY_COUNT 5
+#define QUIZ_TOPICS_VERSION 6
+extern const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT];
+extern const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT];
+extern const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT];
 
 // Question bank struct (array of pointers to questions)
 struct QuizBank

@@ -464,10 +464,10 @@ static u16 GetFoeHpAfterHit(u8 target, enum QuizTurnResult result)
 
     if (result == QUIZ_TURN_GYM_ALL_CORRECT)
         return 0;
-    if (result == QUIZ_TURN_CORRECT && !Quiz_IsCaptureMode())
-        return 0;
 
     Quiz_GetHitProgress(&done, &total);
+    if (result == QUIZ_TURN_CORRECT && !Quiz_IsCaptureMode() && done >= total)
+        return 0;
     if (done > total)
         done = total;
     remaining = (u32)gBattleMons[target].maxHP * (total - done) / total;
@@ -582,6 +582,7 @@ void QuizHooks_OverrideMoveScript(void)
 {
     enum QuizTurnResult result;
     u16 hp, remaining;
+    u8 hitFlags;
 
     if (!QuizHooks_IsQuizBattle())
         return;
@@ -625,6 +626,15 @@ void QuizHooks_OverrideMoveScript(void)
     case QUIZ_TURN_GYM_CORRECT:
     case QUIZ_TURN_GYM_ALL_CORRECT:
     case QUIZ_TURN_CAPTURE_SUCCESS:
+        // Fast answers are critical hits; mastered and weak topics are super
+        // effective and not very effective. The scripts print the messages.
+        hitFlags = Quiz_GetLastHitFlags();
+        gCritMultiplier = (hitFlags & QUIZ_HIT_CRITICAL) ? 2 : 1;
+        if (hitFlags & QUIZ_HIT_SUPER_EFFECTIVE)
+            gMoveResultFlags = MOVE_RESULT_SUPER_EFFECTIVE;
+        else if (hitFlags & QUIZ_HIT_NOT_VERY)
+            gMoveResultFlags = MOVE_RESULT_NOT_VERY_EFFECTIVE;
+
         gBattlerTarget = GetDefaultMoveTarget(gBattlerAttacker);
         hp = gBattleMons[gBattlerTarget].hp;
         remaining = GetFoeHpAfterHit(gBattlerTarget, result);

@@ -36,6 +36,11 @@
 // The stretch never goes below this (in tenths: 20 = 2.0x).
 #define QUIZ_TIMER_GYM_MIN_STRETCH   20
 
+// A right answer locked in within the first 1/N of the question's normal
+// clock (not the stretched gym clock) is a critical hit: double damage.
+// 4 = the first quarter, about 30 seconds on a typical question.
+#define QUIZ_CRIT_TIME_DIVISOR 4
+
 // A wrong answer costs max HP / this twice over: once when the Pokemon hurts
 // itself in confusion, once when the foe's move lands.
 #define QUIZ_WRONG_ANSWER_HP_DIVISOR 8
@@ -56,6 +61,7 @@ void QuizTimer_Stop(void);
 bool8 QuizTimer_Tick(u8 battler);
 u16 QuizTimer_GetBudgetSeconds(void);
 u16 QuizTimer_GetGymStretch(void);
+bool8 QuizTimer_WasAnswerFast(void);
 
 u8 QuizTimer_GetEmuSpeed(void);
 void QuizTimer_SetEmuSpeed(u8 tenths);
