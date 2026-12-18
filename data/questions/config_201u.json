@@ -9,7 +9,8 @@
     { "id": "FINSTMT", "section": 4, "name": "4 Financial statements" },
     { "id": "RBCRE", "section": 4, "name": "4 RBC and reinsurance", "area": "RBC" },
     { "id": "MEDICARE", "section": 5, "name": "5 Medicare" },
-    { "id": "REGULATION", "section": 6, "name": "6 Regulation" }
+    { "id": "REGULATION", "section": 6, "name": "6 Regulation" },
+    { "id": "MEDICAID", "section": 7, "name": "7 Medicaid" }
   ],
   "topics": [
     { "id": "S1.L01", "block": "RES101", "name": "Dates and lags" },
@@ -90,7 +91,15 @@
     { "id": "S6.L07", "block": "REGULATION", "name": "Taxes, HSAs, FSAs" },
     { "id": "S6.L08", "block": "REGULATION", "name": "Drug patents and abuses" },
     { "id": "S6.L09", "block": "REGULATION", "name": "Federal and state Rx rules" },
-    { "id": "S6.L10", "block": "REGULATION", "name": "Gene therapy pricing" }
+    { "id": "S6.L10", "block": "REGULATION", "name": "Gene therapy pricing" },
+    { "id": "S7.L01", "block": "MEDICAID", "name": "Medicaid basics" },
+    { "id": "S7.L02", "block": "MEDICAID", "name": "Benefits and waivers" },
+    { "id": "S7.L03", "block": "MEDICAID", "name": "FMAP and funding" },
+    { "id": "S7.L04", "block": "MEDICAID", "name": "Managed care, provider pay" },
+    { "id": "S7.L05", "block": "MEDICAID", "name": "Rate rules, cost model" },
+    { "id": "S7.L06", "block": "MEDICAID", "name": "Loads, withholds, ranges" },
+    { "id": "S7.L07", "block": "MEDICAID", "name": "MLR, corridors, pools" },
+    { "id": "S7.L08", "block": "MEDICAID", "name": "Risk adjustment, ASOP 49" }
   ],
   "sections": {
     "1": {
@@ -117,6 +126,11 @@
       "_comment": "Koga, Medicare: Routes 12 to 15 grass. Venonat and Gloom (Route 12 on) carry the first lessons, Ditto the later ones.",
       "wild_species": ["SPECIES_VENONAT", "SPECIES_GLOOM", "SPECIES_DITTO"],
       "bank_size": 5
+    },
+    "7": {
+      "_comment": "Blaine, Medicaid: Routes 16 to 18 grass (Doduo), Seafoam Islands (Seel), Pokemon Mansion (Grimer, Koffing), Route 21 grass (Tangela). Three each, in lesson order.",
+      "wild_species": ["SPECIES_DODUO", "SPECIES_SEEL", "SPECIES_GRIMER", "SPECIES_KOFFING", "SPECIES_TANGELA"],
+      "bank_size": 3
     }
   },
   "areas": {

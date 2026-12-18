@@ -1,0 +1,103 @@
+# Lesson S7.L07: MLR, Corridors
+# Source: GH201-406 pp.17-23, 27. Syllabus LO 4b.
+id: S7_L07
+const: LESSON_MLR_CORRIDORS_POOLS
+name: MLR, Corridors
+section: 7
+lo: 4b
+source: GH201-406 pp.17-23, 27
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: MLR, Corridors
+  subtitle: GH201-406  -  LO 4b
+  goals:
+  - level: calc
+    text: MLR remittance
+  - level: compare
+    text: Corridor vs reinsurance
+  - level: describe
+    text: Pools and carve-outs
+  - level: trap
+    text: Late corridors
+- level: calc
+  type: calc
+  heading: MLR remittance
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Revenue
+      - 200K
+    - - Claims + HCQI
+      - 165K
+    - - Minimum MLR
+      - 85%
+  steps:
+  - 85% x 200K - 165K
+  result: Remit *5K*
+- level: compare
+  type: compare
+  heading: Risk sharing
+  left:
+    title: Corridor
+    points:
+    - Total gain, loss
+    - '*Beyond thresholds*'
+  right:
+    title: Reinsurance
+    points:
+    - Per member
+    - '*Above a point*'
+  key: Corridors can be one or two sided.
+- level: describe
+  type: term
+  heading: Risk pools
+  body: MCOs pay in; money goes out by *share of actual cost*.
+  bullets:
+  - Net = pool share - paid in.
+  - Common for high-cost drugs.
+- level: describe
+  type: term
+  heading: Carve-outs
+  body: Removed from capitation and MCO duties; may be paid *non-risk*.
+  bullets:
+  - Often Rx or behavioral health.
+  - Watch care coordination gaps.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: The year went badly, so add a risk corridor now.
+  flaw: Risk sharing must be set *before* the rating period.
+  fix: No retroactive corridors (438.6(b)).
+- level: quiz
+  type: check
+  question: 'State reinsurance: 75% above 150K. A member costs 250K. Recovery?'
+  options:
+  - 75K
+  - 100K
+  - 187.5K
+  - 250K
+  answer: 1
+  right:
+    body: 75% x (250K - 150K) = *75K*.
+    exam_answer: Recovery = coinsurance x (cost - threshold).
+  wrong:
+    body: 'Only the excess counts: *75K*.'
+recap:
+  type: recap
+  heading: Recap - MLR, Corridors
+  bullets:
+  - level: calc
+    text: Remit = min MLR x revenue - claims.
+  - level: compare
+    text: Corridor total; reinsurance per member.
+  - level: describe
+    text: Pools share by actual cost.
+  - level: trap
+    text: Set risk sharing in advance.

@@ -349,13 +349,21 @@
 #define FLAG_0x0FD               0x0FD
 #define FLAG_LESSON_REWARD_GENE_THERAPY_PRICING FLAG_0x0FD // Quiz hack: lesson reward given
 #define FLAG_0x0FE               0x0FE
+#define FLAG_LESSON_REWARD_MEDICAID_BASICS FLAG_0x0FE // Quiz hack: lesson reward given
 #define FLAG_0x0FF               0x0FF
+#define FLAG_LESSON_REWARD_BENEFITS_WAIVERS FLAG_0x0FF // Quiz hack: lesson reward given
 #define FLAG_0x100               0x100
+#define FLAG_LESSON_REWARD_FMAP_FUNDING FLAG_0x100 // Quiz hack: lesson reward given
 #define FLAG_0x101               0x101
+#define FLAG_LESSON_REWARD_MANAGED_CARE_PAY FLAG_0x101 // Quiz hack: lesson reward given
 #define FLAG_0x102               0x102
+#define FLAG_LESSON_REWARD_RATE_RULES_COST_MODEL FLAG_0x102 // Quiz hack: lesson reward given
 #define FLAG_0x103               0x103
+#define FLAG_LESSON_REWARD_LOADS_WITHHOLDS_RANGES FLAG_0x103 // Quiz hack: lesson reward given
 #define FLAG_0x104               0x104
+#define FLAG_LESSON_REWARD_MLR_CORRIDORS_POOLS FLAG_0x104 // Quiz hack: lesson reward given
 #define FLAG_0x105               0x105
+#define FLAG_LESSON_REWARD_RISK_ADJUSTMENT_ASOP49 FLAG_0x105 // Quiz hack: lesson reward given
 #define FLAG_0x106               0x106
 #define FLAG_0x107               0x107
 #define FLAG_0x108               0x108

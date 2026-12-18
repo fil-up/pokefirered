@@ -73,3 +73,13 @@ CinnabarIsland_Text_IfYouHaveTriPassYouCanGoAgain::
     .string "VERMILION PORT.\p"
     .string "All right, thanks for your company!$"
 
+
+CinnabarIsland_Text_IslandSignLesson::
+    .string "CINNABAR ISLAND\n"
+    .string "The Fiery Town of Burning Desire\p"
+    .string "Below: ISLAND BUDGET NOTICE.\n"
+    .string "WHO PAYS FOR MEDICAID?$"
+
+CinnabarIsland_Text_IslandSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

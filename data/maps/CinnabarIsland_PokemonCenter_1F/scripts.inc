@@ -23,7 +23,19 @@ CinnabarIsland_PokemonCenter_1F_EventScript_CooltrainerF::
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Youngster::
-	msgbox CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox CinnabarIsland_PokemonCenter_1F_Text_YoungsterLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_MANAGED_CARE_PAY
+	goto_if_eq VAR_RESULT, FALSE, CinnabarIsland_PokemonCenter_1F_EventScript_Youngster_Done
+	goto_if_set FLAG_LESSON_REWARD_MANAGED_CARE_PAY, CinnabarIsland_PokemonCenter_1F_EventScript_Youngster_Done
+	msgbox CinnabarIsland_PokemonCenter_1F_Text_YoungsterReward
+	giveitem ITEM_REVIVE
+	setflag FLAG_LESSON_REWARD_MANAGED_CARE_PAY
+CinnabarIsland_PokemonCenter_1F_EventScript_Youngster_Done::
+	release
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Bill::

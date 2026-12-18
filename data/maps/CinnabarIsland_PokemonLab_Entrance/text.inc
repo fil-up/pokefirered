@@ -26,3 +26,23 @@ CinnabarIsland_PokemonLab_Entrance_Text_TestingRoomSign::
     .string "POKéMON LAB\n"
     .string "Testing Room$"
 
+
+CinnabarIsland_PokemonLab_Entrance_Text_MeetingRoomSignLesson::
+    .string "POKéMON LAB\n"
+    .string "Meeting Room\p"
+    .string "Today: setting the Medicaid\n"
+    .string "health plan rates.$"
+
+CinnabarIsland_PokemonLab_Entrance_Text_MeetingRoomSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+CinnabarIsland_PokemonLab_Entrance_Text_RAndDRoomSignLesson::
+    .string "POKéMON LAB\n"
+    .string "R & D Room\p"
+    .string "A memo on the door: LOADS,\n"
+    .string "WITHHOLDS, AND RATE RANGES.$"
+
+CinnabarIsland_PokemonLab_Entrance_Text_RAndDRoomSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

@@ -36,3 +36,12 @@ CinnabarIsland_PokemonCenter_1F_Text_LetsGo::
     .string "Well, that's it.\n"
     .string "Let's go!$"
 
+
+CinnabarIsland_PokemonCenter_1F_Text_YoungsterLesson::
+    .string "POKéMON can still learn techniques\n"
+    .string "after canceling evolution.\p"
+    .string "Mom's Medicaid moved to a health\n"
+    .string "plan. Why would the state do that?$"
+
+CinnabarIsland_PokemonCenter_1F_Text_YoungsterReward::
+    .string "Oh, that makes sense! Here.$"

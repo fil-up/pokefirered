@@ -83,6 +83,14 @@
 #define LESSON_DRUG_PATENTS_ABUSES       76  // S6_L08: Drug Patents (The Actuary, Feb 2021 (patents, abuses))
 #define LESSON_FEDERAL_STATE_RX          77  // S6_L09: Rx Regulation (The Actuary, Feb 2021 (federal, state Rx))
 #define LESSON_GENE_THERAPY_PRICING      78  // S6_L10: Gene Therapy Prices (Stand-in for GH201-408 (public sources))
-#define LESSON_COUNT                     79
+#define LESSON_MEDICAID_BASICS           79  // S7_L01: Medicaid Basics (GI Ch. 9 pp.143-144; GH201-406 pp.1-4)
+#define LESSON_BENEFITS_WAIVERS          80  // S7_L02: Benefits, Waivers (GI Ch. 9 pp.145-146; GH201-406 pp.4-6)
+#define LESSON_FMAP_FUNDING              81  // S7_L03: FMAP, Funding (GI Ch. 9 p.145; GH201-406 pp.6-7)
+#define LESSON_MANAGED_CARE_PAY          82  // S7_L04: Managed Care (GH201-406 pp.7-8, 16-17; GI Ch. 9 pp.146-147)
+#define LESSON_RATE_RULES_COST_MODEL     83  // S7_L05: Rate Setting (GH201-406 pp.8-15; ASOP 49 3.2)
+#define LESSON_LOADS_WITHHOLDS_RANGES    84  // S7_L06: Loads, Withholds (GH201-406 pp.14-16; ASOP 49 3.2.12-3.2.15)
+#define LESSON_MLR_CORRIDORS_POOLS       85  // S7_L07: MLR, Corridors (GH201-406 pp.17-23, 27)
+#define LESSON_RISK_ADJUSTMENT_ASOP49    86  // S7_L08: Risk Adj., ASOP 49 (GH201-406 pp.24-26; ASOP 49)
+#define LESSON_COUNT                     87
 
 #endif // GUARD_CONSTANTS_LESSONS_H

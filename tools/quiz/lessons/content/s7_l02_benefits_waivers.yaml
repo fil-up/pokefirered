@@ -1,0 +1,98 @@
+# Lesson S7.L02: Benefits, Waivers
+# Source: GI Ch. 9 pp.145-146; GH201-406 pp.4-6. Syllabus LO 4b.
+id: S7_L02
+const: LESSON_BENEFITS_WAIVERS
+name: Benefits, Waivers
+section: 7
+lo: 4b
+source: GI Ch. 9 pp.145-146; GH201-406 pp.4-6
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: Benefits, Waivers
+  subtitle: GI Ch. 9, GH201-406  -  LO 4b
+  goals:
+  - level: compare
+    text: Mandatory vs optional
+  - level: describe
+    text: Help for duals
+  - level: compare
+    text: Two waivers
+  - level: trap
+    text: Adding cost sharing
+- level: compare
+  type: compare
+  heading: Covered services
+  left:
+    title: Mandatory
+    points:
+    - Hospital, doctor
+    - SNF, home health
+    - '*Rides*, prenatal'
+  right:
+    title: Optional
+    points:
+    - '*Drugs*, dental'
+    - Vision, rehab
+  key: Every state covers drugs anyway.
+- level: describe
+  type: term
+  heading: Long-term care
+  body: LTSS is about *30%* of Medicaid cost. Medicaid is the main payer for nursing homes.
+  bullets:
+  - Aged and disabled cost the most.
+  - Low fees limit provider access.
+- level: describe
+  type: term
+  heading: Dual eligibles
+  body: For low-income Medicare members, Medicaid pays *Part B premiums* and cost sharing.
+  bullets:
+  - Some get full Medicaid too.
+  - Duals are high cost members.
+- level: compare
+  type: compare
+  heading: Waivers
+  left:
+    title: Section 1115
+    points:
+    - '*Demonstration*'
+    - Test new ideas
+  right:
+    title: Section 1915(c)
+    points:
+    - '*HCBS*'
+    - Care at home
+  key: Both need CMS approval.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Add 20% coinsurance to cut our Medicaid budget.
+  flaw: Federal rules keep cost sharing *minimal*; members are low income.
+  fix: Use managed care or waivers, not cost sharing.
+- level: quiz
+  type: check
+  question: 'A state wants home and community services for frail elders. It asks CMS for:'
+  options:
+  - A 1115 rate range
+  - A risk corridor
+  - A 1915(c) waiver
+  - A provider tax
+  answer: 3
+  right:
+    body: 'Home and community services: *1915(c)*.'
+    exam_answer: 1915(c) waivers cover HCBS; 1115 waivers test new ideas.
+  wrong:
+    body: HCBS comes through a *1915(c)* waiver.
+recap:
+  type: recap
+  heading: Recap - Benefits, Waivers
+  bullets:
+  - level: compare
+    text: Mandatory vs optional services.
+  - level: describe
+    text: Medicaid pays duals Part B premiums.
+  - level: compare
+    text: 1115 tests; 1915(c) for HCBS.
+  - level: trap
+    text: Cost sharing stays minimal.

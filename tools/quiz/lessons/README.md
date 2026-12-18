@@ -243,6 +243,24 @@ gene therapy deck is built from unofficial stand-in notes for GH201-408.
 | S6.L09 Rx Regulation | Silph Co 5F Pokemon report (25,15) | Max Potion |
 | S6.L10 Gene Therapy Prices | Silph Co 11F, secretary | Full Restore |
 
+## Where the Section 7 lessons are (Cinnabar, Medicaid)
+
+Section 7 covers Routes 16 to 21, Seafoam, the Mansion and Cinnabar. Basics
+and benefits sit on the bike-road routes; funding, managed care and rate
+setting are taught on Cinnabar, mostly in the Pokemon Lab. Doduo, Seel, Grimer,
+Koffing and Tangela carry the 15 wild questions (three each, lesson order).
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S7.L01 Medicaid Basics | Route 16 Cycling Road sign (33,11) | Hyper Potion |
+| S7.L02 Benefits, Waivers | Route 18 sign (52,7) | Ultra Ball |
+| S7.L03 FMAP, Funding | Cinnabar Island sign (12,3) | Max Repel |
+| S7.L04 Managed Care | Cinnabar Pokemon Center, youngster | Revive |
+| S7.L05 Rate Setting | Pokemon Lab, Meeting Room sign (12,5) | Full Heal |
+| S7.L06 Loads, Withholds | Pokemon Lab, R and D Room sign (18,5) | Max Potion |
+| S7.L07 MLR, Corridors | Cinnabar Mart, scientist | Max Revive |
+| S7.L08 Risk Adj., ASOP 49 | Lab Research Room computer, after the bird e-mail | Full Restore |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -258,10 +276,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 79 lessons
-of Sections 1 to 6 are 1,193 images and about 4.1 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 87 lessons
+of Sections 1 to 7 are 1,305 images and about 4.4 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 20.2 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 20.5 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`

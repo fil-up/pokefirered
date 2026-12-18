@@ -1,0 +1,98 @@
+# Lesson S7.L03: FMAP, Funding
+# Source: GI Ch. 9 p.145; GH201-406 pp.6-7. Syllabus LO 4b.
+id: S7_L03
+const: LESSON_FMAP_FUNDING
+name: FMAP, Funding
+section: 7
+lo: 4b
+source: GI Ch. 9 p.145; GH201-406 pp.6-7
+cards:
+- level: list
+  type: title
+  kicker: MEDICAID
+  title: FMAP, Funding
+  subtitle: GI Ch. 9, GH201-406  -  LO 4b
+  goals:
+  - level: describe
+    text: The federal match
+  - level: calc
+    text: State share
+  - level: list
+    text: Where the state share comes from
+  - level: trap
+    text: Expansion cost
+- level: describe
+  type: term
+  heading: FMAP
+  body: 'Federal match: at least *50%*, up to about 83% in poorer states.'
+  bullets:
+  - 'Expansion adults: *90%*.'
+  - 'An entitlement: no cap on spend.'
+- level: calc
+  type: calc
+  heading: State share
+  table:
+    cols:
+    - Item
+    - Value
+    widths:
+    - 3
+    - 1
+    rows:
+    - - Medicaid cost
+      - 300M
+    - - FMAP
+      - 70%
+  steps:
+  - 300M x (1 - 0.70)
+  result: State pays *90M*
+- level: list
+  type: list
+  heading: Non-federal share
+  items:
+  - name: General revenue
+    note: state budget
+  - name: Provider taxes
+    note: e.g. hospitals
+  - name: IGTs
+    note: local transfers
+  footer: Medicaid is a big slice of state budgets.
+- level: describe
+  type: term
+  heading: DSH
+  body: Extra payments to hospitals that serve many *low-income* patients.
+  bullets:
+  - Not tied to one claim.
+  - A non-claim cost in rate setting.
+- level: trap
+  type: memo
+  heading: Spot the flaw
+  quote: Expansion adults cost the state as much as other adults.
+  flaw: Expansion gets a *90%* match; the state pays only 10%.
+  fix: Apply each group's own match.
+- level: quiz
+  type: check
+  question: Medicaid cost 100M; FMAP 60%. State share?
+  options:
+  - 40M
+  - 60M
+  - 100M
+  - 10M
+  answer: 1
+  right:
+    body: 40% x 100M = *40M*.
+    exam_answer: State share = (1 - FMAP) x cost.
+  wrong:
+    body: 'State pays 1 - FMAP: *40M*.'
+recap:
+  type: recap
+  heading: Recap - FMAP, Funding
+  bullets:
+  - level: describe
+    text: FMAP 50% to 83%; expansion 90%.
+  - level: calc
+    text: State = (1 - FMAP) x cost.
+  - level: list
+    text: Revenue, provider taxes, IGTs.
+  - level: trap
+    text: Each group has its own match.
