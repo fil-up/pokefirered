@@ -5,6 +5,14 @@
 // Lesson ids for the showlesson script macro / ShowLesson special.
 
 #define LESSON_DATES_AND_LAGS            0  // S1_L01: Dates & Lags (GI Ch. 39 pp. 663-664)
-#define LESSON_COUNT                     1
+#define LESSON_UNPAID_CLAIM_PIECES       1  // S1_L02: Unpaid Claim Pieces (GI Ch. 39 p. 664)
+#define LESSON_BASIS_MARGIN_CONTROLS     2  // S1_L03: Basis, Margin & Controls (GI Ch. 39 pp. 664-665)
+#define LESSON_WHAT_MOVES_THE_LAGS       3  // S1_L04: What Moves the Lags (GI Ch. 39 pp. 665-669)
+#define LESSON_RESERVE_CELLS_AND_LAE     4  // S1_L05: Reserve Cells & LAE (GI Ch. 39 pp. 667-669)
+#define LESSON_RESERVE_METHODS           5  // S1_L06: Reserve Methods (GI Ch. 39 pp. 669-678)
+#define LESSON_DEVELOPMENT_METHOD        6  // S1_L07: Development Method (GI Ch. 39 pp. 670-677)
+#define LESSON_STOCHASTIC_RESERVING      7  // S1_L08: Stochastic Reserving (GI Ch. 39 pp. 678-682)
+#define LESSON_PICKING_A_METHOD          8  // S1_L09: Picking a Method (GI Ch. 39 pp. 676-684)
+#define LESSON_COUNT                     9
 
 #endif // GUARD_CONSTANTS_LESSONS_H

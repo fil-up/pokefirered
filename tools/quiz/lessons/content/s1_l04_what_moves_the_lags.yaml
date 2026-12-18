@@ -1,0 +1,159 @@
+# Lesson S1.L04: What Moves the Lags
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 665-669. Syllabus LO 1b.
+id: S1_L04
+const: LESSON_WHAT_MOVES_THE_LAGS
+name: What Moves the Lags
+section: 1
+lo: 1b
+source: GI Ch. 39 pp. 665-669
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: What Moves the Lags
+    subtitle: GI Ch. 39  -  LO 1b
+    goals:
+      - {level: list, text: Name what speeds or slows payment}
+      - {level: describe, text: Explain a system change and a new plan}
+      - {level: compare, text: Say which way the reserve is off}
+      - {level: trap, text: Spot a memo fooled by a backlog}
+
+  - level: list
+    type: list
+    heading: Inside the company
+    items:
+      - name: Staffing and weather
+        note: vacations, layoffs, storms
+      - name: System changes
+        note: speed-up, then backlog
+      - name: Claim inventory
+        note: received or pended, unpaid
+        detail:
+          type: term
+          heading: Inventory logs
+          body: Many companies track claims *received but unpaid*, and claims *pended* for more information.
+          bullets:
+            - Review it over time.
+            - Adjust the reserve when inventory changes a lot.
+      - name: Electronic filing
+        note: shrinks the reporting lag
+
+  - level: list
+    type: list
+    heading: Outside the company
+    items:
+      - name: Regulators
+        note: Medicare slowdown, 1989-90
+      - name: ACA risk adjustment
+        note: rush before the data cutoff
+        detail:
+          type: term
+          heading: Risk adjustment deadlines
+          body: Insurers may *prioritize* claims for risk adjusted lines before the data submission cutoff to maximize risk scores.
+          bullets:
+            - Those lines speed up for a while.
+            - Other lines *slow down* to match.
+      - name: Provider year-ends
+        note: file faster before tax time
+      - name: Seasons and economy
+        note: flu, deductibles, recession
+        detail:
+          type: term
+          heading: Seasonality and the economy
+          body: If claims are seasonal, study lags by *seasonal period*, not calendar year.
+          bullets:
+            - "Seasonal: Rx plans, high deductibles, Part D phases, flu."
+            - "Recession: elective care is affected; claims rise where people fear losing coverage."
+            - Afterward, pent-up elective demand can surge.
+
+  - level: describe
+    type: timeline
+    heading: A claim system conversion
+    points:
+      - {id: a, label: Before, color: green}
+      - {id: b, label: Go-live, color: red}
+      - {id: c, label: After, color: blue}
+    spans:
+      - {from: a, to: b, label: Speed-up, color: green}
+      - {from: b, to: c, label: Backlog, color: red}
+    caption: Staff *clear the inventory* before the switch. Then bugs *slow* processing. Both distort the lag data.
+
+  - level: describe
+    type: list
+    heading: Runout by benefit
+    items:
+      - name: Disability
+        note: long, paid month by month while disabled
+      - name: Major medical
+        note: faster, services sit close to the event
+      - name: Group life
+        note: fastest, paid within months of death
+
+  - level: describe
+    type: timeline
+    heading: A new plan's lags
+    points:
+      - {id: a, label: Launch, color: red}
+      - {id: b, label: Settles, color: green}
+      - {id: c, label: Matures, color: purple}
+    spans:
+      - {from: a, to: b, label: Long lags, color: red}
+      - {from: b, to: c, label: Shorter, color: green}
+    caption: "*Long* at first (unfamiliar benefits, pre-ex rules). Then *shorter*. Later *longer* again as claims get larger."
+
+  - level: compare
+    type: compare
+    heading: Old factors, new payment speed
+    left:
+      title: Paying faster
+      points:
+        - More paid at each lag
+        - Looks less complete than it is
+        - Reserve *overstated*
+    right:
+      title: Paying slower
+      points:
+        - Less paid at each lag
+        - Looks more complete than it is
+        - Reserve *understated*
+    key: completion factors assume the old pace.
+
+  - level: describe
+    type: term
+    heading: Managed care and trend
+    body: Case management and pre-admission certification give *early warning* of large unreported claims.
+    bullets:
+      - Know the *outlier provisions* in hospital contracts.
+      - Reflect withholds, capitation and settlements.
+      - Trend rarely moves lags. Use it to *test* the result.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: December paid claims came in low, so we lowered the year-end reserve to match.
+    flaw: "A storm closed the claim office. Low paid means a *backlog*, not low claims."
+    fix: Check *inventory*. Adjust the factors. The reserve goes *up*.
+
+  - level: quiz
+    type: check
+    question: "Claims now pay *faster* than history, but you keep the old completion factors. The reserve is most likely:"
+    options:
+      - Understated
+      - Overstated
+      - Unchanged
+    answer: 2
+    right:
+      body: More is paid at each lag than the old factors expect, so ultimate and reserve come out *too high*.
+      exam_answer: "Faster payment with unadjusted completion factors overstates ultimate claims and the reserve."
+    wrong:
+      body: "Old factors read the higher paid amount as *less complete* than it is. Paid / factor is too big, so the reserve is *overstated*."
+
+recap:
+  type: recap
+  heading: Recap - What Moves the Lags
+  bullets:
+    - {level: list, text: "Staffing, systems, inventory, regulators, seasons."}
+    - {level: describe, text: "Conversion: speed-up, then backlog."}
+    - {level: compare, text: "Faster = overstated. Slower = understated."}
+    - {level: trap, text: "Low paid can mean a *backlog*."}

@@ -25,3 +25,14 @@ PewterCity_PokemonCenter_1F_Text_TradingPikachuWithKid::
     .string "I had two PIKACHU, so I figured\n"
     .string "I might as well trade one.$"
 
+
+PewterCity_PokemonCenter_1F_Text_GentlemanLesson::
+    .string "What!?\p"
+    .string "The reserve is one number?\n"
+    .string "How SURE are you about it?\p"
+    .string "I'm on the phone with the CFO!\n"
+    .string "Here, read this while I talk.$"
+
+PewterCity_PokemonCenter_1F_Text_GentlemanReward::
+    .string "You get it? A range, not a promise!\p"
+    .string "Take this. Now scram!$"

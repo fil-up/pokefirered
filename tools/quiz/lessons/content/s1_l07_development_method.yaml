@@ -1,0 +1,173 @@
+# Lesson S1.L07: Development Method
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 670-677. Syllabus LO 1b, 1c.
+id: S1_L07
+const: LESSON_DEVELOPMENT_METHOD
+name: Development Method
+section: 1
+lo: 1c
+source: GI Ch. 39 pp. 670-677
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Development Method
+    subtitle: GI Ch. 39  -  LO 1b, 1c
+    goals:
+      - {level: list, text: Name the five steps}
+      - {level: calc, text: Build factors and a reserve}
+      - {level: compare, text: Treat mature and recent months apart}
+      - {level: trap, text: Spot a memo that trusts December}
+
+  - level: list
+    type: list
+    heading: Five steps
+    items:
+      - name: Claim triangle
+        note: incurral x paid
+        detail:
+          type: term
+          heading: The claim (lag) triangle
+          body: Paid claims by *incurral* period and *payment* period, plus earned premium or exposed lives.
+          bullets:
+            - Keep four or five years to watch the pattern.
+            - Use short periods, monthly or quarterly.
+            - Combine policy forms only if their runoff is alike.
+      - name: Cumulate
+        note: paid through each month
+      - name: Development factors
+        note: this month / prior
+      - name: Average them
+        note: last 3, 6 or 12
+        detail:
+          type: term
+          heading: Averaging the factors
+          body: "Common choices: the most recent *3, 6 or 12* months."
+          bullets:
+            - Drop highs and lows to remove outliers.
+            - Geometric or harmonic means also work.
+            - Or pick by actuarial judgment.
+      - name: Completion factors
+        note: work back from 1.000
+
+  - level: calc
+    type: calc
+    heading: Step 3. Development factor
+    table:
+      cols: [January claims, Paid]
+      widths: [3, 1]
+      rows:
+        - [Paid through January, 50]
+        - [Paid through February, 250]
+    steps:
+      - "Factor = this month / prior month"
+      - "250 / 50 = *5.000*"
+    result: "Lag 1 factor = *5.000*"
+
+  - level: calc
+    type: calc
+    heading: Step 5. Completion factors
+    table:
+      cols: [Lag, Dev factor, Completion]
+      rows:
+        - [3, "1.242", "0.849"]
+        - [2, "1.839", "0.684"]
+        - [1, "5.142", "0.372"]
+        - [0, "-", "0.072"]
+    steps:
+      - "Lag 2: 0.849 / 1.242 = *0.684*"
+      - "Lag 1: 0.684 / 1.839 = *0.372*"
+      - "Lag 0: 0.372 / 5.142 = *0.072*"
+    detail:
+      type: term
+      heading: Reading a completion factor
+      body: The share of a month's ultimate claims that is *paid so far*.
+      bullets:
+        - "Start at the oldest lag: assume *1.000*."
+        - Divide by the *next older* lag's development factor.
+        - "0.072 means the newest month is only 7.2% paid."
+
+  - level: calc
+    type: calc
+    heading: From factor to reserve
+    table:
+      cols: [November, Amount]
+      widths: [3, 1]
+      rows:
+        - [Paid to date, 600]
+        - [Completion factor, "0.60"]
+    steps:
+      - "Ultimate: 600 / 0.60 = *1,000*"
+      - "Reserve: 1,000 - 600 = *400*"
+    result: "Reserve = ultimate - paid = *400*"
+
+  - level: describe
+    type: term
+    heading: Credibility threshold
+    tag: 35% to 70%
+    body: A month with a completion factor *below the threshold* gives a non-credible ultimate.
+    bullets:
+      - "Typical threshold: *35% to 70%*, by benefit type."
+      - "Use instead: *trended PMPM* or *loss ratio* x earned premium."
+      - Still subtract paid claims to get the reserve.
+
+  - level: compare
+    type: compare
+    heading: Mature month vs recent month
+    left:
+      title: Mature
+      points:
+        - Completion is *high*
+        - Paid / factor is stable
+        - Use development
+    right:
+      title: Recent
+      points:
+        - Completion is *low*
+        - Small noise, big swing
+        - Use PMPM or loss ratio
+    key: at 15% complete, any noise is multiplied by about 7.
+
+  - level: describe
+    type: list
+    heading: Where the method struggles
+    items:
+      - name: Changing lags
+        note: confirm with another method
+      - name: Seasonality
+        note: compare the same quarters
+      - name: Large uneven payments
+        note: pull outliers out, treat apart
+      - name: Mix changes in a cell
+        note: try tabular or average size
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: We used completion factors for every month, including December, for consistency.
+    flaw: "December is about 15% complete. Its estimate is *not credible*."
+    fix: Use *PMPM* or a *loss ratio* below the threshold.
+
+  - level: quiz
+    type: check
+    question: "October: paid to date *450*, completion factor *0.75*. Claim reserve?"
+    options:
+      - "113"
+      - "150"
+      - "338"
+      - "600"
+    answer: 2
+    right:
+      body: "Ultimate = 450 / 0.75 = *600*. Reserve = 600 - 450 = *150*."
+      exam_answer: "Ultimate = paid / completion factor = 600; reserve = ultimate - paid = 150."
+    wrong:
+      body: "*Divide* paid by the factor for the ultimate (600). Then *subtract* paid: 600 - 450 = 150."
+
+recap:
+  type: recap
+  heading: Recap - Development Method
+  bullets:
+    - {level: list, text: "Triangle, cumulate, factors, average, completion."}
+    - {level: calc, text: "Ultimate = paid / completion. Reserve = ultimate - paid."}
+    - {level: compare, text: "Below 35% to 70% complete: PMPM or loss ratio."}
+    - {level: trap, text: "Never trust the newest month's factor."}

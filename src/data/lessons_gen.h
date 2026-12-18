@@ -226,6 +226,1027 @@ static const struct LessonCard sLesson_s1_l01_Cards[] =
     {.image = 13, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 2, .rightImage = 30, .wrongImage = 31, .numChoices = 4, .choiceImages = {26, 27, 28, 29}, .numItems = 0, .items = NULL},
 };
 
+static const u32 sLesson_s1_l02_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l02/00_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map00[] = INCBIN_U32("graphics/lessons/s1_l02/00_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l02/01_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map01[] = INCBIN_U32("graphics/lessons/s1_l02/01_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l02/02_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map02[] = INCBIN_U32("graphics/lessons/s1_l02/02_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l02/03_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map03[] = INCBIN_U32("graphics/lessons/s1_l02/03_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l02/04_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map04[] = INCBIN_U32("graphics/lessons/s1_l02/04_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l02/05_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map05[] = INCBIN_U32("graphics/lessons/s1_l02/05_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l02/06_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map06[] = INCBIN_U32("graphics/lessons/s1_l02/06_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l02/07_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map07[] = INCBIN_U32("graphics/lessons/s1_l02/07_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l02/08_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map08[] = INCBIN_U32("graphics/lessons/s1_l02/08_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l02/09_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map09[] = INCBIN_U32("graphics/lessons/s1_l02/09_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l02/10_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map10[] = INCBIN_U32("graphics/lessons/s1_l02/10_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l02/11_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map11[] = INCBIN_U32("graphics/lessons/s1_l02/11_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l02/12_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map12[] = INCBIN_U32("graphics/lessons/s1_l02/12_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l02/13_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map13[] = INCBIN_U32("graphics/lessons/s1_l02/13_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l02/14_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map14[] = INCBIN_U32("graphics/lessons/s1_l02/14_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l02/15_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map15[] = INCBIN_U32("graphics/lessons/s1_l02/15_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l02/16_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map16[] = INCBIN_U32("graphics/lessons/s1_l02/16_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles17[] = INCBIN_U32("graphics/lessons/s1_l02/17_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map17[] = INCBIN_U32("graphics/lessons/s1_l02/17_map.bin.lz");
+static const u32 sLesson_s1_l02_Tiles18[] = INCBIN_U32("graphics/lessons/s1_l02/18_tiles.bin.lz");
+static const u32 sLesson_s1_l02_Map18[] = INCBIN_U32("graphics/lessons/s1_l02/18_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l02_Images[] =
+{
+    {sLesson_s1_l02_Tiles00, sLesson_s1_l02_Map00},
+    {sLesson_s1_l02_Tiles01, sLesson_s1_l02_Map01},
+    {sLesson_s1_l02_Tiles02, sLesson_s1_l02_Map02},
+    {sLesson_s1_l02_Tiles03, sLesson_s1_l02_Map03},
+    {sLesson_s1_l02_Tiles04, sLesson_s1_l02_Map04},
+    {sLesson_s1_l02_Tiles05, sLesson_s1_l02_Map05},
+    {sLesson_s1_l02_Tiles06, sLesson_s1_l02_Map06},
+    {sLesson_s1_l02_Tiles07, sLesson_s1_l02_Map07},
+    {sLesson_s1_l02_Tiles08, sLesson_s1_l02_Map08},
+    {sLesson_s1_l02_Tiles09, sLesson_s1_l02_Map09},
+    {sLesson_s1_l02_Tiles10, sLesson_s1_l02_Map10},
+    {sLesson_s1_l02_Tiles11, sLesson_s1_l02_Map11},
+    {sLesson_s1_l02_Tiles12, sLesson_s1_l02_Map12},
+    {sLesson_s1_l02_Tiles13, sLesson_s1_l02_Map13},
+    {sLesson_s1_l02_Tiles14, sLesson_s1_l02_Map14},
+    {sLesson_s1_l02_Tiles15, sLesson_s1_l02_Map15},
+    {sLesson_s1_l02_Tiles16, sLesson_s1_l02_Map16},
+    {sLesson_s1_l02_Tiles17, sLesson_s1_l02_Map17},
+    {sLesson_s1_l02_Tiles18, sLesson_s1_l02_Map18},
+};
+
+static const struct LessonItem sLesson_s1_l02_Items01[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 20, .detailImage = 7, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 53, .width = 230, .height = 20, .detailImage = 8, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 73, .width = 230, .height = 20, .detailImage = 9, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 93, .width = 230, .height = 20, .detailImage = 10, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 113, .width = 230, .height = 20, .detailImage = 11, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l02_Items02[] =
+{
+    {.x = 0, .y = 38, .width = 45, .height = 36, .detailImage = 255, .nav = {255, 4, 255, 1}},
+    {.x = 64, .y = 49, .width = 47, .height = 25, .detailImage = 255, .nav = {255, 4, 0, 2}},
+    {.x = 124, .y = 38, .width = 57, .height = 36, .detailImage = 255, .nav = {255, 5, 1, 3}},
+    {.x = 206, .y = 49, .width = 25, .height = 25, .detailImage = 255, .nav = {255, 6, 2, 255}},
+    {.x = 19, .y = 74, .width = 72, .height = 12, .detailImage = 255, .nav = {1, 5, 255, 2}},
+    {.x = 84, .y = 86, .width = 72, .height = 12, .detailImage = 255, .nav = {4, 6, 0, 3}},
+    {.x = 72, .y = 98, .width = 150, .height = 12, .detailImage = 255, .nav = {5, 7, 0, 255}},
+    {.x = 3, .y = 126, .width = 234, .height = 22, .detailImage = 255, .nav = {6, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l02_Items03[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 23, .detailImage = 255, .nav = {255, 1, 255, 3}},
+    {.x = 7, .y = 76, .width = 110, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 4}},
+    {.x = 7, .y = 99, .width = 110, .height = 12, .detailImage = 255, .nav = {1, 6, 255, 5}},
+    {.x = 123, .y = 53, .width = 110, .height = 23, .detailImage = 255, .nav = {255, 4, 0, 255}},
+    {.x = 123, .y = 76, .width = 110, .height = 12, .detailImage = 255, .nav = {3, 5, 1, 255}},
+    {.x = 123, .y = 88, .width = 110, .height = 23, .detailImage = 255, .nav = {4, 6, 1, 255}},
+    {.x = 4, .y = 119, .width = 232, .height = 29, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l02_Items04[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 64, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 97, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 109, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l02_Items05[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 120, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l02_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l02_Items01},
+    {.image = 2, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 8, .items = sLesson_s1_l02_Items02},
+    {.image = 3, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l02_Items03},
+    {.image = 4, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l02_Items04},
+    {.image = 5, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l02_Items05},
+    {.image = 6, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 1, .rightImage = 16, .wrongImage = 17, .numChoices = 4, .choiceImages = {12, 13, 14, 15}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l03_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l03/00_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map00[] = INCBIN_U32("graphics/lessons/s1_l03/00_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l03/01_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map01[] = INCBIN_U32("graphics/lessons/s1_l03/01_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l03/02_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map02[] = INCBIN_U32("graphics/lessons/s1_l03/02_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l03/03_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map03[] = INCBIN_U32("graphics/lessons/s1_l03/03_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l03/04_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map04[] = INCBIN_U32("graphics/lessons/s1_l03/04_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l03/05_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map05[] = INCBIN_U32("graphics/lessons/s1_l03/05_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l03/06_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map06[] = INCBIN_U32("graphics/lessons/s1_l03/06_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l03/07_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map07[] = INCBIN_U32("graphics/lessons/s1_l03/07_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l03/08_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map08[] = INCBIN_U32("graphics/lessons/s1_l03/08_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l03/09_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map09[] = INCBIN_U32("graphics/lessons/s1_l03/09_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l03/10_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map10[] = INCBIN_U32("graphics/lessons/s1_l03/10_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l03/11_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map11[] = INCBIN_U32("graphics/lessons/s1_l03/11_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l03/12_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map12[] = INCBIN_U32("graphics/lessons/s1_l03/12_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l03/13_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map13[] = INCBIN_U32("graphics/lessons/s1_l03/13_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l03/14_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map14[] = INCBIN_U32("graphics/lessons/s1_l03/14_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l03/15_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map15[] = INCBIN_U32("graphics/lessons/s1_l03/15_map.bin.lz");
+static const u32 sLesson_s1_l03_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l03/16_tiles.bin.lz");
+static const u32 sLesson_s1_l03_Map16[] = INCBIN_U32("graphics/lessons/s1_l03/16_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l03_Images[] =
+{
+    {sLesson_s1_l03_Tiles00, sLesson_s1_l03_Map00},
+    {sLesson_s1_l03_Tiles01, sLesson_s1_l03_Map01},
+    {sLesson_s1_l03_Tiles02, sLesson_s1_l03_Map02},
+    {sLesson_s1_l03_Tiles03, sLesson_s1_l03_Map03},
+    {sLesson_s1_l03_Tiles04, sLesson_s1_l03_Map04},
+    {sLesson_s1_l03_Tiles05, sLesson_s1_l03_Map05},
+    {sLesson_s1_l03_Tiles06, sLesson_s1_l03_Map06},
+    {sLesson_s1_l03_Tiles07, sLesson_s1_l03_Map07},
+    {sLesson_s1_l03_Tiles08, sLesson_s1_l03_Map08},
+    {sLesson_s1_l03_Tiles09, sLesson_s1_l03_Map09},
+    {sLesson_s1_l03_Tiles10, sLesson_s1_l03_Map10},
+    {sLesson_s1_l03_Tiles11, sLesson_s1_l03_Map11},
+    {sLesson_s1_l03_Tiles12, sLesson_s1_l03_Map12},
+    {sLesson_s1_l03_Tiles13, sLesson_s1_l03_Map13},
+    {sLesson_s1_l03_Tiles14, sLesson_s1_l03_Map14},
+    {sLesson_s1_l03_Tiles15, sLesson_s1_l03_Map15},
+    {sLesson_s1_l03_Tiles16, sLesson_s1_l03_Map16},
+};
+
+static const struct LessonItem sLesson_s1_l03_Items01[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 22, .detailImage = 7, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 55, .width = 230, .height = 22, .detailImage = 8, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 77, .width = 230, .height = 22, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 99, .width = 230, .height = 22, .detailImage = 255, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 121, .width = 230, .height = 22, .detailImage = 9, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l03_Items02[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 57, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 92, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 114, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 3, .y = 125, .width = 234, .height = 12, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l03_Items03[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 23, .detailImage = 255, .nav = {255, 1, 255, 2}},
+    {.x = 7, .y = 76, .width = 110, .height = 34, .detailImage = 255, .nav = {0, 5, 255, 4}},
+    {.x = 123, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 3, 0, 255}},
+    {.x = 123, .y = 65, .width = 110, .height = 12, .detailImage = 255, .nav = {2, 4, 0, 255}},
+    {.x = 123, .y = 77, .width = 110, .height = 23, .detailImage = 255, .nav = {3, 5, 1, 255}},
+    {.x = 4, .y = 119, .width = 232, .height = 29, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l03_Items04[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 40, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 73, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 85, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l03_Items05[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 120, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l03_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l03_Items01},
+    {.image = 2, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l03_Items02},
+    {.image = 3, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 6, .items = sLesson_s1_l03_Items03},
+    {.image = 4, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l03_Items04},
+    {.image = 5, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l03_Items05},
+    {.image = 6, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 1, .rightImage = 14, .wrongImage = 15, .numChoices = 4, .choiceImages = {10, 11, 12, 13}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l04_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l04/00_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map00[] = INCBIN_U32("graphics/lessons/s1_l04/00_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l04/01_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map01[] = INCBIN_U32("graphics/lessons/s1_l04/01_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l04/02_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map02[] = INCBIN_U32("graphics/lessons/s1_l04/02_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l04/03_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map03[] = INCBIN_U32("graphics/lessons/s1_l04/03_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l04/04_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map04[] = INCBIN_U32("graphics/lessons/s1_l04/04_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l04/05_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map05[] = INCBIN_U32("graphics/lessons/s1_l04/05_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l04/06_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map06[] = INCBIN_U32("graphics/lessons/s1_l04/06_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l04/07_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map07[] = INCBIN_U32("graphics/lessons/s1_l04/07_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l04/08_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map08[] = INCBIN_U32("graphics/lessons/s1_l04/08_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l04/09_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map09[] = INCBIN_U32("graphics/lessons/s1_l04/09_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l04/10_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map10[] = INCBIN_U32("graphics/lessons/s1_l04/10_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l04/11_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map11[] = INCBIN_U32("graphics/lessons/s1_l04/11_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l04/12_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map12[] = INCBIN_U32("graphics/lessons/s1_l04/12_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l04/13_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map13[] = INCBIN_U32("graphics/lessons/s1_l04/13_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l04/14_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map14[] = INCBIN_U32("graphics/lessons/s1_l04/14_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l04/15_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map15[] = INCBIN_U32("graphics/lessons/s1_l04/15_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l04/16_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map16[] = INCBIN_U32("graphics/lessons/s1_l04/16_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles17[] = INCBIN_U32("graphics/lessons/s1_l04/17_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map17[] = INCBIN_U32("graphics/lessons/s1_l04/17_map.bin.lz");
+static const u32 sLesson_s1_l04_Tiles18[] = INCBIN_U32("graphics/lessons/s1_l04/18_tiles.bin.lz");
+static const u32 sLesson_s1_l04_Map18[] = INCBIN_U32("graphics/lessons/s1_l04/18_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l04_Images[] =
+{
+    {sLesson_s1_l04_Tiles00, sLesson_s1_l04_Map00},
+    {sLesson_s1_l04_Tiles01, sLesson_s1_l04_Map01},
+    {sLesson_s1_l04_Tiles02, sLesson_s1_l04_Map02},
+    {sLesson_s1_l04_Tiles03, sLesson_s1_l04_Map03},
+    {sLesson_s1_l04_Tiles04, sLesson_s1_l04_Map04},
+    {sLesson_s1_l04_Tiles05, sLesson_s1_l04_Map05},
+    {sLesson_s1_l04_Tiles06, sLesson_s1_l04_Map06},
+    {sLesson_s1_l04_Tiles07, sLesson_s1_l04_Map07},
+    {sLesson_s1_l04_Tiles08, sLesson_s1_l04_Map08},
+    {sLesson_s1_l04_Tiles09, sLesson_s1_l04_Map09},
+    {sLesson_s1_l04_Tiles10, sLesson_s1_l04_Map10},
+    {sLesson_s1_l04_Tiles11, sLesson_s1_l04_Map11},
+    {sLesson_s1_l04_Tiles12, sLesson_s1_l04_Map12},
+    {sLesson_s1_l04_Tiles13, sLesson_s1_l04_Map13},
+    {sLesson_s1_l04_Tiles14, sLesson_s1_l04_Map14},
+    {sLesson_s1_l04_Tiles15, sLesson_s1_l04_Map15},
+    {sLesson_s1_l04_Tiles16, sLesson_s1_l04_Map16},
+    {sLesson_s1_l04_Tiles17, sLesson_s1_l04_Map17},
+    {sLesson_s1_l04_Tiles18, sLesson_s1_l04_Map18},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items01[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 10, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 114, .width = 230, .height = 27, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items02[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 11, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 114, .width = 230, .height = 27, .detailImage = 12, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items03[] =
+{
+    {.x = 4, .y = 38, .width = 37, .height = 36, .detailImage = 255, .nav = {255, 3, 255, 1}},
+    {.x = 100, .y = 49, .width = 41, .height = 25, .detailImage = 255, .nav = {255, 3, 0, 2}},
+    {.x = 203, .y = 38, .width = 31, .height = 36, .detailImage = 255, .nav = {255, 4, 1, 255}},
+    {.x = 19, .y = 74, .width = 105, .height = 12, .detailImage = 255, .nav = {1, 4, 255, 2}},
+    {.x = 117, .y = 86, .width = 105, .height = 12, .detailImage = 255, .nav = {3, 5, 0, 255}},
+    {.x = 3, .y = 115, .width = 234, .height = 33, .detailImage = 255, .nav = {4, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items04[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items05[] =
+{
+    {.x = 4, .y = 38, .width = 37, .height = 36, .detailImage = 255, .nav = {255, 3, 255, 1}},
+    {.x = 100, .y = 49, .width = 41, .height = 25, .detailImage = 255, .nav = {255, 3, 0, 2}},
+    {.x = 197, .y = 38, .width = 43, .height = 36, .detailImage = 255, .nav = {255, 4, 1, 255}},
+    {.x = 19, .y = 74, .width = 105, .height = 12, .detailImage = 255, .nav = {1, 4, 255, 2}},
+    {.x = 117, .y = 86, .width = 105, .height = 12, .detailImage = 255, .nav = {3, 5, 0, 255}},
+    {.x = 3, .y = 115, .width = 234, .height = 33, .detailImage = 255, .nav = {4, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items06[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 23, .detailImage = 255, .nav = {255, 1, 255, 3}},
+    {.x = 7, .y = 76, .width = 110, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 4}},
+    {.x = 7, .y = 99, .width = 110, .height = 12, .detailImage = 255, .nav = {1, 6, 255, 5}},
+    {.x = 123, .y = 53, .width = 110, .height = 23, .detailImage = 255, .nav = {255, 4, 0, 255}},
+    {.x = 123, .y = 76, .width = 110, .height = 23, .detailImage = 255, .nav = {3, 5, 1, 255}},
+    {.x = 123, .y = 99, .width = 110, .height = 12, .detailImage = 255, .nav = {4, 6, 2, 255}},
+    {.x = 4, .y = 119, .width = 232, .height = 29, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items07[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 43, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 78, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 100, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 3, .y = 122, .width = 234, .height = 23, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l04_Items08[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 120, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l04_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l04_Items01},
+    {.image = 2, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l04_Items02},
+    {.image = 3, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 6, .items = sLesson_s1_l04_Items03},
+    {.image = 4, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l04_Items04},
+    {.image = 5, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 6, .items = sLesson_s1_l04_Items05},
+    {.image = 6, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l04_Items06},
+    {.image = 7, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l04_Items07},
+    {.image = 8, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l04_Items08},
+    {.image = 9, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 1, .rightImage = 16, .wrongImage = 17, .numChoices = 3, .choiceImages = {13, 14, 15, 255}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l05_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l05/00_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map00[] = INCBIN_U32("graphics/lessons/s1_l05/00_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l05/01_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map01[] = INCBIN_U32("graphics/lessons/s1_l05/01_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l05/02_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map02[] = INCBIN_U32("graphics/lessons/s1_l05/02_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l05/03_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map03[] = INCBIN_U32("graphics/lessons/s1_l05/03_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l05/04_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map04[] = INCBIN_U32("graphics/lessons/s1_l05/04_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l05/05_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map05[] = INCBIN_U32("graphics/lessons/s1_l05/05_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l05/06_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map06[] = INCBIN_U32("graphics/lessons/s1_l05/06_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l05/07_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map07[] = INCBIN_U32("graphics/lessons/s1_l05/07_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l05/08_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map08[] = INCBIN_U32("graphics/lessons/s1_l05/08_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l05/09_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map09[] = INCBIN_U32("graphics/lessons/s1_l05/09_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l05/10_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map10[] = INCBIN_U32("graphics/lessons/s1_l05/10_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l05/11_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map11[] = INCBIN_U32("graphics/lessons/s1_l05/11_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l05/12_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map12[] = INCBIN_U32("graphics/lessons/s1_l05/12_map.bin.lz");
+static const u32 sLesson_s1_l05_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l05/13_tiles.bin.lz");
+static const u32 sLesson_s1_l05_Map13[] = INCBIN_U32("graphics/lessons/s1_l05/13_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l05_Images[] =
+{
+    {sLesson_s1_l05_Tiles00, sLesson_s1_l05_Map00},
+    {sLesson_s1_l05_Tiles01, sLesson_s1_l05_Map01},
+    {sLesson_s1_l05_Tiles02, sLesson_s1_l05_Map02},
+    {sLesson_s1_l05_Tiles03, sLesson_s1_l05_Map03},
+    {sLesson_s1_l05_Tiles04, sLesson_s1_l05_Map04},
+    {sLesson_s1_l05_Tiles05, sLesson_s1_l05_Map05},
+    {sLesson_s1_l05_Tiles06, sLesson_s1_l05_Map06},
+    {sLesson_s1_l05_Tiles07, sLesson_s1_l05_Map07},
+    {sLesson_s1_l05_Tiles08, sLesson_s1_l05_Map08},
+    {sLesson_s1_l05_Tiles09, sLesson_s1_l05_Map09},
+    {sLesson_s1_l05_Tiles10, sLesson_s1_l05_Map10},
+    {sLesson_s1_l05_Tiles11, sLesson_s1_l05_Map11},
+    {sLesson_s1_l05_Tiles12, sLesson_s1_l05_Map12},
+    {sLesson_s1_l05_Tiles13, sLesson_s1_l05_Map13},
+};
+
+static const struct LessonItem sLesson_s1_l05_Items01[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 43, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 78, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 100, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l05_Items02[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l05_Items03[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 22, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 55, .width = 230, .height = 22, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 77, .width = 230, .height = 22, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 99, .width = 230, .height = 22, .detailImage = 255, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 121, .width = 230, .height = 22, .detailImage = 255, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l05_Items04[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 23, .detailImage = 255, .nav = {255, 1, 255, 3}},
+    {.x = 7, .y = 76, .width = 110, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 5}},
+    {.x = 7, .y = 99, .width = 110, .height = 12, .detailImage = 255, .nav = {1, 6, 255, 5}},
+    {.x = 123, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 4, 0, 255}},
+    {.x = 123, .y = 65, .width = 110, .height = 12, .detailImage = 255, .nav = {3, 5, 0, 255}},
+    {.x = 123, .y = 77, .width = 110, .height = 23, .detailImage = 255, .nav = {4, 6, 1, 255}},
+    {.x = 4, .y = 119, .width = 232, .height = 29, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l05_Items05[] =
+{
+    {.x = 4, .y = 55, .width = 232, .height = 40, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 96, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 114, .width = 232, .height = 34, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l05_Items06[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 48, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 79, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 106, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l05_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l05_Items01},
+    {.image = 2, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l05_Items02},
+    {.image = 3, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l05_Items03},
+    {.image = 4, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l05_Items04},
+    {.image = 5, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l05_Items05},
+    {.image = 6, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l05_Items06},
+    {.image = 7, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 2, .rightImage = 11, .wrongImage = 12, .numChoices = 3, .choiceImages = {8, 9, 10, 255}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l06_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l06/00_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map00[] = INCBIN_U32("graphics/lessons/s1_l06/00_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l06/01_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map01[] = INCBIN_U32("graphics/lessons/s1_l06/01_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l06/02_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map02[] = INCBIN_U32("graphics/lessons/s1_l06/02_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l06/03_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map03[] = INCBIN_U32("graphics/lessons/s1_l06/03_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l06/04_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map04[] = INCBIN_U32("graphics/lessons/s1_l06/04_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l06/05_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map05[] = INCBIN_U32("graphics/lessons/s1_l06/05_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l06/06_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map06[] = INCBIN_U32("graphics/lessons/s1_l06/06_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l06/07_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map07[] = INCBIN_U32("graphics/lessons/s1_l06/07_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l06/08_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map08[] = INCBIN_U32("graphics/lessons/s1_l06/08_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l06/09_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map09[] = INCBIN_U32("graphics/lessons/s1_l06/09_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l06/10_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map10[] = INCBIN_U32("graphics/lessons/s1_l06/10_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l06/11_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map11[] = INCBIN_U32("graphics/lessons/s1_l06/11_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l06/12_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map12[] = INCBIN_U32("graphics/lessons/s1_l06/12_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l06/13_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map13[] = INCBIN_U32("graphics/lessons/s1_l06/13_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l06/14_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map14[] = INCBIN_U32("graphics/lessons/s1_l06/14_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l06/15_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map15[] = INCBIN_U32("graphics/lessons/s1_l06/15_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l06/16_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map16[] = INCBIN_U32("graphics/lessons/s1_l06/16_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles17[] = INCBIN_U32("graphics/lessons/s1_l06/17_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map17[] = INCBIN_U32("graphics/lessons/s1_l06/17_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles18[] = INCBIN_U32("graphics/lessons/s1_l06/18_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map18[] = INCBIN_U32("graphics/lessons/s1_l06/18_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles19[] = INCBIN_U32("graphics/lessons/s1_l06/19_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map19[] = INCBIN_U32("graphics/lessons/s1_l06/19_map.bin.lz");
+static const u32 sLesson_s1_l06_Tiles20[] = INCBIN_U32("graphics/lessons/s1_l06/20_tiles.bin.lz");
+static const u32 sLesson_s1_l06_Map20[] = INCBIN_U32("graphics/lessons/s1_l06/20_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l06_Images[] =
+{
+    {sLesson_s1_l06_Tiles00, sLesson_s1_l06_Map00},
+    {sLesson_s1_l06_Tiles01, sLesson_s1_l06_Map01},
+    {sLesson_s1_l06_Tiles02, sLesson_s1_l06_Map02},
+    {sLesson_s1_l06_Tiles03, sLesson_s1_l06_Map03},
+    {sLesson_s1_l06_Tiles04, sLesson_s1_l06_Map04},
+    {sLesson_s1_l06_Tiles05, sLesson_s1_l06_Map05},
+    {sLesson_s1_l06_Tiles06, sLesson_s1_l06_Map06},
+    {sLesson_s1_l06_Tiles07, sLesson_s1_l06_Map07},
+    {sLesson_s1_l06_Tiles08, sLesson_s1_l06_Map08},
+    {sLesson_s1_l06_Tiles09, sLesson_s1_l06_Map09},
+    {sLesson_s1_l06_Tiles10, sLesson_s1_l06_Map10},
+    {sLesson_s1_l06_Tiles11, sLesson_s1_l06_Map11},
+    {sLesson_s1_l06_Tiles12, sLesson_s1_l06_Map12},
+    {sLesson_s1_l06_Tiles13, sLesson_s1_l06_Map13},
+    {sLesson_s1_l06_Tiles14, sLesson_s1_l06_Map14},
+    {sLesson_s1_l06_Tiles15, sLesson_s1_l06_Map15},
+    {sLesson_s1_l06_Tiles16, sLesson_s1_l06_Map16},
+    {sLesson_s1_l06_Tiles17, sLesson_s1_l06_Map17},
+    {sLesson_s1_l06_Tiles18, sLesson_s1_l06_Map18},
+    {sLesson_s1_l06_Tiles19, sLesson_s1_l06_Map19},
+    {sLesson_s1_l06_Tiles20, sLesson_s1_l06_Map20},
+};
+
+static const struct LessonItem sLesson_s1_l06_Items01[] =
+{
+    {.x = 5, .y = 33, .width = 113, .height = 27, .detailImage = 8, .nav = {255, 1, 255, 3}},
+    {.x = 5, .y = 60, .width = 113, .height = 27, .detailImage = 9, .nav = {0, 2, 255, 4}},
+    {.x = 5, .y = 87, .width = 113, .height = 27, .detailImage = 10, .nav = {1, 255, 255, 5}},
+    {.x = 122, .y = 33, .width = 113, .height = 27, .detailImage = 11, .nav = {255, 4, 0, 255}},
+    {.x = 122, .y = 60, .width = 113, .height = 27, .detailImage = 12, .nav = {3, 5, 1, 255}},
+    {.x = 122, .y = 87, .width = 113, .height = 27, .detailImage = 13, .nav = {4, 255, 2, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l06_Items02[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 1, 255, 4}},
+    {.x = 7, .y = 65, .width = 110, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 5}},
+    {.x = 7, .y = 77, .width = 110, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 6}},
+    {.x = 7, .y = 89, .width = 110, .height = 12, .detailImage = 255, .nav = {2, 7, 255, 6}},
+    {.x = 123, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 5, 0, 255}},
+    {.x = 123, .y = 65, .width = 110, .height = 12, .detailImage = 255, .nav = {4, 6, 1, 255}},
+    {.x = 123, .y = 77, .width = 110, .height = 12, .detailImage = 255, .nav = {5, 7, 2, 255}},
+    {.x = 4, .y = 119, .width = 232, .height = 29, .detailImage = 255, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l06_Items03[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 40, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 73, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 85, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l06_Items04[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 52, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 85, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 97, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l06_Items05[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 52, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 85, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 97, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l06_Items06[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 17, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 109, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l06_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 6, .items = sLesson_s1_l06_Items01},
+    {.image = 2, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 8, .items = sLesson_s1_l06_Items02},
+    {.image = 3, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l06_Items03},
+    {.image = 4, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l06_Items04},
+    {.image = 5, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l06_Items05},
+    {.image = 6, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l06_Items06},
+    {.image = 7, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 2, .rightImage = 18, .wrongImage = 19, .numChoices = 4, .choiceImages = {14, 15, 16, 17}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l07_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l07/00_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map00[] = INCBIN_U32("graphics/lessons/s1_l07/00_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l07/01_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map01[] = INCBIN_U32("graphics/lessons/s1_l07/01_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l07/02_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map02[] = INCBIN_U32("graphics/lessons/s1_l07/02_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l07/03_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map03[] = INCBIN_U32("graphics/lessons/s1_l07/03_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l07/04_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map04[] = INCBIN_U32("graphics/lessons/s1_l07/04_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l07/05_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map05[] = INCBIN_U32("graphics/lessons/s1_l07/05_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l07/06_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map06[] = INCBIN_U32("graphics/lessons/s1_l07/06_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l07/07_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map07[] = INCBIN_U32("graphics/lessons/s1_l07/07_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l07/08_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map08[] = INCBIN_U32("graphics/lessons/s1_l07/08_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l07/09_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map09[] = INCBIN_U32("graphics/lessons/s1_l07/09_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l07/10_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map10[] = INCBIN_U32("graphics/lessons/s1_l07/10_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l07/11_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map11[] = INCBIN_U32("graphics/lessons/s1_l07/11_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l07/12_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map12[] = INCBIN_U32("graphics/lessons/s1_l07/12_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l07/13_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map13[] = INCBIN_U32("graphics/lessons/s1_l07/13_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l07/14_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map14[] = INCBIN_U32("graphics/lessons/s1_l07/14_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l07/15_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map15[] = INCBIN_U32("graphics/lessons/s1_l07/15_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l07/16_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map16[] = INCBIN_U32("graphics/lessons/s1_l07/16_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles17[] = INCBIN_U32("graphics/lessons/s1_l07/17_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map17[] = INCBIN_U32("graphics/lessons/s1_l07/17_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles18[] = INCBIN_U32("graphics/lessons/s1_l07/18_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map18[] = INCBIN_U32("graphics/lessons/s1_l07/18_map.bin.lz");
+static const u32 sLesson_s1_l07_Tiles19[] = INCBIN_U32("graphics/lessons/s1_l07/19_tiles.bin.lz");
+static const u32 sLesson_s1_l07_Map19[] = INCBIN_U32("graphics/lessons/s1_l07/19_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l07_Images[] =
+{
+    {sLesson_s1_l07_Tiles00, sLesson_s1_l07_Map00},
+    {sLesson_s1_l07_Tiles01, sLesson_s1_l07_Map01},
+    {sLesson_s1_l07_Tiles02, sLesson_s1_l07_Map02},
+    {sLesson_s1_l07_Tiles03, sLesson_s1_l07_Map03},
+    {sLesson_s1_l07_Tiles04, sLesson_s1_l07_Map04},
+    {sLesson_s1_l07_Tiles05, sLesson_s1_l07_Map05},
+    {sLesson_s1_l07_Tiles06, sLesson_s1_l07_Map06},
+    {sLesson_s1_l07_Tiles07, sLesson_s1_l07_Map07},
+    {sLesson_s1_l07_Tiles08, sLesson_s1_l07_Map08},
+    {sLesson_s1_l07_Tiles09, sLesson_s1_l07_Map09},
+    {sLesson_s1_l07_Tiles10, sLesson_s1_l07_Map10},
+    {sLesson_s1_l07_Tiles11, sLesson_s1_l07_Map11},
+    {sLesson_s1_l07_Tiles12, sLesson_s1_l07_Map12},
+    {sLesson_s1_l07_Tiles13, sLesson_s1_l07_Map13},
+    {sLesson_s1_l07_Tiles14, sLesson_s1_l07_Map14},
+    {sLesson_s1_l07_Tiles15, sLesson_s1_l07_Map15},
+    {sLesson_s1_l07_Tiles16, sLesson_s1_l07_Map16},
+    {sLesson_s1_l07_Tiles17, sLesson_s1_l07_Map17},
+    {sLesson_s1_l07_Tiles18, sLesson_s1_l07_Map18},
+    {sLesson_s1_l07_Tiles19, sLesson_s1_l07_Map19},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items01[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 22, .detailImage = 10, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 55, .width = 230, .height = 22, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 77, .width = 230, .height = 22, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 99, .width = 230, .height = 22, .detailImage = 11, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 121, .width = 230, .height = 22, .detailImage = 255, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items02[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 40, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 73, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 85, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items03[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 64, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 97, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 109, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 3, .y = 121, .width = 234, .height = 12, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items04[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 40, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 73, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 85, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items05[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 43, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 78, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 100, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 3, .y = 122, .width = 234, .height = 23, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items06[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 1, 255, 3}},
+    {.x = 7, .y = 65, .width = 110, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 4}},
+    {.x = 7, .y = 88, .width = 110, .height = 12, .detailImage = 255, .nav = {1, 6, 255, 5}},
+    {.x = 123, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 4, 0, 255}},
+    {.x = 123, .y = 65, .width = 110, .height = 23, .detailImage = 255, .nav = {3, 5, 1, 255}},
+    {.x = 123, .y = 88, .width = 110, .height = 23, .detailImage = 255, .nav = {4, 6, 2, 255}},
+    {.x = 4, .y = 119, .width = 232, .height = 29, .detailImage = 255, .nav = {5, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items07[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 114, .width = 230, .height = 27, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l07_Items08[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 120, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l07_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l07_Items01},
+    {.image = 2, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l07_Items02},
+    {.image = 3, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 12, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l07_Items03},
+    {.image = 4, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l07_Items04},
+    {.image = 5, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l07_Items05},
+    {.image = 6, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l07_Items06},
+    {.image = 7, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l07_Items07},
+    {.image = 8, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l07_Items08},
+    {.image = 9, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 1, .rightImage = 17, .wrongImage = 18, .numChoices = 4, .choiceImages = {13, 14, 15, 16}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l08_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l08/00_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map00[] = INCBIN_U32("graphics/lessons/s1_l08/00_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l08/01_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map01[] = INCBIN_U32("graphics/lessons/s1_l08/01_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l08/02_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map02[] = INCBIN_U32("graphics/lessons/s1_l08/02_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l08/03_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map03[] = INCBIN_U32("graphics/lessons/s1_l08/03_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l08/04_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map04[] = INCBIN_U32("graphics/lessons/s1_l08/04_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l08/05_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map05[] = INCBIN_U32("graphics/lessons/s1_l08/05_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l08/06_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map06[] = INCBIN_U32("graphics/lessons/s1_l08/06_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l08/07_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map07[] = INCBIN_U32("graphics/lessons/s1_l08/07_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l08/08_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map08[] = INCBIN_U32("graphics/lessons/s1_l08/08_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l08/09_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map09[] = INCBIN_U32("graphics/lessons/s1_l08/09_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l08/10_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map10[] = INCBIN_U32("graphics/lessons/s1_l08/10_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l08/11_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map11[] = INCBIN_U32("graphics/lessons/s1_l08/11_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l08/12_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map12[] = INCBIN_U32("graphics/lessons/s1_l08/12_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l08/13_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map13[] = INCBIN_U32("graphics/lessons/s1_l08/13_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l08/14_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map14[] = INCBIN_U32("graphics/lessons/s1_l08/14_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l08/15_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map15[] = INCBIN_U32("graphics/lessons/s1_l08/15_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l08/16_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map16[] = INCBIN_U32("graphics/lessons/s1_l08/16_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles17[] = INCBIN_U32("graphics/lessons/s1_l08/17_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map17[] = INCBIN_U32("graphics/lessons/s1_l08/17_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles18[] = INCBIN_U32("graphics/lessons/s1_l08/18_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map18[] = INCBIN_U32("graphics/lessons/s1_l08/18_map.bin.lz");
+static const u32 sLesson_s1_l08_Tiles19[] = INCBIN_U32("graphics/lessons/s1_l08/19_tiles.bin.lz");
+static const u32 sLesson_s1_l08_Map19[] = INCBIN_U32("graphics/lessons/s1_l08/19_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l08_Images[] =
+{
+    {sLesson_s1_l08_Tiles00, sLesson_s1_l08_Map00},
+    {sLesson_s1_l08_Tiles01, sLesson_s1_l08_Map01},
+    {sLesson_s1_l08_Tiles02, sLesson_s1_l08_Map02},
+    {sLesson_s1_l08_Tiles03, sLesson_s1_l08_Map03},
+    {sLesson_s1_l08_Tiles04, sLesson_s1_l08_Map04},
+    {sLesson_s1_l08_Tiles05, sLesson_s1_l08_Map05},
+    {sLesson_s1_l08_Tiles06, sLesson_s1_l08_Map06},
+    {sLesson_s1_l08_Tiles07, sLesson_s1_l08_Map07},
+    {sLesson_s1_l08_Tiles08, sLesson_s1_l08_Map08},
+    {sLesson_s1_l08_Tiles09, sLesson_s1_l08_Map09},
+    {sLesson_s1_l08_Tiles10, sLesson_s1_l08_Map10},
+    {sLesson_s1_l08_Tiles11, sLesson_s1_l08_Map11},
+    {sLesson_s1_l08_Tiles12, sLesson_s1_l08_Map12},
+    {sLesson_s1_l08_Tiles13, sLesson_s1_l08_Map13},
+    {sLesson_s1_l08_Tiles14, sLesson_s1_l08_Map14},
+    {sLesson_s1_l08_Tiles15, sLesson_s1_l08_Map15},
+    {sLesson_s1_l08_Tiles16, sLesson_s1_l08_Map16},
+    {sLesson_s1_l08_Tiles17, sLesson_s1_l08_Map17},
+    {sLesson_s1_l08_Tiles18, sLesson_s1_l08_Map18},
+    {sLesson_s1_l08_Tiles19, sLesson_s1_l08_Map19},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items01[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 43, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 78, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 100, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items02[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 114, .width = 230, .height = 27, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items03[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 114, .width = 230, .height = 27, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items04[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 22, .detailImage = 10, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 55, .width = 230, .height = 22, .detailImage = 11, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 77, .width = 230, .height = 22, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 99, .width = 230, .height = 22, .detailImage = 12, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 121, .width = 230, .height = 22, .detailImage = 255, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items05[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 27, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 60, .width = 230, .height = 27, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 87, .width = 230, .height = 27, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 114, .width = 230, .height = 27, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items06[] =
+{
+    {.x = 7, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 1, 255, 3}},
+    {.x = 7, .y = 65, .width = 110, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 4}},
+    {.x = 7, .y = 77, .width = 110, .height = 12, .detailImage = 255, .nav = {1, 6, 255, 4}},
+    {.x = 123, .y = 53, .width = 110, .height = 12, .detailImage = 255, .nav = {255, 4, 0, 255}},
+    {.x = 123, .y = 65, .width = 110, .height = 23, .detailImage = 255, .nav = {3, 5, 1, 255}},
+    {.x = 123, .y = 88, .width = 110, .height = 23, .detailImage = 255, .nav = {4, 6, 2, 255}},
+    {.x = 4, .y = 130, .width = 232, .height = 18, .detailImage = 255, .nav = {5, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items07[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 29, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 64, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 86, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 3, .y = 108, .width = 234, .height = 12, .detailImage = 255, .nav = {2, 4, 255, 255}},
+    {.x = 3, .y = 119, .width = 234, .height = 12, .detailImage = 255, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l08_Items08[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 120, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l08_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l08_Items01},
+    {.image = 2, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l08_Items02},
+    {.image = 3, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l08_Items03},
+    {.image = 4, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l08_Items04},
+    {.image = 5, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l08_Items05},
+    {.image = 6, .level = 2, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 7, .items = sLesson_s1_l08_Items06},
+    {.image = 7, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l08_Items07},
+    {.image = 8, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l08_Items08},
+    {.image = 9, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 2, .rightImage = 17, .wrongImage = 18, .numChoices = 4, .choiceImages = {13, 14, 15, 16}, .numItems = 0, .items = NULL},
+};
+
+static const u32 sLesson_s1_l09_Tiles00[] = INCBIN_U32("graphics/lessons/s1_l09/00_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map00[] = INCBIN_U32("graphics/lessons/s1_l09/00_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles01[] = INCBIN_U32("graphics/lessons/s1_l09/01_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map01[] = INCBIN_U32("graphics/lessons/s1_l09/01_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles02[] = INCBIN_U32("graphics/lessons/s1_l09/02_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map02[] = INCBIN_U32("graphics/lessons/s1_l09/02_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles03[] = INCBIN_U32("graphics/lessons/s1_l09/03_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map03[] = INCBIN_U32("graphics/lessons/s1_l09/03_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles04[] = INCBIN_U32("graphics/lessons/s1_l09/04_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map04[] = INCBIN_U32("graphics/lessons/s1_l09/04_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles05[] = INCBIN_U32("graphics/lessons/s1_l09/05_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map05[] = INCBIN_U32("graphics/lessons/s1_l09/05_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles06[] = INCBIN_U32("graphics/lessons/s1_l09/06_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map06[] = INCBIN_U32("graphics/lessons/s1_l09/06_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles07[] = INCBIN_U32("graphics/lessons/s1_l09/07_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map07[] = INCBIN_U32("graphics/lessons/s1_l09/07_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles08[] = INCBIN_U32("graphics/lessons/s1_l09/08_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map08[] = INCBIN_U32("graphics/lessons/s1_l09/08_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles09[] = INCBIN_U32("graphics/lessons/s1_l09/09_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map09[] = INCBIN_U32("graphics/lessons/s1_l09/09_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles10[] = INCBIN_U32("graphics/lessons/s1_l09/10_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map10[] = INCBIN_U32("graphics/lessons/s1_l09/10_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles11[] = INCBIN_U32("graphics/lessons/s1_l09/11_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map11[] = INCBIN_U32("graphics/lessons/s1_l09/11_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles12[] = INCBIN_U32("graphics/lessons/s1_l09/12_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map12[] = INCBIN_U32("graphics/lessons/s1_l09/12_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles13[] = INCBIN_U32("graphics/lessons/s1_l09/13_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map13[] = INCBIN_U32("graphics/lessons/s1_l09/13_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles14[] = INCBIN_U32("graphics/lessons/s1_l09/14_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map14[] = INCBIN_U32("graphics/lessons/s1_l09/14_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles15[] = INCBIN_U32("graphics/lessons/s1_l09/15_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map15[] = INCBIN_U32("graphics/lessons/s1_l09/15_map.bin.lz");
+static const u32 sLesson_s1_l09_Tiles16[] = INCBIN_U32("graphics/lessons/s1_l09/16_tiles.bin.lz");
+static const u32 sLesson_s1_l09_Map16[] = INCBIN_U32("graphics/lessons/s1_l09/16_map.bin.lz");
+
+static const struct LessonImage sLesson_s1_l09_Images[] =
+{
+    {sLesson_s1_l09_Tiles00, sLesson_s1_l09_Map00},
+    {sLesson_s1_l09_Tiles01, sLesson_s1_l09_Map01},
+    {sLesson_s1_l09_Tiles02, sLesson_s1_l09_Map02},
+    {sLesson_s1_l09_Tiles03, sLesson_s1_l09_Map03},
+    {sLesson_s1_l09_Tiles04, sLesson_s1_l09_Map04},
+    {sLesson_s1_l09_Tiles05, sLesson_s1_l09_Map05},
+    {sLesson_s1_l09_Tiles06, sLesson_s1_l09_Map06},
+    {sLesson_s1_l09_Tiles07, sLesson_s1_l09_Map07},
+    {sLesson_s1_l09_Tiles08, sLesson_s1_l09_Map08},
+    {sLesson_s1_l09_Tiles09, sLesson_s1_l09_Map09},
+    {sLesson_s1_l09_Tiles10, sLesson_s1_l09_Map10},
+    {sLesson_s1_l09_Tiles11, sLesson_s1_l09_Map11},
+    {sLesson_s1_l09_Tiles12, sLesson_s1_l09_Map12},
+    {sLesson_s1_l09_Tiles13, sLesson_s1_l09_Map13},
+    {sLesson_s1_l09_Tiles14, sLesson_s1_l09_Map14},
+    {sLesson_s1_l09_Tiles15, sLesson_s1_l09_Map15},
+    {sLesson_s1_l09_Tiles16, sLesson_s1_l09_Map16},
+};
+
+static const struct LessonItem sLesson_s1_l09_Items01[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 22, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 55, .width = 230, .height = 22, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 77, .width = 230, .height = 22, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 99, .width = 230, .height = 22, .detailImage = 255, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 121, .width = 230, .height = 22, .detailImage = 255, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l09_Items02[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 43, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 78, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 100, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l09_Items03[] =
+{
+    {.x = 3, .y = 34, .width = 234, .height = 29, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 64, .width = 234, .height = 23, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 86, .width = 234, .height = 23, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l09_Items04[] =
+{
+    {.x = 5, .y = 33, .width = 230, .height = 20, .detailImage = 8, .nav = {255, 1, 255, 255}},
+    {.x = 5, .y = 53, .width = 230, .height = 20, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 5, .y = 73, .width = 230, .height = 20, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 5, .y = 93, .width = 230, .height = 20, .detailImage = 255, .nav = {2, 4, 255, 255}},
+    {.x = 5, .y = 113, .width = 230, .height = 20, .detailImage = 9, .nav = {3, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l09_Items05[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 64, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 3, .y = 97, .width = 234, .height = 12, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 3, .y = 109, .width = 234, .height = 12, .detailImage = 255, .nav = {1, 3, 255, 255}},
+    {.x = 4, .y = 128, .width = 232, .height = 20, .detailImage = 255, .nav = {2, 255, 255, 255}},
+};
+
+static const struct LessonItem sLesson_s1_l09_Items06[] =
+{
+    {.x = 4, .y = 32, .width = 232, .height = 62, .detailImage = 255, .nav = {255, 1, 255, 255}},
+    {.x = 4, .y = 93, .width = 232, .height = 28, .detailImage = 255, .nav = {0, 2, 255, 255}},
+    {.x = 4, .y = 120, .width = 232, .height = 28, .detailImage = 255, .nav = {1, 255, 255, 255}},
+};
+
+static const struct LessonCard sLesson_s1_l09_Cards[] =
+{
+    {.image = 0, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 0, .items = NULL},
+    {.image = 1, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l09_Items01},
+    {.image = 2, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l09_Items02},
+    {.image = 3, .level = 1, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l09_Items03},
+    {.image = 4, .level = 0, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 5, .items = sLesson_s1_l09_Items04},
+    {.image = 5, .level = 3, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 4, .items = sLesson_s1_l09_Items05},
+    {.image = 6, .level = 4, .type = LESSON_CARD_NORMAL, .detailImage = 255, .answer = 0, .rightImage = 255, .wrongImage = 255, .numChoices = 0, .choiceImages = {255, 255, 255, 255}, .numItems = 3, .items = sLesson_s1_l09_Items06},
+    {.image = 7, .level = 5, .type = LESSON_CARD_CHECK, .detailImage = 255, .answer = 0, .rightImage = 14, .wrongImage = 15, .numChoices = 4, .choiceImages = {10, 11, 12, 13}, .numItems = 0, .items = NULL},
+};
+
 static const struct Lesson sLessons[LESSON_COUNT] =
 {
     [LESSON_DATES_AND_LAGS] = {
@@ -233,5 +1254,53 @@ static const struct Lesson sLessons[LESSON_COUNT] =
         .cards = sLesson_s1_l01_Cards,
         .numCards = ARRAY_COUNT(sLesson_s1_l01_Cards),
         .recapImage = 32,
+    },
+    [LESSON_UNPAID_CLAIM_PIECES] = {
+        .images = sLesson_s1_l02_Images,
+        .cards = sLesson_s1_l02_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l02_Cards),
+        .recapImage = 18,
+    },
+    [LESSON_BASIS_MARGIN_CONTROLS] = {
+        .images = sLesson_s1_l03_Images,
+        .cards = sLesson_s1_l03_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l03_Cards),
+        .recapImage = 16,
+    },
+    [LESSON_WHAT_MOVES_THE_LAGS] = {
+        .images = sLesson_s1_l04_Images,
+        .cards = sLesson_s1_l04_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l04_Cards),
+        .recapImage = 18,
+    },
+    [LESSON_RESERVE_CELLS_AND_LAE] = {
+        .images = sLesson_s1_l05_Images,
+        .cards = sLesson_s1_l05_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l05_Cards),
+        .recapImage = 13,
+    },
+    [LESSON_RESERVE_METHODS] = {
+        .images = sLesson_s1_l06_Images,
+        .cards = sLesson_s1_l06_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l06_Cards),
+        .recapImage = 20,
+    },
+    [LESSON_DEVELOPMENT_METHOD] = {
+        .images = sLesson_s1_l07_Images,
+        .cards = sLesson_s1_l07_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l07_Cards),
+        .recapImage = 19,
+    },
+    [LESSON_STOCHASTIC_RESERVING] = {
+        .images = sLesson_s1_l08_Images,
+        .cards = sLesson_s1_l08_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l08_Cards),
+        .recapImage = 19,
+    },
+    [LESSON_PICKING_A_METHOD] = {
+        .images = sLesson_s1_l09_Images,
+        .cards = sLesson_s1_l09_Cards,
+        .numCards = ARRAY_COUNT(sLesson_s1_l09_Cards),
+        .recapImage = 16,
     },
 };

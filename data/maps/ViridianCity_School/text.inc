@@ -62,3 +62,13 @@ ViridianCity_School_Text_PassedTodaysLesson::
     .string "Take this. You earned it.$"
 
 
+
+ViridianCity_School_Text_NotebookLesson::
+    .string "The notebook is open at:\p"
+    .string "UNPAID CLAIM PIECES$"
+
+ViridianCity_School_Text_LassSharesPrize::
+    .string "Hey! Those are my notes!\p"
+    .string "…You got the question right?\n"
+    .string "Then you read them better than me.\p"
+    .string "Here. Take this.$"

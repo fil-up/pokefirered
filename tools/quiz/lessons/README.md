@@ -101,10 +101,40 @@ the items sit on the card (`link_items` in `build_lessons.py`).
 See `data/maps/ViridianCity_School/scripts.inc` for a sign that gives a
 one-time reward on a pass.
 
+## Where the Section 1 lessons are
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S1.L01 Dates & Lags | Viridian School blackboard | Potion |
+| S1.L02 Unpaid Claim Pieces | Viridian School notebook | Poke Ball |
+| S1.L03 Basis, Margin & Controls | Viridian Pokemon Center gentleman | Antidote |
+| S1.L04 What Moves the Lags | Viridian Forest, first Trainer Tips sign | Potion |
+| S1.L05 Reserve Cells & LAE | Viridian Forest, second Trainer Tips sign | Poke Ball |
+| S1.L06 Reserve Methods | Viridian Forest, last Trainer Tips sign | Paralyze Heal |
+| S1.L07 Development Method | Pewter City Trainer Tips sign | Super Potion |
+| S1.L08 Stochastic Reserving | Pewter Pokemon Center gentleman | Awakening |
+| S1.L09 Picking a Method | Pewter Gym sign | Great Ball |
+
+Each prize has its own flag (`FLAG_LESSON_REWARD_*` in `include/constants/flags.h`).
+
+## Things that trip the builder
+
+The builder stops with a `CardError` when text does not fit. What usually
+causes it:
+
+- A list with 5 items puts each note on the same line as its name, so notes
+  must be a few words. A list footer is one line.
+- Table cells are narrow. Give the label column more room with `widths: [3, 1]`.
+- A memo card has to fit the quote, the flaw and the fix. Keep each to two lines.
+- In a YAML flow map, quote any text that has a comma:
+  `{level: calc, text: "Run factor, loss ratio, average size"}`. Unquoted, YAML
+  cuts the text at the comma and the build still passes.
+
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression (about 115 KB for
-the 33 images in Dates & Lags). Every `detail:` is one more image, and a check
-question is one image per answer plus one. The ROM has well under 1 MB spare below 16 MB, so
-the full curriculum will push the ROM past 16 MB. The linker script already
-allows 32 MB.
+Each card image costs roughly 3-4 KB of ROM after compression. The nine
+Section 1 lessons are 180 images and about 660 KB. Every `detail:` is one more
+image, and a check question is one image per answer plus one. With Section 1
+in, the ROM has about 178 KB spare below 16 MB, so the next section needs the
+32 MB size: change `--pad-to 0x9000000` in the Makefile to `0xA000000`. The
+linker script already allows 32 MB.

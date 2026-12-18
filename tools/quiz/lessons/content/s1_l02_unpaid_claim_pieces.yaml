@@ -1,0 +1,148 @@
+# Lesson S1.L02: Unpaid Claim Pieces
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, p. 664. Syllabus LO 1a.
+id: S1_L02
+const: LESSON_UNPAID_CLAIM_PIECES
+name: Unpaid Claim Pieces
+section: 1
+lo: 1a
+source: GI Ch. 39 p. 664
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Unpaid Claim Pieces
+    subtitle: GI Ch. 39  -  LO 1a
+    goals:
+      - {level: list, text: Name the pieces of unpaid claims}
+      - {level: describe, text: Place a claim in the right piece}
+      - {level: compare, text: Tell a reserve from a liability}
+      - {level: trap, text: Spot a memo that drops a piece}
+
+  - level: list
+    type: list
+    heading: What is still unpaid?
+    items:
+      - name: Due and unpaid
+        note: amount set
+        detail:
+          type: term
+          heading: Due and unpaid
+          tag: approved
+          body: The claim is *reported* and a *dollar amount is assigned*, but no payment has gone out.
+          bullets:
+            - The cheque is the only thing missing.
+      - name: In course of settlement
+        detail:
+          type: term
+          heading: In course of settlement
+          tag: being worked
+          body: The claim is *reported* but still *under investigation*. No dollar amount is assigned.
+          bullets:
+            - Often shortened to *ICOS*.
+      - name: IBNR
+        note: not yet reported
+        detail:
+          type: term
+          heading: Incurred but unreported
+          tag: IBNR
+          body: The loss date is *on or before* the valuation date, but the company *does not know* about the claim yet.
+          bullets:
+            - Usually the biggest piece for medical.
+      - name: Unaccrued
+        note: care still to come
+        detail:
+          type: term
+          heading: Unaccrued
+          tag: still to come
+          body: Services *after* the valuation date that are tied to a loss date *on or before* it.
+          bullets:
+            - Can be on a reported or an unreported claim.
+            - A big share of *LTD* and *LTC* reserves.
+      - name: Deferred benefits
+        note: maternity
+        detail:
+          type: term
+          heading: Deferred maternity and extended benefits
+          body: The loss date is triggered by the valuation date, but the contract *defers the benefits* into the future.
+          bullets:
+            - "Also: *special reserves*, like premium waived after a disability under group life."
+    footer: "Items 1 + 2 = *incurred and reported*."
+
+  - level: describe
+    type: timeline
+    heading: Where the valuation date lands
+    points:
+      - {id: inc, label: Incurral, color: red}
+      - {id: rep, label: Reported, color: blue}
+      - {id: amt, label: Amount set, color: green}
+      - {id: pay, label: Paid, color: purple}
+    spans:
+      - {from: inc, to: rep, label: IBNR, color: red}
+      - {from: rep, to: amt, label: In course, color: blue}
+      - {from: amt, to: pay, label: Due and unpaid, color: green}
+    caption: The piece a claim sits in depends on *how far along it is* on the valuation date.
+
+  - level: compare
+    type: compare
+    heading: Claim reserve vs claim liability
+    left:
+      title: Reserve
+      points:
+        - Service is *in the future*
+        - Loss already happened
+        - "Example: unaccrued"
+    right:
+      title: Liability
+      points:
+        - Service *already rendered*
+        - Just not paid yet
+        - "Example: due and unpaid"
+    key: statutory wording. In GI Ch. 39 "claim reserve" covers both.
+
+  - level: calc
+    type: calc
+    heading: Sort one block at 12/31
+    table:
+      cols: [Piece, Amount]
+      widths: [3, 1]
+      rows:
+        - [Due and unpaid, 40]
+        - [In course of settlement, 60]
+        - [IBNR, 250]
+        - [Unaccrued, 50]
+    steps:
+      - "Incurred and reported: 40 + 60 = *100*"
+      - "Total unpaid: 100 + 250 + 50 = *400*"
+    result: "Reported is only *100 of 400*"
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Our reserve is the inventory of claims on hand at 12/31, priced at their expected cost.
+    flaw: "Inventory only covers *reported* claims. IBNR and unaccrued are missing."
+    fix: Add *IBNR* and any *unaccrued* or deferred benefits.
+
+  - level: quiz
+    type: check
+    question: "A claim is reported and under investigation. No amount is assigned yet. It is:"
+    options:
+      - Due and unpaid
+      - In course of settlement
+      - Unaccrued
+      - Incurred but unreported
+    answer: 2
+    right:
+      body: Reported with *no amount yet* is *in course of settlement*.
+      exam_answer: "In course of settlement: reported, still under investigation, no dollar amount assigned."
+    wrong:
+      body: "*Due and unpaid* already has an amount. *IBNR* is not reported. *Unaccrued* is future service on a past loss."
+
+recap:
+  type: recap
+  heading: Recap - Unpaid Claim Pieces
+  bullets:
+    - {level: list, text: "Due and unpaid, in course of settlement, IBNR, unaccrued, deferred."}
+    - {level: describe, text: "The piece depends on how far along the claim is."}
+    - {level: compare, text: "Reserve = future service. Liability = service done."}
+    - {level: trap, text: "Inventory is not the whole reserve."}

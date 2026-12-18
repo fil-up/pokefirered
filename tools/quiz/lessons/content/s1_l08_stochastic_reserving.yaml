@@ -1,0 +1,161 @@
+# Lesson S1.L08: Stochastic Reserving
+# Source: Group Insurance (Skwire, 8th ed.) Ch. 39, pp. 678-682. Syllabus LO 1d.
+id: S1_L08
+const: LESSON_STOCHASTIC_RESERVING
+name: Stochastic Reserving
+section: 1
+lo: 1d
+source: GI Ch. 39 pp. 678-682
+
+cards:
+  - level: list
+    type: title
+    kicker: RESERVING 101
+    title: Stochastic Reserving
+    subtitle: GI Ch. 39  -  LO 1d
+    goals:
+      - {level: list, text: "List benefits, drawbacks, techniques"}
+      - {level: describe, text: Say what stochastic adds}
+      - {level: compare, text: Set it against a single estimate}
+      - {level: trap, text: Spot false confidence in a range}
+
+  - level: describe
+    type: term
+    heading: Stochastic method
+    tag: a range
+    body: Any approach that makes *probabilistic statements* about the level and adequacy of the reserve.
+    bullets:
+      - Most treat *components* of the reserve as random variables, then combine them.
+      - Almost any deterministic method can be given a stochastic treatment.
+
+  - level: list
+    type: list
+    heading: Benefits
+    items:
+      - name: Guides the margin
+        note: provision for adverse deviation
+      - name: Shows variability
+        note: of earnings and reserve levels
+      - name: Measures processes
+        note: payment systems, seasons, trend
+      - name: Compares lines
+        note: same best estimate, different risk
+
+  - level: list
+    type: list
+    heading: Drawbacks
+    items:
+      - name: False confidence
+        note: the audience may over-trust it
+      - name: Confusing restatements
+        note: "an 80th percentile becomes a 20%"
+      - name: Complexity
+        note: rigor against time and logistics
+      - name: Few experts
+        note: hard to train and hand over
+
+  - level: list
+    type: list
+    heading: Techniques
+    items:
+      - name: Parametric fit
+        note: stationary data
+        detail:
+          type: term
+          heading: Parametric distribution fitting
+          body: Fit a distribution to the data, or choose one by judgment when there is no data.
+          bullets:
+            - Works best when the process is *stationary* over time.
+            - "Example: a lognormal fit to the run-out pattern."
+      - name: OLS regression
+        note: trend, seasons
+        detail:
+          type: term
+          heading: Ordinary least squares
+          body: Tests explanatory variables such as a *time trend* or a *January effect*.
+          bullets:
+            - Also a simple forecast of loss ratios or factors.
+            - "Drawback: assumes *normality* and *constant variance*."
+      - name: GLM
+        note: bounded, not normal
+      - name: Time series
+        note: ARMA
+        detail:
+          type: term
+          heading: Stochastic time series
+          body: For values that are *correlated across time*.
+          bullets:
+            - "Example: an *ARMA* model fit to cyclical residuals."
+      - name: Monte Carlo
+        note: combines them
+
+  - level: describe
+    type: list
+    heading: Loss ratio by simulation
+    items:
+      - name: Model each month
+        note: loss ratio as a normal variable
+      - name: Sample many times
+        note: loss ratio x that month's premium
+      - name: Combine
+        note: sum the months, subtract paid
+      - name: Summarize
+        note: statistics of all the results
+
+  - level: compare
+    type: compare
+    heading: One number or a range?
+    left:
+      title: Deterministic
+      points:
+        - One estimate
+        - No measure of error
+        - Simple to explain
+    right:
+      title: Stochastic
+      points:
+        - A *distribution*
+        - Sizes the statistical error
+        - Booked number *not* more accurate
+    key: only one number is booked either way.
+
+  - level: describe
+    type: term
+    heading: Before you trust it
+    body: Results rest on the assumptions, so *validate*.
+    bullets:
+      - "Checks: goodness of fit, residuals, hold-out sample."
+      - "*Covariance* inside and between component models."
+      - "Parameter error *widens* the interval."
+      - Business risk and human error sit outside.
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: Our component models are independent, so the 80th percentile reserve is adequate 80% of the time.
+    flaw: "Ignores *covariance*, parameter error and business risk."
+    fix: Test covariance. Say what the range *leaves out*.
+
+  - level: quiz
+    type: check
+    question: "Which is a real *benefit* of a stochastic reserving approach?"
+    options:
+      - The booked reserve is always more accurate
+      - It needs less data than a triangle
+      - It quantifies the uncertainty around the reserve
+      - It removes actuarial judgment
+    answer: 3
+    right:
+      body: It *quantifies uncertainty*, which guides the provision for adverse deviation.
+      exam_answer: "Stochastic methods provide guidance on adverse deviation provisions and on variability of earnings and reserves."
+    wrong:
+      body: "Only one number is booked, so it is *not* automatically more accurate. What it adds is a measure of *uncertainty*."
+
+recap:
+  type: recap
+  heading: Recap - Stochastic Reserving
+  bullets:
+    - {level: describe, text: "Probabilistic statements about the reserve."}
+    - {level: list, text: "Fit, OLS, GLM, time series, Monte Carlo."}
+    - {level: compare, text: "A range, not a more accurate number."}
+    - {level: trap, text: "Validate. Mind *covariance*."}

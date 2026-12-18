@@ -193,13 +193,21 @@
 #define FLAG_0x0AF               0x0AF
 #define FLAG_LESSON_REWARD_DATES_AND_LAGS FLAG_0x0AF // Quiz hack: Viridian School lesson reward given
 #define FLAG_0x0B0               0x0B0
+#define FLAG_LESSON_REWARD_UNPAID_CLAIM_PIECES FLAG_0x0B0 // Quiz hack: lesson reward given
 #define FLAG_0x0B1               0x0B1
+#define FLAG_LESSON_REWARD_BASIS_MARGIN_CONTROLS FLAG_0x0B1 // Quiz hack: lesson reward given
 #define FLAG_0x0B2               0x0B2
+#define FLAG_LESSON_REWARD_WHAT_MOVES_THE_LAGS FLAG_0x0B2 // Quiz hack: lesson reward given
 #define FLAG_0x0B3               0x0B3
+#define FLAG_LESSON_REWARD_RESERVE_CELLS_AND_LAE FLAG_0x0B3 // Quiz hack: lesson reward given
 #define FLAG_0x0B4               0x0B4
+#define FLAG_LESSON_REWARD_RESERVE_METHODS FLAG_0x0B4 // Quiz hack: lesson reward given
 #define FLAG_0x0B5               0x0B5
+#define FLAG_LESSON_REWARD_DEVELOPMENT_METHOD FLAG_0x0B5 // Quiz hack: lesson reward given
 #define FLAG_0x0B6               0x0B6
+#define FLAG_LESSON_REWARD_STOCHASTIC_RESERVING FLAG_0x0B6 // Quiz hack: lesson reward given
 #define FLAG_0x0B7               0x0B7
+#define FLAG_LESSON_REWARD_PICKING_A_METHOD FLAG_0x0B7 // Quiz hack: lesson reward given
 #define FLAG_0x0B8               0x0B8
 #define FLAG_0x0B9               0x0B9
 #define FLAG_0x0BA               0x0BA

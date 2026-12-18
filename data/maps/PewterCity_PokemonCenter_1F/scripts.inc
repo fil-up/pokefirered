@@ -14,8 +14,21 @@ PewterCity_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 
+@ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox PewterCity_PokemonCenter_1F_Text_TeamRocketMtMoonImOnPhone, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox PewterCity_PokemonCenter_1F_Text_GentlemanLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_STOCHASTIC_RESERVING
+	goto_if_eq VAR_RESULT, FALSE, PewterCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	goto_if_set FLAG_LESSON_REWARD_STOCHASTIC_RESERVING, PewterCity_PokemonCenter_1F_EventScript_Gentleman_Done
+	msgbox PewterCity_PokemonCenter_1F_Text_GentlemanReward
+	giveitem ITEM_AWAKENING
+	setflag FLAG_LESSON_REWARD_STOCHASTIC_RESERVING
+PewterCity_PokemonCenter_1F_EventScript_Gentleman_Done::
+	release
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_Jigglypuff::

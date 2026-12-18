@@ -103,3 +103,19 @@ ViridianForest_Text_LeavingViridianForest::
     .string "LEAVING VIRIDIAN FOREST\n"
     .string "PEWTER CITY AHEAD$"
 
+
+ViridianForest_Text_TrainerTips1Lesson::
+    .string "RESERVING TIPS\p"
+    .string "WHAT MOVES THE LAGS$"
+
+ViridianForest_Text_TrainerTips2Lesson::
+    .string "RESERVING TIPS\p"
+    .string "RESERVE CELLS & LAE$"
+
+ViridianForest_Text_TrainerTips4Lesson::
+    .string "RESERVING TIPS\p"
+    .string "RESERVE METHODS$"
+
+ViridianForest_Text_LessonPrize::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
