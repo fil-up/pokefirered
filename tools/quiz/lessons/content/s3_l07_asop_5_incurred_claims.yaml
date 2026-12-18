@@ -1,0 +1,98 @@
+# Lesson S3.L07: ASOP 5 Incurred Claims
+# Source: ASOP 5, Incurred Health and Disability Claims, via the Study Map notes. Syllabus LO 1g.
+id: S3_L07
+const: LESSON_ASOP_5_INCURRED_CLAIMS
+name: ASOP 5 Incurred Claims
+section: 3
+lo: 1g
+source: ASOP 5
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: ASOP 5
+    subtitle: Incurred claims  -  LO 1g
+    goals:
+      - {level: list, text: Name the considerations}
+      - {level: describe, text: "Methods, tests, follow-up"}
+      - {level: compare, text: ASOP 5 vs ASOP 42}
+      - {level: trap, text: One method and done}
+
+  - level: list
+    type: list
+    heading: What ASOP 5 asks you to weigh
+    items:
+      - name: Plan provisions
+        note: what is covered
+      - name: External
+        note: courts, economy
+      - name: Claimants
+        note: how they behave
+      - name: The block
+        note: size, mix, age
+      - name: Legislation
+        note: new mandates
+    footer: "Plus carve-outs, reinsurance, recoveries."
+
+  - level: describe
+    type: term
+    heading: Methods
+    body: "Use *more than one* method where practical."
+    bullets:
+      - "Test how *sensitive* results are to the assumptions."
+      - "Run *follow-up* studies of last year's estimate."
+
+  - level: describe
+    type: term
+    heading: Claim categories
+    body: "Estimate categories *separately* when lag, cost or trend differ."
+    bullets:
+      - "Adjust for large claims, COB and recoveries."
+      - "Disclose an explicit *margin*, key dates, risks, method changes."
+
+  - level: compare
+    type: compare
+    heading: Which ASOP?
+    left:
+      title: ASOP 5
+      points:
+        - "*Incurred* claims"
+        - Health and disability
+    right:
+      title: ASOP 42
+      points:
+        - "Everything *else*"
+        - "Contract, PDR, provider"
+    key: "ASOP 23 is data, ASOP 41 is the report, ASOP 7 is cash flow."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We used the development method alone. No sensitivity tests, no follow-up of last year."
+    flaw: "One method gives *no check* on the answer."
+    fix: "Add a second method, test sensitivity, run *follow-up*."
+
+  - level: quiz
+    type: check
+    question: "The unpaid claim estimate includes an explicit *8% margin*. ASOP 5 says:"
+    options:
+      - "Hide it in the total"
+      - "Remove it"
+      - "Disclose the margin"
+      - "Double it"
+    answer: 3
+    right:
+      body: "An explicit provision for adverse deviation must be *disclosed*."
+      exam_answer: "ASOP 5: disclose any explicit margin in the estimate."
+    wrong:
+      body: "Margins are allowed, but an explicit one is *disclosed*."
+
+recap:
+  type: recap
+  heading: Recap - ASOP 5
+  bullets:
+    - {level: list, text: "Provisions, external, claimants, block, laws."}
+    - {level: describe, text: "Two methods, sensitivity, follow-up."}
+    - {level: describe, text: "Split categories with different patterns."}
+    - {level: compare, text: "ASOP 5 incurred; ASOP 42 the rest."}

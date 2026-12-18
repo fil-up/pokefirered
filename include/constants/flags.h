@@ -245,15 +245,25 @@
 #define FLAG_0x0C9               0x0C9
 #define FLAG_LESSON_REWARD_MARGIN_AND_RUN_OUT FLAG_0x0C9 // Quiz hack: lesson reward given
 #define FLAG_0x0CA               0x0CA
+#define FLAG_LESSON_REWARD_NON_IBNR_RESERVES_MAP FLAG_0x0CA // Quiz hack: lesson reward given
 #define FLAG_0x0CB               0x0CB
+#define FLAG_LESSON_REWARD_UPR_AND_CONTRACT_RESERVES FLAG_0x0CB // Quiz hack: lesson reward given
 #define FLAG_0x0CC               0x0CC
+#define FLAG_LESSON_REWARD_PROVIDER_LIABILITIES FLAG_0x0CC // Quiz hack: lesson reward given
 #define FLAG_0x0CD               0x0CD
+#define FLAG_LESSON_REWARD_PDR_WHAT_AND_WHEN FLAG_0x0CD // Quiz hack: lesson reward given
 #define FLAG_0x0CE               0x0CE
+#define FLAG_LESSON_REWARD_PDR_CALCULATING FLAG_0x0CE // Quiz hack: lesson reward given
 #define FLAG_0x0CF               0x0CF
+#define FLAG_LESSON_REWARD_PDR_ASSUMPTIONS FLAG_0x0CF // Quiz hack: lesson reward given
 #define FLAG_0x0D0               0x0D0
+#define FLAG_LESSON_REWARD_ASOP_5_INCURRED_CLAIMS FLAG_0x0D0 // Quiz hack: lesson reward given
 #define FLAG_0x0D1               0x0D1
+#define FLAG_LESSON_REWARD_ASOP_42_OTHER_LIABILITIES FLAG_0x0D1 // Quiz hack: lesson reward given
 #define FLAG_0x0D2               0x0D2
+#define FLAG_LESSON_REWARD_ASOP_7_CASH_FLOW FLAG_0x0D2 // Quiz hack: lesson reward given
 #define FLAG_0x0D3               0x0D3
+#define FLAG_LESSON_REWARD_ASOP_23_AND_41 FLAG_0x0D3 // Quiz hack: lesson reward given
 #define FLAG_0x0D4               0x0D4
 #define FLAG_0x0D5               0x0D5
 #define FLAG_0x0D6               0x0D6

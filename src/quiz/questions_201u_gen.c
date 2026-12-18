@@ -9,6 +9,7 @@
 static const u8 sCategoryName_0[] = _("1 Reserving 101");
 static const u8 sCategoryName_1[] = _("1 Flow of Funds");
 static const u8 sCategoryName_2[] = _("2 Reserving calc");
+static const u8 sCategoryName_3[] = _("3 Beyond IBNR");
 static const u8 sTopicName_0[] = _("Dates and lags");
 static const u8 sTopicName_1[] = _("Unpaid claim pieces");
 static const u8 sTopicName_2[] = _("Basis, margin, controls");
@@ -36,11 +37,22 @@ static const u8 sTopicName_23[] = _("Ultimate, IBNR, tail");
 static const u8 sTopicName_24[] = _("Recent months");
 static const u8 sTopicName_25[] = _("What bends the pattern");
 static const u8 sTopicName_26[] = _("Margin and run-out");
+static const u8 sTopicName_27[] = _("Non-IBNR reserves map");
+static const u8 sTopicName_28[] = _("UPR and contract reserves");
+static const u8 sTopicName_29[] = _("Provider liabilities");
+static const u8 sTopicName_30[] = _("PDR: what and when");
+static const u8 sTopicName_31[] = _("PDR: calculating");
+static const u8 sTopicName_32[] = _("PDR: assumptions");
+static const u8 sTopicName_33[] = _("ASOP 5 incurred claims");
+static const u8 sTopicName_34[] = _("ASOP 42 other liabilities");
+static const u8 sTopicName_35[] = _("ASOP 7 cash flow analysis");
+static const u8 sTopicName_36[] = _("ASOP 23 and 41");
 
 const u8 *const gQuizCategoryNames[QUIZ_CATEGORY_COUNT] = {
     sCategoryName_0,
     sCategoryName_1,
     sCategoryName_2,
+    sCategoryName_3,
 };
 
 const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
@@ -71,6 +83,16 @@ const u8 *const gQuizTopicNames[QUIZ_TOPIC_COUNT] = {
     sTopicName_24,
     sTopicName_25,
     sTopicName_26,
+    sTopicName_27,
+    sTopicName_28,
+    sTopicName_29,
+    sTopicName_30,
+    sTopicName_31,
+    sTopicName_32,
+    sTopicName_33,
+    sTopicName_34,
+    sTopicName_35,
+    sTopicName_36,
 };
 
 const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
@@ -101,6 +123,16 @@ const u8 gQuizTopicCategories[QUIZ_TOPIC_COUNT] = {
     2,  // S2.L06 Recent months
     2,  // S2.L07 What bends the pattern
     2,  // S2.L08 Margin and run-out
+    3,  // S3.L01 Non-IBNR reserves map
+    3,  // S3.L02 UPR and contract reserves
+    3,  // S3.L03 Provider liabilities
+    3,  // S3.L04 PDR: what and when
+    3,  // S3.L05 PDR: calculating
+    3,  // S3.L06 PDR: assumptions
+    3,  // S3.L07 ASOP 5 incurred claims
+    3,  // S3.L08 ASOP 42 other liabilities
+    3,  // S3.L09 ASOP 7 cash flow analysis
+    3,  // S3.L10 ASOP 23 and 41
 };
 
 // Questions
@@ -2864,6 +2896,1206 @@ static const struct QuizQuestion sU_S2_GYM_B5 = {
     .explanation = sU_S2_GYM_B5_Explain,
 };
 
+static const u8 sU_S3_BI_001_Prompt[] = _("Active life reserves are made of which two\npieces?");
+static const u8 sU_S3_BI_001_Choice0[] = _("Contract reserve + unearned premium reserve");
+static const u8 sU_S3_BI_001_Choice1[] = _("IBNR + LAE");
+static const u8 sU_S3_BI_001_Choice2[] = _("Claim reserve + surplus");
+static const u8 sU_S3_BI_001_Choice3[] = _("PDR + IBNR");
+static const u8 sU_S3_BI_001_Explain[] = _("Active life reserve = contract reserve +\nunearned premium reserve. They cover\npolicies not in claim status.");
+static const struct QuizQuestion sU_S3_BI_001 = {
+    .prompt = sU_S3_BI_001_Prompt,
+    .choices = { sU_S3_BI_001_Choice0, sU_S3_BI_001_Choice1, sU_S3_BI_001_Choice2, sU_S3_BI_001_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 27,
+    .explanation = sU_S3_BI_001_Explain,
+};
+
+static const u8 sU_S3_BI_002_Prompt[] = _("A refund owed when a block's loss ratio\nfalls below a legal minimum is a:");
+static const u8 sU_S3_BI_002_Choice0[] = _("Claims stabilization reserve");
+static const u8 sU_S3_BI_002_Choice1[] = _("Minimum loss ratio rebate liability");
+static const u8 sU_S3_BI_002_Choice2[] = _("Contract reserve");
+static const u8 sU_S3_BI_002_Choice3[] = _("Unearned premium reserve");
+static const u8 sU_S3_BI_002_Explain[] = _("MLR rebates (ACA, Medicare Advantage,\nMedicare Supplement) are accrued before the\nyear's earnings are known.");
+static const struct QuizQuestion sU_S3_BI_002 = {
+    .prompt = sU_S3_BI_002_Prompt,
+    .choices = { sU_S3_BI_002_Choice0, sU_S3_BI_002_Choice1, sU_S3_BI_002_Choice2, sU_S3_BI_002_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 27,
+    .explanation = sU_S3_BI_002_Explain,
+};
+
+static const u8 sU_S3_BI_003_Prompt[] = _("Which ACA program is permanent?");
+static const u8 sU_S3_BI_003_Choice0[] = _("Transitional reinsurance");
+static const u8 sU_S3_BI_003_Choice1[] = _("Risk corridors");
+static const u8 sU_S3_BI_003_Choice2[] = _("Risk adjustment");
+static const u8 sU_S3_BI_003_Choice3[] = _("Cost-sharing reductions funding");
+static const u8 sU_S3_BI_003_Explain[] = _("Reinsurance and risk corridors ended after\n2016. Risk adjustment is a permanent,\nzero-sum transfer.");
+static const struct QuizQuestion sU_S3_BI_003 = {
+    .prompt = sU_S3_BI_003_Prompt,
+    .choices = { sU_S3_BI_003_Choice0, sU_S3_BI_003_Choice1, sU_S3_BI_003_Choice2, sU_S3_BI_003_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 27,
+    .explanation = sU_S3_BI_003_Explain,
+};
+
+static const u8 sU_S3_BI_004_Prompt[] = _("An annual premium of 1,200 was paid July 1.\nUnearned premium at December 31?");
+static const u8 sU_S3_BI_004_Choice0[] = _("0");
+static const u8 sU_S3_BI_004_Choice1[] = _("300");
+static const u8 sU_S3_BI_004_Choice2[] = _("600");
+static const u8 sU_S3_BI_004_Choice3[] = _("1,200");
+static const u8 sU_S3_BI_004_Explain[] = _("Half the year is still to come: 1,200 x 6/12\n= 600.");
+static const struct QuizQuestion sU_S3_BI_004 = {
+    .prompt = sU_S3_BI_004_Prompt,
+    .choices = { sU_S3_BI_004_Choice0, sU_S3_BI_004_Choice1, sU_S3_BI_004_Choice2, sU_S3_BI_004_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 1,
+    .topicId = 28,
+    .explanation = sU_S3_BI_004_Explain,
+};
+
+static const u8 sU_S3_BI_005_Prompt[] = _("A contract reserve is needed when:");
+static const u8 sU_S3_BI_005_Choice0[] = _("Early premiums are meant to fund higher\nlater claims");
+static const u8 sU_S3_BI_005_Choice1[] = _("A claim is reported but unpaid");
+static const u8 sU_S3_BI_005_Choice2[] = _("Premium is paid monthly");
+static const u8 sU_S3_BI_005_Choice3[] = _("The block is losing money this month");
+static const u8 sU_S3_BI_005_Explain[] = _("Level or issue-age premiums over-collect\nearly to pay rising claims later. That\npre-funding is the contract reserve.");
+static const struct QuizQuestion sU_S3_BI_005 = {
+    .prompt = sU_S3_BI_005_Prompt,
+    .choices = { sU_S3_BI_005_Choice0, sU_S3_BI_005_Choice1, sU_S3_BI_005_Choice2, sU_S3_BI_005_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 28,
+    .explanation = sU_S3_BI_005_Explain,
+};
+
+static const u8 sU_S3_BI_006_Prompt[] = _("The preliminary term method sets the reserve\nin the first duration (or two) to:");
+static const u8 sU_S3_BI_006_Choice0[] = _("Zero");
+static const u8 sU_S3_BI_006_Choice1[] = _("The full net premium");
+static const u8 sU_S3_BI_006_Choice2[] = _("Double the later reserve");
+static const u8 sU_S3_BI_006_Choice3[] = _("The UPR");
+static const u8 sU_S3_BI_006_Explain[] = _("Zero early reserve gives expense relief for\nhigh first-year costs; the difference is\nspread over later durations.");
+static const struct QuizQuestion sU_S3_BI_006 = {
+    .prompt = sU_S3_BI_006_Prompt,
+    .choices = { sU_S3_BI_006_Choice0, sU_S3_BI_006_Choice1, sU_S3_BI_006_Choice2, sU_S3_BI_006_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 28,
+    .explanation = sU_S3_BI_006_Explain,
+};
+
+static const u8 sU_S3_BI_007_Prompt[] = _("A fixed amount per member per month that\ncovers a provider's contracted services is:");
+static const u8 sU_S3_BI_007_Choice0[] = _("A withhold");
+static const u8 sU_S3_BI_007_Choice1[] = _("Capitation");
+static const u8 sU_S3_BI_007_Choice2[] = _("A bundled payment");
+static const u8 sU_S3_BI_007_Choice3[] = _("Discounted fee-for-service");
+static const u8 sU_S3_BI_007_Explain[] = _("Capitation moves the cost risk to the\nprovider: rate PMPM x assigned members.");
+static const struct QuizQuestion sU_S3_BI_007 = {
+    .prompt = sU_S3_BI_007_Prompt,
+    .choices = { sU_S3_BI_007_Choice0, sU_S3_BI_007_Choice1, sU_S3_BI_007_Choice2, sU_S3_BI_007_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 29,
+    .explanation = sU_S3_BI_007_Explain,
+};
+
+static const u8 sU_S3_BI_008_Prompt[] = _("A withhold is usually what share of the\npayment?");
+static const u8 sU_S3_BI_008_Choice0[] = _("1% to 2%");
+static const u8 sU_S3_BI_008_Choice1[] = _("5% to 20%");
+static const u8 sU_S3_BI_008_Choice2[] = _("30% to 50%");
+static const u8 sU_S3_BI_008_Choice3[] = _("100%");
+static const u8 sU_S3_BI_008_Explain[] = _("Usually 5% to 20% is held back, then\nreturned if experience is favorable.");
+static const struct QuizQuestion sU_S3_BI_008 = {
+    .prompt = sU_S3_BI_008_Prompt,
+    .choices = { sU_S3_BI_008_Choice0, sU_S3_BI_008_Choice1, sU_S3_BI_008_Choice2, sU_S3_BI_008_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 29,
+    .explanation = sU_S3_BI_008_Explain,
+};
+
+static const u8 sU_S3_BI_009_Prompt[] = _("If a capitated provider goes broke, the plan\nmay still owe the care. That calls for a:");
+static const u8 sU_S3_BI_009_Choice0[] = _("Provider insolvency reserve");
+static const u8 sU_S3_BI_009_Choice1[] = _("Contract reserve");
+static const u8 sU_S3_BI_009_Choice2[] = _("UPR");
+static const u8 sU_S3_BI_009_Choice3[] = _("Claims stabilization reserve");
+static const u8 sU_S3_BI_009_Explain[] = _("Members must still be served, now on a\nfee-for-service basis, so the plan reserves\nfor it.");
+static const struct QuizQuestion sU_S3_BI_009 = {
+    .prompt = sU_S3_BI_009_Prompt,
+    .choices = { sU_S3_BI_009_Choice0, sU_S3_BI_009_Choice1, sU_S3_BI_009_Choice2, sU_S3_BI_009_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 29,
+    .explanation = sU_S3_BI_009_Explain,
+};
+
+static const u8 sU_S3_BI_010_Prompt[] = _("A premium deficiency reserve is held when:");
+static const u8 sU_S3_BI_010_Choice0[] = _("Future premiums plus current reserves will\nnot cover future claims and expenses");
+static const u8 sU_S3_BI_010_Choice1[] = _("Claims are reported late");
+static const u8 sU_S3_BI_010_Choice2[] = _("Premium was paid in advance");
+static const u8 sU_S3_BI_010_Choice3[] = _("A provider is owed a bonus");
+static const u8 sU_S3_BI_010_Explain[] = _("A PDR pulls a known future loss into today's\nfinancials.");
+static const struct QuizQuestion sU_S3_BI_010 = {
+    .prompt = sU_S3_BI_010_Prompt,
+    .choices = { sU_S3_BI_010_Choice0, sU_S3_BI_010_Choice1, sU_S3_BI_010_Choice2, sU_S3_BI_010_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 30,
+    .explanation = sU_S3_BI_010_Explain,
+};
+
+static const u8 sU_S3_BI_011_Prompt[] = _("Under statutory accounting, the PDR is\nmainly a tool for:");
+static const u8 sU_S3_BI_011_Choice0[] = _("Smoothing earnings");
+static const u8 sU_S3_BI_011_Choice1[] = _("Solvency");
+static const u8 sU_S3_BI_011_Choice2[] = _("Pricing");
+static const u8 sU_S3_BI_011_Choice3[] = _("Tax planning");
+static const u8 sU_S3_BI_011_Explain[] = _("Statutory: a solvency tool that cuts\nsurplus. GAAP: properly timed income for a\ngoing concern.");
+static const struct QuizQuestion sU_S3_BI_011 = {
+    .prompt = sU_S3_BI_011_Prompt,
+    .choices = { sU_S3_BI_011_Choice0, sU_S3_BI_011_Choice1, sU_S3_BI_011_Choice2, sU_S3_BI_011_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 30,
+    .explanation = sU_S3_BI_011_Explain,
+};
+
+static const u8 sU_S3_BI_012_Prompt[] = _("A PDR held where the company has no real\nrisk of loss is a:");
+static const u8 sU_S3_BI_012_Choice0[] = _("False negative");
+static const u8 sU_S3_BI_012_Choice1[] = _("False positive");
+static const u8 sU_S3_BI_012_Choice2[] = _("Run-out");
+static const u8 sU_S3_BI_012_Choice3[] = _("Redundancy");
+static const u8 sU_S3_BI_012_Explain[] = _("False positive: reserve with no real loss\npotential. False negative: no reserve though\na loss is coming.");
+static const struct QuizQuestion sU_S3_BI_012 = {
+    .prompt = sU_S3_BI_012_Prompt,
+    .choices = { sU_S3_BI_012_Choice0, sU_S3_BI_012_Choice1, sU_S3_BI_012_Choice2, sU_S3_BI_012_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 30,
+    .explanation = sU_S3_BI_012_Explain,
+};
+
+static const u8 sU_S3_BI_013_Prompt[] = _("For statutory PDR reporting, a loss in one\nreporting line can be offset by a gain in\nanother line?");
+static const u8 sU_S3_BI_013_Choice0[] = _("Yes, always");
+static const u8 sU_S3_BI_013_Choice1[] = _("No, never across lines");
+static const u8 sU_S3_BI_013_Choice2[] = _("Only for GAAP");
+static const u8 sU_S3_BI_013_Choice3[] = _("Only for dental");
+static const u8 sU_S3_BI_013_Explain[] = _("Deficiencies cannot be offset across\nreporting lines or groupings.");
+static const struct QuizQuestion sU_S3_BI_013 = {
+    .prompt = sU_S3_BI_013_Prompt,
+    .choices = { sU_S3_BI_013_Choice0, sU_S3_BI_013_Choice1, sU_S3_BI_013_Choice2, sU_S3_BI_013_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 31,
+    .explanation = sU_S3_BI_013_Explain,
+};
+
+static const u8 sU_S3_BI_014_Prompt[] = _("SSAP 54 tests premium deficiency over:");
+static const u8 sU_S3_BI_014_Choice0[] = _("The next 10 years");
+static const u8 sU_S3_BI_014_Choice1[] = _("The remainder of the contract period");
+static const u8 sU_S3_BI_014_Choice2[] = _("One month");
+static const u8 sU_S3_BI_014_Choice3[] = _("The life of the company");
+static const u8 sU_S3_BI_014_Explain[] = _("SSAP 54: remainder of the contract period. A\ngross premium valuation can look further\nout.");
+static const struct QuizQuestion sU_S3_BI_014 = {
+    .prompt = sU_S3_BI_014_Prompt,
+    .choices = { sU_S3_BI_014_Choice0, sU_S3_BI_014_Choice1, sU_S3_BI_014_Choice2, sU_S3_BI_014_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 31,
+    .explanation = sU_S3_BI_014_Explain,
+};
+
+static const u8 sU_S3_BI_015_Prompt[] = _("GAAP PDR assumptions should carry:");
+static const u8 sU_S3_BI_015_Choice0[] = _("A large conservative margin");
+static const u8 sU_S3_BI_015_Choice1[] = _("No conservatism");
+static const u8 sU_S3_BI_015_Choice2[] = _("A 15% load");
+static const u8 sU_S3_BI_015_Choice3[] = _("Only pricing assumptions");
+static const u8 sU_S3_BI_015_Explain[] = _("GAAP bars a loss now that creates future\nincome, so no margin. Statutory may hold\nsome.");
+static const struct QuizQuestion sU_S3_BI_015 = {
+    .prompt = sU_S3_BI_015_Prompt,
+    .choices = { sU_S3_BI_015_Choice0, sU_S3_BI_015_Choice1, sU_S3_BI_015_Choice2, sU_S3_BI_015_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 32,
+    .explanation = sU_S3_BI_015_Explain,
+};
+
+static const u8 sU_S3_BI_016_Prompt[] = _("ASOP 5 covers:");
+static const u8 sU_S3_BI_016_Choice0[] = _("Incurred health and disability claims");
+static const u8 sU_S3_BI_016_Choice1[] = _("Data quality");
+static const u8 sU_S3_BI_016_Choice2[] = _("Actuarial communications");
+static const u8 sU_S3_BI_016_Choice3[] = _("Cash flow testing");
+static const u8 sU_S3_BI_016_Explain[] = _("ASOP 5: estimating incurred claims. ASOP 23\nis data, ASOP 41 communications, ASOP 7 cash\nflow.");
+static const struct QuizQuestion sU_S3_BI_016 = {
+    .prompt = sU_S3_BI_016_Prompt,
+    .choices = { sU_S3_BI_016_Choice0, sU_S3_BI_016_Choice1, sU_S3_BI_016_Choice2, sU_S3_BI_016_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 33,
+    .explanation = sU_S3_BI_016_Explain,
+};
+
+static const u8 sU_S3_BI_017_Prompt[] = _("ASOP 5 says that where possible the actuary\nshould:");
+static const u8 sU_S3_BI_017_Choice0[] = _("Use more than one method");
+static const u8 sU_S3_BI_017_Choice1[] = _("Use only the development method");
+static const u8 sU_S3_BI_017_Choice2[] = _("Skip follow-up studies");
+static const u8 sU_S3_BI_017_Choice3[] = _("Never use judgment");
+static const u8 sU_S3_BI_017_Explain[] = _("Use more than one method where practical and\ntest how sensitive results are to\nassumptions.");
+static const struct QuizQuestion sU_S3_BI_017 = {
+    .prompt = sU_S3_BI_017_Prompt,
+    .choices = { sU_S3_BI_017_Choice0, sU_S3_BI_017_Choice1, sU_S3_BI_017_Choice2, sU_S3_BI_017_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 33,
+    .explanation = sU_S3_BI_017_Explain,
+};
+
+static const u8 sU_S3_BI_018_Prompt[] = _("A retrospective test of a prior incurred\nclaim estimate is a:");
+static const u8 sU_S3_BI_018_Choice0[] = _("Follow-up study");
+static const u8 sU_S3_BI_018_Choice1[] = _("Peer review");
+static const u8 sU_S3_BI_018_Choice2[] = _("Data audit");
+static const u8 sU_S3_BI_018_Choice3[] = _("Rate filing");
+static const u8 sU_S3_BI_018_Explain[] = _("Follow-up studies check prior estimates\nagainst actual run-out.");
+static const struct QuizQuestion sU_S3_BI_018 = {
+    .prompt = sU_S3_BI_018_Prompt,
+    .choices = { sU_S3_BI_018_Choice0, sU_S3_BI_018_Choice1, sU_S3_BI_018_Choice2, sU_S3_BI_018_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 33,
+    .explanation = sU_S3_BI_018_Explain,
+};
+
+static const u8 sU_S3_BI_019_Prompt[] = _("ASOP 42 covers health actuarial assets and\nliabilities OTHER than:");
+static const u8 sU_S3_BI_019_Choice0[] = _("Incurred claims");
+static const u8 sU_S3_BI_019_Choice1[] = _("Contract reserves");
+static const u8 sU_S3_BI_019_Choice2[] = _("Premium deficiency reserves");
+static const u8 sU_S3_BI_019_Choice3[] = _("Provider liabilities");
+static const u8 sU_S3_BI_019_Explain[] = _("Incurred claims are ASOP 5. ASOP 42 covers\nthe rest: contract reserves, PDRs, provider\nitems, UPR, risk adjustment.");
+static const struct QuizQuestion sU_S3_BI_019 = {
+    .prompt = sU_S3_BI_019_Prompt,
+    .choices = { sU_S3_BI_019_Choice0, sU_S3_BI_019_Choice1, sU_S3_BI_019_Choice2, sU_S3_BI_019_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 34,
+    .explanation = sU_S3_BI_019_Explain,
+};
+
+static const u8 sU_S3_BI_020_Prompt[] = _("ASO fees that will not cover the plan's\nexpenses can call for a:");
+static const u8 sU_S3_BI_020_Choice0[] = _("Liability for insufficient administrative\nfees");
+static const u8 sU_S3_BI_020_Choice1[] = _("Contract reserve");
+static const u8 sU_S3_BI_020_Choice2[] = _("UPR");
+static const u8 sU_S3_BI_020_Choice3[] = _("Claim reserve");
+static const u8 sU_S3_BI_020_Explain[] = _("ASO is not insurance, so no PDR, but a\nsimilar liability covers the fee shortfall.");
+static const struct QuizQuestion sU_S3_BI_020 = {
+    .prompt = sU_S3_BI_020_Prompt,
+    .choices = { sU_S3_BI_020_Choice0, sU_S3_BI_020_Choice1, sU_S3_BI_020_Choice2, sU_S3_BI_020_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 34,
+    .explanation = sU_S3_BI_020_Explain,
+};
+
+static const u8 sU_S3_BI_021_Prompt[] = _("Under ASOP 7, cash flow analysis MUST be\ndone when:");
+static const u8 sU_S3_BI_021_Choice0[] = _("Law or regulation requires it");
+static const u8 sU_S3_BI_021_Choice1[] = _("The actuary feels like it");
+static const u8 sU_S3_BI_021_Choice2[] = _("Premium is level");
+static const u8 sU_S3_BI_021_Choice3[] = _("A claim is open");
+static const u8 sU_S3_BI_021_Explain[] = _("Required when law requires; otherwise\nconsider it when cash flow risk is relevant\n(reserve or capital adequacy, products, risk\ntransfer).");
+static const struct QuizQuestion sU_S3_BI_021 = {
+    .prompt = sU_S3_BI_021_Prompt,
+    .choices = { sU_S3_BI_021_Choice0, sU_S3_BI_021_Choice1, sU_S3_BI_021_Choice2, sU_S3_BI_021_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 35,
+    .explanation = sU_S3_BI_021_Explain,
+};
+
+static const u8 sU_S3_BI_022_Prompt[] = _("Under ASOP 23, must the actuary audit the\ndata?");
+static const u8 sU_S3_BI_022_Choice0[] = _("Yes, always");
+static const u8 sU_S3_BI_022_Choice1[] = _("No: review for reasonableness, not audit");
+static const u8 sU_S3_BI_022_Choice2[] = _("Only for GAAP");
+static const u8 sU_S3_BI_022_Choice3[] = _("Only above 1M");
+static const u8 sU_S3_BI_022_Explain[] = _("ASOP 23: review data for reasonableness and\nconsistency. An audit is not required.");
+static const struct QuizQuestion sU_S3_BI_022 = {
+    .prompt = sU_S3_BI_022_Prompt,
+    .choices = { sU_S3_BI_022_Choice0, sU_S3_BI_022_Choice1, sU_S3_BI_022_Choice2, sU_S3_BI_022_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 36,
+    .explanation = sU_S3_BI_022_Explain,
+};
+
+static const u8 sU_S3_BI_023_Prompt[] = _("Under ASOP 41, an actuarial report should\nlet another qualified actuary:");
+static const u8 sU_S3_BI_023_Choice0[] = _("Objectively appraise the work");
+static const u8 sU_S3_BI_023_Choice1[] = _("Redo the pricing");
+static const u8 sU_S3_BI_023_Choice2[] = _("Sign the opinion");
+static const u8 sU_S3_BI_023_Choice3[] = _("Skip the data");
+static const u8 sU_S3_BI_023_Explain[] = _("The report must be detailed enough for\nanother qualified actuary to make an\nobjective appraisal.");
+static const struct QuizQuestion sU_S3_BI_023 = {
+    .prompt = sU_S3_BI_023_Prompt,
+    .choices = { sU_S3_BI_023_Choice0, sU_S3_BI_023_Choice1, sU_S3_BI_023_Choice2, sU_S3_BI_023_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 1,
+    .topicId = 36,
+    .explanation = sU_S3_BI_023_Explain,
+};
+
+static const u8 sU_S3_BI_024_Prompt[] = _("Who is responsible for the accuracy of data\nsupplied to the actuary?");
+static const u8 sU_S3_BI_024_Choice0[] = _("The actuary");
+static const u8 sU_S3_BI_024_Choice1[] = _("The supplier of the data");
+static const u8 sU_S3_BI_024_Choice2[] = _("The regulator");
+static const u8 sU_S3_BI_024_Choice3[] = _("The auditor only");
+static const u8 sU_S3_BI_024_Explain[] = _("The supplier is responsible for accuracy. The\nactuary may rely on it, after review, and\ndiscloses that reliance.");
+static const struct QuizQuestion sU_S3_BI_024 = {
+    .prompt = sU_S3_BI_024_Prompt,
+    .choices = { sU_S3_BI_024_Choice0, sU_S3_BI_024_Choice1, sU_S3_BI_024_Choice2, sU_S3_BI_024_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 1,
+    .topicId = 36,
+    .explanation = sU_S3_BI_024_Explain,
+};
+
+static const u8 sU_S3_BI_101_Prompt[] = _("Which is NOT a non-IBNR reserve or liability?");
+static const u8 sU_S3_BI_101_Choice0[] = _("Unearned premium reserve");
+static const u8 sU_S3_BI_101_Choice1[] = _("Premium deficiency reserve");
+static const u8 sU_S3_BI_101_Choice2[] = _("In course of settlement");
+static const u8 sU_S3_BI_101_Choice3[] = _("Provider withhold liability");
+static const u8 sU_S3_BI_101_Explain[] = _("In course of settlement is a piece of the\nunpaid CLAIM liability. The others are\nnon-IBNR items (LO 1f). Exam answer:\nNon-IBNR items: UPR, contract reserves, PDR,\nprovider liabilities, CSR, MLR rebates, ACA\nand Part D accruals.");
+static const struct QuizQuestion sU_S3_BI_101 = {
+    .prompt = sU_S3_BI_101_Prompt,
+    .choices = { sU_S3_BI_101_Choice0, sU_S3_BI_101_Choice1, sU_S3_BI_101_Choice2, sU_S3_BI_101_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 27,
+    .explanation = sU_S3_BI_101_Explain,
+};
+
+static const u8 sU_S3_BI_102_Prompt[] = _("Stabilization reserve: prior 200, premium\n1,000, interest 10, incurred 900, retention\ncharge 60. New balance?");
+static const u8 sU_S3_BI_102_Choice0[] = _("150");
+static const u8 sU_S3_BI_102_Choice1[] = _("250");
+static const u8 sU_S3_BI_102_Choice2[] = _("310");
+static const u8 sU_S3_BI_102_Choice3[] = _("1,210");
+static const u8 sU_S3_BI_102_Explain[] = _("200 + 1,000 + 10 - 900 - 60 = 250. It is\nowed to the employer, so it is a liability.");
+static const struct QuizQuestion sU_S3_BI_102 = {
+    .prompt = sU_S3_BI_102_Prompt,
+    .choices = { sU_S3_BI_102_Choice0, sU_S3_BI_102_Choice1, sU_S3_BI_102_Choice2, sU_S3_BI_102_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 27,
+    .explanation = sU_S3_BI_102_Explain,
+};
+
+static const u8 sU_S3_BI_103_Prompt[] = _("An issuer's risk score is below the market\naverage for ACA risk adjustment. It should\nbook a:");
+static const u8 sU_S3_BI_103_Choice0[] = _("Receivable");
+static const u8 sU_S3_BI_103_Choice1[] = _("Payable");
+static const u8 sU_S3_BI_103_Choice2[] = _("Nothing until paid");
+static const u8 sU_S3_BI_103_Choice3[] = _("Contract reserve");
+static const u8 sU_S3_BI_103_Explain[] = _("Below-average risk pays into the zero-sum\npool: a liability. Above average receives: a\nreceivable. Exam answer: Risk adjustment:\nbelow-average risk score = payable; above\naverage = receivable; accrue it.");
+static const struct QuizQuestion sU_S3_BI_103 = {
+    .prompt = sU_S3_BI_103_Prompt,
+    .choices = { sU_S3_BI_103_Choice0, sU_S3_BI_103_Choice1, sU_S3_BI_103_Choice2, sU_S3_BI_103_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 27,
+    .explanation = sU_S3_BI_103_Explain,
+};
+
+static const u8 sU_S3_BI_104_Prompt[] = _("Quarterly premium of 300 received December 1\nfor Dec-Feb. Unearned at December 31?");
+static const u8 sU_S3_BI_104_Choice0[] = _("0");
+static const u8 sU_S3_BI_104_Choice1[] = _("100");
+static const u8 sU_S3_BI_104_Choice2[] = _("200");
+static const u8 sU_S3_BI_104_Choice3[] = _("300");
+static const u8 sU_S3_BI_104_Explain[] = _("Two of the three months are unexpired: 300 x\n2/3 = 200.");
+static const struct QuizQuestion sU_S3_BI_104 = {
+    .prompt = sU_S3_BI_104_Prompt,
+    .choices = { sU_S3_BI_104_Choice0, sU_S3_BI_104_Choice1, sU_S3_BI_104_Choice2, sU_S3_BI_104_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 2,
+    .topicId = 28,
+    .explanation = sU_S3_BI_104_Explain,
+};
+
+static const u8 sU_S3_BI_105_Prompt[] = _("A common floor for total active life\nreserves is:");
+static const u8 sU_S3_BI_105_Choice0[] = _("Gross unearned premium");
+static const u8 sU_S3_BI_105_Choice1[] = _("Zero");
+static const u8 sU_S3_BI_105_Choice2[] = _("Half the claim reserve");
+static const u8 sU_S3_BI_105_Choice3[] = _("The PDR");
+static const u8 sU_S3_BI_105_Explain[] = _("Premium beyond a cancellation date must be\nrefunded, so hold at least the gross\nunearned premium. Exam answer: Total active\nlife reserve should be at least gross\nunearned premium.");
+static const struct QuizQuestion sU_S3_BI_105 = {
+    .prompt = sU_S3_BI_105_Prompt,
+    .choices = { sU_S3_BI_105_Choice0, sU_S3_BI_105_Choice1, sU_S3_BI_105_Choice2, sU_S3_BI_105_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 28,
+    .explanation = sU_S3_BI_105_Explain,
+};
+
+static const u8 sU_S3_BI_106_Prompt[] = _("Which is NOT one of the three ways to\nreflect benefit inflation in contract\nreserves?");
+static const u8 sU_S3_BI_106_Choice0[] = _("Recalculate factors each year");
+static const u8 sU_S3_BI_106_Choice1[] = _("Scale initial factors by cumulative cost\nincrease");
+static const u8 sU_S3_BI_106_Choice2[] = _("Build inflation and rate increases into\nfactors");
+static const u8 sU_S3_BI_106_Choice3[] = _("Ignore inflation for indexed benefits");
+static const u8 sU_S3_BI_106_Explain[] = _("The three: recalc yearly, multiply initial\nfactors by cumulative cost increase, or\nbuild expected inflation into factors. Exam\nanswer: Recalculate yearly; scale initial\nfactors by cumulative cost increases; or\nbuild expected inflation and rate increases\ninto factors.");
+static const struct QuizQuestion sU_S3_BI_106 = {
+    .prompt = sU_S3_BI_106_Prompt,
+    .choices = { sU_S3_BI_106_Choice0, sU_S3_BI_106_Choice1, sU_S3_BI_106_Choice2, sU_S3_BI_106_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 28,
+    .explanation = sU_S3_BI_106_Explain,
+};
+
+static const u8 sU_S3_BI_107_Prompt[] = _("Contract reserve assumptions: statutory vs\nGAAP?");
+static const u8 sU_S3_BI_107_Choice0[] = _("Statutory more conservative; GAAP more\nrealistic but above pricing best estimate");
+static const u8 sU_S3_BI_107_Choice1[] = _("Both equal pricing");
+static const u8 sU_S3_BI_107_Choice2[] = _("GAAP more conservative");
+static const u8 sU_S3_BI_107_Choice3[] = _("Statutory has no interest");
+static const u8 sU_S3_BI_107_Explain[] = _("Hierarchy: statutory most conservative, GAAP\nrealistic with PAD, pricing best estimate.\nExam answer: Statutory assumptions most\nconservative; GAAP realistic with provision\nfor adverse deviation.");
+static const struct QuizQuestion sU_S3_BI_107 = {
+    .prompt = sU_S3_BI_107_Prompt,
+    .choices = { sU_S3_BI_107_Choice0, sU_S3_BI_107_Choice1, sU_S3_BI_107_Choice2, sU_S3_BI_107_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 28,
+    .explanation = sU_S3_BI_107_Explain,
+};
+
+static const u8 sU_S3_BI_108_Prompt[] = _("Incentive fund ends the year 3,000 under\ntarget. The provider gets 50% of any\nsurplus. Incentive liability?");
+static const u8 sU_S3_BI_108_Choice0[] = _("0");
+static const u8 sU_S3_BI_108_Choice1[] = _("1,500");
+static const u8 sU_S3_BI_108_Choice2[] = _("3,000");
+static const u8 sU_S3_BI_108_Choice3[] = _("6,000");
+static const u8 sU_S3_BI_108_Explain[] = _("50% x 3,000 = 1,500 owed to the provider.");
+static const struct QuizQuestion sU_S3_BI_108 = {
+    .prompt = sU_S3_BI_108_Prompt,
+    .choices = { sU_S3_BI_108_Choice0, sU_S3_BI_108_Choice1, sU_S3_BI_108_Choice2, sU_S3_BI_108_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 29,
+    .explanation = sU_S3_BI_108_Explain,
+};
+
+static const u8 sU_S3_BI_109_Prompt[] = _("Target 400 PMPM, experienced 380 PMPM, 5,000\nmember months, provider share 50%.\nSettlement to the provider?");
+static const u8 sU_S3_BI_109_Choice0[] = _("25K");
+static const u8 sU_S3_BI_109_Choice1[] = _("50K");
+static const u8 sU_S3_BI_109_Choice2[] = _("100K");
+static const u8 sU_S3_BI_109_Choice3[] = _("200K");
+static const u8 sU_S3_BI_109_Explain[] = _("(400 - 380) x 5,000 x 50% = 50K. Use\nbest-estimate claims, no margin.");
+static const struct QuizQuestion sU_S3_BI_109 = {
+    .prompt = sU_S3_BI_109_Prompt,
+    .choices = { sU_S3_BI_109_Choice0, sU_S3_BI_109_Choice1, sU_S3_BI_109_Choice2, sU_S3_BI_109_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 29,
+    .explanation = sU_S3_BI_109_Explain,
+};
+
+static const u8 sU_S3_BI_110_Prompt[] = _("The full withhold booking convention means:");
+static const u8 sU_S3_BI_110_Choice0[] = _("Book the whole withhold as a liability until\nsure it will not be paid");
+static const u8 sU_S3_BI_110_Choice1[] = _("Book nothing until year-end");
+static const u8 sU_S3_BI_110_Choice2[] = _("Book half");
+static const u8 sU_S3_BI_110_Choice3[] = _("Pay it monthly");
+static const u8 sU_S3_BI_110_Explain[] = _("Simpler and more conservative, especially\nearly in a contract year. Exam answer: Full\nwithhold convention: hold the entire\nwithhold as a liability until it is certain\nnot to be paid.");
+static const struct QuizQuestion sU_S3_BI_110 = {
+    .prompt = sU_S3_BI_110_Prompt,
+    .choices = { sU_S3_BI_110_Choice0, sU_S3_BI_110_Choice1, sU_S3_BI_110_Choice2, sU_S3_BI_110_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 29,
+    .explanation = sU_S3_BI_110_Explain,
+};
+
+static const u8 sU_S3_BI_111_Prompt[] = _("The actuary raises IBNR in a provider risk\npool but leaves the provider bonus liability\nunchanged. Problem?");
+static const u8 sU_S3_BI_111_Choice0[] = _("Higher claims mean a smaller expected\npayout, so the two estimates conflict");
+static const u8 sU_S3_BI_111_Choice1[] = _("No problem");
+static const u8 sU_S3_BI_111_Choice2[] = _("The bonus must rise too");
+static const u8 sU_S3_BI_111_Choice3[] = _("IBNR never affects provider pools");
+static const u8 sU_S3_BI_111_Explain[] = _("Claims charged to the pool lower the\nprovider payout. Keep IBNR and provider\nliabilities consistent. Exam answer: Raising\nclaims in experienced cost lowers expected\nprovider payout; keep IBNR and provider\nliabilities consistent.");
+static const struct QuizQuestion sU_S3_BI_111 = {
+    .prompt = sU_S3_BI_111_Prompt,
+    .choices = { sU_S3_BI_111_Choice0, sU_S3_BI_111_Choice1, sU_S3_BI_111_Choice2, sU_S3_BI_111_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 29,
+    .explanation = sU_S3_BI_111_Explain,
+};
+
+static const u8 sU_S3_BI_112_Prompt[] = _("Which is NOT one of the three PDR principles\nin the 2007 paper?");
+static const u8 sU_S3_BI_112_Choice0[] = _("Define when a PDR arises");
+static const u8 sU_S3_BI_112_Choice1[] = _("Minimize false positives");
+static const u8 sU_S3_BI_112_Choice2[] = _("Minimize false negatives");
+static const u8 sU_S3_BI_112_Choice3[] = _("Maximize statutory surplus");
+static const u8 sU_S3_BI_112_Explain[] = _("The three: when a PDR arises, minimize false\npositives, minimize false negatives. Exam\nanswer: Principles: situations requiring a\nPDR; minimize false positives; minimize\nfalse negatives.");
+static const struct QuizQuestion sU_S3_BI_112 = {
+    .prompt = sU_S3_BI_112_Prompt,
+    .choices = { sU_S3_BI_112_Choice0, sU_S3_BI_112_Choice1, sU_S3_BI_112_Choice2, sU_S3_BI_112_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 30,
+    .explanation = sU_S3_BI_112_Explain,
+};
+
+static const u8 sU_S3_BI_113_Prompt[] = _("A block is profitable now but long rate\nguarantees make it lose over the projection.\nPDR?");
+static const u8 sU_S3_BI_113_Choice0[] = _("May be needed: long-term guarantees can\ncreate one");
+static const u8 sU_S3_BI_113_Choice1[] = _("Never: it is profitable now");
+static const u8 sU_S3_BI_113_Choice2[] = _("Only for GAAP");
+static const u8 sU_S3_BI_113_Choice3[] = _("Only after the loss shows");
+static const u8 sU_S3_BI_113_Explain[] = _("Principle 1: near-term losses OR a block\nthat turns unprofitable over the period\nbecause of guarantees. Exam answer: A PDR\ncan arise from near-term losses or from\nlong-term guarantees that make the block\nunprofitable.");
+static const struct QuizQuestion sU_S3_BI_113 = {
+    .prompt = sU_S3_BI_113_Prompt,
+    .choices = { sU_S3_BI_113_Choice0, sU_S3_BI_113_Choice1, sU_S3_BI_113_Choice2, sU_S3_BI_113_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 30,
+    .explanation = sU_S3_BI_113_Explain,
+};
+
+static const u8 sU_S3_BI_114_Prompt[] = _("Statutory vs GAAP purpose of the PDR?");
+static const u8 sU_S3_BI_114_Choice0[] = _("Stat: solvency, cut surplus now. GAAP: time\nincome right for a going concern");
+static const u8 sU_S3_BI_114_Choice1[] = _("Both: smooth earnings");
+static const u8 sU_S3_BI_114_Choice2[] = _("Stat: taxes. GAAP: solvency");
+static const u8 sU_S3_BI_114_Choice3[] = _("No difference");
+static const u8 sU_S3_BI_114_Explain[] = _("Statutory protects policyholders; GAAP\ntells users about ongoing value. Exam\nanswer: Statutory PDR is a solvency tool;\nGAAP PDR recognizes an unfunded contingent\nobligation for proper income timing.");
+static const struct QuizQuestion sU_S3_BI_114 = {
+    .prompt = sU_S3_BI_114_Prompt,
+    .choices = { sU_S3_BI_114_Choice0, sU_S3_BI_114_Choice1, sU_S3_BI_114_Choice2, sU_S3_BI_114_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 30,
+    .explanation = sU_S3_BI_114_Explain,
+};
+
+static const u8 sU_S3_BI_115_Prompt[] = _("Management has decided to exit a region next\nyear, raising costs on the block. For the\nPDR:");
+static const u8 sU_S3_BI_115_Choice0[] = _("Reflect it once the action is probable");
+static const u8 sU_S3_BI_115_Choice1[] = _("Ignore it until it happens");
+static const u8 sU_S3_BI_115_Choice2[] = _("Ignore it: actions never count");
+static const u8 sU_S3_BI_115_Choice3[] = _("Book it only under GAAP");
+static const u8 sU_S3_BI_115_Explain[] = _("Management actions (exits, ceding,\nrecapture) count once probable, to avoid\nfalse negatives. Exam answer: Reflect\nmanagement actions in the PDR once they are\nprobable.");
+static const struct QuizQuestion sU_S3_BI_115 = {
+    .prompt = sU_S3_BI_115_Prompt,
+    .choices = { sU_S3_BI_115_Choice0, sU_S3_BI_115_Choice1, sU_S3_BI_115_Choice2, sU_S3_BI_115_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 30,
+    .explanation = sU_S3_BI_115_Explain,
+};
+
+static const u8 sU_S3_BI_116_Prompt[] = _("PV premiums 1,000, PV claims 980, PV\nexpenses 120, current contract reserve 50.\nPDR?");
+static const u8 sU_S3_BI_116_Choice0[] = _("0");
+static const u8 sU_S3_BI_116_Choice1[] = _("50");
+static const u8 sU_S3_BI_116_Choice2[] = _("100");
+static const u8 sU_S3_BI_116_Choice3[] = _("150");
+static const u8 sU_S3_BI_116_Explain[] = _("980 + 120 - 1,000 - 50 = 50. The contract\nreserve counts as a resource.");
+static const struct QuizQuestion sU_S3_BI_116 = {
+    .prompt = sU_S3_BI_116_Prompt,
+    .choices = { sU_S3_BI_116_Choice0, sU_S3_BI_116_Choice1, sU_S3_BI_116_Choice2, sU_S3_BI_116_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 2,
+    .topicId = 31,
+    .explanation = sU_S3_BI_116_Explain,
+};
+
+static const u8 sU_S3_BI_117_Prompt[] = _("Medicare supplement loses 100 and dental\ngains 70. Both sit in one reporting line. PDR\nfor the line?");
+static const u8 sU_S3_BI_117_Choice0[] = _("0");
+static const u8 sU_S3_BI_117_Choice1[] = _("30");
+static const u8 sU_S3_BI_117_Choice2[] = _("70");
+static const u8 sU_S3_BI_117_Choice3[] = _("100");
+static const u8 sU_S3_BI_117_Explain[] = _("Within one reporting line they offset: 100 -\n70 = 30. Across lines they could not.");
+static const struct QuizQuestion sU_S3_BI_117 = {
+    .prompt = sU_S3_BI_117_Prompt,
+    .choices = { sU_S3_BI_117_Choice0, sU_S3_BI_117_Choice1, sU_S3_BI_117_Choice2, sU_S3_BI_117_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 3,
+    .topicId = 31,
+    .explanation = sU_S3_BI_117_Explain,
+};
+
+static const u8 sU_S3_BI_118_Prompt[] = _("A guaranteed renewable block loses 6 a year\nforever. Discount at 4%. PDR?");
+static const u8 sU_S3_BI_118_Choice0[] = _("6");
+static const u8 sU_S3_BI_118_Choice1[] = _("24");
+static const u8 sU_S3_BI_118_Choice2[] = _("150");
+static const u8 sU_S3_BI_118_Choice3[] = _("156");
+static const u8 sU_S3_BI_118_Explain[] = _("Perpetuity: 6 / 0.04 = 150.");
+static const struct QuizQuestion sU_S3_BI_118 = {
+    .prompt = sU_S3_BI_118_Prompt,
+    .choices = { sU_S3_BI_118_Choice0, sU_S3_BI_118_Choice1, sU_S3_BI_118_Choice2, sU_S3_BI_118_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_BI_118_Explain,
+};
+
+static const u8 sU_S3_BI_119_Prompt[] = _("Statutory grouping for PDR testing follows\nhow contracts are:");
+static const u8 sU_S3_BI_119_Choice0[] = _("Marketed, serviced and measured");
+static const u8 sU_S3_BI_119_Choice1[] = _("Priced, filed and sold");
+static const u8 sU_S3_BI_119_Choice2[] = _("Issued by state only");
+static const u8 sU_S3_BI_119_Choice3[] = _("Sorted by size only");
+static const u8 sU_S3_BI_119_Explain[] = _("SSAP 54 grouping: marketed, serviced,\nmeasured. Measurement is the least clear.\nExam answer: Group contracts as they are\nmarketed, serviced and measured.");
+static const struct QuizQuestion sU_S3_BI_119 = {
+    .prompt = sU_S3_BI_119_Prompt,
+    .choices = { sU_S3_BI_119_Choice0, sU_S3_BI_119_Choice1, sU_S3_BI_119_Choice2, sU_S3_BI_119_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 31,
+    .explanation = sU_S3_BI_119_Explain,
+};
+
+static const u8 sU_S3_BI_120_Prompt[] = _("Which is NOT a PDR claims projection factor\nin the 2007 paper?");
+static const u8 sU_S3_BI_120_Choice0[] = _("Deductible leveraging");
+static const u8 sU_S3_BI_120_Choice1[] = _("Durational wear-off");
+static const u8 sU_S3_BI_120_Choice2[] = _("Anti-selection after rate increases");
+static const u8 sU_S3_BI_120_Choice3[] = _("The company's stock price");
+static const u8 sU_S3_BI_120_Explain[] = _("Factors: trend, provider risk sharing and\ncontracts, morbidity, technology,\nunderwriting wear-off, benefits, deductible\nleveraging, anti-selection. Exam answer:\nClaims factors: trend, provider contracts\nand risk sharing, morbidity, technology,\nwear-off, benefit changes, deductible\nleveraging, anti-selection.");
+static const struct QuizQuestion sU_S3_BI_120 = {
+    .prompt = sU_S3_BI_120_Prompt,
+    .choices = { sU_S3_BI_120_Choice0, sU_S3_BI_120_Choice1, sU_S3_BI_120_Choice2, sU_S3_BI_120_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 32,
+    .explanation = sU_S3_BI_120_Explain,
+};
+
+static const u8 sU_S3_BI_121_Prompt[] = _("A brand-new HMO spreads all its fixed costs\nover very few members. The PDR result is\nlikely:");
+static const u8 sU_S3_BI_121_Choice0[] = _("A huge, arguably false positive PDR");
+static const u8 sU_S3_BI_121_Choice1[] = _("Zero");
+static const u8 sU_S3_BI_121_Choice2[] = _("Negative");
+static const u8 sU_S3_BI_121_Choice3[] = _("Exactly the pricing loss");
+static const u8 sU_S3_BI_121_Explain[] = _("Start-up expenses load few contracts.\nOptions: mature-level, near-term, graded or\nfull; discuss with regulators. Exam answer:\nStart-up expense problem: full expenses on\nfew contracts create a large PDR; choose an\nexpense basis and discuss with regulators.");
+static const struct QuizQuestion sU_S3_BI_121 = {
+    .prompt = sU_S3_BI_121_Prompt,
+    .choices = { sU_S3_BI_121_Choice0, sU_S3_BI_121_Choice1, sU_S3_BI_121_Choice2, sU_S3_BI_121_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 32,
+    .explanation = sU_S3_BI_121_Explain,
+};
+
+static const u8 sU_S3_BI_122_Prompt[] = _("The PDR assumes a 25% rate increase in six\nmonths, but none is filed or approved. Best\nassessment?");
+static const u8 sU_S3_BI_122_Choice0[] = _("Unreasonable: assume only increases that\nare proposed and achievable");
+static const u8 sU_S3_BI_122_Choice1[] = _("Fine: management wants it");
+static const u8 sU_S3_BI_122_Choice2[] = _("Always assume 25%");
+static const u8 sU_S3_BI_122_Choice3[] = _("Rate changes are never assumed");
+static const u8 sU_S3_BI_122_Explain[] = _("Rate assumptions must be reasonable versus\ntrend, competition, regulation and contract\nlimits. Exam answer: Assumed rate increases\nmust be reasonable and achievable given\nregulation, competition and contract terms.");
+static const struct QuizQuestion sU_S3_BI_122 = {
+    .prompt = sU_S3_BI_122_Prompt,
+    .choices = { sU_S3_BI_122_Choice0, sU_S3_BI_122_Choice1, sU_S3_BI_122_Choice2, sU_S3_BI_122_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 32,
+    .explanation = sU_S3_BI_122_Explain,
+};
+
+static const u8 sU_S3_BI_123_Prompt[] = _("Taxes in the PDR: the 2007 paper vs ASOP 42?");
+static const u8 sU_S3_BI_123_Choice0[] = _("Paper: pre-tax via deferred taxes. ASOP 42:\nmay consider a tax credit");
+static const u8 sU_S3_BI_123_Choice1[] = _("Both: after tax");
+static const u8 sU_S3_BI_123_Choice2[] = _("Both ignore taxes");
+static const u8 sU_S3_BI_123_Choice3[] = _("Paper: after tax. ASOP 42: pre-tax");
+static const u8 sU_S3_BI_123_Explain[] = _("The paper computes PDR before tax; ASOP 42\nlets the actuary consider tax effects where\nappropriate. Exam answer: PDR07: compute\npre-tax, tax effects through deferred\ntaxes; ASOP 42 allows considering taxes.");
+static const struct QuizQuestion sU_S3_BI_123 = {
+    .prompt = sU_S3_BI_123_Prompt,
+    .choices = { sU_S3_BI_123_Choice0, sU_S3_BI_123_Choice1, sU_S3_BI_123_Choice2, sU_S3_BI_123_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 32,
+    .explanation = sU_S3_BI_123_Explain,
+};
+
+static const u8 sU_S3_BI_124_Prompt[] = _("Which is NOT an ASOP 5 consideration for\nincurred claims?");
+static const u8 sU_S3_BI_124_Choice0[] = _("Seasonality");
+static const u8 sU_S3_BI_124_Choice1[] = _("Claims administration changes");
+static const u8 sU_S3_BI_124_Choice2[] = _("Credibility");
+static const u8 sU_S3_BI_124_Choice3[] = _("Agent commissions");
+static const u8 sU_S3_BI_124_Explain[] = _("Also: plan provisions, external influences,\nclaimant behavior, block characteristics,\nlegislation, carve-outs. Exam answer: ASOP 5\nconsiderations: plan provisions, external\ninfluences, claimant behavior,\nadministration, seasonality, credibility,\nblock, legislation, carve-outs.");
+static const struct QuizQuestion sU_S3_BI_124 = {
+    .prompt = sU_S3_BI_124_Prompt,
+    .choices = { sU_S3_BI_124_Choice0, sU_S3_BI_124_Choice1, sU_S3_BI_124_Choice2, sU_S3_BI_124_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 33,
+    .explanation = sU_S3_BI_124_Explain,
+};
+
+static const u8 sU_S3_BI_125_Prompt[] = _("ASOP 5 says to estimate categories of claims\nseparately when:");
+static const u8 sU_S3_BI_125_Choice0[] = _("Their lag, cost or trend differ");
+static const u8 sU_S3_BI_125_Choice1[] = _("They have the same lag");
+static const u8 sU_S3_BI_125_Choice2[] = _("Data is perfect");
+static const u8 sU_S3_BI_125_Choice3[] = _("Never");
+static const u8 sU_S3_BI_125_Explain[] = _("Separate categories with different patterns;\nadjust for reinsurance, large claims, COB\nand recoveries. Exam answer: Estimate\nseparately where lag, cost or trend differ.");
+static const struct QuizQuestion sU_S3_BI_125 = {
+    .prompt = sU_S3_BI_125_Prompt,
+    .choices = { sU_S3_BI_125_Choice0, sU_S3_BI_125_Choice1, sU_S3_BI_125_Choice2, sU_S3_BI_125_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 33,
+    .explanation = sU_S3_BI_125_Explain,
+};
+
+static const u8 sU_S3_BI_126_Prompt[] = _("The unpaid claim estimate includes an\nexplicit 8% margin. Under ASOP 5 the actuary\nshould:");
+static const u8 sU_S3_BI_126_Choice0[] = _("Disclose the explicit margin");
+static const u8 sU_S3_BI_126_Choice1[] = _("Hide it");
+static const u8 sU_S3_BI_126_Choice2[] = _("Remove it");
+static const u8 sU_S3_BI_126_Choice3[] = _("Double it");
+static const u8 sU_S3_BI_126_Explain[] = _("Disclose an explicit provision for adverse\ndeviation, plus key dates, risks and method\nchanges. Exam answer: Disclose any explicit\nprovision for adverse deviation.");
+static const struct QuizQuestion sU_S3_BI_126 = {
+    .prompt = sU_S3_BI_126_Prompt,
+    .choices = { sU_S3_BI_126_Choice0, sU_S3_BI_126_Choice1, sU_S3_BI_126_Choice2, sU_S3_BI_126_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 33,
+    .explanation = sU_S3_BI_126_Explain,
+};
+
+static const u8 sU_S3_BI_127_Prompt[] = _("Which is NOT one of ASOP 42's PDR\nconsiderations?");
+static const u8 sU_S3_BI_127_Choice0[] = _("Premium rate changes");
+static const u8 sU_S3_BI_127_Choice1[] = _("Risk-sharing arrangements");
+static const u8 sU_S3_BI_127_Choice2[] = _("Applicable authority");
+static const u8 sU_S3_BI_127_Choice3[] = _("Agent licensing");
+static const u8 sU_S3_BI_127_Explain[] = _("Eleven: blocks, time period, exposure, rate\nchanges, trend, risk sharing, interest,\nreinsurance, taxes, non-claim expenses,\nauthority. Exam answer: ASOP 42 PDR:\nblocks, period, exposure, rates, trend, risk\nsharing, interest, reinsurance, taxes,\nexpenses, authority.");
+static const struct QuizQuestion sU_S3_BI_127 = {
+    .prompt = sU_S3_BI_127_Prompt,
+    .choices = { sU_S3_BI_127_Choice0, sU_S3_BI_127_Choice1, sU_S3_BI_127_Choice2, sU_S3_BI_127_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 2,
+    .topicId = 34,
+    .explanation = sU_S3_BI_127_Explain,
+};
+
+static const u8 sU_S3_BI_128_Prompt[] = _("For a risk adjustment receivable, ASOP 42\nasks the actuary to consider:");
+static const u8 sU_S3_BI_128_Choice0[] = _("Market neutrality, the methodology and RADV\naudits");
+static const u8 sU_S3_BI_128_Choice1[] = _("Only last year's cash");
+static const u8 sU_S3_BI_128_Choice2[] = _("Nothing: it is certain");
+static const u8 sU_S3_BI_128_Choice3[] = _("Agent bonuses");
+static const u8 sU_S3_BI_128_Explain[] = _("Risk adjustment is zero-sum and audited.\nOverstate it and you overstate revenue. Exam\nanswer: Consider market neutrality, the risk\nadjustment methodology and RADV audit\neffects.");
+static const struct QuizQuestion sU_S3_BI_128 = {
+    .prompt = sU_S3_BI_128_Prompt,
+    .choices = { sU_S3_BI_128_Choice0, sU_S3_BI_128_Choice1, sU_S3_BI_128_Choice2, sU_S3_BI_128_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 34,
+    .explanation = sU_S3_BI_128_Explain,
+};
+
+static const u8 sU_S3_BI_129_Prompt[] = _("A plan books 100% of a risk corridor\nreceivable. Collections have run under 10%.\nConcern?");
+static const u8 sU_S3_BI_129_Choice0[] = _("Collectability: overstated revenue\nunderstates the PDR");
+static const u8 sU_S3_BI_129_Choice1[] = _("None: receivables are certain");
+static const u8 sU_S3_BI_129_Choice2[] = _("It overstates the PDR");
+static const u8 sU_S3_BI_129_Choice3[] = _("It only affects taxes");
+static const u8 sU_S3_BI_129_Explain[] = _("ASOP 42 asks the actuary to judge\ncollectability of amounts due. Exam answer:\nJudge collectability; an overstated\nreceivable overstates revenue and\nunderstates the PDR.");
+static const struct QuizQuestion sU_S3_BI_129 = {
+    .prompt = sU_S3_BI_129_Prompt,
+    .choices = { sU_S3_BI_129_Choice0, sU_S3_BI_129_Choice1, sU_S3_BI_129_Choice2, sU_S3_BI_129_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 34,
+    .explanation = sU_S3_BI_129_Explain,
+};
+
+static const u8 sU_S3_BI_130_Prompt[] = _("Which is NOT a type of cash flow analysis\nnamed in ASOP 7?");
+static const u8 sU_S3_BI_130_Choice0[] = _("Gross premium valuation");
+static const u8 sU_S3_BI_130_Choice1[] = _("Risk theory");
+static const u8 sU_S3_BI_130_Choice2[] = _("Profitability projection");
+static const u8 sU_S3_BI_130_Choice3[] = _("Claim triangle smoothing");
+static const u8 sU_S3_BI_130_Explain[] = _("Types: cash flow testing, GPV, loss ratio\nanalysis, risk theory, profitability\nprojection. Exam answer: ASOP 7 types: cash\nflow testing, gross premium valuation, loss\nratio, risk theory, profitability projection.");
+static const struct QuizQuestion sU_S3_BI_130 = {
+    .prompt = sU_S3_BI_130_Prompt,
+    .choices = { sU_S3_BI_130_Choice0, sU_S3_BI_130_Choice1, sU_S3_BI_130_Choice2, sU_S3_BI_130_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 35,
+    .explanation = sU_S3_BI_130_Explain,
+};
+
+static const u8 sU_S3_BI_131_Prompt[] = _("ASOP 7 points to cash flow testing (not a\nsimpler method) when:");
+static const u8 sU_S3_BI_131_Choice0[] = _("Combined asset and liability flows vary by\neconomic scenario");
+static const u8 sU_S3_BI_131_Choice1[] = _("Premium is level");
+static const u8 sU_S3_BI_131_Choice2[] = _("The block is small");
+static const u8 sU_S3_BI_131_Choice3[] = _("Claims are reported fast");
+static const u8 sU_S3_BI_131_Explain[] = _("If asset and liability flows move together\nwith the economy, test them across\nscenarios. Exam answer: Use cash flow\ntesting when combined asset and liability\ncash flows vary by economic scenario.");
+static const struct QuizQuestion sU_S3_BI_131 = {
+    .prompt = sU_S3_BI_131_Prompt,
+    .choices = { sU_S3_BI_131_Choice0, sU_S3_BI_131_Choice1, sU_S3_BI_131_Choice2, sU_S3_BI_131_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 35,
+    .explanation = sU_S3_BI_131_Explain,
+};
+
+static const u8 sU_S3_BI_132_Prompt[] = _("Projections end fine at year 10 but go\ndeeply negative in year 4. Per ASOP 7:");
+static const u8 sU_S3_BI_132_Choice0[] = _("Consider the negative interim values");
+static const u8 sU_S3_BI_132_Choice1[] = _("Only the end result matters");
+static const u8 sU_S3_BI_132_Choice2[] = _("Drop year 4");
+static const u8 sU_S3_BI_132_Choice3[] = _("Extend to year 20");
+static const u8 sU_S3_BI_132_Explain[] = _("Interim results can reveal a problem even if\nthe end value looks fine. Exam answer:\nConsider interim results, such as negative\nvalues during the projection.");
+static const struct QuizQuestion sU_S3_BI_132 = {
+    .prompt = sU_S3_BI_132_Prompt,
+    .choices = { sU_S3_BI_132_Choice0, sU_S3_BI_132_Choice1, sU_S3_BI_132_Choice2, sU_S3_BI_132_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 35,
+    .explanation = sU_S3_BI_132_Explain,
+};
+
+static const u8 sU_S3_BI_133_Prompt[] = _("Data look questionable. Which is NOT one of\nASOP 23's options?");
+static const u8 sU_S3_BI_133_Choice0[] = _("Adjust the data and disclose it");
+static const u8 sU_S3_BI_133_Choice1[] = _("Arrange a fuller review");
+static const u8 sU_S3_BI_133_Choice2[] = _("Decline or do part of the work");
+static const u8 sU_S3_BI_133_Choice3[] = _("Use it silently");
+static const u8 sU_S3_BI_133_Explain[] = _("Options: accept, enhance, adjust and\ndisclose, fuller review, or find other data\n/ do part / decline. Exam answer: ASOP 23:\nuse as is, enhance, adjust and disclose, get\nfuller review, or obtain other data, limit\nor decline.");
+static const struct QuizQuestion sU_S3_BI_133 = {
+    .prompt = sU_S3_BI_133_Prompt,
+    .choices = { sU_S3_BI_133_Choice0, sU_S3_BI_133_Choice1, sU_S3_BI_133_Choice2, sU_S3_BI_133_Choice3 },
+    .correctIndex = 3,
+    .difficulty = 3,
+    .topicId = 36,
+    .explanation = sU_S3_BI_133_Explain,
+};
+
+static const u8 sU_S3_BI_134_Prompt[] = _("Which must an ASOP 41 report disclose?");
+static const u8 sU_S3_BI_134_Choice0[] = _("Reliance on others for data or assumptions");
+static const u8 sU_S3_BI_134_Choice1[] = _("The actuary's salary");
+static const u8 sU_S3_BI_134_Choice2[] = _("Every email");
+static const u8 sU_S3_BI_134_Choice3[] = _("Competitor results");
+static const u8 sU_S3_BI_134_Explain[] = _("Also: uncertainty or risk, conflicts of\ninterest, responsibility for assumptions and\nmethods, information date, subsequent\nevents. Exam answer: ASOP 41: disclose\nuncertainty, conflicts, reliance on others,\nresponsibility for assumptions and methods,\ninformation date, subsequent events.");
+static const struct QuizQuestion sU_S3_BI_134 = {
+    .prompt = sU_S3_BI_134_Prompt,
+    .choices = { sU_S3_BI_134_Choice0, sU_S3_BI_134_Choice1, sU_S3_BI_134_Choice2, sU_S3_BI_134_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 3,
+    .topicId = 36,
+    .explanation = sU_S3_BI_134_Explain,
+};
+
+static const u8 sU_S3_BI_135_Prompt[] = _("A reserve report says the data were fine. It\nnever says where they came from or that they\nwere not reviewed. Main flaw?");
+static const u8 sU_S3_BI_135_Choice0[] = _("It must disclose the data source, review\ndone and reliance");
+static const u8 sU_S3_BI_135_Choice1[] = _("Nothing: data were fine");
+static const u8 sU_S3_BI_135_Choice2[] = _("It needs an audit");
+static const u8 sU_S3_BI_135_Choice3[] = _("It should hide limits");
+static const u8 sU_S3_BI_135_Explain[] = _("ASOP 23 disclosures: source, limitations,\nreview status, adjustments, reliance. Exam\nanswer: Disclose data source, limitations,\nextent of review and reliance on others.");
+static const struct QuizQuestion sU_S3_BI_135 = {
+    .prompt = sU_S3_BI_135_Prompt,
+    .choices = { sU_S3_BI_135_Choice0, sU_S3_BI_135_Choice1, sU_S3_BI_135_Choice2, sU_S3_BI_135_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 36,
+    .explanation = sU_S3_BI_135_Explain,
+};
+
+static const u8 sU_S3_GYM_101_Prompt[] = _("A level-premium long-term care block holds\nno contract reserve because claims are low\ntoday. Best critique?");
+static const u8 sU_S3_GYM_101_Choice0[] = _("Fine: claims are low");
+static const u8 sU_S3_GYM_101_Choice1[] = _("Level premiums pre-fund rising later claims,\nso a contract reserve is needed");
+static const u8 sU_S3_GYM_101_Choice2[] = _("Hold a PDR instead");
+static const u8 sU_S3_GYM_101_Choice3[] = _("Hold UPR only");
+static const u8 sU_S3_GYM_101_Explain[] = _("Without it, early surplus is overstated and\nlater years cannot pay. Exam answer: Level\npremium with rising claim costs requires a\ncontract reserve to fund later durations.");
+static const struct QuizQuestion sU_S3_GYM_101 = {
+    .prompt = sU_S3_GYM_101_Prompt,
+    .choices = { sU_S3_GYM_101_Choice0, sU_S3_GYM_101_Choice1, sU_S3_GYM_101_Choice2, sU_S3_GYM_101_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 28,
+    .explanation = sU_S3_GYM_101_Explain,
+};
+
+static const u8 sU_S3_GYM_102_Prompt[] = _("Risk fund: 10,000 member months at 50 PMPM.\nClaims charged 420K. Provider share of\nsurplus 50%. Incentive liability?");
+static const u8 sU_S3_GYM_102_Choice0[] = _("40K");
+static const u8 sU_S3_GYM_102_Choice1[] = _("80K");
+static const u8 sU_S3_GYM_102_Choice2[] = _("210K");
+static const u8 sU_S3_GYM_102_Choice3[] = _("500K");
+static const u8 sU_S3_GYM_102_Explain[] = _("Funding 500K - charges 420K = 80K surplus.\n50% = 40K.");
+static const struct QuizQuestion sU_S3_GYM_102 = {
+    .prompt = sU_S3_GYM_102_Prompt,
+    .choices = { sU_S3_GYM_102_Choice0, sU_S3_GYM_102_Choice1, sU_S3_GYM_102_Choice2, sU_S3_GYM_102_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 4,
+    .topicId = 29,
+    .explanation = sU_S3_GYM_102_Explain,
+};
+
+static const u8 sU_S3_GYM_103_Prompt[] = _("A start-up plan loads full corporate\noverhead on 2,000 members and shows a PDR\nlarger than its capital. Best view?");
+static const u8 sU_S3_GYM_103_Choice0[] = _("Book it: rules are rules");
+static const u8 sU_S3_GYM_103_Choice1[] = _("Likely a false positive; pick a defensible\nexpense basis and talk with regulators");
+static const u8 sU_S3_GYM_103_Choice2[] = _("Ignore expenses entirely");
+static const u8 sU_S3_GYM_103_Choice3[] = _("Use pricing loss ratio");
+static const u8 sU_S3_GYM_103_Explain[] = _("None of the expense bases is perfect; use\nthe business plan and discuss with\nregulators. Exam answer: Start-up expense\nproblem: false-positive risk; choose\nexpense basis and discuss with regulators.");
+static const struct QuizQuestion sU_S3_GYM_103 = {
+    .prompt = sU_S3_GYM_103_Prompt,
+    .choices = { sU_S3_GYM_103_Choice0, sU_S3_GYM_103_Choice1, sU_S3_GYM_103_Choice2, sU_S3_GYM_103_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 30,
+    .explanation = sU_S3_GYM_103_Explain,
+};
+
+static const u8 sU_S3_GYM_104_Prompt[] = _("Combined reporting-line PDR is 11.\nTesting-level PDRs: medical 19, dental 0,\nstate pool 17. Allocated to medical?");
+static const u8 sU_S3_GYM_104_Choice0[] = _("5");
+static const u8 sU_S3_GYM_104_Choice1[] = _("6");
+static const u8 sU_S3_GYM_104_Choice2[] = _("11");
+static const u8 sU_S3_GYM_104_Choice3[] = _("19");
+static const u8 sU_S3_GYM_104_Explain[] = _("11 x 19 / 36 = 5.8, about 6. Gain groups\nget zero. Keep the method consistent.");
+static const struct QuizQuestion sU_S3_GYM_104 = {
+    .prompt = sU_S3_GYM_104_Prompt,
+    .choices = { sU_S3_GYM_104_Choice0, sU_S3_GYM_104_Choice1, sU_S3_GYM_104_Choice2, sU_S3_GYM_104_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_104_Explain,
+};
+
+static const u8 sU_S3_GYM_105_Prompt[] = _("Five-year rate guarantee. Remaining years\nshow profit 3, then losses 3 and 9. PDR at\nthe start of those years (no interest)?");
+static const u8 sU_S3_GYM_105_Choice0[] = _("0");
+static const u8 sU_S3_GYM_105_Choice1[] = _("9");
+static const u8 sU_S3_GYM_105_Choice2[] = _("12");
+static const u8 sU_S3_GYM_105_Choice3[] = _("15");
+static const u8 sU_S3_GYM_105_Explain[] = _("Losses after the profit: 3 - 3 - 9 = -9, so\nthe PDR is 9.");
+static const struct QuizQuestion sU_S3_GYM_105 = {
+    .prompt = sU_S3_GYM_105_Prompt,
+    .choices = { sU_S3_GYM_105_Choice0, sU_S3_GYM_105_Choice1, sU_S3_GYM_105_Choice2, sU_S3_GYM_105_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_105_Explain,
+};
+
+static const u8 sU_S3_GYM_106_Prompt[] = _("Memo: our LTC line loses 40, but our medical\nline gains 90, so no PDR. Best critique?");
+static const u8 sU_S3_GYM_106_Choice0[] = _("Correct: the company is profitable");
+static const u8 sU_S3_GYM_106_Choice1[] = _("No offset across reporting lines; LTC needs\na PDR of 40");
+static const u8 sU_S3_GYM_106_Choice2[] = _("PDR should be 50");
+static const u8 sU_S3_GYM_106_Choice3[] = _("Only GAAP needs it");
+static const u8 sU_S3_GYM_106_Explain[] = _("LTC and medical are separate HRGM lines.\nEach is tested on its own. Exam answer:\nDeficiencies cannot be offset across\nreporting lines; hold 40 for LTC.");
+static const struct QuizQuestion sU_S3_GYM_106 = {
+    .prompt = sU_S3_GYM_106_Prompt,
+    .choices = { sU_S3_GYM_106_Choice0, sU_S3_GYM_106_Choice1, sU_S3_GYM_106_Choice2, sU_S3_GYM_106_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_106_Explain,
+};
+
+static const u8 sU_S3_GYM_107_Prompt[] = _("A GAAP PDR includes a 20% margin for safety.\nBest critique?");
+static const u8 sU_S3_GYM_107_Choice0[] = _("Fine: margins are prudent");
+static const u8 sU_S3_GYM_107_Choice1[] = _("GAAP bars a loss now that creates future\nincome, so no margin");
+static const u8 sU_S3_GYM_107_Choice2[] = _("Margin should be 30%");
+static const u8 sU_S3_GYM_107_Choice3[] = _("Only statutory bans margins");
+static const u8 sU_S3_GYM_107_Explain[] = _("FAS 60 (ASC 944): no current loss that\nwould create future income. GAAP PDR can be\nbelow statutory. Exam answer: GAAP PDR\nassumptions should carry no conservatism\n(no-future-income rule).");
+static const struct QuizQuestion sU_S3_GYM_107 = {
+    .prompt = sU_S3_GYM_107_Prompt,
+    .choices = { sU_S3_GYM_107_Choice0, sU_S3_GYM_107_Choice1, sU_S3_GYM_107_Choice2, sU_S3_GYM_107_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 32,
+    .explanation = sU_S3_GYM_107_Explain,
+};
+
+static const u8 sU_S3_GYM_108_Prompt[] = _("An incurred claim estimate uses one\ndevelopment method, no sensitivity tests and\nno follow-up of last year. Best critique?");
+static const u8 sU_S3_GYM_108_Choice0[] = _("Fine if documented");
+static const u8 sU_S3_GYM_108_Choice1[] = _("ASOP 5: consider more than one method, test\nsensitivity, run follow-up studies");
+static const u8 sU_S3_GYM_108_Choice2[] = _("Needs an audit");
+static const u8 sU_S3_GYM_108_Choice3[] = _("Should use tabular");
+static const u8 sU_S3_GYM_108_Explain[] = _("Multiple methods and follow-up studies show\nwhether assumptions hold. Exam answer: Use\nmore than one method, test sensitivity and\nperform follow-up studies.");
+static const struct QuizQuestion sU_S3_GYM_108 = {
+    .prompt = sU_S3_GYM_108_Prompt,
+    .choices = { sU_S3_GYM_108_Choice0, sU_S3_GYM_108_Choice1, sU_S3_GYM_108_Choice2, sU_S3_GYM_108_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 33,
+    .explanation = sU_S3_GYM_108_Explain,
+};
+
+static const u8 sU_S3_GYM_109_Prompt[] = _("A Medicare Advantage plan is testing reserve\nadequacy. Rates and investment returns both\nswing with the economy. Best approach?");
+static const u8 sU_S3_GYM_109_Choice0[] = _("A single loss ratio check");
+static const u8 sU_S3_GYM_109_Choice1[] = _("Cash flow testing across a range of\nscenarios with sensitivity tests");
+static const u8 sU_S3_GYM_109_Choice2[] = _("No analysis");
+static const u8 sU_S3_GYM_109_Choice3[] = _("Use last year's result");
+static const u8 sU_S3_GYM_109_Explain[] = _("Combined flows vary by scenario, so use CFT\nwith an appropriate range and number of\nscenarios. Exam answer: Use cash flow\ntesting across appropriate scenarios, with\nsensitivity tests and interim values.");
+static const struct QuizQuestion sU_S3_GYM_109 = {
+    .prompt = sU_S3_GYM_109_Prompt,
+    .choices = { sU_S3_GYM_109_Choice0, sU_S3_GYM_109_Choice1, sU_S3_GYM_109_Choice2, sU_S3_GYM_109_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 35,
+    .explanation = sU_S3_GYM_109_Explain,
+};
+
+static const u8 sU_S3_GYM_110_Prompt[] = _("Claim data from a new TPA have 15% blank\nincurred dates. Best step?");
+static const u8 sU_S3_GYM_110_Choice0[] = _("Use as is");
+static const u8 sU_S3_GYM_110_Choice1[] = _("Review, then adjust or get better data, and\ndisclose the limitation");
+static const u8 sU_S3_GYM_110_Choice2[] = _("Drop the blank claims silently");
+static const u8 sU_S3_GYM_110_Choice3[] = _("Decline every future job");
+static const u8 sU_S3_GYM_110_Explain[] = _("ASOP 23: decide whether to enhance, adjust,\nreview further, or not use; disclose what\nyou did. Exam answer: Review, adjust or\nobtain better data, and disclose the\nlimitation and its effect.");
+static const struct QuizQuestion sU_S3_GYM_110 = {
+    .prompt = sU_S3_GYM_110_Prompt,
+    .choices = { sU_S3_GYM_110_Choice0, sU_S3_GYM_110_Choice1, sU_S3_GYM_110_Choice2, sU_S3_GYM_110_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 36,
+    .explanation = sU_S3_GYM_110_Explain,
+};
+
+static const u8 sU_S3_GYM_A1_Prompt[] = _("Vermilion Health, small group. PV premiums\n2,000, PV claims 1,900, PV expenses 250,\ncontract reserve 0. (a) PDR?");
+static const u8 sU_S3_GYM_A1_Choice0[] = _("0");
+static const u8 sU_S3_GYM_A1_Choice1[] = _("100");
+static const u8 sU_S3_GYM_A1_Choice2[] = _("150");
+static const u8 sU_S3_GYM_A1_Choice3[] = _("250");
+static const u8 sU_S3_GYM_A1_Explain[] = _("1,900 + 250 - 2,000 = 150.");
+static const struct QuizQuestion sU_S3_GYM_A1 = {
+    .prompt = sU_S3_GYM_A1_Prompt,
+    .choices = { sU_S3_GYM_A1_Choice0, sU_S3_GYM_A1_Choice1, sU_S3_GYM_A1_Choice2, sU_S3_GYM_A1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_A1_Explain,
+};
+
+static const u8 sU_S3_GYM_A2_Prompt[] = _("Vermilion Health (b): its dental block gains\n60 in the same reporting line. Reporting-line\nPDR?");
+static const u8 sU_S3_GYM_A2_Choice0[] = _("0");
+static const u8 sU_S3_GYM_A2_Choice1[] = _("60");
+static const u8 sU_S3_GYM_A2_Choice2[] = _("90");
+static const u8 sU_S3_GYM_A2_Choice3[] = _("150");
+static const u8 sU_S3_GYM_A2_Explain[] = _("Same line, so they offset: 150 - 60 = 90.");
+static const struct QuizQuestion sU_S3_GYM_A2 = {
+    .prompt = sU_S3_GYM_A2_Prompt,
+    .choices = { sU_S3_GYM_A2_Choice0, sU_S3_GYM_A2_Choice1, sU_S3_GYM_A2_Choice2, sU_S3_GYM_A2_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_A2_Explain,
+};
+
+static const u8 sU_S3_GYM_A3_Prompt[] = _("Vermilion Health (c): CFO wants to offset\nthe 90 with gains on the LTC line too. Best\ncritique?");
+static const u8 sU_S3_GYM_A3_Choice0[] = _("Fine: same company");
+static const u8 sU_S3_GYM_A3_Choice1[] = _("No: no offset across reporting lines");
+static const u8 sU_S3_GYM_A3_Choice2[] = _("Fine for GAAP and stat");
+static const u8 sU_S3_GYM_A3_Choice3[] = _("Only if LTC is small");
+static const u8 sU_S3_GYM_A3_Explain[] = _("HRGM reporting lines are tested separately;\ndeficiencies cannot be offset across them.\nExam answer: No offset of deficiencies\nacross reporting lines.");
+static const struct QuizQuestion sU_S3_GYM_A3 = {
+    .prompt = sU_S3_GYM_A3_Prompt,
+    .choices = { sU_S3_GYM_A3_Choice0, sU_S3_GYM_A3_Choice1, sU_S3_GYM_A3_Choice2, sU_S3_GYM_A3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 5,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_A3_Explain,
+};
+
+static const u8 sU_S3_GYM_B1_Prompt[] = _("S.S. Anne Mutual. Before year-end it finds\nFeb renewals (premium 2,000) and Mar (4,000)\npriced 8% short. (a) PDR if all renew?");
+static const u8 sU_S3_GYM_B1_Choice0[] = _("160");
+static const u8 sU_S3_GYM_B1_Choice1[] = _("320");
+static const u8 sU_S3_GYM_B1_Choice2[] = _("480");
+static const u8 sU_S3_GYM_B1_Choice3[] = _("6,000");
+static const u8 sU_S3_GYM_B1_Explain[] = _("8% x (2,000 + 4,000) = 480.");
+static const struct QuizQuestion sU_S3_GYM_B1 = {
+    .prompt = sU_S3_GYM_B1_Prompt,
+    .choices = { sU_S3_GYM_B1_Choice0, sU_S3_GYM_B1_Choice1, sU_S3_GYM_B1_Choice2, sU_S3_GYM_B1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_B1_Explain,
+};
+
+static const u8 sU_S3_GYM_B2_Prompt[] = _("S.S. Anne Mutual (b): history says 90%\nrenew. PDR?");
+static const u8 sU_S3_GYM_B2_Choice0[] = _("384");
+static const u8 sU_S3_GYM_B2_Choice1[] = _("432");
+static const u8 sU_S3_GYM_B2_Choice2[] = _("480");
+static const u8 sU_S3_GYM_B2_Choice3[] = _("528");
+static const u8 sU_S3_GYM_B2_Explain[] = _("480 x 90% = 432.");
+static const struct QuizQuestion sU_S3_GYM_B2 = {
+    .prompt = sU_S3_GYM_B2_Prompt,
+    .choices = { sU_S3_GYM_B2_Choice0, sU_S3_GYM_B2_Choice1, sU_S3_GYM_B2_Choice2, sU_S3_GYM_B2_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_B2_Explain,
+};
+
+static const u8 sU_S3_GYM_B3_Prompt[] = _("S.S. Anne Mutual (c): the renewals start\nafter the valuation date. Best\nrecommendation?");
+static const u8 sU_S3_GYM_B3_Choice0[] = _("No PDR: not yet effective");
+static const u8 sU_S3_GYM_B3_Choice1[] = _("Accrue it: known deficient rates on\ncommitted business count; document the\nrenewal assumption");
+static const u8 sU_S3_GYM_B3_Choice2[] = _("Wait until February");
+static const u8 sU_S3_GYM_B3_Choice3[] = _("Raise the margin instead");
+static const u8 sU_S3_GYM_B3_Explain[] = _("SSAP 54 and ASOP 42: a PDR may be needed\nbefore the contract period starts if\ncommitted. Exam answer: Contracts with known\ndeficient rates effective after the\nvaluation date can require a PDR; document\nassumptions.");
+static const struct QuizQuestion sU_S3_GYM_B3 = {
+    .prompt = sU_S3_GYM_B3_Prompt,
+    .choices = { sU_S3_GYM_B3_Choice0, sU_S3_GYM_B3_Choice1, sU_S3_GYM_B3_Choice2, sU_S3_GYM_B3_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 30,
+    .explanation = sU_S3_GYM_B3_Explain,
+};
+
+static const u8 sU_S3_GYM_C1_Prompt[] = _("Surge Health LTD block, Dec 31. Losses\nprojected: 15 next year, 6 the year after,\nthen profits. (a) PDR, no interest?");
+static const u8 sU_S3_GYM_C1_Choice0[] = _("6");
+static const u8 sU_S3_GYM_C1_Choice1[] = _("15");
+static const u8 sU_S3_GYM_C1_Choice2[] = _("21");
+static const u8 sU_S3_GYM_C1_Choice3[] = _("0");
+static const u8 sU_S3_GYM_C1_Explain[] = _("15 + 6 = 21. The PDR pulls both future\nlosses into today.");
+static const struct QuizQuestion sU_S3_GYM_C1 = {
+    .prompt = sU_S3_GYM_C1_Prompt,
+    .choices = { sU_S3_GYM_C1_Choice0, sU_S3_GYM_C1_Choice1, sU_S3_GYM_C1_Choice2, sU_S3_GYM_C1_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 4,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_C1_Explain,
+};
+
+static const u8 sU_S3_GYM_C2_Prompt[] = _("Surge Health (b): actual loss next year is\n10; the following year is now projected at\n2. PDR at the next year-end?");
+static const u8 sU_S3_GYM_C2_Choice0[] = _("2");
+static const u8 sU_S3_GYM_C2_Choice1[] = _("6");
+static const u8 sU_S3_GYM_C2_Choice2[] = _("11");
+static const u8 sU_S3_GYM_C2_Choice3[] = _("21");
+static const u8 sU_S3_GYM_C2_Explain[] = _("Only the year still ahead remains: 2.");
+static const struct QuizQuestion sU_S3_GYM_C2 = {
+    .prompt = sU_S3_GYM_C2_Prompt,
+    .choices = { sU_S3_GYM_C2_Choice0, sU_S3_GYM_C2_Choice1, sU_S3_GYM_C2_Choice2, sU_S3_GYM_C2_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_C2_Explain,
+};
+
+static const u8 sU_S3_GYM_C3_Prompt[] = _("Surge Health (c): that year, underwriting\nloss 10 and the PDR falls from 21 to 2. Net\ngain or loss?");
+static const u8 sU_S3_GYM_C3_Choice0[] = _("Loss 10");
+static const u8 sU_S3_GYM_C3_Choice1[] = _("Loss 29");
+static const u8 sU_S3_GYM_C3_Choice2[] = _("Gain 9");
+static const u8 sU_S3_GYM_C3_Choice3[] = _("Gain 19");
+static const u8 sU_S3_GYM_C3_Explain[] = _("Change in PDR = -19 (a release). Net = -10\n+ 19 = +9 gain.");
+static const struct QuizQuestion sU_S3_GYM_C3 = {
+    .prompt = sU_S3_GYM_C3_Prompt,
+    .choices = { sU_S3_GYM_C3_Choice0, sU_S3_GYM_C3_Choice1, sU_S3_GYM_C3_Choice2, sU_S3_GYM_C3_Choice3 },
+    .correctIndex = 2,
+    .difficulty = 5,
+    .topicId = 31,
+    .explanation = sU_S3_GYM_C3_Explain,
+};
+
+static const u8 sU_S3_GYM_C4_Prompt[] = _("Surge Health (d): testing block by block\ngives a PDR; testing in aggregate gives\nnone. What changes?");
+static const u8 sU_S3_GYM_C4_Choice0[] = _("Reported surplus and RBC position");
+static const u8 sU_S3_GYM_C4_Choice1[] = _("Nothing");
+static const u8 sU_S3_GYM_C4_Choice2[] = _("Only taxes");
+static const u8 sU_S3_GYM_C4_Choice3[] = _("Only GAAP equity");
+static const u8 sU_S3_GYM_C4_Explain[] = _("Block-by-block can create PDRs even when the\nentity is profitable, moving surplus toward\nRBC action levels. Exam answer: The\naggregation level changes surplus, RBC\naction level and income timing.");
+static const struct QuizQuestion sU_S3_GYM_C4 = {
+    .prompt = sU_S3_GYM_C4_Prompt,
+    .choices = { sU_S3_GYM_C4_Choice0, sU_S3_GYM_C4_Choice1, sU_S3_GYM_C4_Choice2, sU_S3_GYM_C4_Choice3 },
+    .correctIndex = 0,
+    .difficulty = 5,
+    .topicId = 30,
+    .explanation = sU_S3_GYM_C4_Explain,
+};
+
+static const u8 sU_S3_GYM_C5_Prompt[] = _("Surge Health (e): next year no PDR is\nneeded. What should the actuary still do?");
+static const u8 sU_S3_GYM_C5_Choice0[] = _("Nothing");
+static const u8 sU_S3_GYM_C5_Choice1[] = _("Document groupings, assumptions and periods\neven though the answer is zero");
+static const u8 sU_S3_GYM_C5_Choice2[] = _("Delete last year's file");
+static const u8 sU_S3_GYM_C5_Choice3[] = _("Only tell the CFO orally");
+static const u8 sU_S3_GYM_C5_Explain[] = _("Document testing even when no PDR results,\nand disclose per ASOP 41 and 42. Exam\nanswer: Document groupings, assumptions,\nperiods and changes even when no PDR is\nneeded.");
+static const struct QuizQuestion sU_S3_GYM_C5 = {
+    .prompt = sU_S3_GYM_C5_Prompt,
+    .choices = { sU_S3_GYM_C5_Choice0, sU_S3_GYM_C5_Choice1, sU_S3_GYM_C5_Choice2, sU_S3_GYM_C5_Choice3 },
+    .correctIndex = 1,
+    .difficulty = 6,
+    .topicId = 36,
+    .explanation = sU_S3_GYM_C5_Explain,
+};
+
 static const struct QuizQuestion *const sPool_S1_wild[] = {
     &sU_S1_RES_001,
     &sU_S1_RES_011,
@@ -3006,6 +4238,84 @@ static const struct QuizQuestion *const sPool_S2_gym[] = {
     &sU_S2_GYM_107,
 };
 
+static const struct QuizQuestion *const sPool_S3_wild[] = {
+    &sU_S3_BI_001,
+    &sU_S3_BI_002,
+    &sU_S3_BI_003,
+    &sU_S3_BI_004,
+    &sU_S3_BI_005,
+    &sU_S3_BI_006,
+    &sU_S3_BI_007,
+    &sU_S3_BI_008,
+    &sU_S3_BI_009,
+    &sU_S3_BI_010,
+    &sU_S3_BI_011,
+    &sU_S3_BI_012,
+    &sU_S3_BI_013,
+    &sU_S3_BI_014,
+    &sU_S3_BI_015,
+    &sU_S3_BI_016,
+    &sU_S3_BI_017,
+    &sU_S3_BI_018,
+    &sU_S3_BI_019,
+    &sU_S3_BI_020,
+    &sU_S3_BI_021,
+    &sU_S3_BI_022,
+    &sU_S3_BI_023,
+    &sU_S3_BI_024,
+};
+
+static const struct QuizQuestion *const sPool_S3_trainer[] = {
+    &sU_S3_BI_101,
+    &sU_S3_BI_102,
+    &sU_S3_BI_103,
+    &sU_S3_BI_104,
+    &sU_S3_BI_105,
+    &sU_S3_BI_106,
+    &sU_S3_BI_107,
+    &sU_S3_BI_108,
+    &sU_S3_BI_109,
+    &sU_S3_BI_110,
+    &sU_S3_BI_111,
+    &sU_S3_BI_112,
+    &sU_S3_BI_113,
+    &sU_S3_BI_114,
+    &sU_S3_BI_115,
+    &sU_S3_BI_116,
+    &sU_S3_BI_117,
+    &sU_S3_BI_118,
+    &sU_S3_BI_119,
+    &sU_S3_BI_120,
+    &sU_S3_BI_121,
+    &sU_S3_BI_122,
+    &sU_S3_BI_123,
+    &sU_S3_BI_124,
+    &sU_S3_BI_125,
+    &sU_S3_BI_126,
+    &sU_S3_BI_127,
+    &sU_S3_BI_128,
+    &sU_S3_BI_129,
+    &sU_S3_BI_130,
+    &sU_S3_BI_131,
+    &sU_S3_BI_132,
+    &sU_S3_BI_133,
+    &sU_S3_BI_134,
+    &sU_S3_BI_135,
+};
+
+static const struct QuizQuestion *const sPool_S3_gym[] = {
+    &sU_S3_GYM_101,
+    &sU_S3_GYM_102,
+    &sU_S3_GYM_103,
+    &sU_S3_GYM_104,
+    &sU_S3_GYM_105,
+    &sU_S3_GYM_106,
+    &sU_S3_GYM_107,
+    &sU_S3_GYM_108,
+    &sU_S3_GYM_109,
+    &sU_S3_GYM_110,
+};
+
 static const struct QuizQuestion *const sPool_S9_wild[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -3059,7 +4369,7 @@ static const struct QuizQuestion *const sPool_S9_trainer[] = {
 const struct Quiz201UPool gQuiz201UPools[QUIZ_201U_NUM_POOLS + 1][QUIZ_201U_TIER_COUNT] = {
     [1] = { { sPool_S1_wild, 21 }, { sPool_S1_trainer, 28 }, { sPool_S1_gym, 17 } },
     [2] = { { sPool_S2_wild, 21 }, { sPool_S2_trainer, 30 }, { sPool_S2_gym, 7 } },
-    [3] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
+    [3] = { { sPool_S3_wild, 24 }, { sPool_S3_trainer, 35 }, { sPool_S3_gym, 10 } },
     [4] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [5] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
     [6] = { { NULL, 0 }, { NULL, 0 }, { NULL, 0 } },
@@ -3106,9 +4416,36 @@ static const struct Quiz201UScenario sScenarios_S2[] = {
     { sScenario_S2_1, 5 },
 };
 
+static const struct QuizQuestion *const sScenario_S3_0[] = {  // S3.GYM.A
+    &sU_S3_GYM_A1,
+    &sU_S3_GYM_A2,
+    &sU_S3_GYM_A3,
+};
+
+static const struct QuizQuestion *const sScenario_S3_1[] = {  // S3.GYM.B
+    &sU_S3_GYM_B1,
+    &sU_S3_GYM_B2,
+    &sU_S3_GYM_B3,
+};
+
+static const struct QuizQuestion *const sScenario_S3_2[] = {  // S3.GYM.C
+    &sU_S3_GYM_C1,
+    &sU_S3_GYM_C2,
+    &sU_S3_GYM_C3,
+    &sU_S3_GYM_C4,
+    &sU_S3_GYM_C5,
+};
+
+static const struct Quiz201UScenario sScenarios_S3[] = {
+    { sScenario_S3_0, 3 },
+    { sScenario_S3_1, 3 },
+    { sScenario_S3_2, 5 },
+};
+
 const struct Quiz201UScenarioSet gQuiz201UScenarios[QUIZ_201U_NUM_SECTIONS + 1] = {
     [1] = { sScenarios_S1, 2 },
     [2] = { sScenarios_S2, 2 },
+    [3] = { sScenarios_S3, 3 },
 };
 
 static const struct QuizQuestion *const sBankQuestions_SPECIES_PIDGEY[] = {
@@ -3224,6 +4561,62 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_ABRA[] = {
 };
 static const struct QuizBank sBank_SPECIES_ABRA = { sBankQuestions_SPECIES_ABRA, 3 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MEOWTH[] = {
+    &sU_S3_BI_001,
+    &sU_S3_BI_002,
+    &sU_S3_BI_003,
+};
+static const struct QuizBank sBank_SPECIES_MEOWTH = { sBankQuestions_SPECIES_MEOWTH, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PIDGEOTTO[] = {
+    &sU_S3_BI_004,
+    &sU_S3_BI_005,
+    &sU_S3_BI_006,
+};
+static const struct QuizBank sBank_SPECIES_PIDGEOTTO = { sBankQuestions_SPECIES_PIDGEOTTO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_BUTTERFREE[] = {
+    &sU_S3_BI_007,
+    &sU_S3_BI_008,
+    &sU_S3_BI_009,
+};
+static const struct QuizBank sBank_SPECIES_BUTTERFREE = { sBankQuestions_SPECIES_BUTTERFREE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_BEEDRILL[] = {
+    &sU_S3_BI_010,
+    &sU_S3_BI_011,
+    &sU_S3_BI_012,
+};
+static const struct QuizBank sBank_SPECIES_BEEDRILL = { sBankQuestions_SPECIES_BEEDRILL, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DIGLETT[] = {
+    &sU_S3_BI_013,
+    &sU_S3_BI_014,
+    &sU_S3_BI_015,
+};
+static const struct QuizBank sBank_SPECIES_DIGLETT = { sBankQuestions_SPECIES_DIGLETT, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DUGTRIO[] = {
+    &sU_S3_BI_016,
+    &sU_S3_BI_017,
+    &sU_S3_BI_018,
+};
+static const struct QuizBank sBank_SPECIES_DUGTRIO = { sBankQuestions_SPECIES_DUGTRIO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DROWZEE[] = {
+    &sU_S3_BI_019,
+    &sU_S3_BI_020,
+    &sU_S3_BI_021,
+};
+static const struct QuizBank sBank_SPECIES_DROWZEE = { sBankQuestions_SPECIES_DROWZEE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_RATICATE[] = {
+    &sU_S3_BI_022,
+    &sU_S3_BI_023,
+    &sU_S3_BI_024,
+};
+static const struct QuizBank sBank_SPECIES_RATICATE = { sBankQuestions_SPECIES_RATICATE, 3 };
+
 static const struct QuizQuestion *const sBankQuestions_SPECIES_JIGGLYPUFF[] = {
     &sU_S1_FOF_001,
     &sU_S1_FOF_002,
@@ -3285,6 +4678,22 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_ODDISH;
     case SPECIES_ABRA:
         return &sBank_SPECIES_ABRA;
+    case SPECIES_MEOWTH:
+        return &sBank_SPECIES_MEOWTH;
+    case SPECIES_PIDGEOTTO:
+        return &sBank_SPECIES_PIDGEOTTO;
+    case SPECIES_BUTTERFREE:
+        return &sBank_SPECIES_BUTTERFREE;
+    case SPECIES_BEEDRILL:
+        return &sBank_SPECIES_BEEDRILL;
+    case SPECIES_DIGLETT:
+        return &sBank_SPECIES_DIGLETT;
+    case SPECIES_DUGTRIO:
+        return &sBank_SPECIES_DUGTRIO;
+    case SPECIES_DROWZEE:
+        return &sBank_SPECIES_DROWZEE;
+    case SPECIES_RATICATE:
+        return &sBank_SPECIES_RATICATE;
     case SPECIES_JIGGLYPUFF:
         return &sBank_SPECIES_JIGGLYPUFF;
     case SPECIES_SANDSHREW:

@@ -1,0 +1,111 @@
+# Lesson S3.L04: PDR, What and When
+# Source: AAA Premium Deficiency Reserves paper (March 2007) and the GH201-407 supplement notes (SSAP 54R, ASC 944-60). Syllabus LO 1f.
+id: S3_L04
+const: LESSON_PDR_WHAT_AND_WHEN
+name: "PDR: What and When"
+section: 3
+lo: 1f
+source: AAA PDR paper 2007, SSAP 54R, ASC 944-60
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: "PDR: What and When"
+    subtitle: PDR paper  -  LO 1f
+    goals:
+      - {level: list, text: Name the three principles}
+      - {level: describe, text: When a PDR arises}
+      - {level: compare, text: Statutory vs GAAP purpose}
+      - {level: trap, text: Committed renewals count}
+
+  - level: list
+    type: list
+    heading: Three PDR principles
+    items:
+      - name: When it arises
+        note: losses ahead on the block
+      - name: Few false positives
+        note: no reserve without real loss
+      - name: Few false negatives
+        note: no missed coming loss
+    footer: "From the 2007 AAA *PDR paper*."
+
+  - level: describe
+    type: term
+    heading: Premium deficiency reserve
+    body: "Held when future premiums plus current reserves will *not cover* future claims and expenses."
+    bullets:
+      - "Pulls a known future loss into *today*."
+      - "Tested at the valuation date, over the rest of the contract."
+
+  - level: describe
+    type: term
+    heading: When one arises
+    body: "Near-term losses, or a block that turns *unprofitable* over the period."
+    bullets:
+      - "Long rate guarantees can create one on a block profitable now."
+      - "Management actions count once *probable*: exits, ceding."
+
+  - level: compare
+    type: compare
+    heading: Why hold a PDR?
+    left:
+      title: Statutory
+      points:
+        - "*Solvency* tool"
+        - Cuts surplus now
+        - SSAP 54R
+    right:
+      title: GAAP
+      points:
+        - Going concern
+        - "Times *income* right"
+        - ASC 944-60
+    key: "statutory protects policyholders; GAAP informs investors."
+
+  - level: compare
+    type: compare
+    heading: Two ways to be wrong
+    left:
+      title: False positive
+      points:
+        - Reserve held
+        - "*No real* loss coming"
+    right:
+      title: False negative
+      points:
+        - No reserve held
+        - "Loss *is* coming"
+    key: "the paper tries to keep *both* rare."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "February renewals are priced 8% short, but they start next year. No PDR now."
+    flaw: "Known deficient rates on *committed* business count today."
+    fix: "Accrue a PDR and document the *renewal* assumption."
+
+  - level: quiz
+    type: check
+    question: "A block is profitable now, but a *3-year rate guarantee* turns it into losses. PDR?"
+    options:
+      - "No: it is profitable now"
+      - "May be needed"
+      - "Only under GAAP"
+      - "Only if over capital"
+    answer: 2
+    right:
+      body: "Guarantees can make the block lose over the period: a PDR *may* be needed."
+      exam_answer: "Principle 1: a PDR can arise from guarantees, not just near-term losses."
+    wrong:
+      body: "Test the *whole* period. Guarantees can create a PDR."
+
+recap:
+  type: recap
+  heading: Recap - PDR What and When
+  bullets:
+    - {level: list, text: "Arises; few false positives; few false negatives."}
+    - {level: describe, text: "Future premium + reserves < future costs."}
+    - {level: compare, text: "Stat: solvency. GAAP: income timing."}
+    - {level: trap, text: "Committed renewals count now."}

@@ -1,0 +1,108 @@
+# Lesson S3.L02: UPR and Contract Reserves
+# Source: GH201-100 Health Reserves (active life reserves) via the Study Map notes. Syllabus LO 1f.
+id: S3_L02
+const: LESSON_UPR_AND_CONTRACT_RESERVES
+name: UPR and Contract Reserves
+section: 3
+lo: 1f
+source: Health Reserves, active life reserves
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: UPR and Contracts
+    subtitle: Health Reserves  -  LO 1f
+    goals:
+      - {level: list, text: Name the inflation methods}
+      - {level: calc, text: Unearned premium}
+      - {level: compare, text: Statutory vs GAAP basis}
+      - {level: trap, text: Level premium without a reserve}
+
+  - level: list
+    type: list
+    heading: Inflation in contract reserves
+    items:
+      - name: Recalculate
+        note: new factors every year
+      - name: Scale up
+        note: initial factors x cost index
+      - name: Build in
+        note: expected inflation in factors
+    footer: "Pick one and use it *consistently*."
+
+  - level: describe
+    type: term
+    heading: Unearned premium reserve
+    body: "Premium received for coverage *not yet given*."
+    bullets:
+      - "Earned pro rata over the period covered."
+      - "Floor for active life reserves: *gross* UPR, refundable on cancel."
+
+  - level: describe
+    type: term
+    heading: Contract reserve
+    body: "Level or issue-age premiums *over-collect* early to pay rising claims later."
+    bullets:
+      - "Long-term care, disability, aging individual medical."
+      - "Preliminary term: reserve is *zero* in the first duration or two."
+
+  - level: calc
+    type: calc
+    heading: Unearned premium
+    table:
+      cols: [Policy, Amount]
+      widths: [3, 1]
+      rows:
+        - [Annual premium, "2,400"]
+        - [Paid, "Oct 1"]
+        - [Months left at 12/31, "9"]
+    steps:
+      - "2,400 x 9/12 = *1,800*"
+    result: "UPR = *1,800*"
+
+  - level: compare
+    type: compare
+    heading: Contract reserve basis
+    left:
+      title: Statutory
+      points:
+        - "Most *conservative*"
+        - Prescribed tables
+    right:
+      title: GAAP
+      points:
+        - "Realistic, with *PAD*"
+        - Above pricing best estimate
+    key: "statutory, then GAAP, then pricing best estimate."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our level-premium disability block needs no contract reserve. Claims are low today."
+    flaw: "Level premium *pre-funds* claims that rise with age."
+    fix: "Hold a *contract reserve*, or early surplus is overstated."
+
+  - level: quiz
+    type: check
+    question: "Quarterly premium of *600* received Nov 1 for Nov to Jan. Unearned at Dec 31?"
+    options:
+      - "100"
+      - "200"
+      - "400"
+      - "600"
+    answer: 2
+    right:
+      body: "One month of three is left: 600 x 1/3 = *200*."
+      exam_answer: "UPR = premium x unexpired share = 600 x 1/3 = 200."
+    wrong:
+      body: "Only January is unexpired: 600 x 1/3 = *200*."
+
+recap:
+  type: recap
+  heading: Recap - UPR and Contract
+  bullets:
+    - {level: describe, text: "UPR = premium for time not yet covered."}
+    - {level: describe, text: "Contract reserve = early pre-funding."}
+    - {level: calc, text: "UPR = premium x unexpired share."}
+    - {level: compare, text: "Stat most conservative, then GAAP."}

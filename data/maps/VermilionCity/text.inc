@@ -129,3 +129,33 @@ VermilionCity_Text_Route2AideHasPackageForYou::
     .string "If you're in the ROUTE 2 area,\n"
     .string "please look for him.$"
 
+
+VermilionCity_Text_HarborSignLesson::
+    .string "VERMILION HARBOR\p"
+    .string "A notice from the harbor office:\n"
+    .string "SEE A LOSS COMING? BOOK IT NOW.$"
+
+VermilionCity_Text_HarborSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+VermilionCity_Text_GymSignLesson::
+    .string "VERMILION CITY POKéMON GYM\n"
+    .string "LEADER: LT. SURGE\l"
+    .string "The Lightning American!\p"
+    .string "Scrawled below: CHECK YOUR\n"
+    .string "ASSUMPTIONS, RECRUIT!$"
+
+VermilionCity_Text_GymSignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"
+
+VermilionCity_Text_CitySignLesson::
+    .string "VERMILION CITY\n"
+    .string "The Port of Exquisite Sunsets\p"
+    .string "The town census office notes:\n"
+    .string "CHECK YOUR DATA, SHOW YOUR WORK.$"
+
+VermilionCity_Text_CitySignReward::
+    .string "Something is tucked behind the sign.\n"
+    .string "A prize for a right answer!$"

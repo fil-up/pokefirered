@@ -147,6 +147,24 @@ The 1F back room (Old Amber, move tutor) is unchanged.
 
 Each prize has its own flag (`FLAG_LESSON_REWARD_*` in `include/constants/flags.h`).
 
+## Where the Section 3 lessons are (Route 5 to Vermilion)
+
+None are on the S.S. Anne, because the ship leaves for good after the
+captain scene and its lessons would be lost.
+
+| Lesson | Spot | First-pass prize |
+|---|---|---|
+| S3.L01 Non-IBNR Reserves Map | Route 5 Underground Path sign (32,32) | Potion |
+| S3.L02 UPR and Contract Reserves | Route 6 Underground Path sign (21,15) | Poke Ball |
+| S3.L03 Provider Liabilities | Vermilion Pokemon Center, hiker | Super Potion |
+| S3.L04 PDR: What and When | Vermilion Harbor sign (34,18) | Repel |
+| S3.L05 PDR: Calculating | Vermilion house 3, letter on the table | Great Ball |
+| S3.L06 PDR: Assumptions | Vermilion Gym sign (keeps its Fame Checker entry) | Paralyze Heal |
+| S3.L07 ASOP 5 Incurred Claims | Vermilion Mart, balding man (he wanders) | Antidote |
+| S3.L08 ASOP 42 Other Liabilities | Pokemon Fan Club, left rules sign | Awakening |
+| S3.L09 ASOP 7 Cash Flow Analysis | Pokemon Fan Club, right rules sign | Burn Heal |
+| S3.L10 ASOP 23 and 41 | Vermilion City sign (33,6) | Escape Rope |
+
 ## Things that trip the builder
 
 The builder stops with a `CardError` when text does not fit. What usually
@@ -162,10 +180,10 @@ causes it:
 
 ## Size
 
-Each card image costs roughly 3-4 KB of ROM after compression. The 27 lessons
-of Sections 1 and 2 are 462 images and about 1.7 MB. Every `detail:` is one more
+Each card image costs roughly 3-4 KB of ROM after compression. The 37 lessons
+of Sections 1 to 3 are 607 images and about 2.2 MB. Every `detail:` is one more
 image, and a check question is one image per answer plus one. The ROM is
-padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 17.6 MB.
+padded to 32 MB (`--pad-to 0xA000000` in the Makefile) and uses about 18.2 MB.
 
 Lesson ids in `include/constants/lessons.h` follow the file names in
 `content/`, so they shift when a file is added. Scripts use the `LESSON_*`

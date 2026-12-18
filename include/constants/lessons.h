@@ -31,6 +31,16 @@
 #define LESSON_RECENT_MONTHS             24  // S2_L06: Recent Months (Health Reserves pp. 23-24, 35-38)
 #define LESSON_WHAT_BENDS_THE_PATTERN    25  // S2_L07: What Bends the Pattern (Health Reserves pp. 38-42)
 #define LESSON_MARGIN_AND_RUN_OUT        26  // S2_L08: Margin & Run-Out (Health Reserves pp. 15-16, 42-46)
-#define LESSON_COUNT                     27
+#define LESSON_NON_IBNR_RESERVES_MAP     27  // S3_L01: Non-IBNR Reserves Map (Health Reserves, non-IBNR liabilities)
+#define LESSON_UPR_AND_CONTRACT_RESERVES 28  // S3_L02: UPR and Contract Reserves (Health Reserves, active life reserves)
+#define LESSON_PROVIDER_LIABILITIES      29  // S3_L03: Provider Liabilities (Health Reserves, provider liabilities)
+#define LESSON_PDR_WHAT_AND_WHEN         30  // S3_L04: PDR: What and When (AAA PDR paper 2007, SSAP 54R, ASC 944-60)
+#define LESSON_PDR_CALCULATING           31  // S3_L05: PDR: Calculating (AAA PDR paper 2007, SSAP 54R)
+#define LESSON_PDR_ASSUMPTIONS           32  // S3_L06: PDR: Assumptions (AAA PDR paper 2007, ASOP 42)
+#define LESSON_ASOP_5_INCURRED_CLAIMS    33  // S3_L07: ASOP 5 Incurred Claims (ASOP 5)
+#define LESSON_ASOP_42_OTHER_LIABILITIES 34  // S3_L08: ASOP 42 Other Liabilities (ASOP 42)
+#define LESSON_ASOP_7_CASH_FLOW          35  // S3_L09: ASOP 7 Cash Flow Analysis (ASOP 7)
+#define LESSON_ASOP_23_AND_41            36  // S3_L10: ASOP 23 and 41 (ASOP 23, ASOP 41)
+#define LESSON_COUNT                     37
 
 #endif // GUARD_CONSTANTS_LESSONS_H

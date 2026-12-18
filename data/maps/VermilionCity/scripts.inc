@@ -243,7 +243,18 @@ VermilionCity_EventScript_Machop::
 	end
 
 VermilionCity_EventScript_CitySign::
-	msgbox VermilionCity_Text_CitySign, MSGBOX_SIGN
+	lockall
+	msgbox VermilionCity_Text_CitySignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ASOP_23_AND_41
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_EventScript_CitySign_Done
+	goto_if_set FLAG_LESSON_REWARD_ASOP_23_AND_41, VermilionCity_EventScript_CitySign_Done
+	msgbox VermilionCity_Text_CitySignReward
+	giveitem ITEM_ESCAPE_ROPE
+	setflag FLAG_LESSON_REWARD_ASOP_23_AND_41
+VermilionCity_EventScript_CitySign_Done::
+	releaseall
 	end
 
 VermilionCity_EventScript_SnorlaxNotice::
@@ -257,10 +268,30 @@ VermilionCity_EventScript_PokemonFanClubSign::
 VermilionCity_EventScript_GymSign::
 	lockall
 	famechecker FAMECHECKER_LTSURGE, 0
-	msgbox VermilionCity_Text_GymSign
+	msgbox VermilionCity_Text_GymSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PDR_ASSUMPTIONS
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_EventScript_GymSign_Done
+	goto_if_set FLAG_LESSON_REWARD_PDR_ASSUMPTIONS, VermilionCity_EventScript_GymSign_Done
+	msgbox VermilionCity_Text_GymSignReward
+	giveitem ITEM_PARALYZE_HEAL
+	setflag FLAG_LESSON_REWARD_PDR_ASSUMPTIONS
+VermilionCity_EventScript_GymSign_Done::
 	releaseall
 	end
 
 VermilionCity_EventScript_HarborSign::
-	msgbox VermilionCity_Text_VermilionHarbor, MSGBOX_SIGN
+	lockall
+	msgbox VermilionCity_Text_HarborSignLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PDR_WHAT_AND_WHEN
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_EventScript_HarborSign_Done
+	goto_if_set FLAG_LESSON_REWARD_PDR_WHAT_AND_WHEN, VermilionCity_EventScript_HarborSign_Done
+	msgbox VermilionCity_Text_HarborSignReward
+	giveitem ITEM_REPEL
+	setflag FLAG_LESSON_REWARD_PDR_WHAT_AND_WHEN
+VermilionCity_EventScript_HarborSign_Done::
+	releaseall
 	end

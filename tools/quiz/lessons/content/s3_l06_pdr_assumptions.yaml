@@ -1,0 +1,98 @@
+# Lesson S3.L06: PDR Assumptions
+# Source: AAA Premium Deficiency Reserves paper (March 2007), ASOP 42 via the GH201-407 supplement notes. Syllabus LO 1f.
+id: S3_L06
+const: LESSON_PDR_ASSUMPTIONS
+name: "PDR: Assumptions"
+section: 3
+lo: 1f
+source: AAA PDR paper 2007, ASOP 42
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: "PDR: Assumptions"
+    subtitle: PDR paper  -  LO 1f
+    goals:
+      - {level: list, text: Name the claim factors}
+      - {level: describe, text: Start-up expense choices}
+      - {level: compare, text: GAAP vs statutory margin}
+      - {level: trap, text: Rate increases on a wish}
+
+  - level: list
+    type: list
+    heading: Claim projection factors
+    items:
+      - name: Trend
+        note: cost and use
+      - name: Morbidity
+        note: who is covered
+      - name: Wear-off
+        note: underwriting fades
+      - name: Benefits
+        note: and deductibles
+      - name: Anti-selection
+        note: healthy lapse
+    footer: "Also: provider contracts, technology."
+
+  - level: describe
+    type: term
+    heading: Start-up expenses
+    body: "A new plan spreads fixed costs over *few* members: a huge PDR."
+    bullets:
+      - "Bases: mature-level, near-term, graded or full."
+      - "None is perfect. Use the plan and talk with *regulators*."
+
+  - level: describe
+    type: term
+    heading: Rate increases
+    body: "Assume only increases that are *proposed and achievable*."
+    bullets:
+      - "Check them against trend, competition, regulation, contract limits."
+      - "Taxes: paper is pre-tax; ASOP 42 may allow a *tax credit*."
+
+  - level: compare
+    type: compare
+    heading: Margin in assumptions
+    left:
+      title: GAAP
+      points:
+        - "*No* conservatism"
+        - No loss now that makes future income
+    right:
+      title: Statutory
+      points:
+        - "May hold *margin*"
+        - Solvency first
+    key: "a GAAP PDR can be *below* the statutory one."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our PDR assumes a 25% rate increase in six months. Nothing is filed yet."
+    flaw: "Not *proposed* or approved, so not achievable."
+    fix: "Use only increases that are filed and *reasonable*."
+
+  - level: quiz
+    type: check
+    question: "A GAAP PDR includes a *15% margin* for safety. Best critique?"
+    options:
+      - "Fine: margin is prudent"
+      - "GAAP bars the margin"
+      - "Needs 20% instead"
+      - "Only stat may skip it"
+    answer: 2
+    right:
+      body: "GAAP bars a loss now that creates *future income*. No margin."
+      exam_answer: "ASC 944: no conservatism in GAAP PDR assumptions."
+    wrong:
+      body: "Margin today releases as income later. GAAP holds *none*."
+
+recap:
+  type: recap
+  heading: Recap - PDR Assumptions
+  bullets:
+    - {level: list, text: "Trend, morbidity, wear-off, benefits, anti-selection."}
+    - {level: describe, text: "Start-ups: pick an expense basis, talk to regulators."}
+    - {level: compare, text: "GAAP no margin; stat may hold one."}
+    - {level: trap, text: "Only proposed, achievable rate increases."}

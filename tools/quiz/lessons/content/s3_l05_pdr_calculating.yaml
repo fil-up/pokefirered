@@ -1,0 +1,135 @@
+# Lesson S3.L05: PDR, Calculating
+# Source: AAA Premium Deficiency Reserves paper (March 2007), SSAP 54R grouping via the GH201-407 supplement notes. Syllabus LO 1f.
+id: S3_L05
+const: LESSON_PDR_CALCULATING
+name: "PDR: Calculating"
+section: 3
+lo: 1f
+source: AAA PDR paper 2007, SSAP 54R
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: "PDR: Calculating"
+    subtitle: PDR paper  -  LO 1f
+    goals:
+      - {level: list, text: Name the pieces}
+      - {level: calc, text: "PDR, renewals, run-off"}
+      - {level: compare, text: Within vs across lines}
+      - {level: trap, text: Cross-line offsets}
+
+  - level: list
+    type: list
+    heading: The PDR test
+    items:
+      - name: PV claims
+        note: plus claim expense
+      - name: PV expenses
+        note: maintenance, admin
+      - name: Less PV premium
+        note: on the contract
+      - name: Less reserves
+        note: contract reserve, UPR
+    footer: "If the total is above zero, that is the *PDR*."
+
+  - level: describe
+    type: term
+    heading: Grouping for the test
+    body: "SSAP 54: group contracts the way they are *marketed, serviced and measured*."
+    bullets:
+      - "Gains offset losses *within* a reporting line."
+      - "Never *across* reporting lines."
+
+  - level: calc
+    type: calc
+    heading: Basic PDR
+    table:
+      cols: [Present value, Amount]
+      widths: [3, 1]
+      rows:
+        - [Claims, "1,400"]
+        - [Expenses, "180"]
+        - [Premium, "1,500"]
+        - [Contract reserve, "30"]
+    steps:
+      - "1,400 + 180 - 1,500 - 30"
+    result: "PDR = *50*"
+
+  - level: calc
+    type: calc
+    heading: Short-priced renewals
+    table:
+      cols: [Renewals, Amount]
+      widths: [3, 1]
+      rows:
+        - [Premium, "5,000"]
+        - [Priced short, "6%"]
+        - [Renewal rate, "80%"]
+    steps:
+      - "6% x 5,000 = 300"
+      - "300 x 80% = *240*"
+    result: "PDR = *240*"
+
+  - level: calc
+    type: calc
+    heading: Run-off of a PDR
+    table:
+      cols: [Year 1, Amount]
+      widths: [3, 1]
+      rows:
+        - [PDR at start, "30"]
+        - [Actual loss, "12"]
+        - [PDR at end, "8"]
+    steps:
+      - "Release: 30 - 8 = 22"
+      - "-12 + 22 = *+10*"
+    result: "Net = *gain of 10*"
+
+  - level: compare
+    type: compare
+    heading: Offsetting results
+    left:
+      title: Same line
+      points:
+        - Medicare supp -100
+        - Dental +70
+        - "PDR *30*"
+    right:
+      title: Across lines
+      points:
+        - LTC -40
+        - Medical +90
+        - "LTC PDR *40*"
+    key: "allocate a line's PDR to its losing groups, pro rata."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Our LTC line loses 40, but medical gains 90, so we need no PDR."
+    flaw: "LTC and medical are *separate* reporting lines."
+    fix: "No offset across lines. LTC holds a PDR of *40*."
+
+  - level: quiz
+    type: check
+    question: "Losses projected: *12* next year, *5* the year after, then profits. No interest. PDR?"
+    options:
+      - "5"
+      - "12"
+      - "17"
+      - "22"
+    answer: 3
+    right:
+      body: "12 + 5 = *17*. The PDR pulls both losses into today."
+      exam_answer: "PDR = sum of projected future losses = 12 + 5 = 17."
+    wrong:
+      body: "Both future losses come in now: 12 + 5 = *17*."
+
+recap:
+  type: recap
+  heading: Recap - PDR Calculating
+  bullets:
+    - {level: calc, text: "PDR = PV claims + exp - PV prem - reserves."}
+    - {level: calc, text: "Renewals: shortfall x premium x renew rate."}
+    - {level: compare, text: "Offset within a line, never across."}
+    - {level: calc, text: "Release of PDR offsets the year's loss."}

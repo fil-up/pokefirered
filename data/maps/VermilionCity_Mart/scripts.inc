@@ -6,7 +6,19 @@ VermilionCity_Mart_EventScript_CooltrainerF::
 	end
 
 VermilionCity_Mart_EventScript_BaldingMan::
-	msgbox VermilionCity_Mart_Text_TeamRocketAreWickedPeople, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox VermilionCity_Mart_Text_BaldingManLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_ASOP_5_INCURRED_CLAIMS
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Mart_EventScript_BaldingMan_Done
+	goto_if_set FLAG_LESSON_REWARD_ASOP_5_INCURRED_CLAIMS, VermilionCity_Mart_EventScript_BaldingMan_Done
+	msgbox VermilionCity_Mart_Text_BaldingManReward
+	giveitem ITEM_ANTIDOTE
+	setflag FLAG_LESSON_REWARD_ASOP_5_INCURRED_CLAIMS
+VermilionCity_Mart_EventScript_BaldingMan_Done::
+	release
 	end
 
 VermilionCity_Mart_EventScript_Clerk::

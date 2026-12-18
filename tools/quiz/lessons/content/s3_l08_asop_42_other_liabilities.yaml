@@ -1,0 +1,98 @@
+# Lesson S3.L08: ASOP 42 Other Liabilities
+# Source: ASOP 42 (2018 revision) via the GH201-407 supplement notes. Syllabus LO 1g.
+id: S3_L08
+const: LESSON_ASOP_42_OTHER_LIABILITIES
+name: ASOP 42 Other Liabilities
+section: 3
+lo: 1g
+source: ASOP 42
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: ASOP 42
+    subtitle: Other liabilities  -  LO 1g
+    goals:
+      - {level: list, text: Name what it covers}
+      - {level: describe, text: PDR considerations}
+      - {level: compare, text: PDR vs ASO fee liability}
+      - {level: trap, text: Receivables you cannot collect}
+
+  - level: list
+    type: list
+    heading: ASOP 42 covers
+    items:
+      - name: Contract
+        note: reserves
+      - name: PDR
+        note: deficiencies
+      - name: Provider
+        note: pools, withholds
+      - name: UPR
+        note: unearned premium
+      - name: ACA items
+        note: risk adjustment
+    footer: "All health items *except* incurred claims."
+
+  - level: describe
+    type: term
+    heading: Eleven PDR considerations
+    body: "Blocks, time period, exposure, rate changes, *trend*."
+    bullets:
+      - "Risk sharing, interest, reinsurance, taxes."
+      - "Non-claim expenses and regulatory *authority*."
+
+  - level: describe
+    type: term
+    heading: Amounts due to the plan
+    body: "Judge *collectability* before booking a receivable."
+    bullets:
+      - "Risk adjustment: market neutrality, methodology, *RADV* audits."
+      - "Overstated revenue *understates* the PDR."
+
+  - level: compare
+    type: compare
+    heading: Losing contracts
+    left:
+      title: Insured
+      points:
+        - Premium short
+        - "Hold a *PDR*"
+    right:
+      title: ASO
+      points:
+        - Fees short
+        - "*Admin fee* liability"
+    key: "ASO is not insurance, so no PDR, but a similar liability."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "We book 100% of the risk corridor receivable. Collections have run under 10%."
+    flaw: "Ignores *collectability*, so revenue is overstated."
+    fix: "Book what you expect to *collect*. Retest the PDR."
+
+  - level: quiz
+    type: check
+    question: "ASO fees will not cover the plan's expenses. ASOP 42 points to a:"
+    options:
+      - "Premium deficiency reserve"
+      - "Insufficient fee liability"
+      - "Contract reserve"
+      - "Nothing: not insurance"
+    answer: 2
+    right:
+      body: "ASO is not insurance, so a *fee shortfall* liability, not a PDR."
+      exam_answer: "Liability for insufficient administrative fees (ASOP 42)."
+    wrong:
+      body: "No PDR on ASO, but the shortfall still needs a *liability*."
+
+recap:
+  type: recap
+  heading: Recap - ASOP 42
+  bullets:
+    - {level: list, text: "Contract, PDR, provider, UPR, ACA items."}
+    - {level: describe, text: "Eleven PDR considerations."}
+    - {level: describe, text: "Check collectability of receivables."}
+    - {level: compare, text: "ASO shortfall: admin fee liability."}

@@ -1,0 +1,97 @@
+# Lesson S3.L09: ASOP 7 Cash Flow Analysis
+# Source: ASOP 7, Analysis of Life, Health, or Property/Casualty Insurer Cash Flows, via the Study Map notes. Syllabus LO 1g.
+id: S3_L09
+const: LESSON_ASOP_7_CASH_FLOW
+name: ASOP 7 Cash Flow Analysis
+section: 3
+lo: 1g
+source: ASOP 7
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: ASOP 7
+    subtitle: Cash flow analysis  -  LO 1g
+    goals:
+      - {level: list, text: Name the analysis types}
+      - {level: describe, text: When it is required}
+      - {level: compare, text: Testing vs a simpler method}
+      - {level: trap, text: Ignoring the middle years}
+
+  - level: list
+    type: list
+    heading: Cash flow analysis types
+    items:
+      - name: CFT
+        note: cash flow testing
+      - name: GPV
+        note: gross premium val
+      - name: Loss ratio
+        note: analysis
+      - name: Risk theory
+        note: distributions
+      - name: Profit
+        note: projections
+
+  - level: describe
+    type: term
+    heading: When to do it
+    body: "*Required* when law or regulation calls for it."
+    bullets:
+      - "Otherwise consider it when cash flow risk matters."
+      - "Reserve or capital adequacy, products, *risk transfer*."
+
+  - level: describe
+    type: term
+    heading: Scenarios
+    body: "Use an appropriate *range and number* of scenarios."
+    bullets:
+      - "Run sensitivity tests on key assumptions."
+      - "Look at *interim* values, not just the end point."
+
+  - level: compare
+    type: compare
+    heading: Which analysis?
+    left:
+      title: Cash flow testing
+      points:
+        - Asset and liability flows
+        - "Move *together* with the economy"
+    right:
+      title: Simpler method
+      points:
+        - Flows do not interact
+        - "One *best estimate* path"
+    key: "if flows vary by scenario, test across scenarios."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "Year 10 surplus is positive, so reserves are adequate. Year 4 dips deep below zero."
+    flaw: "Ignores the *negative interim* value in year 4."
+    fix: "Consider interim results. A dip can mean *insolvency*."
+
+  - level: quiz
+    type: check
+    question: "A Medicare Advantage plan's rates and investment returns *both* swing with the economy. Best approach?"
+    options:
+      - "One best-estimate path"
+      - "Cash flow testing"
+      - "Loss ratio only"
+      - "No analysis needed"
+    answer: 2
+    right:
+      body: "Combined flows vary by scenario, so use *cash flow testing*."
+      exam_answer: "ASOP 7: CFT over an appropriate range of scenarios, plus sensitivity tests."
+    wrong:
+      body: "When asset and liability flows move together, *test scenarios*."
+
+recap:
+  type: recap
+  heading: Recap - ASOP 7
+  bullets:
+    - {level: list, text: "CFT, GPV, loss ratio, risk theory, profit."}
+    - {level: describe, text: "Required by law; else when risk matters."}
+    - {level: compare, text: "Flows vary together: test scenarios."}
+    - {level: trap, text: "Check interim values, not just the end."}

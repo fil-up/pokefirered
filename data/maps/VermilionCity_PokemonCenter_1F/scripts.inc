@@ -19,7 +19,19 @@ VermilionCity_PokemonCenter_1F_EventScript_Man::
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Hiker::
-	msgbox VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox VermilionCity_PokemonCenter_1F_Text_HikerLesson
+	closemessage
+	goto_if_questlog EventScript_ReleaseEnd
+	showlesson LESSON_PROVIDER_LIABILITIES
+	goto_if_eq VAR_RESULT, FALSE, VermilionCity_PokemonCenter_1F_EventScript_Hiker_Done
+	goto_if_set FLAG_LESSON_REWARD_PROVIDER_LIABILITIES, VermilionCity_PokemonCenter_1F_EventScript_Hiker_Done
+	msgbox VermilionCity_PokemonCenter_1F_Text_HikerReward
+	giveitem ITEM_SUPER_POTION
+	setflag FLAG_LESSON_REWARD_PROVIDER_LIABILITIES
+VermilionCity_PokemonCenter_1F_EventScript_Hiker_Done::
+	release
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Youngster::

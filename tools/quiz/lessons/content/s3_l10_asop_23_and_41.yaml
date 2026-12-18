@@ -1,0 +1,97 @@
+# Lesson S3.L10: ASOP 23 and 41
+# Source: ASOP 23 (Data Quality) and ASOP 41 (Actuarial Communications) via the Study Map notes. Syllabus LO 1g.
+id: S3_L10
+const: LESSON_ASOP_23_AND_41
+name: ASOP 23 and 41
+section: 3
+lo: 1g
+source: ASOP 23, ASOP 41
+
+cards:
+  - level: list
+    type: title
+    kicker: BEYOND IBNR
+    title: ASOP 23 and 41
+    subtitle: Data and reports  -  LO 1g
+    goals:
+      - {level: list, text: Options for bad data}
+      - {level: describe, text: Review vs audit}
+      - {level: list, text: What a report discloses}
+      - {level: trap, text: A report with no source}
+
+  - level: list
+    type: list
+    heading: Questionable data
+    items:
+      - name: Accept
+        note: if reasonable
+      - name: Enhance
+        note: fill the gaps
+      - name: Adjust
+        note: and disclose
+      - name: Review more
+        note: fuller check
+      - name: Other data
+        note: or decline
+    footer: "Using it *silently* is never an option."
+
+  - level: list
+    type: list
+    heading: ASOP 41 disclosures
+    items:
+      - name: Uncertainty
+        note: and risk
+      - name: Conflicts
+        note: of interest
+      - name: Reliance
+        note: on others
+      - name: Dates
+        note: information date
+      - name: Events
+        note: after that date
+
+  - level: describe
+    type: term
+    heading: ASOP 23 review
+    body: "Review data for *reasonableness* and consistency. No audit needed."
+    bullets:
+      - "The *supplier* is responsible for accuracy."
+      - "Disclose source, limits, review done, adjustments, reliance."
+
+  - level: describe
+    type: term
+    heading: ASOP 41 standard
+    body: "A report lets another qualified actuary make an *objective appraisal*."
+    bullets:
+      - "Say who is responsible for assumptions and methods."
+
+  - level: trap
+    type: memo
+    heading: Spot the flaw
+    quote: "The data were fine. We built the reserve on them."
+    flaw: "No *source*, no review status, no reliance stated."
+    fix: "Disclose source, review done and *reliance* on the supplier."
+
+  - level: quiz
+    type: check
+    question: "Under ASOP 23, must the actuary *audit* the data?"
+    options:
+      - "Yes, every time"
+      - "Only for statutory work"
+      - "No: review it"
+      - "Only if asked"
+    answer: 3
+    right:
+      body: "Review for *reasonableness* and consistency. No audit required."
+      exam_answer: "ASOP 23: review, not audit; the supplier answers for accuracy."
+    wrong:
+      body: "ASOP 23 asks for a *review*, not an audit."
+
+recap:
+  type: recap
+  heading: Recap - ASOP 23 and 41
+  bullets:
+    - {level: list, text: "Accept, enhance, adjust, review, decline."}
+    - {level: describe, text: "Review, not audit; supplier owns accuracy."}
+    - {level: list, text: "Disclose uncertainty, conflicts, reliance."}
+    - {level: trap, text: "Always name the data source."}

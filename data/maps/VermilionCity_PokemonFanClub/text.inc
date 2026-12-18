@@ -94,3 +94,22 @@ VermilionCity_PokemonFanClub_Text_ChairmanReallyAdoresHisMons::
     .string "POKéMON.\p"
     .string "But the person who is most liked by\n"
     .string "POKéMON is DAISY, I think.$"
+
+VermilionCity_PokemonFanClub_Text_RulesSign1Lesson::
+    .string "Let's all listen politely to other\n"
+    .string "TRAINERS!\p"
+    .string "Rule 42: book every other health\n"
+    .string "liability properly!$"
+
+VermilionCity_PokemonFanClub_Text_RulesSign1Reward::
+    .string "A members' gift is pinned to the\n"
+    .string "board!$"
+
+VermilionCity_PokemonFanClub_Text_RulesSign2Lesson::
+    .string "If someone brags, brag right back!\p"
+    .string "Rule 7: if they brag about cash,\n"
+    .string "test their cash flows!$"
+
+VermilionCity_PokemonFanClub_Text_RulesSign2Reward::
+    .string "A members' gift is pinned to the\n"
+    .string "board!$"
