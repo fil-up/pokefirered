@@ -665,6 +665,12 @@ struct QuizStatsSave
     u8 total[QUIZ_STATS_MAX_TOPICS];  // answers per topic (recent window)
 };  // 194 bytes
 
+// Quiz progress of the Johto species, which masteryCount and speciesCleared do
+// not reach. Four bits each: questions seen (0-7), and 8 once caught.
+#define QUIZ_JOHTO_FIRST 152  // SPECIES_CHIKORITA
+#define QUIZ_JOHTO_LAST  251  // SPECIES_CELEBI
+#define QUIZ_JOHTO_BYTES ((QUIZ_JOHTO_LAST - QUIZ_JOHTO_FIRST + 2) / 2)
+
 // Quiz save data V1 - DEPRECATED, kept for migration
 #define QUIZ_SAVE_SPECIES_COUNT 31
 
@@ -866,7 +872,8 @@ struct SaveBlock1
     /*0x3D24*/ u8 unused_3D24[16];
     /*0x3D34*/ u32 towerChallengeId;
     /*0x3D38*/ struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
-               struct QuizStatsSave quizStats;  // must stay last (new fields go after it)
+               struct QuizStatsSave quizStats;  // at the end on purpose: new fields only go after it, where old saves read as zeros
+               u8 quizJohto[QUIZ_JOHTO_BYTES];  // must stay last (new fields go after it)
 }; // size: 0x3D68
 
 struct MapPosition

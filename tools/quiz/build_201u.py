@@ -227,23 +227,6 @@ def species_banks(config, questions, extra=None):
                     fail(f'{name} has a hand-picked bank; re-run assign_wild_sections.py')
                 start = k * len(wild) // len(entries)
                 banks[name] = [wild[(start + j) % len(wild)] for j in range(size)]
-        # Species that live only outside the eight sections: one question from
-        # each of several pools, a different mix per species
-        by_pool = OrderedDict()
-        for q in questions:
-            if q['tier'] == 'wild':
-                by_pool.setdefault(q['pool'], []).append(q)
-        pool_lists = list(by_pool.values())
-        size = min(extra.get('review_bank_size', 4), len(pool_lists))
-        for k, entry in enumerate(extra.get('review', [])):
-            name = entry['species']
-            if name in banks:
-                fail(f'{name} has a hand-picked bank; re-run assign_wild_sections.py')
-            bank = []
-            for j in range(size):
-                members = pool_lists[(k + j * len(pool_lists) // size) % len(pool_lists)]
-                bank.append(members[(k * 5 + j * 3) % len(members)])
-            banks[name] = bank
     return banks
 
 
