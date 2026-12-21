@@ -69,6 +69,7 @@ CeladonCity_EventScript_SilphCoScientist::
 
 CeladonCity_EventScript_TrainerTips1::
 	lockall
+	lessonmenu CeladonCity_EventScript_TrainerTips1_Talk, MULTICHOICE_LESSON_READ
 	msgbox CeladonCity_Text_TrainerTips1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -80,6 +81,11 @@ CeladonCity_EventScript_TrainerTips1::
 	setflag FLAG_LESSON_REWARD_REINSURANCE_TYPES
 CeladonCity_EventScript_TrainerTips1_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_EventScript_TrainerTips1_Talk::
+	msgbox CeladonCity_Text_ExplainXAccuracyDireHit, MSGBOX_SIGN
 	end
 
 CeladonCity_EventScript_CitySign::

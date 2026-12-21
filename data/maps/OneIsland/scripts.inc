@@ -99,6 +99,7 @@ OneIsland_EventScript_BaldingMan::
 
 OneIsland_EventScript_IslandSign::
 	lockall
+	lessonmenu OneIsland_EventScript_IslandSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox OneIsland_Text_IslandSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -110,6 +111,11 @@ OneIsland_EventScript_IslandSign::
 	setflag FLAG_LESSON_REWARD_ACA_EARLY_REFORMS_MLR
 OneIsland_EventScript_IslandSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+OneIsland_EventScript_IslandSign_Talk::
+	msgbox OneIsland_Text_IslandSign, MSGBOX_SIGN
 	end
 
 OneIsland_EventScript_PokemonNetCenterSign::

@@ -206,6 +206,7 @@ TwoIsland_EventScript_LittleBoy::
 
 TwoIsland_EventScript_IslandSign::
 	lockall
+	lessonmenu TwoIsland_EventScript_IslandSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox TwoIsland_Text_IslandSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -217,6 +218,11 @@ TwoIsland_EventScript_IslandSign::
 	setflag FLAG_LESSON_REWARD_SUBSIDIES_MANDATES
 TwoIsland_EventScript_IslandSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+TwoIsland_EventScript_IslandSign_Talk::
+	msgbox TwoIsland_Text_IslandSign, MSGBOX_SIGN
 	end
 
 TwoIsland_EventScript_JoyfulGameCornerSign::

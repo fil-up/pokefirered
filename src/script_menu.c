@@ -498,6 +498,21 @@ static const struct MenuAction sMultichoiceList_TrainerTowerMode[] = {
     { gOtherText_Exit }
 };
 
+// Quiz hack: the choice at every lesson spot (see the lessonmenu script macro).
+static const u8 sText_Lesson[] = _("LESSON");
+static const u8 sText_Talk[] = _("TALK");
+static const u8 sText_Read[] = _("READ");
+
+static const struct MenuAction sMultichoiceList_LessonTalk[] = {
+    { sText_Lesson },
+    { sText_Talk }
+};
+
+static const struct MenuAction sMultichoiceList_LessonRead[] = {
+    { sText_Lesson },
+    { sText_Read }
+};
+
 static const struct MenuAction sMultichoiceList_Exit[] = {
     { gOtherText_Exit }
 };
@@ -568,6 +583,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_62]                                         = MULTICHOICE(sMultichoiceList_62),
     [MULTICHOICE_JOIN_OR_LEAD]                               = MULTICHOICE(sMultichoiceList_JoinOrLead),
     [MULTICHOICE_TRAINER_TOWER_MODE]                         = MULTICHOICE(sMultichoiceList_TrainerTowerMode),
+    [MULTICHOICE_LESSON_TALK]                                = MULTICHOICE(sMultichoiceList_LessonTalk),
+    [MULTICHOICE_LESSON_READ]                                = MULTICHOICE(sMultichoiceList_LessonRead),
 };
 
 // From Cool to Berries goes unused

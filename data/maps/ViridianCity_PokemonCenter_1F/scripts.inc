@@ -22,6 +22,7 @@ ViridianCity_PokemonCenter_1F_EventScript_Boy::
 ViridianCity_PokemonCenter_1F_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu ViridianCity_PokemonCenter_1F_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox ViridianCity_PokemonCenter_1F_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -33,6 +34,11 @@ ViridianCity_PokemonCenter_1F_EventScript_Gentleman::
 	setflag FLAG_LESSON_REWARD_BASIS_MARGIN_CONTROLS
 ViridianCity_PokemonCenter_1F_EventScript_Gentleman_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ViridianCity_PokemonCenter_1F_EventScript_Gentleman_Talk::
+	msgbox ViridianCity_PokemonCenter_1F_Text_FeelFreeToUsePC, MSGBOX_NPC
 	end
 
 ViridianCity_PokemonCenter_1F_EventScript_Youngster::

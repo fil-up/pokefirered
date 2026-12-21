@@ -46,8 +46,7 @@ Route4_EventScript_Boy::
 MtMoon_1F_EventScript_BaldingMan::
 	lock
 	faceplayer
-	famechecker FAMECHECKER_BROCK, 4
-	msgbox MtMoon_1F_Text_BrockHelpsExcavateFossils
+	lessonmenu MtMoon_1F_EventScript_BaldingMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox MtMoon_1F_Text_BaldingManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -58,6 +57,15 @@ MtMoon_1F_EventScript_BaldingMan::
 	giveitem ITEM_REPEL
 	setflag FLAG_LESSON_REWARD_AVERAGING_FACTORS
 MtMoon_1F_EventScript_BaldingMan_Done::
+	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+MtMoon_1F_EventScript_BaldingMan_Talk::
+	lock
+	faceplayer
+	famechecker FAMECHECKER_BROCK, 4
+	msgbox MtMoon_1F_Text_BrockHelpsExcavateFossils
 	release
 	end
 

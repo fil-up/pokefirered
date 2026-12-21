@@ -338,6 +338,7 @@ CinnabarIsland_EventScript_OldMan::
 
 CinnabarIsland_EventScript_IslandSign::
 	lockall
+	lessonmenu CinnabarIsland_EventScript_IslandSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox CinnabarIsland_Text_IslandSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -349,6 +350,11 @@ CinnabarIsland_EventScript_IslandSign::
 	setflag FLAG_LESSON_REWARD_FMAP_FUNDING
 CinnabarIsland_EventScript_IslandSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CinnabarIsland_EventScript_IslandSign_Talk::
+	msgbox CinnabarIsland_Text_IslandSign, MSGBOX_SIGN
 	end
 
 CinnabarIsland_EventScript_PokemonLabSign::

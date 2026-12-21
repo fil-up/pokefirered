@@ -7,6 +7,7 @@ OneIsland_KindleRoad_EventScript_RouteSign::
 
 OneIsland_KindleRoad_EventScript_EmberSpaSign::
 	lockall
+	lessonmenu OneIsland_KindleRoad_EventScript_EmberSpaSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox OneIsland_KindleRoad_Text_EmberSpaSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -18,4 +19,9 @@ OneIsland_KindleRoad_EventScript_EmberSpaSign::
 	setflag FLAG_LESSON_REWARD_EXCHANGES_METAL_LEVELS
 OneIsland_KindleRoad_EventScript_EmberSpaSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+OneIsland_KindleRoad_EventScript_EmberSpaSign_Talk::
+	msgbox OneIsland_KindleRoad_Text_EmberSpaSign, MSGBOX_SIGN
 	end

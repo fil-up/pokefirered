@@ -18,6 +18,7 @@ PewterCity_PokemonCenter_1F_EventScript_Nurse::
 PewterCity_PokemonCenter_1F_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu PewterCity_PokemonCenter_1F_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox PewterCity_PokemonCenter_1F_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -29,6 +30,11 @@ PewterCity_PokemonCenter_1F_EventScript_Gentleman::
 	setflag FLAG_LESSON_REWARD_STOCHASTIC_RESERVING
 PewterCity_PokemonCenter_1F_EventScript_Gentleman_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+PewterCity_PokemonCenter_1F_EventScript_Gentleman_Talk::
+	msgbox PewterCity_PokemonCenter_1F_Text_TeamRocketMtMoonImOnPhone, MSGBOX_NPC
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_Jigglypuff::

@@ -4,6 +4,7 @@ OneIsland_KindleRoad_EmberSpa_MapScripts::
 OneIsland_KindleRoad_EmberSpa_EventScript_OldMan::
 	lock
 	faceplayer
+	lessonmenu OneIsland_KindleRoad_EmberSpa_EventScript_OldMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_OldManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -15,6 +16,11 @@ OneIsland_KindleRoad_EmberSpa_EventScript_OldMan::
 	setflag FLAG_LESSON_REWARD_THREE_RS
 OneIsland_KindleRoad_EmberSpa_EventScript_OldMan_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+OneIsland_KindleRoad_EmberSpa_EventScript_OldMan_Talk::
+	msgbox OneIsland_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_BaldingMan1::

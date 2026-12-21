@@ -17,6 +17,7 @@ LavenderTown_PokemonCenter_1F_EventScript_Nurse::
 LavenderTown_PokemonCenter_1F_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu LavenderTown_PokemonCenter_1F_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox LavenderTown_PokemonCenter_1F_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -28,6 +29,11 @@ LavenderTown_PokemonCenter_1F_EventScript_Gentleman::
 	setflag FLAG_LESSON_REWARD_ACCOUNTING_VS_ACTUARIAL
 LavenderTown_PokemonCenter_1F_EventScript_Gentleman_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+LavenderTown_PokemonCenter_1F_EventScript_Gentleman_Talk::
+	msgbox LavenderTown_PokemonCenter_1F_Text_RocketsDoAnythingForMoney, MSGBOX_NPC
 	end
 
 LavenderTown_PokemonCenter_1F_EventScript_Lass::

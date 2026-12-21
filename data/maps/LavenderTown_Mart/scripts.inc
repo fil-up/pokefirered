@@ -4,6 +4,7 @@ LavenderTown_Mart_MapScripts::
 LavenderTown_Mart_EventScript_BaldingMan::
 	lock
 	faceplayer
+	lessonmenu LavenderTown_Mart_EventScript_BaldingMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox LavenderTown_Mart_Text_BaldingManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -15,6 +16,11 @@ LavenderTown_Mart_EventScript_BaldingMan::
 	setflag FLAG_LESSON_REWARD_GAAP_FOR_INSURERS
 LavenderTown_Mart_EventScript_BaldingMan_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+LavenderTown_Mart_EventScript_BaldingMan_Talk::
+	msgbox LavenderTown_Mart_Text_SearchingForStatRaiseItems, MSGBOX_NPC
 	end
 
 LavenderTown_Mart_EventScript_Rocker::

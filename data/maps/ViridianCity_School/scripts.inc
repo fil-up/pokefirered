@@ -24,6 +24,7 @@ ViridianCity_School_EventScript_Woman::
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianCity_School_EventScript_Notebook::
 	lockall
+	lessonmenu ViridianCity_School_EventScript_Notebook_Talk, MULTICHOICE_LESSON_READ
 	msgbox ViridianCity_School_Text_NotebookLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -39,10 +40,31 @@ ViridianCity_School_EventScript_Notebook::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ViridianCity_School_EventScript_Notebook_Talk::
+	lockall
+	msgbox ViridianCity_School_Text_NotebookFirstPage
+	msgbox ViridianCity_School_Text_TurnThePage, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, ViridianCity_School_EventScript_StopReadingNotebook
+	msgbox ViridianCity_School_Text_NotebookSecondPage
+	msgbox ViridianCity_School_Text_TurnThePage, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, ViridianCity_School_EventScript_StopReadingNotebook
+	msgbox ViridianCity_School_Text_NotebookThirdPage
+	msgbox ViridianCity_School_Text_TurnThePage, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, ViridianCity_School_EventScript_StopReadingNotebook
+	msgbox ViridianCity_School_Text_NotebookFourthPage
+	applymovement LOCALID_SCHOOL_LASS, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox ViridianCity_School_Text_HeyDontLookAtMyNotes
+	releaseall
+	end
+
 @ Quiz hack: the blackboard is a lesson. Passing its check question the first
 @ time earns a Potion from the teacher.
 ViridianCity_School_EventScript_Blackboard::
 	lockall
+	lessonmenu ViridianCity_School_EventScript_Blackboard_Talk, MULTICHOICE_LESSON_READ
 	msgbox ViridianCity_School_Text_BlackboardTodaysLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -56,6 +78,58 @@ ViridianCity_School_EventScript_Blackboard::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ViridianCity_School_EventScript_Blackboard_Talk::
+	lockall
+	msgbox ViridianCity_School_Text_BlackboardListsStatusProblems
+	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
+	end
+
 ViridianCity_School_EventScript_ExitBlackboard::
 	releaseall
+	end
+
+
+ViridianCity_School_EventScript_StopReadingNotebook::
+	releaseall
+	end
+
+ViridianCity_School_EventScript_ChooseBlackboardTopic::
+	message ViridianCity_School_Text_ReadWhichTopic
+	waitmessage
+	multichoicegrid 7, 1, MULTICHOICE_TRAINER_SCHOOL_WHITEBOARD, 3, FALSE
+	switch VAR_RESULT
+	case 0, ViridianCity_School_EventScript_ReadSleep
+	case 1, ViridianCity_School_EventScript_ReadPoison
+	case 2, ViridianCity_School_EventScript_ReadParalysis
+	case 3, ViridianCity_School_EventScript_ReadBurn
+	case 4, ViridianCity_School_EventScript_ReadFreeze
+	case 5, ViridianCity_School_EventScript_ExitBlackboard
+	case 127, ViridianCity_School_EventScript_ExitBlackboard
+	end
+
+
+ViridianCity_School_EventScript_ReadSleep::
+	msgbox ViridianCity_School_Text_ExplainSleep
+	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
+	end
+
+ViridianCity_School_EventScript_ReadBurn::
+	msgbox ViridianCity_School_Text_ExplainBurn
+	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
+	end
+
+ViridianCity_School_EventScript_ReadPoison::
+	msgbox ViridianCity_School_Text_ExplainPoison
+	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
+	end
+
+ViridianCity_School_EventScript_ReadFreeze::
+	msgbox ViridianCity_School_Text_ExplainFreeze
+	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
+	end
+
+ViridianCity_School_EventScript_ReadParalysis::
+	msgbox ViridianCity_School_Text_ExplainParalysis
+	goto ViridianCity_School_EventScript_ChooseBlackboardTopic
 	end

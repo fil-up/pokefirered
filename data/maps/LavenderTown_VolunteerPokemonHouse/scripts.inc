@@ -71,7 +71,7 @@ LavenderTown_VolunteerPokemonHouse_EventScript_Psyduck::
 
 LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine::
 	lockall
-	famechecker FAMECHECKER_MRFUJI, 2
+	lessonmenu LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine_Talk, MULTICHOICE_LESSON_READ
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_PokemonFanMagazineLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -82,6 +82,14 @@ LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine::
 	giveitem ITEM_PARALYZE_HEAL
 	setflag FLAG_LESSON_REWARD_STATUTORY_VS_GAAP
 LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine_Done::
+	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+LavenderTown_VolunteerPokemonHouse_EventScript_PokemonFanMagazine_Talk::
+	lockall
+	famechecker FAMECHECKER_MRFUJI, 2
+	msgbox LavenderTown_VolunteerPokemonHouse_Text_GrandPrizeDrawingClipped
 	releaseall
 	end
 

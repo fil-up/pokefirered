@@ -52,6 +52,7 @@ Route12_EventScript_SnorlaxNoPokeFlute::
 
 Route12_EventScript_RouteSign::
 	lockall
+	lessonmenu Route12_EventScript_RouteSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route12_Text_RouteSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -63,6 +64,11 @@ Route12_EventScript_RouteSign::
 	setflag FLAG_LESSON_REWARD_MEDICARE_BASICS
 Route12_EventScript_RouteSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route12_EventScript_RouteSign_Talk::
+	msgbox Route12_Text_RouteSign, MSGBOX_SIGN
 	end
 
 Route12_EventScript_FishingSign::

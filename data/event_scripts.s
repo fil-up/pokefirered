@@ -1173,6 +1173,24 @@ EventScript_ReleaseEnd::
 	release
 	end
 
+@ Quiz hack: the menus behind the lessonmenu macro. VAR_RESULT is 0 for LESSON,
+@ 1 for TALK or READ, 127 for B. Quest Log playback goes straight to the original script.
+EventScript_LessonOrTalk::
+	special GetQuestLogState
+	goto_if_eq VAR_RESULT, 2, EventScript_LessonMenuPickOriginal
+	multichoice 0, 0, MULTICHOICE_LESSON_TALK, FALSE
+	return
+
+EventScript_LessonOrRead::
+	special GetQuestLogState
+	goto_if_eq VAR_RESULT, 2, EventScript_LessonMenuPickOriginal
+	multichoice 0, 0, MULTICHOICE_LESSON_READ, FALSE
+	return
+
+EventScript_LessonMenuPickOriginal::
+	setvar VAR_RESULT, 1
+	return
+
 	.include "data/scripts/pokemon_mansion.inc"
 
 @ Unused

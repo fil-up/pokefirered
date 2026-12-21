@@ -17,6 +17,7 @@ ViridianForest_EventScript_Boy::
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianForest_EventScript_TrainerTips1::
 	lockall
+	lessonmenu ViridianForest_EventScript_TrainerTips1_Talk, MULTICHOICE_LESSON_READ
 	msgbox ViridianForest_Text_TrainerTips1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -30,9 +31,15 @@ ViridianForest_EventScript_TrainerTips1_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ViridianForest_EventScript_TrainerTips1_Talk::
+	msgbox ViridianForest_Text_AvoidGrassyAreasWhenWeak, MSGBOX_SIGN
+	end
+
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianForest_EventScript_TrainerTips2::
 	lockall
+	lessonmenu ViridianForest_EventScript_TrainerTips2_Talk, MULTICHOICE_LESSON_READ
 	msgbox ViridianForest_Text_TrainerTips2Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -46,6 +53,11 @@ ViridianForest_EventScript_TrainerTips2_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ViridianForest_EventScript_TrainerTips2_Talk::
+	msgbox ViridianForest_Text_UseAntidoteForPoison, MSGBOX_SIGN
+	end
+
 ViridianForest_EventScript_TrainerTips3::
 	msgbox ViridianForest_Text_ContactOakViaPCToRatePokedex, MSGBOX_SIGN
 	end
@@ -53,6 +65,7 @@ ViridianForest_EventScript_TrainerTips3::
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 ViridianForest_EventScript_TrainerTips4::
 	lockall
+	lessonmenu ViridianForest_EventScript_TrainerTips4_Talk, MULTICHOICE_LESSON_READ
 	msgbox ViridianForest_Text_TrainerTips4Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -64,6 +77,11 @@ ViridianForest_EventScript_TrainerTips4::
 	setflag FLAG_LESSON_REWARD_RESERVE_METHODS
 ViridianForest_EventScript_TrainerTips4_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ViridianForest_EventScript_TrainerTips4_Talk::
+	msgbox ViridianForest_Text_CantCatchOwnedMons, MSGBOX_SIGN
 	end
 
 ViridianForest_EventScript_TrainerTips5::

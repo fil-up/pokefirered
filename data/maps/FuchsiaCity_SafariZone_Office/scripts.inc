@@ -4,6 +4,7 @@ FuchsiaCity_SafariZone_Office_MapScripts::
 FuchsiaCity_SafariZone_Office_EventScript_Worker1::
 	lock
 	faceplayer
+	lessonmenu FuchsiaCity_SafariZone_Office_EventScript_Worker1_Talk, MULTICHOICE_LESSON_TALK
 	msgbox FuchsiaCity_SafariZone_Office_Text_Worker1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -15,6 +16,11 @@ FuchsiaCity_SafariZone_Office_EventScript_Worker1::
 	setflag FLAG_LESSON_REWARD_MA_BID_DATA_QUALITY
 FuchsiaCity_SafariZone_Office_EventScript_Worker1_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+FuchsiaCity_SafariZone_Office_EventScript_Worker1_Talk::
+	msgbox FuchsiaCity_SafariZone_Office_Text_NicknamedWardenSlowpoke, MSGBOX_NPC
 	end
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker2::

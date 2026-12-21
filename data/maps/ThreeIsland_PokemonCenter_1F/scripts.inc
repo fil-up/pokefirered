@@ -25,6 +25,7 @@ ThreeIsland_PokemonCenter_1F_EventScript_Lass::
 ThreeIsland_PokemonCenter_1F_EventScript_Rocker::
 	lock
 	faceplayer
+	lessonmenu ThreeIsland_PokemonCenter_1F_EventScript_Rocker_Talk, MULTICHOICE_LESSON_TALK
 	msgbox ThreeIsland_PokemonCenter_1F_Text_RockerLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -36,4 +37,9 @@ ThreeIsland_PokemonCenter_1F_EventScript_Rocker::
 	setflag FLAG_LESSON_REWARD_SUBSIDY_MATH
 ThreeIsland_PokemonCenter_1F_EventScript_Rocker_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ThreeIsland_PokemonCenter_1F_EventScript_Rocker_Talk::
+	msgbox ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto, MSGBOX_NPC
 	end

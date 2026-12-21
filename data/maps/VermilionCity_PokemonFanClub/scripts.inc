@@ -112,6 +112,7 @@ VermilionCity_PokemonFanClub_EventScript_Seel::
 
 VermilionCity_PokemonFanClub_EventScript_RulesSign1::
 	lockall
+	lessonmenu VermilionCity_PokemonFanClub_EventScript_RulesSign1_Talk, MULTICHOICE_LESSON_READ
 	msgbox VermilionCity_PokemonFanClub_Text_RulesSign1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -125,8 +126,14 @@ VermilionCity_PokemonFanClub_EventScript_RulesSign1_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_PokemonFanClub_EventScript_RulesSign1_Talk::
+	msgbox VermilionCity_PokemonFanClub_Text_ListenPolitelyToOtherTrainers, MSGBOX_SIGN
+	end
+
 VermilionCity_PokemonFanClub_EventScript_RulesSign2::
 	lockall
+	lessonmenu VermilionCity_PokemonFanClub_EventScript_RulesSign2_Talk, MULTICHOICE_LESSON_READ
 	msgbox VermilionCity_PokemonFanClub_Text_RulesSign2Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -138,4 +145,9 @@ VermilionCity_PokemonFanClub_EventScript_RulesSign2::
 	setflag FLAG_LESSON_REWARD_ASOP_7_CASH_FLOW
 VermilionCity_PokemonFanClub_EventScript_RulesSign2_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_PokemonFanClub_EventScript_RulesSign2_Talk::
+	msgbox VermilionCity_PokemonFanClub_Text_SomeoneBragsBragBack, MSGBOX_SIGN
 	end

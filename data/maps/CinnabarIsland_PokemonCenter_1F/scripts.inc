@@ -25,6 +25,7 @@ CinnabarIsland_PokemonCenter_1F_EventScript_CooltrainerF::
 CinnabarIsland_PokemonCenter_1F_EventScript_Youngster::
 	lock
 	faceplayer
+	lessonmenu CinnabarIsland_PokemonCenter_1F_EventScript_Youngster_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_YoungsterLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -36,6 +37,11 @@ CinnabarIsland_PokemonCenter_1F_EventScript_Youngster::
 	setflag FLAG_LESSON_REWARD_MANAGED_CARE_PAY
 CinnabarIsland_PokemonCenter_1F_EventScript_Youngster_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CinnabarIsland_PokemonCenter_1F_EventScript_Youngster_Talk::
+	msgbox CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Bill::

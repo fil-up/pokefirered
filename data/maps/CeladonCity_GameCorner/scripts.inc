@@ -98,6 +98,7 @@ CeladonCity_GameCorner_EventScript_ClerkNotEnoughMoney::
 CeladonCity_GameCorner_EventScript_BaldingMan::
 	lock
 	faceplayer
+	lessonmenu CeladonCity_GameCorner_EventScript_BaldingMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CeladonCity_GameCorner_Text_BaldingManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -115,6 +116,14 @@ CeladonCity_GameCorner_EventScript_FaceSlotMachine::
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_GameCorner_EventScript_BaldingMan_Talk::
+	lock
+	faceplayer
+	msgbox CeladonCity_GameCorner_Text_RumoredTeamRocketRunsThisPlace
+	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
 	end
 
 CeladonCity_GameCorner_EventScript_Woman1::

@@ -11,6 +11,7 @@ CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Scientist::
 
 CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer::
 	lockall
+	lessonmenu CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer_Talk, MULTICHOICE_LESSON_READ
 	msgbox CinnabarIsland_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail
 	msgbox CinnabarIsland_PokemonLab_ResearchRoom_Text_ComputerLesson
 	closemessage
@@ -23,6 +24,11 @@ CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer::
 	setflag FLAG_LESSON_REWARD_RISK_ADJUSTMENT_ASOP49
 CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CinnabarIsland_PokemonLab_ResearchRoom_EventScript_Computer_Talk::
+	msgbox CinnabarIsland_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail, MSGBOX_SIGN
 	end
 
 CinnabarIsland_PokemonLab_ResearchRoom_EventScript_AmberPipe::

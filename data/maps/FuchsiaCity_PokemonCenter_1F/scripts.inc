@@ -17,6 +17,7 @@ FuchsiaCity_PokemonCenter_1F_EventScript_Nurse::
 FuchsiaCity_PokemonCenter_1F_EventScript_Man::
 	lock
 	faceplayer
+	lessonmenu FuchsiaCity_PokemonCenter_1F_EventScript_Man_Talk, MULTICHOICE_LESSON_TALK
 	msgbox FuchsiaCity_PokemonCenter_1F_Text_ManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -30,9 +31,15 @@ FuchsiaCity_PokemonCenter_1F_EventScript_Man_Done::
 	release
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+FuchsiaCity_PokemonCenter_1F_EventScript_Man_Talk::
+	msgbox FuchsiaCity_PokemonCenter_1F_Text_CantBecomeGoodTrainerWithOneMon, MSGBOX_NPC
+	end
+
 FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF::
 	lock
 	faceplayer
+	lessonmenu FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF_Talk, MULTICHOICE_LESSON_TALK
 	msgbox FuchsiaCity_PokemonCenter_1F_Text_CooltrainerFLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -44,6 +51,11 @@ FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF::
 	setflag FLAG_LESSON_REWARD_PART_D_SUBSIDIES_EGWP
 FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF_Talk::
+	msgbox FuchsiaCity_PokemonCenter_1F_Text_PokemonLeagueWestOfViridian, MSGBOX_NPC
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_Youngster::

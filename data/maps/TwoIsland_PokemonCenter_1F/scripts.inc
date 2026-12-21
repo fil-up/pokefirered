@@ -17,6 +17,7 @@ TwoIsland_PokemonCenter_1F_EventScript_Nurse::
 TwoIsland_PokemonCenter_1F_EventScript_GBAKid::
 	lock
 	faceplayer
+	lessonmenu TwoIsland_PokemonCenter_1F_EventScript_GBAKid_Talk, MULTICHOICE_LESSON_TALK
 	msgbox TwoIsland_PokemonCenter_1F_Text_GBAKidLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -28,6 +29,11 @@ TwoIsland_PokemonCenter_1F_EventScript_GBAKid::
 	setflag FLAG_LESSON_REWARD_TAXES_WAIVERS_NON_ACA
 TwoIsland_PokemonCenter_1F_EventScript_GBAKid_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+TwoIsland_PokemonCenter_1F_EventScript_GBAKid_Talk::
+	msgbox TwoIsland_PokemonCenter_1F_Text_HaveYouVisitedGameCorner, MSGBOX_NPC
 	end
 
 TwoIsland_PokemonCenter_1F_EventScript_BugCatcher::

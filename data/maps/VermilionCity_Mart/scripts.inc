@@ -8,6 +8,7 @@ VermilionCity_Mart_EventScript_CooltrainerF::
 VermilionCity_Mart_EventScript_BaldingMan::
 	lock
 	faceplayer
+	lessonmenu VermilionCity_Mart_EventScript_BaldingMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox VermilionCity_Mart_Text_BaldingManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ VermilionCity_Mart_EventScript_BaldingMan::
 	setflag FLAG_LESSON_REWARD_ASOP_5_INCURRED_CLAIMS
 VermilionCity_Mart_EventScript_BaldingMan_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_Mart_EventScript_BaldingMan_Talk::
+	msgbox VermilionCity_Mart_Text_TeamRocketAreWickedPeople, MSGBOX_NPC
 	end
 
 VermilionCity_Mart_EventScript_Clerk::

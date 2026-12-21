@@ -42,6 +42,7 @@ SilphCo_11F_EventScript_AlreadyGotMasterBall::
 SilphCo_11F_EventScript_Secretary::
 	lock
 	faceplayer
+	lessonmenu SilphCo_11F_EventScript_Secretary_Talk, MULTICHOICE_LESSON_TALK
 	msgbox SilphCo_11F_Text_SecretaryLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -53,6 +54,11 @@ SilphCo_11F_EventScript_Secretary::
 	setflag FLAG_LESSON_REWARD_GENE_THERAPY_PRICING
 SilphCo_11F_EventScript_Secretary_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SilphCo_11F_EventScript_Secretary_Talk::
+	msgbox SilphCo_11F_Text_ThanksForRescuingUs, MSGBOX_NPC
 	end
 
 SilphCo_11F_EventScript_GiovanniTriggerLeft::

@@ -17,6 +17,7 @@ CeruleanCity_PokemonCenter_1F_EventScript_Nurse::
 CeruleanCity_PokemonCenter_1F_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu CeruleanCity_PokemonCenter_1F_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CeruleanCity_PokemonCenter_1F_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -28,6 +29,11 @@ CeruleanCity_PokemonCenter_1F_EventScript_Gentleman::
 	setflag FLAG_LESSON_REWARD_RECENT_MONTHS
 CeruleanCity_PokemonCenter_1F_EventScript_Gentleman_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeruleanCity_PokemonCenter_1F_EventScript_Gentleman_Talk::
+	msgbox CeruleanCity_PokemonCenter_1F_Text_EveryoneCallsBillPokemaniac, MSGBOX_NPC
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Rocker::

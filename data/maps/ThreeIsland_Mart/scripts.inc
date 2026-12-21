@@ -31,6 +31,7 @@ ThreeIsland_Mart_EventScript_Picnicker::
 ThreeIsland_Mart_EventScript_BugCatcher::
 	lock
 	faceplayer
+	lessonmenu ThreeIsland_Mart_EventScript_BugCatcher_Talk, MULTICHOICE_LESSON_TALK
 	msgbox ThreeIsland_Mart_Text_BugCatcherLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -42,6 +43,11 @@ ThreeIsland_Mart_EventScript_BugCatcher::
 	setflag FLAG_LESSON_REWARD_SILVER_LOADING_RA
 ThreeIsland_Mart_EventScript_BugCatcher_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+ThreeIsland_Mart_EventScript_BugCatcher_Talk::
+	msgbox ThreeIsland_Mart_Text_PeopleHealWithBerriesFromForest, MSGBOX_NPC
 	end
 
 ThreeIsland_Mart_EventScript_Youngster::
