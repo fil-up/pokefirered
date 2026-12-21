@@ -117,7 +117,7 @@
       "bank_size": 4
     },
     "2": {
-      "_comment": "Wild species of Mt. Moon, Route 4 and Routes 24-25, in the order the player meets them; three questions each, in lesson order. Spearow keeps its GH 101 bank (it is also on Routes 3 and 22).",
+      "_comment": "Wild species of Mt. Moon, Route 4 and Routes 24-25, in the order the player meets them; three questions each, in lesson order. Species not listed in any wild_species list are placed by tools/quiz/assign_wild_sections.py (wild_extra_201u.json).",
       "wild_species": ["SPECIES_ZUBAT", "SPECIES_GEODUDE", "SPECIES_PARAS", "SPECIES_CLEFAIRY", "SPECIES_EKANS", "SPECIES_ODDISH", "SPECIES_ABRA"],
       "bank_size": 3
     },

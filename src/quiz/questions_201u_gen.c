@@ -12185,6 +12185,779 @@ static const struct QuizQuestion *const sBankQuestions_SPECIES_HAUNTER[] = {
 };
 static const struct QuizBank sBank_SPECIES_HAUNTER = { sBankQuestions_SPECIES_HAUNTER, 5 };
 
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SPEAROW[] = {
+    &sU_S1_RES_001,
+    &sU_S1_RES_011,
+    &sU_S1_RES_002,
+};
+static const struct QuizBank sBank_SPECIES_SPEAROW = { sBankQuestions_SPECIES_SPEAROW, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_CHARMANDER[] = {
+    &sU_S2_RC_001,
+    &sU_S2_RC_002,
+    &sU_S2_RC_003,
+};
+static const struct QuizBank sBank_SPECIES_CHARMANDER = { sBankQuestions_SPECIES_CHARMANDER, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_KABUTO[] = {
+    &sU_S2_RC_006,
+    &sU_S2_RC_007,
+    &sU_S2_RC_008,
+};
+static const struct QuizBank sBank_SPECIES_KABUTO = { sBankQuestions_SPECIES_KABUTO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_OMANYTE[] = {
+    &sU_S2_RC_011,
+    &sU_S2_RC_012,
+    &sU_S2_RC_013,
+};
+static const struct QuizBank sBank_SPECIES_OMANYTE = { sBankQuestions_SPECIES_OMANYTE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SQUIRTLE[] = {
+    &sU_S2_RC_016,
+    &sU_S2_RC_017,
+    &sU_S2_RC_018,
+};
+static const struct QuizBank sBank_SPECIES_SQUIRTLE = { sBankQuestions_SPECIES_SQUIRTLE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MAGIKARP[] = {
+    &sU_S3_BI_001,
+    &sU_S3_BI_002,
+    &sU_S3_BI_003,
+};
+static const struct QuizBank sBank_SPECIES_MAGIKARP = { sBankQuestions_SPECIES_MAGIKARP, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SHELLDER[] = {
+    &sU_S3_BI_009,
+    &sU_S3_BI_010,
+    &sU_S3_BI_011,
+};
+static const struct QuizBank sBank_SPECIES_SHELLDER = { sBankQuestions_SPECIES_SHELLDER, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_TENTACOOL[] = {
+    &sU_S3_BI_017,
+    &sU_S3_BI_018,
+    &sU_S3_BI_019,
+};
+static const struct QuizBank sBank_SPECIES_TENTACOOL = { sBankQuestions_SPECIES_TENTACOOL, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GENGAR[] = {
+    &sU_S4_RB_001,
+    &sU_S4_RB_002,
+    &sU_S4_RB_003,
+};
+static const struct QuizBank sBank_SPECIES_GENGAR = { sBankQuestions_SPECIES_GENGAR, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_CHANSEY[] = {
+    &sU_S5_MC_001,
+    &sU_S5_MC_002,
+    &sU_S5_MC_003,
+};
+static const struct QuizBank sBank_SPECIES_CHANSEY = { sBankQuestions_SPECIES_CHANSEY, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DRAGONAIR[] = {
+    &sU_S5_MC_001,
+    &sU_S5_MC_002,
+    &sU_S5_MC_003,
+};
+static const struct QuizBank sBank_SPECIES_DRAGONAIR = { sBankQuestions_SPECIES_DRAGONAIR, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DRAGONITE[] = {
+    &sU_S5_MC_002,
+    &sU_S5_MC_003,
+    &sU_S5_MC_004,
+};
+static const struct QuizBank sBank_SPECIES_DRAGONITE = { sBankQuestions_SPECIES_DRAGONITE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DRATINI[] = {
+    &sU_S5_MC_002,
+    &sU_S5_MC_003,
+    &sU_S5_MC_004,
+};
+static const struct QuizBank sBank_SPECIES_DRATINI = { sBankQuestions_SPECIES_DRATINI, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_FARFETCHD[] = {
+    &sU_S5_MC_003,
+    &sU_S5_MC_004,
+    &sU_S5_MC_005,
+};
+static const struct QuizBank sBank_SPECIES_FARFETCHD = { sBankQuestions_SPECIES_FARFETCHD, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GOLDEEN[] = {
+    &sU_S5_MC_003,
+    &sU_S5_MC_004,
+    &sU_S5_MC_005,
+};
+static const struct QuizBank sBank_SPECIES_GOLDEEN = { sBankQuestions_SPECIES_GOLDEEN, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GYARADOS[] = {
+    &sU_S5_MC_004,
+    &sU_S5_MC_005,
+    &sU_S5_MC_006,
+};
+static const struct QuizBank sBank_SPECIES_GYARADOS = { sBankQuestions_SPECIES_GYARADOS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HORSEA[] = {
+    &sU_S5_MC_005,
+    &sU_S5_MC_006,
+    &sU_S5_MC_007,
+};
+static const struct QuizBank sBank_SPECIES_HORSEA = { sBankQuestions_SPECIES_HORSEA, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_KANGASKHAN[] = {
+    &sU_S5_MC_005,
+    &sU_S5_MC_006,
+    &sU_S5_MC_007,
+};
+static const struct QuizBank sBank_SPECIES_KANGASKHAN = { sBankQuestions_SPECIES_KANGASKHAN, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_KRABBY[] = {
+    &sU_S5_MC_006,
+    &sU_S5_MC_007,
+    &sU_S5_MC_008,
+};
+static const struct QuizBank sBank_SPECIES_KRABBY = { sBankQuestions_SPECIES_KRABBY, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NIDORINA[] = {
+    &sU_S5_MC_006,
+    &sU_S5_MC_007,
+    &sU_S5_MC_008,
+};
+static const struct QuizBank sBank_SPECIES_NIDORINA = { sBankQuestions_SPECIES_NIDORINA, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NIDORINO[] = {
+    &sU_S5_MC_007,
+    &sU_S5_MC_008,
+    &sU_S5_MC_009,
+};
+static const struct QuizBank sBank_SPECIES_NIDORINO = { sBankQuestions_SPECIES_NIDORINO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PINSIR[] = {
+    &sU_S5_MC_007,
+    &sU_S5_MC_008,
+    &sU_S5_MC_009,
+};
+static const struct QuizBank sBank_SPECIES_PINSIR = { sBankQuestions_SPECIES_PINSIR, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_POLIWAG[] = {
+    &sU_S5_MC_008,
+    &sU_S5_MC_009,
+    &sU_S5_MC_010,
+};
+static const struct QuizBank sBank_SPECIES_POLIWAG = { sBankQuestions_SPECIES_POLIWAG, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_POLIWHIRL[] = {
+    &sU_S5_MC_009,
+    &sU_S5_MC_010,
+    &sU_S5_MC_011,
+};
+static const struct QuizBank sBank_SPECIES_POLIWHIRL = { sBankQuestions_SPECIES_POLIWHIRL, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PSYDUCK[] = {
+    &sU_S5_MC_009,
+    &sU_S5_MC_010,
+    &sU_S5_MC_011,
+};
+static const struct QuizBank sBank_SPECIES_PSYDUCK = { sBankQuestions_SPECIES_PSYDUCK, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_RHYDON[] = {
+    &sU_S5_MC_010,
+    &sU_S5_MC_011,
+    &sU_S5_MC_012,
+};
+static const struct QuizBank sBank_SPECIES_RHYDON = { sBankQuestions_SPECIES_RHYDON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_RHYHORN[] = {
+    &sU_S5_MC_010,
+    &sU_S5_MC_011,
+    &sU_S5_MC_012,
+};
+static const struct QuizBank sBank_SPECIES_RHYHORN = { sBankQuestions_SPECIES_RHYHORN, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SCYTHER[] = {
+    &sU_S5_MC_011,
+    &sU_S5_MC_012,
+    &sU_S5_MC_013,
+};
+static const struct QuizBank sBank_SPECIES_SCYTHER = { sBankQuestions_SPECIES_SCYTHER, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SEADRA[] = {
+    &sU_S5_MC_011,
+    &sU_S5_MC_012,
+    &sU_S5_MC_013,
+};
+static const struct QuizBank sBank_SPECIES_SEADRA = { sBankQuestions_SPECIES_SEADRA, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SEAKING[] = {
+    &sU_S5_MC_012,
+    &sU_S5_MC_013,
+    &sU_S5_MC_014,
+};
+static const struct QuizBank sBank_SPECIES_SEAKING = { sBankQuestions_SPECIES_SEAKING, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_STARMIE[] = {
+    &sU_S5_MC_013,
+    &sU_S5_MC_014,
+    &sU_S5_MC_015,
+};
+static const struct QuizBank sBank_SPECIES_STARMIE = { sBankQuestions_SPECIES_STARMIE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_TAUROS[] = {
+    &sU_S5_MC_013,
+    &sU_S5_MC_014,
+    &sU_S5_MC_015,
+};
+static const struct QuizBank sBank_SPECIES_TAUROS = { sBankQuestions_SPECIES_TAUROS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VENOMOTH[] = {
+    &sU_S5_MC_014,
+    &sU_S5_MC_015,
+    &sU_S5_MC_001,
+};
+static const struct QuizBank sBank_SPECIES_VENOMOTH = { sBankQuestions_SPECIES_VENOMOTH, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VICTREEBEL[] = {
+    &sU_S5_MC_014,
+    &sU_S5_MC_015,
+    &sU_S5_MC_001,
+};
+static const struct QuizBank sBank_SPECIES_VICTREEBEL = { sBankQuestions_SPECIES_VICTREEBEL, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VILEPLUME[] = {
+    &sU_S5_MC_015,
+    &sU_S5_MC_001,
+    &sU_S5_MC_002,
+};
+static const struct QuizBank sBank_SPECIES_VILEPLUME = { sBankQuestions_SPECIES_VILEPLUME, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ARCANINE[] = {
+    &sU_S7_MD_001,
+    &sU_S7_MD_002,
+    &sU_S7_MD_003,
+};
+static const struct QuizBank sBank_SPECIES_ARCANINE = { sBankQuestions_SPECIES_ARCANINE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_BLASTOISE[] = {
+    &sU_S7_MD_001,
+    &sU_S7_MD_002,
+    &sU_S7_MD_003,
+};
+static const struct QuizBank sBank_SPECIES_BLASTOISE = { sBankQuestions_SPECIES_BLASTOISE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DEWGONG[] = {
+    &sU_S7_MD_002,
+    &sU_S7_MD_003,
+    &sU_S7_MD_004,
+};
+static const struct QuizBank sBank_SPECIES_DEWGONG = { sBankQuestions_SPECIES_DEWGONG, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DODRIO[] = {
+    &sU_S7_MD_002,
+    &sU_S7_MD_003,
+    &sU_S7_MD_004,
+};
+static const struct QuizBank sBank_SPECIES_DODRIO = { sBankQuestions_SPECIES_DODRIO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_EEVEE[] = {
+    &sU_S7_MD_003,
+    &sU_S7_MD_004,
+    &sU_S7_MD_005,
+};
+static const struct QuizBank sBank_SPECIES_EEVEE = { sBankQuestions_SPECIES_EEVEE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ELECTABUZZ[] = {
+    &sU_S7_MD_004,
+    &sU_S7_MD_005,
+    &sU_S7_MD_006,
+};
+static const struct QuizBank sBank_SPECIES_ELECTABUZZ = { sBankQuestions_SPECIES_ELECTABUZZ, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_FLAREON[] = {
+    &sU_S7_MD_004,
+    &sU_S7_MD_005,
+    &sU_S7_MD_006,
+};
+static const struct QuizBank sBank_SPECIES_FLAREON = { sBankQuestions_SPECIES_FLAREON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GOLBAT[] = {
+    &sU_S7_MD_005,
+    &sU_S7_MD_006,
+    &sU_S7_MD_007,
+};
+static const struct QuizBank sBank_SPECIES_GOLBAT = { sBankQuestions_SPECIES_GOLBAT, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GOLDUCK[] = {
+    &sU_S7_MD_006,
+    &sU_S7_MD_007,
+    &sU_S7_MD_008,
+};
+static const struct QuizBank sBank_SPECIES_GOLDUCK = { sBankQuestions_SPECIES_GOLDUCK, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_JOLTEON[] = {
+    &sU_S7_MD_006,
+    &sU_S7_MD_007,
+    &sU_S7_MD_008,
+};
+static const struct QuizBank sBank_SPECIES_JOLTEON = { sBankQuestions_SPECIES_JOLTEON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_JYNX[] = {
+    &sU_S7_MD_007,
+    &sU_S7_MD_008,
+    &sU_S7_MD_009,
+};
+static const struct QuizBank sBank_SPECIES_JYNX = { sBankQuestions_SPECIES_JYNX, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_KABUTOPS[] = {
+    &sU_S7_MD_008,
+    &sU_S7_MD_009,
+    &sU_S7_MD_010,
+};
+static const struct QuizBank sBank_SPECIES_KABUTOPS = { sBankQuestions_SPECIES_KABUTOPS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_LAPRAS[] = {
+    &sU_S7_MD_008,
+    &sU_S7_MD_009,
+    &sU_S7_MD_010,
+};
+static const struct QuizBank sBank_SPECIES_LAPRAS = { sBankQuestions_SPECIES_LAPRAS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MAGNEMITE[] = {
+    &sU_S7_MD_009,
+    &sU_S7_MD_010,
+    &sU_S7_MD_011,
+};
+static const struct QuizBank sBank_SPECIES_MAGNEMITE = { sBankQuestions_SPECIES_MAGNEMITE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MAGNETON[] = {
+    &sU_S7_MD_010,
+    &sU_S7_MD_011,
+    &sU_S7_MD_012,
+};
+static const struct QuizBank sBank_SPECIES_MAGNETON = { sBankQuestions_SPECIES_MAGNETON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NINETALES[] = {
+    &sU_S7_MD_010,
+    &sU_S7_MD_011,
+    &sU_S7_MD_012,
+};
+static const struct QuizBank sBank_SPECIES_NINETALES = { sBankQuestions_SPECIES_NINETALES, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_OMASTAR[] = {
+    &sU_S7_MD_011,
+    &sU_S7_MD_012,
+    &sU_S7_MD_013,
+};
+static const struct QuizBank sBank_SPECIES_OMASTAR = { sBankQuestions_SPECIES_OMASTAR, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PIDGEOT[] = {
+    &sU_S7_MD_012,
+    &sU_S7_MD_013,
+    &sU_S7_MD_014,
+};
+static const struct QuizBank sBank_SPECIES_PIDGEOT = { sBankQuestions_SPECIES_PIDGEOT, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PORYGON[] = {
+    &sU_S7_MD_012,
+    &sU_S7_MD_013,
+    &sU_S7_MD_014,
+};
+static const struct QuizBank sBank_SPECIES_PORYGON = { sBankQuestions_SPECIES_PORYGON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_RAICHU[] = {
+    &sU_S7_MD_013,
+    &sU_S7_MD_014,
+    &sU_S7_MD_015,
+};
+static const struct QuizBank sBank_SPECIES_RAICHU = { sBankQuestions_SPECIES_RAICHU, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VAPOREON[] = {
+    &sU_S7_MD_014,
+    &sU_S7_MD_015,
+    &sU_S7_MD_001,
+};
+static const struct QuizBank sBank_SPECIES_VAPOREON = { sBankQuestions_SPECIES_VAPOREON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_WEEZING[] = {
+    &sU_S7_MD_014,
+    &sU_S7_MD_015,
+    &sU_S7_MD_001,
+};
+static const struct QuizBank sBank_SPECIES_WEEZING = { sBankQuestions_SPECIES_WEEZING, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ZAPDOS[] = {
+    &sU_S7_MD_015,
+    &sU_S7_MD_001,
+    &sU_S7_MD_002,
+};
+static const struct QuizBank sBank_SPECIES_ZAPDOS = { sBankQuestions_SPECIES_ZAPDOS, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_AERODACTYL[] = {
+    &sU_S8_AC_001,
+    &sU_S8_AC_002,
+    &sU_S8_AC_003,
+};
+static const struct QuizBank sBank_SPECIES_AERODACTYL = { sBankQuestions_SPECIES_AERODACTYL, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ALAKAZAM[] = {
+    &sU_S8_AC_001,
+    &sU_S8_AC_002,
+    &sU_S8_AC_003,
+};
+static const struct QuizBank sBank_SPECIES_ALAKAZAM = { sBankQuestions_SPECIES_ALAKAZAM, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_CHARIZARD[] = {
+    &sU_S8_AC_002,
+    &sU_S8_AC_003,
+    &sU_S8_AC_004,
+};
+static const struct QuizBank sBank_SPECIES_CHARIZARD = { sBankQuestions_SPECIES_CHARIZARD, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_CHARMELEON[] = {
+    &sU_S8_AC_002,
+    &sU_S8_AC_003,
+    &sU_S8_AC_004,
+};
+static const struct QuizBank sBank_SPECIES_CHARMELEON = { sBankQuestions_SPECIES_CHARMELEON, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DUNSPARCE[] = {
+    &sU_S8_AC_003,
+    &sU_S8_AC_004,
+    &sU_S8_AC_005,
+};
+static const struct QuizBank sBank_SPECIES_DUNSPARCE = { sBankQuestions_SPECIES_DUNSPARCE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_ELECTRODE[] = {
+    &sU_S8_AC_004,
+    &sU_S8_AC_005,
+    &sU_S8_AC_006,
+};
+static const struct QuizBank sBank_SPECIES_ELECTRODE = { sBankQuestions_SPECIES_ELECTRODE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GOLEM[] = {
+    &sU_S8_AC_004,
+    &sU_S8_AC_005,
+    &sU_S8_AC_006,
+};
+static const struct QuizBank sBank_SPECIES_GOLEM = { sBankQuestions_SPECIES_GOLEM, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_GRAVELER[] = {
+    &sU_S8_AC_005,
+    &sU_S8_AC_006,
+    &sU_S8_AC_007,
+};
+static const struct QuizBank sBank_SPECIES_GRAVELER = { sBankQuestions_SPECIES_GRAVELER, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HITMONLEE[] = {
+    &sU_S8_AC_005,
+    &sU_S8_AC_006,
+    &sU_S8_AC_007,
+};
+static const struct QuizBank sBank_SPECIES_HITMONLEE = { sBankQuestions_SPECIES_HITMONLEE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HYPNO[] = {
+    &sU_S8_AC_006,
+    &sU_S8_AC_007,
+    &sU_S8_AC_008,
+};
+static const struct QuizBank sBank_SPECIES_HYPNO = { sBankQuestions_SPECIES_HYPNO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_IVYSAUR[] = {
+    &sU_S8_AC_007,
+    &sU_S8_AC_008,
+    &sU_S8_AC_009,
+};
+static const struct QuizBank sBank_SPECIES_IVYSAUR = { sBankQuestions_SPECIES_IVYSAUR, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MACHAMP[] = {
+    &sU_S8_AC_007,
+    &sU_S8_AC_008,
+    &sU_S8_AC_009,
+};
+static const struct QuizBank sBank_SPECIES_MACHAMP = { sBankQuestions_SPECIES_MACHAMP, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MAGCARGO[] = {
+    &sU_S8_AC_008,
+    &sU_S8_AC_009,
+    &sU_S8_AC_010,
+};
+static const struct QuizBank sBank_SPECIES_MAGCARGO = { sBankQuestions_SPECIES_MAGCARGO, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MR_MIME[] = {
+    &sU_S8_AC_008,
+    &sU_S8_AC_009,
+    &sU_S8_AC_010,
+};
+static const struct QuizBank sBank_SPECIES_MR_MIME = { sBankQuestions_SPECIES_MR_MIME, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NIDOKING[] = {
+    &sU_S8_AC_009,
+    &sU_S8_AC_010,
+    &sU_S8_AC_011,
+};
+static const struct QuizBank sBank_SPECIES_NIDOKING = { sBankQuestions_SPECIES_NIDOKING, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NIDOQUEEN[] = {
+    &sU_S8_AC_010,
+    &sU_S8_AC_011,
+    &sU_S8_AC_012,
+};
+static const struct QuizBank sBank_SPECIES_NIDOQUEEN = { sBankQuestions_SPECIES_NIDOQUEEN, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PARASECT[] = {
+    &sU_S8_AC_010,
+    &sU_S8_AC_011,
+    &sU_S8_AC_012,
+};
+static const struct QuizBank sBank_SPECIES_PARASECT = { sBankQuestions_SPECIES_PARASECT, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_POLIWRATH[] = {
+    &sU_S8_AC_011,
+    &sU_S8_AC_012,
+    &sU_S8_AC_013,
+};
+static const struct QuizBank sBank_SPECIES_POLIWRATH = { sBankQuestions_SPECIES_POLIWRATH, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PRIMEAPE[] = {
+    &sU_S8_AC_011,
+    &sU_S8_AC_012,
+    &sU_S8_AC_013,
+};
+static const struct QuizBank sBank_SPECIES_PRIMEAPE = { sBankQuestions_SPECIES_PRIMEAPE, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_RAPIDASH[] = {
+    &sU_S8_AC_012,
+    &sU_S8_AC_013,
+    &sU_S8_AC_014,
+};
+static const struct QuizBank sBank_SPECIES_RAPIDASH = { sBankQuestions_SPECIES_RAPIDASH, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SLUGMA[] = {
+    &sU_S8_AC_013,
+    &sU_S8_AC_014,
+    &sU_S8_AC_015,
+};
+static const struct QuizBank sBank_SPECIES_SLUGMA = { sBankQuestions_SPECIES_SLUGMA, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SNORLAX[] = {
+    &sU_S8_AC_013,
+    &sU_S8_AC_014,
+    &sU_S8_AC_015,
+};
+static const struct QuizBank sBank_SPECIES_SNORLAX = { sBankQuestions_SPECIES_SNORLAX, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_TENTACRUEL[] = {
+    &sU_S8_AC_014,
+    &sU_S8_AC_015,
+    &sU_S8_AC_001,
+};
+static const struct QuizBank sBank_SPECIES_TENTACRUEL = { sBankQuestions_SPECIES_TENTACRUEL, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_VENUSAUR[] = {
+    &sU_S8_AC_014,
+    &sU_S8_AC_015,
+    &sU_S8_AC_001,
+};
+static const struct QuizBank sBank_SPECIES_VENUSAUR = { sBankQuestions_SPECIES_VENUSAUR, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_WOBBUFFET[] = {
+    &sU_S8_AC_015,
+    &sU_S8_AC_001,
+    &sU_S8_AC_002,
+};
+static const struct QuizBank sBank_SPECIES_WOBBUFFET = { sBankQuestions_SPECIES_WOBBUFFET, 3 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_AIPOM[] = {
+    &sU_S1_RES_001,
+    &sU_S2_RC_004,
+    &sU_S4_FS_007,
+    &sU_S5_MC_010,
+};
+static const struct QuizBank sBank_SPECIES_AIPOM = { sBankQuestions_SPECIES_AIPOM, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_DELIBIRD[] = {
+    &sU_S1_FOF_006,
+    &sU_S3_BI_009,
+    &sU_S4_RB_012,
+    &sU_S7_MD_015,
+};
+static const struct QuizBank sBank_SPECIES_DELIBIRD = { sBankQuestions_SPECIES_DELIBIRD, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HERACROSS[] = {
+    &sU_S2_RC_011,
+    &sU_S4_FS_014,
+    &sU_S5_MC_002,
+    &sU_S8_AC_005,
+};
+static const struct QuizBank sBank_SPECIES_HERACROSS = { sBankQuestions_SPECIES_HERACROSS, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HOPPIP[] = {
+    &sU_S3_BI_016,
+    &sU_S4_RB_019,
+    &sU_S7_MD_007,
+    &sU_S1_RES_012,
+};
+static const struct QuizBank sBank_SPECIES_HOPPIP = { sBankQuestions_SPECIES_HOPPIP, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_HOUNDOUR[] = {
+    &sU_S4_FS_021,
+    &sU_S5_MC_009,
+    &sU_S8_AC_012,
+    &sU_S1_FOF_015,
+};
+static const struct QuizBank sBank_SPECIES_HOUNDOUR = { sBankQuestions_SPECIES_HOUNDOUR, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_LARVITAR[] = {
+    &sU_S4_RB_001,
+    &sU_S7_MD_014,
+    &sU_S1_RES_018,
+    &sU_S2_RC_014,
+};
+static const struct QuizBank sBank_SPECIES_LARVITAR = { sBankQuestions_SPECIES_LARVITAR, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_LEDYBA[] = {
+    &sU_S5_MC_001,
+    &sU_S8_AC_004,
+    &sU_S1_FOF_007,
+    &sU_S3_BI_016,
+};
+static const struct QuizBank sBank_SPECIES_LEDYBA = { sBankQuestions_SPECIES_LEDYBA, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MAREEP[] = {
+    &sU_S7_MD_006,
+    &sU_S1_RES_024,
+    &sU_S2_RC_021,
+    &sU_S4_FS_021,
+};
+static const struct QuizBank sBank_SPECIES_MAREEP = { sBankQuestions_SPECIES_MAREEP, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_MURKROW[] = {
+    &sU_S8_AC_011,
+    &sU_S1_FOF_014,
+    &sU_S3_BI_023,
+    &sU_S4_RB_025,
+};
+static const struct QuizBank sBank_SPECIES_MURKROW = { sBankQuestions_SPECIES_MURKROW, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_NATU[] = {
+    &sU_S1_RES_012,
+    &sU_S2_RC_007,
+    &sU_S4_FS_004,
+    &sU_S5_MC_010,
+};
+static const struct QuizBank sBank_SPECIES_NATU = { sBankQuestions_SPECIES_NATU, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PHANPY[] = {
+    &sU_S1_FOF_006,
+    &sU_S3_BI_006,
+    &sU_S4_RB_007,
+    &sU_S7_MD_015,
+};
+static const struct QuizBank sBank_SPECIES_PHANPY = { sBankQuestions_SPECIES_PHANPY, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_PINECO[] = {
+    &sU_S2_RC_014,
+    &sU_S4_FS_011,
+    &sU_S5_MC_002,
+    &sU_S8_AC_005,
+};
+static const struct QuizBank sBank_SPECIES_PINECO = { sBankQuestions_SPECIES_PINECO, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_QWILFISH[] = {
+    &sU_S3_BI_013,
+    &sU_S4_RB_014,
+    &sU_S7_MD_007,
+    &sU_S1_RES_014,
+};
+static const struct QuizBank sBank_SPECIES_QWILFISH = { sBankQuestions_SPECIES_QWILFISH, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SENTRET[] = {
+    &sU_S4_FS_018,
+    &sU_S5_MC_009,
+    &sU_S8_AC_012,
+    &sU_S1_FOF_015,
+};
+static const struct QuizBank sBank_SPECIES_SENTRET = { sBankQuestions_SPECIES_SENTRET, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SHUCKLE[] = {
+    &sU_S4_RB_021,
+    &sU_S7_MD_014,
+    &sU_S1_RES_021,
+    &sU_S2_RC_017,
+};
+static const struct QuizBank sBank_SPECIES_SHUCKLE = { sBankQuestions_SPECIES_SHUCKLE, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SKARMORY[] = {
+    &sU_S5_MC_001,
+    &sU_S8_AC_004,
+    &sU_S1_FOF_007,
+    &sU_S3_BI_013,
+};
+static const struct QuizBank sBank_SPECIES_SKARMORY = { sBankQuestions_SPECIES_SKARMORY, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SMEARGLE[] = {
+    &sU_S7_MD_006,
+    &sU_S1_RES_027,
+    &sU_S2_RC_003,
+    &sU_S4_FS_018,
+};
+static const struct QuizBank sBank_SPECIES_SMEARGLE = { sBankQuestions_SPECIES_SMEARGLE, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SPINARAK[] = {
+    &sU_S8_AC_011,
+    &sU_S1_FOF_014,
+    &sU_S3_BI_020,
+    &sU_S4_RB_020,
+};
+static const struct QuizBank sBank_SPECIES_SPINARAK = { sBankQuestions_SPECIES_SPINARAK, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_STANTLER[] = {
+    &sU_S1_RES_014,
+    &sU_S2_RC_010,
+    &sU_S4_FS_001,
+    &sU_S5_MC_010,
+};
+static const struct QuizBank sBank_SPECIES_STANTLER = { sBankQuestions_SPECIES_STANTLER, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_SWINUB[] = {
+    &sU_S1_FOF_006,
+    &sU_S3_BI_003,
+    &sU_S4_RB_002,
+    &sU_S7_MD_015,
+};
+static const struct QuizBank sBank_SPECIES_SWINUB = { sBankQuestions_SPECIES_SWINUB, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_TEDDIURSA[] = {
+    &sU_S2_RC_017,
+    &sU_S4_FS_008,
+    &sU_S5_MC_002,
+    &sU_S8_AC_005,
+};
+static const struct QuizBank sBank_SPECIES_TEDDIURSA = { sBankQuestions_SPECIES_TEDDIURSA, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_UNOWN[] = {
+    &sU_S3_BI_010,
+    &sU_S4_RB_009,
+    &sU_S7_MD_007,
+    &sU_S1_RES_017,
+};
+static const struct QuizBank sBank_SPECIES_UNOWN = { sBankQuestions_SPECIES_UNOWN, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_WOOPER[] = {
+    &sU_S4_FS_015,
+    &sU_S5_MC_009,
+    &sU_S8_AC_012,
+    &sU_S1_FOF_015,
+};
+static const struct QuizBank sBank_SPECIES_WOOPER = { sBankQuestions_SPECIES_WOOPER, 4 };
+
+static const struct QuizQuestion *const sBankQuestions_SPECIES_YANMA[] = {
+    &sU_S4_RB_016,
+    &sU_S7_MD_014,
+    &sU_S1_RES_023,
+    &sU_S2_RC_020,
+};
+static const struct QuizBank sBank_SPECIES_YANMA = { sBankQuestions_SPECIES_YANMA, 4 };
+
 const struct QuizBank *Quiz201U_GetBank(u16 species)
 {
     switch (species)
@@ -12293,6 +13066,220 @@ const struct QuizBank *Quiz201U_GetBank(u16 species)
         return &sBank_SPECIES_CUBONE;
     case SPECIES_HAUNTER:
         return &sBank_SPECIES_HAUNTER;
+    case SPECIES_SPEAROW:
+        return &sBank_SPECIES_SPEAROW;
+    case SPECIES_CHARMANDER:
+        return &sBank_SPECIES_CHARMANDER;
+    case SPECIES_KABUTO:
+        return &sBank_SPECIES_KABUTO;
+    case SPECIES_OMANYTE:
+        return &sBank_SPECIES_OMANYTE;
+    case SPECIES_SQUIRTLE:
+        return &sBank_SPECIES_SQUIRTLE;
+    case SPECIES_MAGIKARP:
+        return &sBank_SPECIES_MAGIKARP;
+    case SPECIES_SHELLDER:
+        return &sBank_SPECIES_SHELLDER;
+    case SPECIES_TENTACOOL:
+        return &sBank_SPECIES_TENTACOOL;
+    case SPECIES_GENGAR:
+        return &sBank_SPECIES_GENGAR;
+    case SPECIES_CHANSEY:
+        return &sBank_SPECIES_CHANSEY;
+    case SPECIES_DRAGONAIR:
+        return &sBank_SPECIES_DRAGONAIR;
+    case SPECIES_DRAGONITE:
+        return &sBank_SPECIES_DRAGONITE;
+    case SPECIES_DRATINI:
+        return &sBank_SPECIES_DRATINI;
+    case SPECIES_FARFETCHD:
+        return &sBank_SPECIES_FARFETCHD;
+    case SPECIES_GOLDEEN:
+        return &sBank_SPECIES_GOLDEEN;
+    case SPECIES_GYARADOS:
+        return &sBank_SPECIES_GYARADOS;
+    case SPECIES_HORSEA:
+        return &sBank_SPECIES_HORSEA;
+    case SPECIES_KANGASKHAN:
+        return &sBank_SPECIES_KANGASKHAN;
+    case SPECIES_KRABBY:
+        return &sBank_SPECIES_KRABBY;
+    case SPECIES_NIDORINA:
+        return &sBank_SPECIES_NIDORINA;
+    case SPECIES_NIDORINO:
+        return &sBank_SPECIES_NIDORINO;
+    case SPECIES_PINSIR:
+        return &sBank_SPECIES_PINSIR;
+    case SPECIES_POLIWAG:
+        return &sBank_SPECIES_POLIWAG;
+    case SPECIES_POLIWHIRL:
+        return &sBank_SPECIES_POLIWHIRL;
+    case SPECIES_PSYDUCK:
+        return &sBank_SPECIES_PSYDUCK;
+    case SPECIES_RHYDON:
+        return &sBank_SPECIES_RHYDON;
+    case SPECIES_RHYHORN:
+        return &sBank_SPECIES_RHYHORN;
+    case SPECIES_SCYTHER:
+        return &sBank_SPECIES_SCYTHER;
+    case SPECIES_SEADRA:
+        return &sBank_SPECIES_SEADRA;
+    case SPECIES_SEAKING:
+        return &sBank_SPECIES_SEAKING;
+    case SPECIES_STARMIE:
+        return &sBank_SPECIES_STARMIE;
+    case SPECIES_TAUROS:
+        return &sBank_SPECIES_TAUROS;
+    case SPECIES_VENOMOTH:
+        return &sBank_SPECIES_VENOMOTH;
+    case SPECIES_VICTREEBEL:
+        return &sBank_SPECIES_VICTREEBEL;
+    case SPECIES_VILEPLUME:
+        return &sBank_SPECIES_VILEPLUME;
+    case SPECIES_ARCANINE:
+        return &sBank_SPECIES_ARCANINE;
+    case SPECIES_BLASTOISE:
+        return &sBank_SPECIES_BLASTOISE;
+    case SPECIES_DEWGONG:
+        return &sBank_SPECIES_DEWGONG;
+    case SPECIES_DODRIO:
+        return &sBank_SPECIES_DODRIO;
+    case SPECIES_EEVEE:
+        return &sBank_SPECIES_EEVEE;
+    case SPECIES_ELECTABUZZ:
+        return &sBank_SPECIES_ELECTABUZZ;
+    case SPECIES_FLAREON:
+        return &sBank_SPECIES_FLAREON;
+    case SPECIES_GOLBAT:
+        return &sBank_SPECIES_GOLBAT;
+    case SPECIES_GOLDUCK:
+        return &sBank_SPECIES_GOLDUCK;
+    case SPECIES_JOLTEON:
+        return &sBank_SPECIES_JOLTEON;
+    case SPECIES_JYNX:
+        return &sBank_SPECIES_JYNX;
+    case SPECIES_KABUTOPS:
+        return &sBank_SPECIES_KABUTOPS;
+    case SPECIES_LAPRAS:
+        return &sBank_SPECIES_LAPRAS;
+    case SPECIES_MAGNEMITE:
+        return &sBank_SPECIES_MAGNEMITE;
+    case SPECIES_MAGNETON:
+        return &sBank_SPECIES_MAGNETON;
+    case SPECIES_NINETALES:
+        return &sBank_SPECIES_NINETALES;
+    case SPECIES_OMASTAR:
+        return &sBank_SPECIES_OMASTAR;
+    case SPECIES_PIDGEOT:
+        return &sBank_SPECIES_PIDGEOT;
+    case SPECIES_PORYGON:
+        return &sBank_SPECIES_PORYGON;
+    case SPECIES_RAICHU:
+        return &sBank_SPECIES_RAICHU;
+    case SPECIES_VAPOREON:
+        return &sBank_SPECIES_VAPOREON;
+    case SPECIES_WEEZING:
+        return &sBank_SPECIES_WEEZING;
+    case SPECIES_ZAPDOS:
+        return &sBank_SPECIES_ZAPDOS;
+    case SPECIES_AERODACTYL:
+        return &sBank_SPECIES_AERODACTYL;
+    case SPECIES_ALAKAZAM:
+        return &sBank_SPECIES_ALAKAZAM;
+    case SPECIES_CHARIZARD:
+        return &sBank_SPECIES_CHARIZARD;
+    case SPECIES_CHARMELEON:
+        return &sBank_SPECIES_CHARMELEON;
+    case SPECIES_DUNSPARCE:
+        return &sBank_SPECIES_DUNSPARCE;
+    case SPECIES_ELECTRODE:
+        return &sBank_SPECIES_ELECTRODE;
+    case SPECIES_GOLEM:
+        return &sBank_SPECIES_GOLEM;
+    case SPECIES_GRAVELER:
+        return &sBank_SPECIES_GRAVELER;
+    case SPECIES_HITMONLEE:
+        return &sBank_SPECIES_HITMONLEE;
+    case SPECIES_HYPNO:
+        return &sBank_SPECIES_HYPNO;
+    case SPECIES_IVYSAUR:
+        return &sBank_SPECIES_IVYSAUR;
+    case SPECIES_MACHAMP:
+        return &sBank_SPECIES_MACHAMP;
+    case SPECIES_MAGCARGO:
+        return &sBank_SPECIES_MAGCARGO;
+    case SPECIES_MR_MIME:
+        return &sBank_SPECIES_MR_MIME;
+    case SPECIES_NIDOKING:
+        return &sBank_SPECIES_NIDOKING;
+    case SPECIES_NIDOQUEEN:
+        return &sBank_SPECIES_NIDOQUEEN;
+    case SPECIES_PARASECT:
+        return &sBank_SPECIES_PARASECT;
+    case SPECIES_POLIWRATH:
+        return &sBank_SPECIES_POLIWRATH;
+    case SPECIES_PRIMEAPE:
+        return &sBank_SPECIES_PRIMEAPE;
+    case SPECIES_RAPIDASH:
+        return &sBank_SPECIES_RAPIDASH;
+    case SPECIES_SLUGMA:
+        return &sBank_SPECIES_SLUGMA;
+    case SPECIES_SNORLAX:
+        return &sBank_SPECIES_SNORLAX;
+    case SPECIES_TENTACRUEL:
+        return &sBank_SPECIES_TENTACRUEL;
+    case SPECIES_VENUSAUR:
+        return &sBank_SPECIES_VENUSAUR;
+    case SPECIES_WOBBUFFET:
+        return &sBank_SPECIES_WOBBUFFET;
+    case SPECIES_AIPOM:
+        return &sBank_SPECIES_AIPOM;
+    case SPECIES_DELIBIRD:
+        return &sBank_SPECIES_DELIBIRD;
+    case SPECIES_HERACROSS:
+        return &sBank_SPECIES_HERACROSS;
+    case SPECIES_HOPPIP:
+        return &sBank_SPECIES_HOPPIP;
+    case SPECIES_HOUNDOUR:
+        return &sBank_SPECIES_HOUNDOUR;
+    case SPECIES_LARVITAR:
+        return &sBank_SPECIES_LARVITAR;
+    case SPECIES_LEDYBA:
+        return &sBank_SPECIES_LEDYBA;
+    case SPECIES_MAREEP:
+        return &sBank_SPECIES_MAREEP;
+    case SPECIES_MURKROW:
+        return &sBank_SPECIES_MURKROW;
+    case SPECIES_NATU:
+        return &sBank_SPECIES_NATU;
+    case SPECIES_PHANPY:
+        return &sBank_SPECIES_PHANPY;
+    case SPECIES_PINECO:
+        return &sBank_SPECIES_PINECO;
+    case SPECIES_QWILFISH:
+        return &sBank_SPECIES_QWILFISH;
+    case SPECIES_SENTRET:
+        return &sBank_SPECIES_SENTRET;
+    case SPECIES_SHUCKLE:
+        return &sBank_SPECIES_SHUCKLE;
+    case SPECIES_SKARMORY:
+        return &sBank_SPECIES_SKARMORY;
+    case SPECIES_SMEARGLE:
+        return &sBank_SPECIES_SMEARGLE;
+    case SPECIES_SPINARAK:
+        return &sBank_SPECIES_SPINARAK;
+    case SPECIES_STANTLER:
+        return &sBank_SPECIES_STANTLER;
+    case SPECIES_SWINUB:
+        return &sBank_SPECIES_SWINUB;
+    case SPECIES_TEDDIURSA:
+        return &sBank_SPECIES_TEDDIURSA;
+    case SPECIES_UNOWN:
+        return &sBank_SPECIES_UNOWN;
+    case SPECIES_WOOPER:
+        return &sBank_SPECIES_WOOPER;
+    case SPECIES_YANMA:
+        return &sBank_SPECIES_YANMA;
     default:
         return NULL;
     }
