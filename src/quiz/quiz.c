@@ -105,6 +105,11 @@ struct QuizState
 
 static EWRAM_DATA struct QuizState sQuizState = {0};
 
+// Questions rolled for the Johto species met in this battle (Quiz_RollRandomBank)
+#define QUIZ_RANDOM_BANK_SIZE 3
+static EWRAM_DATA const struct QuizQuestion *sRandomBankQuestions[QUIZ_RANDOM_BANK_SIZE] = {NULL};
+static const struct QuizBank sRandomBank = { sRandomBankQuestions, QUIZ_RANDOM_BANK_SIZE };
+
 // Prompt building strings
 static const u8 sQuizAnswerLetters[] = _("ABCD");
 static const u8 sQuizPromptPrefix[] = _("Use ");
@@ -583,6 +588,50 @@ UNUSED static u8 Quiz_SelectUnmasteredQuestion(u16 species, const struct QuizBan
 // Capture Quiz Initialization
 // ============================================
 
+// ============================================
+// Johto species: random questions
+// ============================================
+// The Johto species (nearly all post-game) have no questions of their own. Each
+// meeting rolls new ones from any section: one per meeting until
+// QUIZ_RANDOM_BANK_SIZE have been seen, then a catch quiz of that many.
+
+static bool8 Quiz_UsesRandomBank(u16 species)
+{
+    return species >= QUIZ_JOHTO_FIRST && species <= QUIZ_JOHTO_LAST && !Quiz_IsLegendarySpecies(species);
+}
+
+static void Quiz_RollRandomBank(void)
+{
+    const struct Quiz201UPool *pool;
+    const struct QuizQuestion *question;
+    u8 i, j, section;
+
+    for (i = 0; i < QUIZ_RANDOM_BANK_SIZE; i++)
+    {
+        do
+        {
+            section = Random() % QUIZ_201U_NUM_POOLS + 1;
+            pool = &gQuiz201UPools[section][QUIZ_201U_TIER_WILD];
+            if (pool->count == 0)  // Section 6 has no wild tier
+                pool = &gQuiz201UPools[section][QUIZ_201U_TIER_TRAINER];
+            question = pool->questions[Random() % pool->count];
+            for (j = 0; j < i; j++)
+            {
+                if (sRandomBankQuestions[j] == question)
+                    break;
+            }
+        } while (j != i);
+        sRandomBankQuestions[i] = question;
+    }
+}
+
+static const struct QuizBank *Quiz_GetSpeciesBank(u16 species)
+{
+    if (Quiz_UsesRandomBank(species))
+        return &sRandomBank;
+    return Quiz_GetBank(species);
+}
+
 static void Quiz_InitCaptureQuiz(u16 species, const struct QuizBank *bank)
 {
     sQuizState.captureMode = TRUE;
@@ -984,6 +1033,8 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     sQuizState.currentSpecies = species;
     sQuizState.currentQuestionIndex = 0;
     sQuizState.battleInitialized = TRUE;  // Mark as initialized
+    if (Quiz_UsesRandomBank(species))
+        Quiz_RollRandomBank();
     sQuizState.isGymLeader = FALSE;
     sQuizState.isTrainerBattle = isTrainerBattle;
     sQuizState.legendaryCapture = FALSE;
@@ -1145,7 +1196,7 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
             }
             else
             {
-                bank = Quiz_GetBank(species);
+                bank = Quiz_GetSpeciesBank(species);
                 if (bank == NULL || bank->count == 0)
                 {
                     // Fallback to pool if species has no bank (e.g., Geodude in gym)
@@ -1192,7 +1243,7 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
             sQuizState.currentSection = Quiz_GetCurrentSection();
             
             // Phase 15: Use species bank directly
-            bank = Quiz_GetBank(species);
+            bank = Quiz_GetSpeciesBank(species);
             if (bank != NULL && bank->count > 0)
             {
                 questionIndex = Random() % bank->count;
@@ -1225,7 +1276,7 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     sQuizState.currentMapId = (mapGroup << 8) | mapNum;
     sQuizState.currentSection = Quiz_GetCurrentSection();
     
-    bank = Quiz_GetBank(species);
+    bank = Quiz_GetSpeciesBank(species);
     
     // Check current state
     state = Quiz_GetSpeciesState(species);
@@ -1416,7 +1467,7 @@ void Quiz_GetMasteryProgress(u8 *mastered, u8 *total)
     }
 
     // Get bank count for this species
-    bank = Quiz_GetBank(sQuizState.currentSpecies);
+    bank = Quiz_GetSpeciesBank(sQuizState.currentSpecies);
     if (bank != NULL)
         bankCount = bank->count;
     
@@ -1909,10 +1960,37 @@ void Quiz_MigrateSaveData(void)
 // Global Species Tracking (Phase 15 - V3)
 // ============================================
 
+// Johto species keep their progress in quizJohto, two species to a byte.
+#define QUIZ_JOHTO_CLEARED 8
+
+static u8 Quiz_GetJohtoProgress(u16 species)
+{
+    u16 index = species - QUIZ_JOHTO_FIRST;
+
+    return (gSaveBlock1Ptr->quizJohto[index / 2] >> ((index % 2) * 4)) & 0xF;
+}
+
+static void Quiz_SetJohtoProgress(u16 species, u8 progress)
+{
+    u16 index = species - QUIZ_JOHTO_FIRST;
+    u8 shift = (index % 2) * 4;
+    u8 *byte = &gSaveBlock1Ptr->quizJohto[index / 2];
+
+    *byte = (*byte & ~(0xF << shift)) | (progress << shift);
+}
+
+static bool8 Quiz_IsJohtoSpecies(u16 species)
+{
+    return species >= QUIZ_JOHTO_FIRST && species <= QUIZ_JOHTO_LAST;
+}
+
 bool8 Quiz_IsSpeciesCleared_Internal(u16 species)
 {
     u8 byteIndex, bitIndex;
-    
+
+    if (Quiz_IsJohtoSpecies(species))
+        return (Quiz_GetJohtoProgress(species) & QUIZ_JOHTO_CLEARED) != 0;
+
     if (species == 0 || species >= QUIZ_CLEARED_BYTES * 8)  // Only track first 160 species
         return FALSE;
     
@@ -1925,7 +2003,14 @@ bool8 Quiz_IsSpeciesCleared_Internal(u16 species)
 void Quiz_SetSpeciesCleared(u16 species, bool8 cleared)
 {
     u8 byteIndex, bitIndex;
-    
+
+    if (Quiz_IsJohtoSpecies(species))
+    {
+        Quiz_SetJohtoProgress(species, (Quiz_GetJohtoProgress(species) & ~QUIZ_JOHTO_CLEARED)
+                                       | (cleared ? QUIZ_JOHTO_CLEARED : 0));
+        return;
+    }
+
     if (species == 0 || species >= QUIZ_CLEARED_BYTES * 8)
         return;
     
@@ -1940,6 +2025,8 @@ void Quiz_SetSpeciesCleared(u16 species, bool8 cleared)
 
 u8 Quiz_GetMasteryCount(u16 species)
 {
+    if (Quiz_IsJohtoSpecies(species))
+        return Quiz_GetJohtoProgress(species) & ~QUIZ_JOHTO_CLEARED;
     if (species == 0 || species >= QUIZ_MAX_SPECIES)
         return 0;
     
@@ -1948,6 +2035,13 @@ u8 Quiz_GetMasteryCount(u16 species)
 
 void Quiz_SetMasteryCount(u16 species, u8 count)
 {
+    if (Quiz_IsJohtoSpecies(species))
+    {
+        if (count >= QUIZ_JOHTO_CLEARED)
+            count = QUIZ_JOHTO_CLEARED - 1;
+        Quiz_SetJohtoProgress(species, (Quiz_GetJohtoProgress(species) & QUIZ_JOHTO_CLEARED) | count);
+        return;
+    }
     if (species == 0 || species >= QUIZ_MAX_SPECIES)
         return;
     
@@ -1965,7 +2059,7 @@ u8 Quiz_GetSpeciesState(u16 species)
     
     // Check if all questions seen - ready for capture
     seenCount = Quiz_GetMasteryCount(species);
-    bank = Quiz_GetBank(species);
+    bank = Quiz_GetSpeciesBank(species);
     
     if (bank != NULL && seenCount >= bank->count)
         return QUIZ_STATE_CAPTURE_PENDING;
@@ -2019,7 +2113,7 @@ u8 Quiz_CountMasteredQuestionsForSpecies(u16 species)
 {
     // The mastery count now tracks seen questions (0-255)
     u8 count = Quiz_GetMasteryCount(species);
-    const struct QuizBank *bank = Quiz_GetBank(species);
+    const struct QuizBank *bank = Quiz_GetSpeciesBank(species);
     u8 bankCount = (bank != NULL) ? bank->count : 5;
     
     // Cap at bank count for capture threshold

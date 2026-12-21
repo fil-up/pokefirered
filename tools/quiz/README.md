@@ -107,7 +107,7 @@ Text is wrapped by real pixel width using the small font's width table in `src/t
 
 ### Who gets asked what
 
-- **Wild**: each species in the section's `wild_species` list gets a bank of `bank_size` wild questions, spread in file order so early species carry early lessons. `Quiz_GetBank()` returns this bank in place of the GH 101 one.
+- **Wild**: each species in the section's `wild_species` list gets a bank of `bank_size` wild questions, spread in file order so early species carry early lessons. `Quiz_GetBank()` returns this bank in place of the GH 101 one. Every other species in the wild encounter tables is placed by `assign_wild_sections.py`: it gets three wild questions of the section (or area) of the place where the player first meets it, counting when Surf, each rod and Rock Smash open up, and writes `data/questions/wild_extra_201u.json`. Johto species have no bank: the game rolls three random questions from any section each time one is met (`Quiz_RollRandomBank()` in `src/quiz/quiz.c`). Run it before `build_201u.py` whenever encounter tables, `section_config.c` or the `wild_species` lists change.
 - **Trainers** on a section's maps: the section's trainer tier, drawn without repeats in a battle.
 - **Gym trainers**: the loose gym-tier questions first, then the trainer tier.
 - **Gym leader**: scenario 1 for the first Pokemon, scenario 2 for the second, and so on. A part only moves on with a right answer; a FULL RESTORE sends the scenario back to part (a). If the parts run out, or a Pokemon has no scenario, questions come from the gym pool.

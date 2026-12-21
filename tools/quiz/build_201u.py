@@ -5,6 +5,8 @@ Generates the GH 201-U question tables for Poke Palace FireRed.
 Reads
   data/questions/questions_201u.csv   one row per question (schema in tools/quiz/README.md)
   data/questions/config_201u.json     blocks, topics (lessons) and wild species per section
+  data/questions/wild_extra_201u.json every other wild species, by the pool of the place where
+                                      the player first meets it (assign_wild_sections.py writes it)
 
 Writes
   include/quiz/questions_201u_gen.h
@@ -188,7 +190,7 @@ def load(csv_path, config_path):
     return config, blocks, topics, block_index, questions
 
 
-def species_banks(config, questions):
+def species_banks(config, questions, extra=None):
     """Spread each section's wild questions over its wild species, in order,
     so early species carry early lessons. Banks overlap when questions are few."""
     banks = OrderedDict()
@@ -205,12 +207,34 @@ def species_banks(config, questions):
                 fail(f'{name} is a wild species of two sections or areas')
             start = k * len(wild) // len(species)
             banks[name] = [wild[(start + j) % len(wild)] for j in range(size)]
+
+    # Every other wild species: the pool of the place where the player first
+    # meets it (tools/quiz/assign_wild_sections.py). Same spread, kept apart
+    # from the hand-picked species above so their banks do not move.
+    if extra:
+        pool_number = {str(n): n for n in range(1, NUM_SECTIONS + 1)}
+        pool_number.update({area_id: area['index'] for area_id, area in config.get('areas', {}).items()})
+        for key, entries in extra.get('pools', {}).items():
+            if key not in pool_number:
+                fail(f'wild_extra_201u.json: unknown pool {key}')
+            wild = [q for q in questions if q['pool'] == pool_number[key] and q['tier'] == 'wild']
+            if not wild:
+                fail(f'wild_extra_201u.json: pool {key} has no wild questions; re-run assign_wild_sections.py')
+            size = min(extra.get('bank_size', 3), len(wild))
+            for k, entry in enumerate(entries):
+                name = entry['species']
+                if name in banks:
+                    fail(f'{name} has a hand-picked bank; re-run assign_wild_sections.py')
+                start = k * len(wild) // len(entries)
+                banks[name] = [wild[(start + j) % len(wild)] for j in range(size)]
     return banks
 
 
 def generate(config, blocks, topics, block_index, questions, out_dir):
     font = Font(Path(__file__).resolve().parents[2])
-    banks = species_banks(config, questions)
+    extra_path = Path(__file__).resolve().parents[2] / 'data' / 'questions' / 'wild_extra_201u.json'
+    extra = json.loads(extra_path.read_text(encoding='utf-8')) if extra_path.exists() else None
+    banks = species_banks(config, questions, extra)
     version = int(config['version'])
     if not 1 <= version <= 255:
         fail('config version must be 1-255')
