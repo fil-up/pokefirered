@@ -13,6 +13,7 @@ SilphCo_2F_EventScript_ThunderWaveTutor::
 
 SilphCo_2F_EventScript_FloorSign::
 	lockall
+	lessonmenu SilphCo_2F_EventScript_FloorSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox SilphCo_2F_Text_FloorSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -24,6 +25,11 @@ SilphCo_2F_EventScript_FloorSign::
 	setflag FLAG_LESSON_REWARD_DRUG_PATENTS_ABUSES
 SilphCo_2F_EventScript_FloorSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SilphCo_2F_EventScript_FloorSign_Talk::
+	msgbox SilphCo_2F_Text_FloorSign, MSGBOX_SIGN
 	end
 
 SilphCo_2F_EventScript_Connor::

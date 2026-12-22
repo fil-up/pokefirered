@@ -8,6 +8,7 @@ MtMoon_1F_OnTransition::
 
 MtMoon_1F_EventScript_ZubatSign::
 	lockall
+	lessonmenu MtMoon_1F_EventScript_ZubatSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox MtMoon_1F_Text_ZubatSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ MtMoon_1F_EventScript_ZubatSign::
 	setflag FLAG_LESSON_REWARD_COMPLETION_FACTORS
 MtMoon_1F_EventScript_ZubatSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+MtMoon_1F_EventScript_ZubatSign_Talk::
+	msgbox MtMoon_1F_Text_ZubatIsABloodsucker, MSGBOX_SIGN
 	end
 
 MtMoon_1F_EventScript_Marcos::

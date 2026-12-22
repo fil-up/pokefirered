@@ -28,6 +28,7 @@ Route10_PokemonCenter_1F_EventScript_Gentleman::
 Route10_PokemonCenter_1F_EventScript_Youngster::
 	lock
 	faceplayer
+	lessonmenu Route10_PokemonCenter_1F_EventScript_Youngster_Talk, MULTICHOICE_LESSON_TALK
 	msgbox Route10_PokemonCenter_1F_Text_YoungsterLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -39,6 +40,11 @@ Route10_PokemonCenter_1F_EventScript_Youngster::
 	setflag FLAG_LESSON_REWARD_CLAIMS_EXPENSE_RESERVES
 Route10_PokemonCenter_1F_EventScript_Youngster_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route10_PokemonCenter_1F_EventScript_Youngster_Talk::
+	msgbox Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender, MSGBOX_NPC
 	end
 
 Route10_PokemonCenter_1F_EventScript_Aide::

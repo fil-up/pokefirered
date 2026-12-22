@@ -21,6 +21,7 @@ VermilionCity_PokemonCenter_1F_EventScript_Man::
 VermilionCity_PokemonCenter_1F_EventScript_Hiker::
 	lock
 	faceplayer
+	lessonmenu VermilionCity_PokemonCenter_1F_EventScript_Hiker_Talk, MULTICHOICE_LESSON_TALK
 	msgbox VermilionCity_PokemonCenter_1F_Text_HikerLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -32,6 +33,11 @@ VermilionCity_PokemonCenter_1F_EventScript_Hiker::
 	setflag FLAG_LESSON_REWARD_PROVIDER_LIABILITIES
 VermilionCity_PokemonCenter_1F_EventScript_Hiker_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_PokemonCenter_1F_EventScript_Hiker_Talk::
+	msgbox VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild, MSGBOX_NPC
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Youngster::

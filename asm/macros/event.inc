@@ -1843,6 +1843,20 @@
 	waitstate
 	.endm
 
+	@ Quiz hack: the LESSON / TALK (or LESSON / READ) menu shown at every lesson spot.
+	@ LESSON falls through to the lesson, TALK or READ jumps to the original script at
+	@ talk, and B ends the script. Use after lock/lockall. kind is MULTICHOICE_LESSON_TALK
+	@ for people and MULTICHOICE_LESSON_READ for signs and objects.
+	.macro lessonmenu talk:req, kind=MULTICHOICE_LESSON_TALK
+	.if \kind == MULTICHOICE_LESSON_READ
+	call EventScript_LessonOrRead
+	.else
+	call EventScript_LessonOrTalk
+	.endif
+	goto_if_eq VAR_RESULT, 1, \talk
+	goto_if_ne VAR_RESULT, 0, EventScript_ReleaseEnd
+	.endm
+
 	@ Jumps to dest if the Quest Log is currently showing playback scenes (dest is usually a release/end)
 	.macro goto_if_questlog dest:req
 	special GetQuestLogState

@@ -3,6 +3,7 @@ Route6_MapScripts::
 
 Route6_EventScript_UndergroundPathSign::
 	lockall
+	lessonmenu Route6_EventScript_UndergroundPathSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route6_Text_UndergroundPathSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -14,4 +15,9 @@ Route6_EventScript_UndergroundPathSign::
 	setflag FLAG_LESSON_REWARD_UPR_AND_CONTRACT_RESERVES
 Route6_EventScript_UndergroundPathSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route6_EventScript_UndergroundPathSign_Talk::
+	msgbox Route6_Text_UndergroundPathSign, MSGBOX_SIGN
 	end

@@ -17,6 +17,7 @@ SaffronCity_PokemonCenter_1F_EventScript_Nurse::
 SaffronCity_PokemonCenter_1F_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu SaffronCity_PokemonCenter_1F_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox SaffronCity_PokemonCenter_1F_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -28,6 +29,11 @@ SaffronCity_PokemonCenter_1F_EventScript_Gentleman::
 	setflag FLAG_LESSON_REWARD_STATE_REGULATION
 SaffronCity_PokemonCenter_1F_EventScript_Gentleman_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_PokemonCenter_1F_EventScript_Gentleman_Talk::
+	msgbox SaffronCity_PokemonCenter_1F_Text_SilphCoVictimOfFame, MSGBOX_NPC
 	end
 
 SaffronCity_PokemonCenter_1F_EventScript_Woman::

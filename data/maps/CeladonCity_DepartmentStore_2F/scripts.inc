@@ -11,6 +11,7 @@ CeladonCity_DepartmentStore_2F_EventScript_Lass::
 
 CeladonCity_DepartmentStore_2F_EventScript_FloorSign::
 	lockall
+	lessonmenu CeladonCity_DepartmentStore_2F_EventScript_FloorSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox CeladonCity_DepartmentStore_2F_Text_FloorSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -22,6 +23,11 @@ CeladonCity_DepartmentStore_2F_EventScript_FloorSign::
 	setflag FLAG_LESSON_REWARD_THE_RBC_FORMULA
 CeladonCity_DepartmentStore_2F_EventScript_FloorSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_DepartmentStore_2F_EventScript_FloorSign_Talk::
+	msgbox CeladonCity_DepartmentStore_2F_Text_FloorSign, MSGBOX_SIGN
 	end
 
 CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::

@@ -89,9 +89,7 @@ PewterCity_Text_MuseumOfScience::
 PewterCity_Text_GymSign::
     .string "PEWTER CITY POKéMON GYM\n"
     .string "LEADER: BROCK\l"
-    .string "The Rock-Solid POKéMON TRAINER!\p"
-    .string "Posted below: PICKING A METHOD\n"
-    .string "Read it before you go in.$"
+    .string "The Rock-Solid POKéMON TRAINER!$"
 
 PewterCity_Text_CitySign::
     .string "PEWTER CITY\n"

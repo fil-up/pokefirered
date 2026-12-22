@@ -69,6 +69,8 @@
 #define MULTICHOICE_62                                         62
 #define MULTICHOICE_JOIN_OR_LEAD                               63
 #define MULTICHOICE_TRAINER_TOWER_MODE                         64
+#define MULTICHOICE_LESSON_TALK                                65 // Quiz hack: lesson spots (people)
+#define MULTICHOICE_LESSON_READ                                66 // Quiz hack: lesson spots (signs, objects)
 
 #define MULTICHOICE_NONE                                      255
 

@@ -8,6 +8,7 @@ SaffronCity_Mart_EventScript_Lass::
 SaffronCity_Mart_EventScript_Youngster::
 	lock
 	faceplayer
+	lessonmenu SaffronCity_Mart_EventScript_Youngster_Talk, MULTICHOICE_LESSON_TALK
 	msgbox SaffronCity_Mart_Text_YoungsterLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ SaffronCity_Mart_EventScript_Youngster::
 	setflag FLAG_LESSON_REWARD_GROUP_RULES_COB_HMO
 SaffronCity_Mart_EventScript_Youngster_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_Mart_EventScript_Youngster_Talk::
+	msgbox SaffronCity_Mart_Text_MaxRepelMoreEffectiveThanSuper, MSGBOX_NPC
 	end
 
 SaffronCity_Mart_EventScript_Clerk::

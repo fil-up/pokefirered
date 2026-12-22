@@ -8,6 +8,7 @@ CinnabarIsland_Mart_EventScript_Woman::
 CinnabarIsland_Mart_EventScript_Scientist::
 	lock
 	faceplayer
+	lessonmenu CinnabarIsland_Mart_EventScript_Scientist_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CinnabarIsland_Mart_Text_ScientistLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ CinnabarIsland_Mart_EventScript_Scientist::
 	setflag FLAG_LESSON_REWARD_MLR_CORRIDORS_POOLS
 CinnabarIsland_Mart_EventScript_Scientist_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CinnabarIsland_Mart_EventScript_Scientist_Talk::
+	msgbox CinnabarIsland_Mart_Text_ExtraItemsNeverHurt, MSGBOX_NPC
 	end
 
 CinnabarIsland_Mart_EventScript_Clerk::

@@ -8,6 +8,7 @@ SaffronCity_CopycatsHouse_1F_EventScript_CopycatsMom::
 SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad::
 	lock
 	faceplayer
+	lessonmenu SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad_Talk, MULTICHOICE_LESSON_TALK
 	msgbox SaffronCity_CopycatsHouse_1F_Text_CopycatsDadLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad::
 	setflag FLAG_LESSON_REWARD_ERISA_COBRA
 SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad_Talk::
+	msgbox SaffronCity_CopycatsHouse_1F_Text_DaughterLikesToMimicPeople, MSGBOX_NPC
 	end
 
 SaffronCity_CopycatsHouse_1F_EventScript_Chansey::

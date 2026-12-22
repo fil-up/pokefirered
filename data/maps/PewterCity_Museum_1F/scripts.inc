@@ -139,6 +139,7 @@ PewterCity_Museum_1F_EventScript_Scientist2::
 PewterCity_Museum_1F_EventScript_OldMan::
 	lock
 	faceplayer
+	lessonmenu PewterCity_Museum_1F_EventScript_OldMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox PewterCity_Museum_1F_Text_OldManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -150,6 +151,11 @@ PewterCity_Museum_1F_EventScript_OldMan::
 	setflag FLAG_LESSON_REWARD_INCOME_AND_SPENDING
 PewterCity_Museum_1F_EventScript_OldMan_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+PewterCity_Museum_1F_EventScript_OldMan_Talk::
+	msgbox PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife, MSGBOX_NPC
 	end
 
 PewterCity_Museum_1F_EventScript_OldAmberScientist::
@@ -182,6 +188,7 @@ PewterCity_Museum_1F_EventScript_OldAmber::
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_Museum_1F_EventScript_AerodactylFossil::
 	lockall
+	lessonmenu PewterCity_Museum_1F_EventScript_AerodactylFossil_Talk, MULTICHOICE_LESSON_READ
 	msgbox PewterCity_Museum_1F_Text_ExhibitSupplyDemand
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -195,9 +202,22 @@ PewterCity_Museum_1F_EventScript_AerodactylFossil_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+PewterCity_Museum_1F_EventScript_AerodactylFossil_Talk::
+	lockall
+	setvar VAR_0x8004, SPECIES_AERODACTYL
+	setvar VAR_0x8005, 10
+	setvar VAR_0x8006, 3
+	special OpenMuseumFossilPic
+	msgbox PewterCity_Museum_1F_Text_AerodactylFossil
+	special CloseMuseumFossilPic
+	releaseall
+	end
+
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_Museum_1F_EventScript_KabutopsFossil::
 	lockall
+	lessonmenu PewterCity_Museum_1F_EventScript_KabutopsFossil_Talk, MULTICHOICE_LESSON_READ
 	msgbox PewterCity_Museum_1F_Text_ExhibitWhoPays
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -208,5 +228,17 @@ PewterCity_Museum_1F_EventScript_KabutopsFossil::
 	giveitem ITEM_POKE_BALL
 	setflag FLAG_LESSON_REWARD_WHO_PAYS_FOR_CARE
 PewterCity_Museum_1F_EventScript_KabutopsFossil_Done::
+	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+PewterCity_Museum_1F_EventScript_KabutopsFossil_Talk::
+	lockall
+	setvar VAR_0x8004, SPECIES_KABUTOPS
+	setvar VAR_0x8005, 10
+	setvar VAR_0x8006, 3
+	special OpenMuseumFossilPic
+	msgbox PewterCity_Museum_1F_Text_KabutopsFossil
+	special CloseMuseumFossilPic
 	releaseall
 	end

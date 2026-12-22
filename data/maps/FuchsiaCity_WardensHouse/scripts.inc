@@ -52,6 +52,7 @@ FuchsiaCity_WardensHouse_EventScript_ExplainStrength::
 
 FuchsiaCity_WardensHouse_EventScript_DisplaySign1::
 	lockall
+	lessonmenu FuchsiaCity_WardensHouse_EventScript_DisplaySign1_Talk, MULTICHOICE_LESSON_READ
 	msgbox FuchsiaCity_WardensHouse_Text_DisplaySign1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -63,6 +64,11 @@ FuchsiaCity_WardensHouse_EventScript_DisplaySign1::
 	setflag FLAG_LESSON_REWARD_ESRD_IN_MA
 FuchsiaCity_WardensHouse_EventScript_DisplaySign1_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+FuchsiaCity_WardensHouse_EventScript_DisplaySign1_Talk::
+	msgbox FuchsiaCity_WardensHouse_Text_MonPhotosFossilsOnDisplay, MSGBOX_SIGN
 	end
 
 FuchsiaCity_WardensHouse_EventScript_DisplaySign2::

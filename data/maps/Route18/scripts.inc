@@ -21,6 +21,7 @@ Route18_OnWarpCyclingRoad::
 
 Route18_EventScript_RouteSign::
 	lockall
+	lessonmenu Route18_EventScript_RouteSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route18_Text_RouteSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -32,6 +33,11 @@ Route18_EventScript_RouteSign::
 	setflag FLAG_LESSON_REWARD_BENEFITS_WAIVERS
 Route18_EventScript_RouteSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route18_EventScript_RouteSign_Talk::
+	msgbox Route18_Text_RouteSign, MSGBOX_SIGN
 	end
 
 Route18_EventScript_CyclingRoadSign::

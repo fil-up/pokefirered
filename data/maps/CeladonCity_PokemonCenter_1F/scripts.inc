@@ -25,6 +25,7 @@ CeladonCity_PokemonCenter_1F_EventScript_CooltrainerF::
 CeladonCity_PokemonCenter_1F_EventScript_Youngster::
 	lock
 	faceplayer
+	lessonmenu CeladonCity_PokemonCenter_1F_EventScript_Youngster_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CeladonCity_PokemonCenter_1F_Text_YoungsterLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -36,4 +37,9 @@ CeladonCity_PokemonCenter_1F_EventScript_Youngster::
 	setflag FLAG_LESSON_REWARD_ROE_GROWTH_DUPONT
 CeladonCity_PokemonCenter_1F_EventScript_Youngster_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_PokemonCenter_1F_EventScript_Youngster_Talk::
+	msgbox CeladonCity_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike, MSGBOX_NPC
 	end

@@ -8,6 +8,7 @@ SaffronCity_House_EventScript_Lass::
 SaffronCity_House_EventScript_Youngster::
 	lock
 	faceplayer
+	lessonmenu SaffronCity_House_EventScript_Youngster_Talk, MULTICHOICE_LESSON_TALK
 	msgbox SaffronCity_House_Text_YoungsterLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ SaffronCity_House_EventScript_Youngster::
 	setflag FLAG_LESSON_REWARD_HIPAA_FEDERAL_MANDATES
 SaffronCity_House_EventScript_Youngster_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_House_EventScript_Youngster_Talk::
+	msgbox SaffronCity_House_Text_GettingCopycatPokeDoll, MSGBOX_NPC
 	end
 
 SaffronCity_House_EventScript_Pidgey::

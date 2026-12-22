@@ -38,6 +38,7 @@ CeladonCity_Restaurant_EventScript_WorkerM::
 CeladonCity_Restaurant_EventScript_FatMan::
 	lock
 	faceplayer
+	lessonmenu CeladonCity_Restaurant_EventScript_FatMan_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CeladonCity_Restaurant_Text_FatManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -49,4 +50,9 @@ CeladonCity_Restaurant_EventScript_FatMan::
 	setflag FLAG_LESSON_REWARD_PERFORMANCE_RATIOS
 CeladonCity_Restaurant_EventScript_FatMan_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_Restaurant_EventScript_FatMan_Talk::
+	msgbox CeladonCity_Restaurant_Text_ManLostItAllAtSlots, MSGBOX_NPC
 	end

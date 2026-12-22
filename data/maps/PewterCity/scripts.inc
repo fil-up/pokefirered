@@ -631,6 +631,7 @@ PewterCity_EventScript_KnowWhatTheyreDoing::
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_EventScript_TrainerTips::
 	lockall
+	lessonmenu PewterCity_EventScript_TrainerTips_Talk, MULTICHOICE_LESSON_READ
 	msgbox PewterCity_Text_TrainerTipsLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -644,6 +645,11 @@ PewterCity_EventScript_TrainerTips_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+PewterCity_EventScript_TrainerTips_Talk::
+	msgbox PewterCity_Text_TrainerTipsEarningEXP, MSGBOX_SIGN
+	end
+
 PewterCity_EventScript_PoliceNotice::
 	msgbox PewterCity_Text_CallPoliceIfInfoOnThieves, MSGBOX_SIGN
 	end
@@ -655,8 +661,7 @@ PewterCity_EventScript_MuseumSign::
 @ Quiz hack: a GH 201-U lesson. The first pass of its check question earns an item.
 PewterCity_EventScript_GymSign::
 	lockall
-	famechecker FAMECHECKER_BROCK, 0
-	msgbox PewterCity_Text_GymSign
+	lessonmenu PewterCity_EventScript_GymSign_Talk, MULTICHOICE_LESSON_READ
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
 	showlesson LESSON_PICKING_A_METHOD
@@ -666,6 +671,14 @@ PewterCity_EventScript_GymSign::
 	giveitem ITEM_GREAT_BALL
 	setflag FLAG_LESSON_REWARD_PICKING_A_METHOD
 PewterCity_EventScript_GymSign_Done::
+	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+PewterCity_EventScript_GymSign_Talk::
+	lockall
+	famechecker FAMECHECKER_BROCK, 0
+	msgbox PewterCity_Text_GymSign
 	releaseall
 	end
 

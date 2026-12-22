@@ -192,6 +192,7 @@ CeladonCity_DepartmentStore_Roof_EventScript_NotThirstyAfterAll::
 CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM::
 	lock
 	faceplayer
+	lessonmenu CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CeladonCity_DepartmentStore_Roof_Text_CooltrainerMLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -203,6 +204,11 @@ CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM::
 	setflag FLAG_LESSON_REWARD_RBC_RATIO_SHORTCUTS
 CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM_Talk::
+	msgbox CeladonCity_DepartmentStore_Roof_Text_MySisterIsImmature, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_Roof_EventScript_FloorSign::

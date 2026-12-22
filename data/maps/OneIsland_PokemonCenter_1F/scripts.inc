@@ -378,6 +378,7 @@ OneIsland_PokemonCenter_1F_EventScript_LittleBoy::
 OneIsland_PokemonCenter_1F_EventScript_Hiker::
 	lock
 	faceplayer
+	lessonmenu OneIsland_PokemonCenter_1F_EventScript_Hiker_Talk, MULTICHOICE_LESSON_TALK
 	msgbox OneIsland_PokemonCenter_1F_Text_HikerLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -389,6 +390,11 @@ OneIsland_PokemonCenter_1F_EventScript_Hiker::
 	setflag FLAG_LESSON_REWARD_RATING_RULES_EHB
 OneIsland_PokemonCenter_1F_EventScript_Hiker_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+OneIsland_PokemonCenter_1F_EventScript_Hiker_Talk::
+	msgbox OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland, MSGBOX_NPC
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_CrushGirl::

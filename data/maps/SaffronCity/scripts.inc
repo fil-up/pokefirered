@@ -86,6 +86,7 @@ SaffronCity_EventScript_Man::
 
 SaffronCity_EventScript_CitySign::
 	lockall
+	lessonmenu SaffronCity_EventScript_CitySign_Talk, MULTICHOICE_LESSON_READ
 	msgbox SaffronCity_Text_CitySignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -97,6 +98,11 @@ SaffronCity_EventScript_CitySign::
 	setflag FLAG_LESSON_REWARD_HEALTH_POLICY
 SaffronCity_EventScript_CitySign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_EventScript_CitySign_Talk::
+	msgbox SaffronCity_Text_CitySign, MSGBOX_SIGN
 	end
 
 SaffronCity_EventScript_DojoSign::
@@ -112,6 +118,7 @@ SaffronCity_EventScript_GymSign::
 
 SaffronCity_EventScript_TrainerTips1::
 	lockall
+	lessonmenu SaffronCity_EventScript_TrainerTips1_Talk, MULTICHOICE_LESSON_READ
 	msgbox SaffronCity_Text_TrainerTips1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -125,8 +132,14 @@ SaffronCity_EventScript_TrainerTips1_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_EventScript_TrainerTips1_Talk::
+	msgbox SaffronCity_Text_FullHealCuresStatus, MSGBOX_SIGN
+	end
+
 SaffronCity_EventScript_TrainerTips2::
 	lockall
+	lessonmenu SaffronCity_EventScript_TrainerTips2_Talk, MULTICHOICE_LESSON_READ
 	msgbox SaffronCity_Text_TrainerTips2Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -138,6 +151,11 @@ SaffronCity_EventScript_TrainerTips2::
 	setflag FLAG_LESSON_REWARD_TAXES_HSAS_FSAS
 SaffronCity_EventScript_TrainerTips2_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SaffronCity_EventScript_TrainerTips2_Talk::
+	msgbox SaffronCity_Text_GreatBallImprovedCatchRate, MSGBOX_SIGN
 	end
 
 SaffronCity_EventScript_SilphCoSign::

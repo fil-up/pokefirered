@@ -4,6 +4,7 @@ CeladonCity_DepartmentStore_4F_MapScripts::
 CeladonCity_DepartmentStore_4F_EventScript_Man::
 	lock
 	faceplayer
+	lessonmenu CeladonCity_DepartmentStore_4F_EventScript_Man_Talk, MULTICHOICE_LESSON_TALK
 	msgbox CeladonCity_DepartmentStore_4F_Text_ManLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -15,6 +16,11 @@ CeladonCity_DepartmentStore_4F_EventScript_Man::
 	setflag FLAG_LESSON_REWARD_H2_UNDERWRITING_RISK
 CeladonCity_DepartmentStore_4F_EventScript_Man_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_DepartmentStore_4F_EventScript_Man_Talk::
+	msgbox CeladonCity_DepartmentStore_4F_Text_GettingPokeDollAsPresent, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_4F_EventScript_Youngster::

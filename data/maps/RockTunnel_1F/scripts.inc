@@ -8,6 +8,7 @@ RockTunnel_1F_OnTransition::
 
 RockTunnel_1F_EventScript_RouteSign::
 	lockall
+	lessonmenu RockTunnel_1F_EventScript_RouteSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox RockTunnel_1F_Text_RouteSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ RockTunnel_1F_EventScript_RouteSign::
 	setflag FLAG_LESSON_REWARD_REINSURANCE_CAPITATION
 RockTunnel_1F_EventScript_RouteSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+RockTunnel_1F_EventScript_RouteSign_Talk::
+	msgbox RockTunnel_1F_Text_RouteSign, MSGBOX_SIGN
 	end
 
 RockTunnel_1F_EventScript_Lenny::

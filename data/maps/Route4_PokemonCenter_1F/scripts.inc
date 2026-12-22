@@ -17,6 +17,7 @@ Route4_PokemonCenter_1F_EventScript_Boy::
 Route4_PokemonCenter_1F_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu Route4_PokemonCenter_1F_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox Route4_PokemonCenter_1F_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -27,6 +28,13 @@ Route4_PokemonCenter_1F_EventScript_Gentleman::
 	giveitem ITEM_POTION
 	setflag FLAG_LESSON_REWARD_CLAIM_TRIANGLES
 Route4_PokemonCenter_1F_EventScript_Gentleman_Done::
+	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route4_PokemonCenter_1F_EventScript_Gentleman_Talk::
+	lock
+	msgbox Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean
 	release
 	end
 
@@ -154,6 +162,7 @@ Route4_PokemonCenter_1F_EventScript_Youngster::
 
 Route4_PokemonCenter_1F_EventScript_Newspaper::
 	lock
+	lessonmenu Route4_PokemonCenter_1F_EventScript_Newspaper_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route4_PokemonCenter_1F_Text_NewspaperLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -164,5 +173,12 @@ Route4_PokemonCenter_1F_EventScript_Newspaper::
 	giveitem ITEM_POKE_BALL
 	setflag FLAG_LESSON_REWARD_AGE_TO_ULTIMATE
 Route4_PokemonCenter_1F_EventScript_Newspaper_Done::
+	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route4_PokemonCenter_1F_EventScript_Newspaper_Talk::
+	lock
+	msgbox Route4_PokemonCenter_1F_Text_ItsANewspaper
 	release
 	end

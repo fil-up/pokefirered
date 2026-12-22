@@ -101,6 +101,25 @@ the items sit on the card (`link_items` in `build_lessons.py`).
 See `data/maps/ViridianCity_School/scripts.inc` for a sign that gives a
 one-time reward on a pass.
 
+Every lesson spot opens with a two-line menu so the original dialogue is
+never lost:
+
+    SomeMap_EventScript_Sign::
+        lockall
+        lessonmenu SomeMap_EventScript_Sign_Talk, MULTICHOICE_LESSON_READ
+        ... lesson intro, showlesson, prize ...
+
+    SomeMap_EventScript_Sign_Talk::
+        msgbox SomeMap_Text_Sign, MSGBOX_SIGN   @ the untouched vanilla script
+        end
+
+`lessonmenu` (asm/macros/event.inc) shows LESSON / READ for signs and
+objects, or LESSON / TALK for people (`MULTICHOICE_LESSON_TALK`, the
+default). LESSON falls through, TALK or READ jumps to the `_Talk` label,
+and B ends the script. Put the whole vanilla script under `_Talk`,
+including anything it does besides talk (Fame Checker entries, items,
+flags), and keep the lesson branch free of those side effects.
+
 ## Where the Section 1 lessons are
 
 | Lesson | Spot | First-pass prize |

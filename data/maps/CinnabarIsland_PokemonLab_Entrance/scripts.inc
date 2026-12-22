@@ -20,6 +20,7 @@ CinnabarIsland_PokemonLab_Entrance_EventScript_DrFujiPhoto::
 
 CinnabarIsland_PokemonLab_Entrance_EventScript_MeetingRoomSign::
 	lockall
+	lessonmenu CinnabarIsland_PokemonLab_Entrance_EventScript_MeetingRoomSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox CinnabarIsland_PokemonLab_Entrance_Text_MeetingRoomSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -33,8 +34,14 @@ CinnabarIsland_PokemonLab_Entrance_EventScript_MeetingRoomSign_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CinnabarIsland_PokemonLab_Entrance_EventScript_MeetingRoomSign_Talk::
+	msgbox CinnabarIsland_PokemonLab_Entrance_Text_MeetingRoomSign, MSGBOX_SIGN
+	end
+
 CinnabarIsland_PokemonLab_Entrance_EventScript_RAndDRoomSign::
 	lockall
+	lessonmenu CinnabarIsland_PokemonLab_Entrance_EventScript_RAndDRoomSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox CinnabarIsland_PokemonLab_Entrance_Text_RAndDRoomSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -46,6 +53,11 @@ CinnabarIsland_PokemonLab_Entrance_EventScript_RAndDRoomSign::
 	setflag FLAG_LESSON_REWARD_LOADS_WITHHOLDS_RANGES
 CinnabarIsland_PokemonLab_Entrance_EventScript_RAndDRoomSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CinnabarIsland_PokemonLab_Entrance_EventScript_RAndDRoomSign_Talk::
+	msgbox CinnabarIsland_PokemonLab_Entrance_Text_RAndDRoomSign, MSGBOX_SIGN
 	end
 
 CinnabarIsland_PokemonLab_Entrance_EventScript_TestingRoomSign::

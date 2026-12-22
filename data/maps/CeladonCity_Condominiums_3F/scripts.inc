@@ -46,6 +46,7 @@ CeladonCity_Condominiums_3F_EventScript_Computer1::
 
 CeladonCity_Condominiums_3F_EventScript_Computer2::
 	lockall
+	lessonmenu CeladonCity_Condominiums_3F_EventScript_Computer2_Talk, MULTICHOICE_LESSON_READ
 	msgbox CeladonCity_Condominiums_3F_Text_Computer2Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -57,6 +58,11 @@ CeladonCity_Condominiums_3F_EventScript_Computer2::
 	setflag FLAG_LESSON_REWARD_RISK_TRANSFER_ERD
 CeladonCity_Condominiums_3F_EventScript_Computer2_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_Condominiums_3F_EventScript_Computer2_Talk::
+	msgbox CeladonCity_Condominiums_3F_Text_SomeonesPlayingGame, MSGBOX_SIGN
 	end
 
 CeladonCity_Condominiums_3F_EventScript_Computer3::

@@ -32,6 +32,7 @@ LavenderTown_EventScript_Boy::
 
 LavenderTown_EventScript_TownSign::
 	lockall
+	lessonmenu LavenderTown_EventScript_TownSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox LavenderTown_Text_TownSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -45,6 +46,11 @@ LavenderTown_EventScript_TownSign_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+LavenderTown_EventScript_TownSign_Talk::
+	msgbox LavenderTown_Text_TownSign, MSGBOX_SIGN
+	end
+
 LavenderTown_EventScript_SilphScopeNotice::
 	msgbox LavenderTown_Text_SilphScopeNotice, MSGBOX_SIGN
 	end
@@ -55,6 +61,7 @@ LavenderTown_EventScript_VolunteerHouseSign::
 
 LavenderTown_EventScript_PokemonTowerSign::
 	lockall
+	lessonmenu LavenderTown_EventScript_PokemonTowerSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox LavenderTown_Text_PokemonTowerSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -66,4 +73,9 @@ LavenderTown_EventScript_PokemonTowerSign::
 	setflag FLAG_LESSON_REWARD_THE_ACTUARIAL_OPINION
 LavenderTown_EventScript_PokemonTowerSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+LavenderTown_EventScript_PokemonTowerSign_Talk::
+	msgbox LavenderTown_Text_PokemonTowerSign, MSGBOX_SIGN
 	end

@@ -3,6 +3,7 @@ Route13_MapScripts::
 
 Route13_EventScript_TrainerTips1::
 	lockall
+	lessonmenu Route13_EventScript_TrainerTips1_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route13_Text_TrainerTips1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -16,8 +17,14 @@ Route13_EventScript_TrainerTips1_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route13_EventScript_TrainerTips1_Talk::
+	msgbox Route13_Text_LookToLeftOfThatPost, MSGBOX_SIGN
+	end
+
 Route13_EventScript_TrainerTips2::
 	lockall
+	lessonmenu Route13_EventScript_TrainerTips2_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route13_Text_TrainerTips2Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -29,6 +36,11 @@ Route13_EventScript_TrainerTips2::
 	setflag FLAG_LESSON_REWARD_MEDIGAP_FINANCING
 Route13_EventScript_TrainerTips2_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route13_EventScript_TrainerTips2_Talk::
+	msgbox Route13_Text_SelectToSwitchItems, MSGBOX_SIGN
 	end
 
 Route13_EventScript_RouteSign::

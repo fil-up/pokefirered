@@ -8,6 +8,7 @@ FuchsiaCity_Mart_EventScript_CooltrainerF::
 FuchsiaCity_Mart_EventScript_Gentleman::
 	lock
 	faceplayer
+	lessonmenu FuchsiaCity_Mart_EventScript_Gentleman_Talk, MULTICHOICE_LESSON_TALK
 	msgbox FuchsiaCity_Mart_Text_GentlemanLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -19,6 +20,11 @@ FuchsiaCity_Mart_EventScript_Gentleman::
 	setflag FLAG_LESSON_REWARD_MA_SUPPLEMENTAL_BENEFITS
 FuchsiaCity_Mart_EventScript_Gentleman_Done::
 	release
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+FuchsiaCity_Mart_EventScript_Gentleman_Talk::
+	msgbox FuchsiaCity_Mart_Text_DontTheyHaveSafariZonePennants, MSGBOX_NPC
 	end
 
 FuchsiaCity_Mart_EventScript_Clerk::

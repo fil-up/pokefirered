@@ -11,6 +11,7 @@ CeladonCity_DepartmentStore_5F_EventScript_Sailor::
 
 CeladonCity_DepartmentStore_5F_EventScript_FloorSign::
 	lockall
+	lessonmenu CeladonCity_DepartmentStore_5F_EventScript_FloorSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox CeladonCity_DepartmentStore_5F_Text_FloorSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -22,6 +23,11 @@ CeladonCity_DepartmentStore_5F_EventScript_FloorSign::
 	setflag FLAG_LESSON_REWARD_H0_H1_H3_H4_OP_RISK
 CeladonCity_DepartmentStore_5F_EventScript_FloorSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeladonCity_DepartmentStore_5F_EventScript_FloorSign_Talk::
+	msgbox CeladonCity_DepartmentStore_5F_Text_Drugstore, MSGBOX_SIGN
 	end
 
 CeladonCity_DepartmentStore_5F_EventScript_ClerkXItems::

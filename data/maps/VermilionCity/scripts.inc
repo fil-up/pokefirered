@@ -244,6 +244,7 @@ VermilionCity_EventScript_Machop::
 
 VermilionCity_EventScript_CitySign::
 	lockall
+	lessonmenu VermilionCity_EventScript_CitySign_Talk, MULTICHOICE_LESSON_READ
 	msgbox VermilionCity_Text_CitySignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -257,6 +258,11 @@ VermilionCity_EventScript_CitySign_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_EventScript_CitySign_Talk::
+	msgbox VermilionCity_Text_CitySign, MSGBOX_SIGN
+	end
+
 VermilionCity_EventScript_SnorlaxNotice::
 	msgbox VermilionCity_Text_SnorlaxBlockingRoute12, MSGBOX_SIGN
 	end
@@ -267,7 +273,7 @@ VermilionCity_EventScript_PokemonFanClubSign::
 
 VermilionCity_EventScript_GymSign::
 	lockall
-	famechecker FAMECHECKER_LTSURGE, 0
+	lessonmenu VermilionCity_EventScript_GymSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox VermilionCity_Text_GymSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -281,8 +287,17 @@ VermilionCity_EventScript_GymSign_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_EventScript_GymSign_Talk::
+	lockall
+	famechecker FAMECHECKER_LTSURGE, 0
+	msgbox VermilionCity_Text_GymSign
+	releaseall
+	end
+
 VermilionCity_EventScript_HarborSign::
 	lockall
+	lessonmenu VermilionCity_EventScript_HarborSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox VermilionCity_Text_HarborSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -294,4 +309,9 @@ VermilionCity_EventScript_HarborSign::
 	setflag FLAG_LESSON_REWARD_PDR_WHAT_AND_WHEN
 VermilionCity_EventScript_HarborSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_EventScript_HarborSign_Talk::
+	msgbox VermilionCity_Text_VermilionHarbor, MSGBOX_SIGN
 	end

@@ -21,6 +21,7 @@ VermilionCity_House3_EventScript_Pidgey::
 
 VermilionCity_House3_EventScript_Letter::
 	lockall
+	lessonmenu VermilionCity_House3_EventScript_Letter_Talk, MULTICHOICE_LESSON_READ
 	msgbox VermilionCity_House3_Text_LetterLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -32,4 +33,9 @@ VermilionCity_House3_EventScript_Letter::
 	setflag FLAG_LESSON_REWARD_PDR_CALCULATING
 VermilionCity_House3_EventScript_Letter_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+VermilionCity_House3_EventScript_Letter_Talk::
+	msgbox VermilionCity_House3_Text_DearPippiLetter, MSGBOX_SIGN
 	end

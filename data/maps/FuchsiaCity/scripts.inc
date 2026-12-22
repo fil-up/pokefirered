@@ -42,6 +42,7 @@ FuchsiaCity_EventScript_Lass::
 
 FuchsiaCity_EventScript_CitySign::
 	lockall
+	lessonmenu FuchsiaCity_EventScript_CitySign_Talk, MULTICHOICE_LESSON_READ
 	msgbox FuchsiaCity_Text_CitySignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -53,6 +54,11 @@ FuchsiaCity_EventScript_CitySign::
 	setflag FLAG_LESSON_REWARD_RISK_SCORES_STARS_MLR
 FuchsiaCity_EventScript_CitySign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+FuchsiaCity_EventScript_CitySign_Talk::
+	msgbox FuchsiaCity_Text_CitySign, MSGBOX_SIGN
 	end
 
 FuchsiaCity_EventScript_SafariZoneSign::

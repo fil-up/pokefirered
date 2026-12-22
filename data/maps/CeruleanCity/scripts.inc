@@ -344,6 +344,7 @@ CeruleanCity_EventScript_CitySign::
 
 CeruleanCity_EventScript_TrainerTips::
 	lockall
+	lessonmenu CeruleanCity_EventScript_TrainerTips_Talk, MULTICHOICE_LESSON_READ
 	msgbox CeruleanCity_Text_TrainerTipsLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -357,14 +358,18 @@ CeruleanCity_EventScript_TrainerTips_Done::
 	releaseall
 	end
 
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeruleanCity_EventScript_TrainerTips_Talk::
+	msgbox CeruleanCity_Text_TrainerTipsHeldItems, MSGBOX_SIGN
+	end
+
 CeruleanCity_EventScript_BikeShopSign::
 	msgbox CeruleanCity_Text_BikeShopSign, MSGBOX_SIGN
 	end
 
 CeruleanCity_EventScript_GymSign::
 	lockall
-	famechecker FAMECHECKER_MISTY, 0
-	msgbox CeruleanCity_Text_GymSign
+	lessonmenu CeruleanCity_EventScript_GymSign_Talk, MULTICHOICE_LESSON_READ
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
 	showlesson LESSON_MARGIN_AND_RUN_OUT
@@ -374,5 +379,13 @@ CeruleanCity_EventScript_GymSign::
 	giveitem ITEM_GREAT_BALL
 	setflag FLAG_LESSON_REWARD_MARGIN_AND_RUN_OUT
 CeruleanCity_EventScript_GymSign_Done::
+	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+CeruleanCity_EventScript_GymSign_Talk::
+	lockall
+	famechecker FAMECHECKER_MISTY, 0
+	msgbox CeruleanCity_Text_GymSign
 	releaseall
 	end

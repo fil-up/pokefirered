@@ -69,6 +69,7 @@ Route16_EventScript_SnorlaxNoPokeFlute::
 
 Route16_EventScript_CyclingRoadSign::
 	lockall
+	lessonmenu Route16_EventScript_CyclingRoadSign_Talk, MULTICHOICE_LESSON_READ
 	msgbox Route16_Text_CyclingRoadSignLesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -80,6 +81,11 @@ Route16_EventScript_CyclingRoadSign::
 	setflag FLAG_LESSON_REWARD_MEDICAID_BASICS
 Route16_EventScript_CyclingRoadSign_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+Route16_EventScript_CyclingRoadSign_Talk::
+	msgbox Route16_Text_CyclingRoadSign, MSGBOX_SIGN
 	end
 
 Route16_EventScript_RouteSign::

@@ -23,6 +23,7 @@ SilphCo_5F_EventScript_WorkerMRocketsGone::
 
 SilphCo_5F_EventScript_PokemonReport1::
 	lockall
+	lessonmenu SilphCo_5F_EventScript_PokemonReport1_Talk, MULTICHOICE_LESSON_READ
 	msgbox SilphCo_5F_Text_PokemonReport1Lesson
 	closemessage
 	goto_if_questlog EventScript_ReleaseEnd
@@ -34,6 +35,11 @@ SilphCo_5F_EventScript_PokemonReport1::
 	setflag FLAG_LESSON_REWARD_FEDERAL_STATE_RX
 SilphCo_5F_EventScript_PokemonReport1_Done::
 	releaseall
+	end
+
+@ Quiz hack: the original script, reached from TALK or READ on the lesson menu.
+SilphCo_5F_EventScript_PokemonReport1_Talk::
+	msgbox SilphCo_5F_Text_PorygonFirstVRMon, MSGBOX_SIGN
 	end
 
 SilphCo_5F_EventScript_PokemonReport2::
