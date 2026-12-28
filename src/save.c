@@ -1,4 +1,5 @@
 #include "global.h"
+#include "quiz/save_guard.h"
 #include "save.h"
 #include "decompress.h"
 #include "overworld.h"
@@ -655,6 +656,7 @@ u8 HandleSavingData(u8 saveType)
 
     gMain.vblankCounter1 = NULL;
     UpdateSaveAddresses();
+    SaveGuard_StampSave();
     switch (saveType)
     {
     case SAVE_HALL_OF_FAME_ERASE_BEFORE: // Unused

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "quiz/save_guard.h"
+#include "constants/heal_locations.h"
 #include "gflib.h"
 #include "bg_regs.h"
 #include "cable_club.h"
@@ -1699,6 +1701,35 @@ void CB2_ContinueSavedGame(void)
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     ResetSafariZoneFlag_();
+    if (SaveGuard_SavedMapChanged())
+    {
+        // The map the player saved on was edited by a game update. Its saved
+        // people and tiles no longer fit it, so none of them are loaded: the
+        // player starts outside the last Pokemon Center they used.
+        Overworld_ResetStateOnContinue();
+        if (UseContinueGameWarp() == TRUE)
+        {
+            ClearContinueGameWarpStatus();
+            SetWarpDestinationToContinueGameWarp();
+        }
+        else
+        {
+            // Map 0.0 is not a place a player can heal: no Center was ever
+            // recorded, so use the start of the game.
+            if (gSaveBlock1Ptr->lastHealLocation.mapGroup == 0 && gSaveBlock1Ptr->lastHealLocation.mapNum == 0)
+                SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
+            SetWarpDestinationToLastHealLocation();
+        }
+        WarpIntoMap();
+        ResetInitialPlayerAvatarState();
+        PlayTimeCounter_Start();
+        ScriptContext_Init();
+        UnlockPlayerFieldControls();
+        gFieldCallback2 = NULL;
+        gExitStairsMovementDisabled = TRUE;
+        SetMainCallback2(CB2_LoadMap);
+        return;
+    }
     LoadSaveblockMapHeader();
     LoadSaveblockObjEventScripts();
     UnfreezeObjectEvents();

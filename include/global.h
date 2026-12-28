@@ -671,6 +671,14 @@ struct QuizStatsSave
 #define QUIZ_JOHTO_LAST  251  // SPECIES_CELEBI
 #define QUIZ_JOHTO_BYTES ((QUIZ_JOHTO_LAST - QUIZ_JOHTO_FIRST + 2) / 2)
 
+// Stamp written with every save (see include/quiz/save_guard.h). Zero in a
+// save from before it existed.
+struct QuizSaveStamp
+{
+    u16 buildTag;  // fingerprint of the build that wrote the save
+    u16 mapHash;   // fingerprint of the map the player was saved on
+};
+
 // Quiz save data V1 - DEPRECATED, kept for migration
 #define QUIZ_SAVE_SPECIES_COUNT 31
 
@@ -873,8 +881,13 @@ struct SaveBlock1
     /*0x3D34*/ u32 towerChallengeId;
     /*0x3D38*/ struct TrainerTower trainerTower[NUM_TOWER_CHALLENGE_TYPES];
                struct QuizStatsSave quizStats;  // at the end on purpose: new fields only go after it, where old saves read as zeros
-               u8 quizJohto[QUIZ_JOHTO_BYTES];  // must stay last (new fields go after it)
-}; // size: 0x3D68
+               u8 quizJohto[QUIZ_JOHTO_BYTES];
+               struct QuizSaveStamp quizStamp;
+               // New saved fields go HERE, after everything above, where an older
+               // save reads as zeros. Never insert, reorder or resize anything
+               // above this line: see SAVE_COMPAT.md. src/quiz/save_guard.c fails
+               // the build if a field moves.
+}; // size: 0x3DD4 of 0x3E00
 
 struct MapPosition
 {

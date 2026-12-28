@@ -211,6 +211,14 @@ endif
 
 syms: $(SYM)
 
+# Save compatibility (SAVE_COMPAT.md): nothing a save stores by number has
+# moved, and saves written by older builds still load in this one.
+# Run before a build goes to a player. Needs python3 and the mGBA libretro core.
+.PHONY: check-saves
+check-saves: all
+	python3 tools/quiz/save_compat/check_ids.py
+	python3 tools/quiz/save_compat/test_upgrade.py --rom $(ROM) --elf $(ELF)
+
 clean: tidy clean-tools clean-generated clean-assets
 
 clean-assets:

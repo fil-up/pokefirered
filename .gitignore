@@ -66,3 +66,5 @@ build-cmake-*/
 .cache/
 CMakeLists.txt
 compile_commands.json
+__pycache__/
+!tools/quiz/save_compat/fixtures/*.sav

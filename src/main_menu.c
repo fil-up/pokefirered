@@ -1,4 +1,5 @@
 #include "global.h"
+#include "quiz/save_guard.h"
 #include "gflib.h"
 #include "scanline_effect.h"
 #include "task.h"
@@ -478,6 +479,7 @@ static void Task_ExecuteMainMenuSelection(u8 taskId)
             gPlttBufferFaded[0] = RGB_BLACK;
             gExitStairsMovementDisabled = FALSE;
             FreeAllWindowBuffers();
+            SaveGuard_OnContinue();
             TryStartQuestLogPlayback(taskId);
             break;
         case MAIN_MENU_MYSTERYGIFT:
