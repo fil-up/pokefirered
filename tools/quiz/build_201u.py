@@ -40,6 +40,8 @@ TIERS = ['wild', 'trainer', 'gym']
 LEVELS = {'L1': 1, 'L2': 2, 'L3': 3, 'L4': 4, 'L5': 5, 'L6': 6}
 NUM_SECTIONS = 8
 MAX_TOPICS = 96          # QUIZ_STATS_MAX_TOPICS in include/global.h
+TOPICS_VERSION = 100     # frozen: src/quiz/save_guard.c
+TOPIC_LOCK = Path(__file__).resolve().parent / 'save_compat' / 'ids.lock.json'
 MAX_QUESTION_CHARS = 500
 MAX_ANSWER_CHARS = 110
 MAX_NAME_CHARS = 26      # GRADES screen column
@@ -111,6 +113,18 @@ def load(csv_path, config_path):
     topic_index = {t['id']: i for i, t in enumerate(topics)}
     if len(topics) > MAX_TOPICS:
         fail(f'{len(topics)} topics, the save has room for {MAX_TOPICS}')
+    # A player's GRADES record is stored by topic number. The lock lists the
+    # number of every topic that has shipped: none may move or go (SAVE_COMPAT.md).
+    if TOPIC_LOCK.exists():
+        locked = json.loads(TOPIC_LOCK.read_text(encoding='utf-8')).get('grades_topics', {})
+        for topic_id, slot in locked.items():
+            if topic_index.get(topic_id) != slot:
+                fail(f'topic {topic_id} must stay at position {slot} in config_201u.json "topics" '
+                     f'(now {topic_index.get(topic_id, "missing")}): saved GRADES records are stored by '
+                     f'position. Add new topics at the END of the list; rename a topic by changing its '
+                     f'"name", not its "id". See SAVE_COMPAT.md.')
+    if int(config.get('version', 0)) != TOPICS_VERSION:
+        fail(f'config "version" must stay {TOPICS_VERSION}: changing it wipes every saved GRADES record')
     for t in topics:
         if t['block'] not in block_index:
             fail(f'topic {t["id"]}: unknown block {t["block"]}')
