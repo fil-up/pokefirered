@@ -534,7 +534,7 @@ static u8 Quiz_GetTrainerQuestionsRequired(u16 species, enum QuizTrainerTier tra
 {
     // Wild legendaries keep their long capture quiz.
     if (sQuizState.legendaryCapture)
-        return QUIZ_QUESTIONS_LEGENDARY;
+        return Quiz_IsLegendarySpecies(species) ? QUIZ_QUESTIONS_LEGENDARY : QUIZ_QUESTIONS_SPECIAL;
 
     // Phase 16: flat counts per tier (trainers 1, gyms more). The old
     // evolution-stage and line-length bonuses are gone.
@@ -1042,7 +1042,9 @@ void Quiz_InitWildEncounter(u16 species, u8 mapGroup, u8 mapNum)
     sQuizState.trainerQuestionSource = QUIZ_TRAINER_QUESTION_SOURCE_NONE;
 
     // Wild legendary encounters are treated as special trainer encounters with capture at end
-    if (!isTrainerBattle && Quiz_IsLegendarySpecies(species))
+    // One-off wild Pokemon met through a script (Snorlax, the Power Plant
+    // Electrode, Hypno...) can only be met once, so they use the same path.
+    if (!isTrainerBattle && (Quiz_IsLegendarySpecies(species) || (gBattleTypeFlags & BATTLE_TYPE_WILD_SCRIPTED)))
     {
         isTrainerBattle = TRUE;
         isSpecialTrainer = TRUE;
@@ -1647,6 +1649,17 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             sQuizState.wrongStreak = 0;
             if (sQuizState.scenarioPart < 255)
                 sQuizState.scenarioPart++;  // gym leader scenario: on to the next part
+
+            // Gym leader scenario: every part gets asked. While parts are
+            // left, a double-damage hit cannot finish the foe; it stops one
+            // half question short and the last part lands the final blow.
+            if (sQuizState.scenario != NULL
+             && sQuizState.scenarioPart < sQuizState.scenario->count
+             && sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
+            {
+                sQuizState.progressHalves = sQuizState.gymQuestionsRequired * 2 - 1;
+                sQuizState.gymQuestionsAnswered = sQuizState.progressHalves / 2;
+            }
             
             if (sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
             {

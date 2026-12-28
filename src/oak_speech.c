@@ -25,7 +25,7 @@
 // - Auto-selects first default name for player and rival
 // - Uses instant text speed
 // Set to 0 for release builds!
-#define DEBUG_QUICK_START 1
+#define DEBUG_QUICK_START 0
 
 #define INTRO_SPECIES SPECIES_NIDORAN_F
 
