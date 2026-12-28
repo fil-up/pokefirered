@@ -331,6 +331,10 @@ void StartScriptedWildBattle(void)
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_WILD_SCRIPTED;
+    // Quiz hack: one-off wild Pokemon (Snorlax, the Power Plant Electrode...) get a quiz too
+    QuizHooks_OnWildBattleStart(GetMonData(&gEnemyParty[0], MON_DATA_SPECIES),
+                                gSaveBlock1Ptr->location.mapGroup,
+                                gSaveBlock1Ptr->location.mapNum);
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -382,6 +386,8 @@ void StartLegendaryBattle(void)
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_LEGENDARY_FRLG;
     species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES);
+    // Quiz hack: the legendary quiz (questions, then the catch)
+    QuizHooks_OnWildBattleStart(species, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     switch (species)
     {
     case SPECIES_MEWTWO:
