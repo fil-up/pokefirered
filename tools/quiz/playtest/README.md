@@ -16,6 +16,7 @@ build agbcc, `make`. Run the scripts from this folder.
 | `sweep_wild.py` | One battle per wild species |
 | `one_off_wild.py` | Snorlax, Electrode, Hypno, legendary birds, Mewtwo |
 | `bosses.py` | Rival, Giovanni, Elite Four |
+| `gym_parts.py` | Gym leaders ask every scenario part, even with double damage |
 
 `g.py` is the driver: walk with path-finding (`travel`, `edge`), talk, answer
 questions right or wrong on purpose (`battle2`, works in double battles), run a

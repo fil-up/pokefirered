@@ -1649,6 +1649,17 @@ void Quiz_OnMoveConfirmed(u8 moveSlot, u16 moveId)
             sQuizState.wrongStreak = 0;
             if (sQuizState.scenarioPart < 255)
                 sQuizState.scenarioPart++;  // gym leader scenario: on to the next part
+
+            // Gym leader scenario: every part gets asked. While parts are
+            // left, a double-damage hit cannot finish the foe; it stops one
+            // half question short and the last part lands the final blow.
+            if (sQuizState.scenario != NULL
+             && sQuizState.scenarioPart < sQuizState.scenario->count
+             && sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
+            {
+                sQuizState.progressHalves = sQuizState.gymQuestionsRequired * 2 - 1;
+                sQuizState.gymQuestionsAnswered = sQuizState.progressHalves / 2;
+            }
             
             if (sQuizState.progressHalves >= sQuizState.gymQuestionsRequired * 2)
             {
